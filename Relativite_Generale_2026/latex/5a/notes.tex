@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/F1lRQhtZXnc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/F1lRQhtZXnc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,positioning}
+
+\title{Relativité Générale (2026) -- Séance 5a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Rappels : vitesse d'une courbe et espace tangent}
+
+\video{00:00:29} La problématique reste de construire les structures minimales dont on a besoin pour faire la relativité générale, c'est-à-dire un espace-temps dans lequel on puisse au moins exprimer la loi de Newton en version relativiste : si on ne fait rien sur un corps, il va tout droit dans l'espace-temps. Encore faut-il parvenir à indiquer ce que veut dire « aller tout droit dans l'espace-temps » ou, en version classique, avoir une vitesse uniforme, c'est-à-dire un vecteur $\vec v$ constant. Or cette condition n'a pas de sens dans l'espace-temps :
+\begin{center}
+\begin{tikzpicture}
+  \node[draw,inner sep=7pt] (A) at (0,0) {$\vec v=\mathrm{c}^{\underline{\mathrm{te}}}$};
+  \draw[red!60,thick] ([xshift=-5pt,yshift=-5pt]A.south west) -- ([xshift=5pt,yshift=5pt]A.north east);
+  \draw[red!60,thick] ([xshift=-5pt,yshift=5pt]A.north west) -- ([xshift=5pt,yshift=-5pt]A.south east);
+  \node at (4,0) {$\vec v=\dfrac{d\vec r}{dt}$};
+\end{tikzpicture}
+\end{center}
+Il faut d'abord introduire une notion de vitesse différente de celle qui avait cours auparavant : on ne peut pas écrire que la vitesse est la dérivée d'un vecteur position, puisqu'il n'y a pas de vecteur position.
+
+\video{00:01:50} On a donc défini la vitesse d'une courbe. Une courbe est une application $\gamma$ de $\mathbb{R}$ dans la variété $M$, celle-ci étant munie d'une topologie $\mathcal{O}$ et d'un atlas $\mathcal{A}_\infty$, de façon à pouvoir définir une notion de différentiabilité. Soit $(\mathcal{U},x)$ une carte autour d'un point $p$ quelconque, l'application $x$ étant à valeurs dans $\mathbb{R}^n$, où $n$ est la dimension topologique de la variété. Dire que $\gamma$ est différentiable, c'est dire que $x\circ\gamma$ est différentiable.
+\begin{center}
+\begin{tikzcd}[column sep=large,row sep=large]
+ & (M,\mathcal{O},\mathcal{A}_\infty) \\[-12pt]
+\gamma:\ \mathbb{R} \arrow[r,"\gamma"] \arrow[dr,"x\circ\gamma"'] & M \arrow[d,"x"'] \arrow[u] & (\mathcal{U},x) \\
+ & \mathbb{R}^n
+\end{tikzcd}
+\end{center}
+
+\video{00:02:44} Pour une courbe différentiable, la vitesse de la courbe au point atteint est l'application de $\mathcal{C}^\infty(M)$ dans $\mathbb{R}$ qui, à toute fonction lisse $f$ définie sur la variété, associe un nombre qui n'est rien d'autre que la dérivée de $f\circ\gamma$ au paramètre $\lambda$ correspondant :
+\[
+\begin{aligned}
+\longrightarrow\quad v_{\gamma,\gamma(\lambda)}:\ \mathcal{C}^\infty(M)&\longrightarrow\mathbb{R}\\
+f&\longrightarrow (f\circ\gamma)'_{\lambda}
+\end{aligned}
+\]
+Ces vitesses forment un espace vectoriel, l'espace tangent au point $p$ à la variété $M$, noté
+\[
+\underline{\underline{T_pM}} .
+\]
+L'addition se fait point par point, $(v_1+v_2)(f)=v_1(f)+v_2(f)$, et de même pour la multiplication par un scalaire, d'une façon qui respecte les axiomes d'un espace vectoriel. Surtout, la somme de deux vitesses est encore une vitesse : on peut trouver une courbe dont la vitesse est la somme des deux vitesses données ; on a trouvé autant de telles courbes qu'il y a de cartes.
+
+\video{00:04:29} On peut se représenter $T_pM$ comme l'espace vectoriel des directions d'un plan tangent à la variété, vue de l'extérieur dans un plongement euclidien, c'est-à-dire en imaginant la variété plongée dans un espace $\mathbb{R}^m$ avec $m$ plus grand que $n$ (il n'est pas garanti que $n+1$ suffise).
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0) circle (1.8);
+  % paralleles
+  \draw (-1.62,0.78) .. controls (-0.6,0.5) and (0.6,0.4) .. (1.72,0.52);
+  \draw (-1.8,0.05) .. controls (-0.7,-0.22) and (0.6,-0.32) .. (1.77,-0.3);
+  \draw (-1.55,-0.9) .. controls (-0.6,-1.15) and (0.6,-1.25) .. (1.42,-1.1);
+  \draw (-1.05,1.46) .. controls (-0.4,1.22) and (0.5,1.15) .. (1.25,1.29);
+  % meridiens
+  \draw (-1.05,1.46) .. controls (-1.5,0.5) and (-1.5,-0.6) .. (-1.2,-1.34);
+  \draw (-0.4,1.755) .. controls (-0.65,0.5) and (-0.65,-0.8) .. (-0.45,-1.742);
+  \draw (0.3,1.775) .. controls (0.3,0.5) and (0.3,-0.8) .. (0.35,-1.765);
+  \draw (0.95,1.53) .. controls (1.25,0.5) and (1.3,-0.5) .. (1.12,-1.41);
+  % plan tangent en haut
+  \filldraw[red!70,fill=red!8,fill opacity=.6] (-1.7,1.65) -- (0.5,1.35) -- (1.5,2.0) -- (-0.7,2.3) -- cycle;
+  \foreach \a/\r in {0/0.6,35/0.42,80/0.3,130/0.36,180/0.6,215/0.42,260/0.3,320/0.42}
+    \draw[red,->] (-0.1,1.82) -- ++({\r*cos(\a)},{0.75*\r*sin(\a)});
+  % plan tangent de face
+  \filldraw[red!70,fill=red!8,fill opacity=.6] (-0.2,0.35) -- (0.85,0.2) -- (0.85,-1.1) -- (-0.2,-0.95) -- cycle;
+  \foreach \a in {10,55,100,145,190,235,280,325}
+    \draw[red,->] (0.32,-0.38) -- ++(\a:0.42);
+  \node at (4.4,0) {$\dim T_pM=n$};
+\end{tikzpicture}
+\end{center}
+Cette équivalence permet parfois de se raccrocher à une intuition plus géométrique. Mais le point clé est qu'on peut définir les vitesses intrinsèquement, sans se référer à un plongement de l'espace-temps dans autre chose, et c'est ce qu'il faut faire puisqu'on veut définir des notions qui dépendent uniquement de la variété telle qu'elle est. Se la représenter dans un espace plus vaste n'apporte rien et serait même assez étrange : dans quoi l'espace-temps serait-il plongé ? Cela n'a pas grand sens physique, et surtout aucun intérêt mathématique.
+
+\video{00:06:22} Cette représentation a toutefois une vertu. On voit immédiatement que la dimension algébrique de $T_pM$ est la même que la dimension topologique de la variété. On voit aussi que les espaces tangents en deux points différents $p$ et $q$ sont des espaces vectoriels différents : on ne pourra jamais comparer un vecteur en un point à un vecteur en un autre point.
+
+\video{00:07:24} Comment dire, alors, que la vitesse d'une ligne d'univers est constante à travers la variété ? On ne le peut pas. L'astuce consistera à dire non pas que $v$ est constante, mais que la dérivée de $v$ est égale à $0$. Il faudra pour cela expliquer ce qu'est la dérivée d'un vecteur, et donc introduire des champs de vecteurs. On fait de la physique quand on établit ce qu'est un vecteur, puis un tenseur, puis une dérivée covariante sur une variété : ce sont les outils qui permettent d'exprimer, en termes mathématiques, ce que dit la relativité générale.
+
+\section*{Base de \texorpdfstring{$T_pM$}{TpM} associée à une carte et changement de carte}
+
+\video{00:08:47} Soit $p\in M$. Par définition de la variété, il existe au moins une carte $(\mathcal{U},x)$ avec $p\in\mathcal{U}$, où $\mathcal{U}$ est un ouvert et $x$ une application continue, d'inverse continue, à valeurs dans $\mathbb{R}^n$. Une telle carte donne automatiquement une base particulière de l'espace vectoriel tangent :
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node (U) at (0,0) {$(\,\mathcal{U}\,,\,x\,)$};
+  \node (pU) at (-0.35,-1.1) {$p\in\mathcal{U}$};
+  \node (Rn) at (1.6,-1.1) {$\mathbb{R}^n$};
+  \draw[->] (-0.3,-0.25) -- (pU);
+  \draw[->] (0.35,-0.25) -- (Rn);
+  \draw[->] (1.3,0) -- (2.6,0);
+  \node at (4,0) {base de $T_pM$};
+  \node at (7.2,0) {$\left(\dfrac{\partial}{\partial x^i}\right)_p$};
+\end{tikzpicture}
+\end{center}
+L'application $x$ étant à valeurs dans $\mathbb{R}^n$, il y a $n$ composantes $x^i$, qu'on peut considérer comme des coordonnées du point, et donc $n$ vecteurs, qui forment une base. N'importe quel vecteur $X\in T_pM$ peut alors s'écrire comme une combinaison linéaire de ces vecteurs, l'indice des composantes étant placé en haut par une convention extrêmement utile et universellement admise.
+
+\video{00:11:10} On peut aussi choisir une autre carte $(\mathcal{V},y)$, avec $p\in\mathcal{V}$, qui couvre également une région autour du même point. Le même vecteur $X$ s'exprime dans l'une ou l'autre base :
+\[
+X\in T_pM,\qquad
+X=\sum_i X^i_{(x)}\left(\frac{\partial}{\partial x^i}\right)_p
+ =\sum_i X^i_{(y)}\left(\frac{\partial}{\partial y^i}\right)_p ,
+\]
+où $X^i_{(x)}$ désigne les composantes de $X$ dans la base associée à la carte $x$ et $X^i_{(y)}$ ses composantes dans la base associée à la carte $y$. Le passage des premières aux secondes a été établi :
+\[
+\fcolorbox{red!60}{white}{$\displaystyle
+X^i_{(y)}=\sum_j\left(\frac{\partial y^i}{\partial x^j}\right)X^j_{(x)}
+$}
+\]
+Les sommes sont écrites pour l'instant ; on verra pourquoi on peut s'en passer ensuite, avec la fameuse convention d'Einstein.
+
+\video{00:12:50} On peut de même exprimer les vecteurs de la nouvelle base en fonction de ceux de l'ancienne. On avait retrouvé très facilement la formule qu'on aurait aimé écrire de toute façon, et qui ressemble formellement à ce qu'on fait avec des fonctions de $n$ variables :
+\begin{center}
+\begin{tikzpicture}[node distance=2pt,>=to]
+  \node (a) {$\left(\dfrac{\partial}{\partial y^i}\right)_{\!p}$};
+  \node[right=of a] (b) {$=\ \displaystyle\sum_j$};
+  \node[right=of b] (c) {$\left(\dfrac{\partial x^j}{\partial y^i}\right)$};
+  \node[right=of c] (d) {$\left(\dfrac{\partial}{\partial x^j}\right)_{\!p}$};
+  \draw[red!70] ([yshift=3pt]c.south west) |- ([yshift=-3pt]c.south) -| ([yshift=3pt]c.south east);
+  \draw[red!70] ([yshift=3pt]d.south west) |- ([yshift=-3pt]d.south) -| ([yshift=3pt]d.south east);
+  \node[red!80!black,below=12pt of d] (Bx) {$\mathcal{B}_x$};
+  \node[red!80!black] (By) at (a |- Bx) {$\mathcal{B}_y$};
+  \draw[red!70,->] (Bx) -- (By);
+\end{tikzpicture}
+\end{center}
+Les $\left(\partial/\partial x^j\right)_p$ formant une base, chaque $\left(\partial/\partial y^i\right)_p$ se développe nécessairement sur cette base ; les coefficients du développement sont les $\partial x^j/\partial y^i$. Le passage des composantes fait intervenir la matrice inverse de celle-ci :
+\[
+\left[\left(\frac{\partial y^i}{\partial x^j}\right)\right]
+=\left[\frac{\partial x^i}{\partial y^j}\right]^{-1}
+\]
+
+\video{00:15:40} Ce fait est complètement général et intuitif. Si on change les vecteurs de base, il y a forcément une transformation linéaire entre les deux bases, puisque tout vecteur est une combinaison linéaire des vecteurs d'une base donnée ; la transformation qui fait passer des composantes dans la première base aux composantes dans la seconde est alors simplement donnée par la matrice inverse. C'est pour cela qu'on dit :
+\[
+\boxed{\text{Les composantes d'un vecteur sont contravariantes.}}
+\]
+On entend souvent dire « je prends les coordonnées contravariantes du vecteur », comme si un vecteur avait aussi des composantes covariantes. Il n'en est rien : un vecteur a, de fait, des composantes contravariantes. On fera certes ensuite monter et descendre les indices, avec la métrique en l'occurrence, ce qu'on peut faire avec n'importe quelle forme bilinéaire non dégénérée.
+
+\video{00:17:24} Considérons par exemple un vecteur égal à deux fois le premier vecteur de base plus une fois le second, et passons à une base (en bleu) dont les vecteurs sont deux fois plus grands.
+\begin{center}
+\begin{tikzpicture}[>=to,scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[->,blue,thin] (O) -- (0.4,2.0);
+  \draw[->,blue,thin] (O) -- (2.8,-0.74);
+  \draw[->,very thick,yellow!65!orange] (O) -- (0.2,1.0);
+  \draw[->,very thick,yellow!65!orange] (O) -- (1.4,-0.37);
+  \draw[->,thick] (O) -- (3.0,0.26);
+  \node at (0.5,2.75) {$\left(\dfrac{\partial}{\partial x^i}\right)_p$};
+\end{tikzpicture}
+\end{center}
+Les composantes de ce même vecteur dans la nouvelle base sont évidemment deux fois plus petites, puisqu'on combine des vecteurs eux-mêmes deux fois plus grands. De même, si la nouvelle base se déduit de l'ancienne par une certaine rotation, il faut appliquer aux composantes la rotation inverse pour parler toujours du même vecteur. Les composantes varient à l'inverse des vecteurs de base pour absorber la modification faite sur la base.
+
+\video{00:18:51} La convention consiste à mettre l'indice en haut pour les objets contravariants et l'indice en bas pour les objets covariants, c'est-à-dire qui varient comme les vecteurs de base quand on change de base. Les premiers éléments qui varient comme les vecteurs de base sont évidemment les vecteurs de base eux-mêmes : il est donc tout à fait cohérent que l'indice $i$ qui numérote le $i$-ième vecteur de base soit en bas.
+
+\newpage
+\section*{Rappels d'algèbre multilinéaire : changements de base et matrices}
+
+\video{00:21:49} Soit $(V,+,\cdot)$ un espace vectoriel quelconque, dans lequel on choisit une base $\mathcal{B}$ :
+\[
+(V,+,\cdot)\ \longrightarrow\ \mathcal{B}=\left\{\vec e_{(1)},\vec e_{(2)},\ldots,\vec e_{(n)}\right\}.
+\]
+N'importe quel vecteur $\vec v$ s'écrit
+\[
+\vec v=\sum_i v^i\,\vec e_{(i)} .
+\]
+On ne met pas de flèches sur les vecteurs en relativité générale, parce qu'il y en aurait partout, mais il est important de comprendre ce qu'on fait. Le numéro du vecteur de base est ici mis entre parenthèses pour éviter toute confusion avec des composantes : les $v^i$ sont des nombres, alors que $\vec e_{(i)}$ est un vecteur, le $i$-ième. On a de même
+\[
+X=X^i\left(\frac{\partial}{\partial x^i}\right)_p .
+\]
+Une fois qu'on sait parfaitement de quoi on parle, on peut retirer flèches et parenthèses ; mais l'objet obtenu ressemble alors aux composantes d'une forme linéaire, puisque l'indice est en bas, alors qu'il s'agit d'un vecteur en soi. Il faut être capable de revenir à la notation explicite.
+
+\video{00:23:40} On peut passer à une autre base $\mathcal{B}'$, formée de $n$ nouveaux vecteurs, chacun d'eux étant forcément une combinaison linéaire des anciens puisque ceux-ci forment une base :
+\[
+\mathcal{B}'=\left\{\vec e\,'_{(1)}\ \cdots\ \vec e\,'_{(n)}\right\},\qquad
+\boxed{\vec e\,'_{(i)}=\sum_j \underbrace{p^j{}_i}_{\text{« matrice de passage »}}\vec e_{(j)}}
+\]
+L'ensemble des $p^j{}_i$ est ce qu'on appelle en général la matrice de passage. Il faut cependant se méfier du mot « matrice ».
+
+\video{00:24:24} On a l'habitude des matrices qui représentent une application linéaire de $V$ dans $V$ :
+\[
+\begin{aligned}
+\hat A:\ V&\longrightarrow V\\
+\vec v&\longrightarrow \hat A\vec v
+\end{aligned}
+\qquad\qquad
+\boxed{\left(\hat A\vec v\right)^i=\sum_j A^i{}_j\,(\vec v)^j}
+\]
+Il y a un indice en haut et un indice en bas, puisque cet objet prend des composantes contravariantes et en fait de nouvelles composantes contravariantes. On peut le représenter par le produit d'une matrice et d'un vecteur colonne, qui donne un autre vecteur colonne :
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node (Vp) at (0,0) {$V'$};
+  \node at (0.95,0) {$=$};
+  \node (A) at (2.2,0) {$A$};
+  \node (V) at (3.8,0) {$V$};
+  \node at (0,-1.6) {$\begin{pmatrix}\cdot\\\cdot\\\cdot\end{pmatrix}$};
+  \node at (0.95,-1.6) {$=$};
+  \node (M) at (2.2,-1.6) {$\begin{pmatrix}\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot\end{pmatrix}$};
+  \node (C) at (3.8,-1.6) {$\begin{pmatrix}\cdot\\\cdot\\\cdot\end{pmatrix}$};
+  \draw[->] (V) -- (C);
+  \node at (2.2,-3) {$A^{i\,\to\,\text{ligne}}_{j\,\to\,\text{colonne}}$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:26:14} Une matrice peut aussi représenter une forme bilinéaire, typiquement un produit scalaire ; en relativité générale, ce seront les $g_{\mu\nu}$. On met alors un vecteur colonne à droite et un vecteur ligne à gauche :
+\[
+\begin{pmatrix}\cdots\end{pmatrix}
+\begin{pmatrix}\ &&\\&g_{\mu\nu}&\\&&\ \end{pmatrix}
+\begin{pmatrix}\cdot\\\cdot\\\cdot\end{pmatrix}
+\]
+Mais qu'est-ce qu'un vecteur ligne ? On transpose et cela marche ; le point clé est cependant que ces deux matrices, qui sont l'une et l'autre des ensembles de nombres mis en carré, n'ont rien à voir en tant qu'objets mathématiques. La manière dont elles se transforment lors d'un changement de base est complètement différente.
+
+\video{00:27:28} Toute forme bilinéaire symétrique peut ainsi être mise, en changeant de base, sous une forme diagonale avec des $-1$, des $1$ et des $0$ : c'est la signature. Prenons le produit scalaire euclidien, représenté par la matrice identité dans une base orthonormée ; si on prend comme base des vecteurs deux fois plus grands, il est représenté par
+\[
+\begin{pmatrix}4&0&0\\0&4&0\\0&0&4\end{pmatrix}.
+\]
+Au contraire, une matrice symétrique qui représente une application linéaire peut être diagonalisée, et elle fait alors apparaître ses valeurs propres $\lambda_1,\lambda_2,\ldots,\lambda_n$, qu'absolument aucun changement de base ne peut modifier. Pour une application linéaire, le passage
+\[
+\begin{pmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{pmatrix}
+\]
+n'est donc jamais possible par un changement de base.
+
+\video{00:29:20} Une matrice inversible est un élément de $GL(n,\mathbb{R})$, muni d'une loi de composition. Par ailleurs, on rencontre des formes linéaires, des formes bilinéaires, des applications linéaires, c'est-à-dire tout un tas d'objets dont on peut représenter les composantes dans une certaine base par un tableau de nombres. On peut vouloir multiplier ces tableaux à la manière des matrices, mais cela sera justifié ou non : ce n'est pas parce qu'on a un tableau de nombres, ou un ensemble de coefficients, qu'on a une matrice.
+
+\video{00:30:29} Il en va de même pour les coefficients $p^j{}_i$. Si on les pense en termes de matrices au sens habituel, on est conduit à écrire, comme on le voit dans des copies,
+\[
+\begin{pmatrix}\vec e\,'_{(1)}\\\vdots\\\vec e\,'_{(n)}\end{pmatrix}
+=\begin{bmatrix}\ p^j{}_i\ \end{bmatrix}
+\begin{pmatrix}\vec e_{(1)}\\\vdots\\\vec e_{(n)}\end{pmatrix},
+\]
+c'est-à-dire un vecteur dont chaque composante est un vecteur. Écrit ainsi, cela n'a pas le moindre sens : un tel objet n'a jamais été défini. Ce qu'on veut dire, c'est simplement la formule encadrée plus haut, une série de combinaisons linéaires qui disent comment chacun des nouveaux vecteurs s'exprime en fonction des anciens. Les coefficients sont des nombres qu'on peut ranger dans un tableau si on veut, mais cela n'apporte rien. \douteux{C'est d'ailleurs la transposée qui apparaît.}
+
+\section*{Formes bilinéaires et covariance des indices}
+
+\video{00:33:42} Soit un produit scalaire ou, de manière générale, une forme bilinéaire $s$. En développant $\vec u$ et $\vec v$ dans la base $\mathcal{B}$, on obtient par bilinéarité dans chacune des entrées
+\[
+s(\vec u,\vec v)
+=s\Bigl(\sum_i u^i\vec e_{(i)},\sum_j v^j\vec e_{(j)}\Bigr)
+=\sum_i\sum_j u^iv^j\,\overbrace{s(\vec e_{(i)},\vec e_{(j)})}^{\textstyle s_{ij}} .
+\]
+Il est cette fois tout à fait justifié d'écrire des coefficients $s_{ij}$ avec deux indices en bas : ils sont covariants. En effet, on a pareillement dans la base $\mathcal{B}'$
+\[
+s(\vec u,\vec v)
+=s\Bigl(\sum_i u'^i\vec e\,'_{(i)},\sum_j v'^j\vec e\,'_{(j)}\Bigr)
+=\sum_i\sum_j u'^iv'^j\,s(\vec e\,'_{(i)},\vec e\,'_{(j)}) ,
+\]
+et les nouveaux coefficients valent
+\[
+\begin{aligned}
+s'_{ij}=s(\vec e\,'_{(i)},\vec e\,'_{(j)})
+&=s\Bigl(\sum_k p^k{}_i\,\vec e_{(k)},\sum_l p^l{}_j\,\vec e_{(l)}\Bigr)\\
+&=\sum_k\sum_l p^k{}_i\,p^l{}_j\,s(\vec e_{(k)},\vec e_{(l)}) ,
+\end{aligned}
+\]
+\[
+\boxed{\underbrace{s'_{ij}}_{\text{covariant}}=\sum_k\sum_l p^k{}_i\,p^l{}_j\,s_{kl}}
+\]
+
+\video{00:37:58} Les coefficients qui interviennent sont ceux-là mêmes du changement de base, appliqués deux fois parce qu'il y a deux indices. C'est en ce sens que ces indices sont covariants : ils se modifient comme les vecteurs de base eux-mêmes. C'est une évidence, puisque ces coefficients ne sont autres que les $s(\vec e_{(i)},\vec e_{(j)})$.
+
+\video{00:39:12} Dans une base orthonormée, par définition, $s_{ij}=\delta_{ij}$. Mais même dans \douteux{l'espace euclidien}, on peut faire un changement de base qui ne soit pas orthonormé, auquel cas les coefficients ne forment plus la matrice identité. C'est une autre bonne façon de voir qu'il faut se méfier des matrices : si une application linéaire est l'identité, sa matrice est la matrice identité dans toutes les bases. Or un produit scalaire n'est pas l'identité ; ce n'est pas un objet qui prend un vecteur et redonne le même vecteur, mais un objet qui prend deux vecteurs et en fait un nombre. Sa représentation dépend donc de la base : les composantes de la forme bilinéaire $s$ dans la base $\mathcal{B}$ sont les $s(\vec e_{(i)},\vec e_{(j)})$.
+
+\video{00:41:04} Les composantes $u^i$ et $v^j$ sont, elles, contravariantes. Le même vecteur s'exprime en effet dans les deux bases :
+\[
+\vec v=\sum_i v^i\,\vec e_{(i)}
+=\sum_j v'^j\ \overbrace{\vec e\,'_{(j)}}^{\textstyle p^k{}_j\,\vec e_{(k)}} .
+\]
+Les vecteurs $\vec e\,'_{(j)}$ étant une certaine combinaison des anciens, les nouvelles composantes doivent être données par la combinaison inverse, de façon que le produit refasse l'identité et que le vecteur soit le même :
+\[
+v'^j=\sum_i \left[P^{-1}\right]^j{}_i\, v^i .
+\]
+
+\video{00:43:57} Le même abus de langage se rencontre avec la métrique $g:\ V\times V\longrightarrow\mathbb{R}$. Par définition, les $g_{\mu\nu}$ sont les valeurs de $g$ sur les vecteurs de base au point considéré :
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node (g) at (0,0) {$g^{(x)}_{\mu\nu}\;=\;g\bigl(\;\vec e_{(\mu)}\;,\;\vec e_{(\nu)}\;\bigr)$};
+  \node (m) at (0.9,1.8) {$\left(\dfrac{\partial}{\partial x^\mu}\right)$};
+  \node (n) at (2.7,1.8) {$\left(\dfrac{\partial}{\partial x^\nu}\right)$};
+  \draw[->] (0.6,0.28) -- (m.south);
+  \draw[->] (1.65,0.28) -- (n.south west);
+\end{tikzpicture}
+\end{center}
+Ils représentent $g$ dans la base associée à la carte $x$ ; on peut évidemment se placer dans une autre base. Quand on voit écrits des $g^{\mu\nu}$ avec les indices en haut, il s'agit des coefficients de la matrice inverse :
+\[
+\text{«}\,g^{\mu\nu}\,\text{»}=\left[g^{-1}\right]^{\mu\nu} .
+\]
+
+\video{00:45:54} On oublie alors que ce carré de nombres représente une forme bilinéaire dans une base et on le considère comme une matrice. En tant que matrice, il a un inverse, puisque $g$ est non dégénérée, et on note $g^{\mu\nu}$ les coefficients de cet inverse. Ces manipulations ne sont pas rigoureuses, mais on sait très bien de quoi on parle. Une application linéaire et une forme bilinéaire restent des objets différents : elles ne prennent pas les mêmes objets, ne font pas les mêmes objets et ne se transforment pas de la même façon lors d'un changement de base.
+
+\video{00:47:04} De même, pour écrire $P^{-1}$, on considère les $p^j{}_i$ comme les coefficients d'une matrice où $j$ représente la ligne et $i$ la colonne ; on inverse cette matrice et on prend le coefficient de l'inverse à la $j$-ième ligne et à la $i$-ième colonne. Sous cette forme, on peut bien parler de matrice de passage :
+\[
+\underbrace{\begin{pmatrix}v'^1\\\vdots\\v'^n\end{pmatrix}}_{(n,1)}
+=\underbrace{\underbrace{\begin{bmatrix}\ P^{-1}\ \end{bmatrix}}_{(n,n)}
+\times
+\underbrace{\begin{pmatrix}v^1\\\vdots\\v^n\end{pmatrix}}_{(n,1)}}_{(n,1)}
+\]
+Elle fait passer d'une colonne de nombres, composantes d'un vecteur, à une autre colonne de nombres, composantes de ce vecteur dans la nouvelle base. Ce n'est pas le cas de la relation entre les $\vec e\,'_{(i)}$ et les $\vec e_{(j)}$, où $n$ vecteurs donnent $n$ vecteurs. Une fois qu'on regarde les composantes, on retombe sur ce qu'on a l'habitude de faire en algèbre linéaire, et les composantes sont contravariantes parce que c'est $P^{-1}$ qui intervient.
+
+\section*{Espace dual et base duale}
+
+\video{00:50:34} Les choses deviennent intéressantes quand on considère l'espace dual, qui est l'ensemble des formes linéaires sur $V$, c'est-à-dire l'ensemble des homomorphismes de $V$ dans $\mathbb{R}$ :
+\[
+(V^*,+,\cdot):\ \{\text{formes linéaires}\},\qquad \mathrm{Hom}(V,\mathbb{R}),
+\qquad
+{\underleftarrow{\omega}}:\ V\overset{\sim}{\longrightarrow}\mathbb{R} .
+\]
+Une forme linéaire prend un vecteur et en fait un nombre, de façon linéaire, ce qu'indique le signe $\sim$ placé sur la flèche.
+
+\video{00:51:41} Un vecteur est représenté avec une flèche en haut ; une forme linéaire le sera avec une flèche en bas, orientée dans l'autre sens. Cette notation, un peu lourde, rappelle celle de la physique quantique, où on passe d'un vecteur, le ket, à la forme linéaire associée, le bra :
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node (k) at (0,0) {$|\Psi\rangle$};
+  \node (b) at (0,-1.2) {$\langle\Psi|$};
+  \node at (0,0.6) {ket};
+  \node at (0,-1.8) {bra};
+  \draw[->] (k) -- (b);
+  \draw[rounded corners=8pt] (-0.9,-2.15) rectangle (0.9,0.95);
+\end{tikzpicture}
+\end{center}
+Cette association suppose une forme bilinéaire, dont on ne dispose pas pour l'instant : on n'a ici que l'ensemble des formes linéaires.
+
+\video{00:52:47} $V^*$ est lui aussi un espace vectoriel de dimension $n$. Parmi ses bases, il y en a une très particulière, associée à la base $\mathcal{B}$ choisie dans $V$ : la \textbf{base duale}
+\[
+\mathcal{B}^*=\left\{{\underleftarrow{\varepsilon}}^{(1)},\ldots,{\underleftarrow{\varepsilon}}^{(n)}\right\},
+\]
+définie par la propriété
+\[
+\forall i,j\qquad
+\boxed{{\underleftarrow{\varepsilon}}^{(i)}\bigl(\vec e_{(j)}\bigr)=\delta^i_j}
+\]
+Appliqué au vecteur de base qui a le même numéro, l'élément ${\underleftarrow{\varepsilon}}^{(i)}$ donne $1$ ; sinon il donne $0$. Ces relations définissent la base duale de façon unique, et il est simple de montrer, en exercice, qu'il s'agit bien d'une base de $V^*$. On enchaînera avec la base duale des vecteurs $\partial/\partial x^i$, qui servira à introduire le gradient d'une fonction.
+
+\video{00:55:12} Pour ces vecteurs de base, une notation abrégée\footnote{NdR : le second membre, tel qu'il est écrit au tableau, est un opérateur ; il faudrait lire $\partial_i^{(x)}f$.} devrait rappeler la carte $x$, sans quoi on ne saurait plus à quelle carte elle est associée quand on passe des $\partial/\partial x^i$ aux $\partial/\partial y^i$ :
+\[
+\left(\frac{\partial}{\partial x^i}\right)f=\partial_i^{(x)}
+\]
+L'expression de gauche est celle dont on a l'habitude ; elle s'applique à une fonction $f$ et désigne en fait la dérivée $i$-ième de $f\circ x^{-1}$.
+
+\video{00:56:18} Puisque $\mathcal{B}^*$ est une base, n'importe quelle forme linéaire se développe sur elle de façon unique :
+\[
+\forall\,{\underleftarrow{\omega}}\in V^*,\quad \exists!\,(\omega_1,\ldots,\omega_n),\qquad
+{\underleftarrow{\omega}}=\sum_i\omega_i\,{\underleftarrow{\varepsilon}}^{(i)} .
+\]
+Les nombres $\omega_i$ sont les composantes de la forme linéaire dans la base en question.
+
+\video{00:57:16} La position des indices a une raison. Si on passe de la base $\mathcal{B}$ à la base $\mathcal{B}'=\{\vec e\,'_{(1)}\cdots\vec e\,'_{(n)}\}$, la base duale se transforme elle aussi :
+\[
+\mathcal{B}^*\longrightarrow\mathcal{B}'^*=\left\{{\underleftarrow{\varepsilon}}'^{(1)},\ldots,{\underleftarrow{\varepsilon}}'^{(n)}\right\},
+\qquad
+{\underleftarrow{\varepsilon}}'^{(i)}\bigl(\vec e\,'_{(j)}\bigr)=\delta^i_j .
+\]
+Si on passe des $\vec e_{(i)}$ aux $\vec e\,'_{(i)}$ par les coefficients $p^j{}_i$, on passe des ${\underleftarrow{\varepsilon}}^{(i)}$ aux ${\underleftarrow{\varepsilon}}'^{(i)}$ par la transformation inverse : en multipliant par exemple tous les vecteurs de base par $2$, il faut, par linéarité, diviser par $2$ les éléments de la base duale pour que le résultat reste $1$. La base duale est donc nécessairement contravariante, d'où son indice en haut.
+
+\video{00:59:54} Pour la même raison, il faut utiliser la transformation inverse de celle des ${\underleftarrow{\varepsilon}}^{(i)}$ sur les composantes $\omega_i$ pour conserver la même forme linéaire. Ainsi :
+\begin{center}
+Les composantes d'une $\underbrace{\text{forme linéaire}}_{\textcolor{red!80!black}{\text{covecteur}}}$ sont covariantes.
+\end{center}
+Covariant et contravariant se disent toujours en référence à un changement de base dans l'espace vectoriel de départ $V$.
+
+\video{01:01:31} Une forme linéaire s'appelle aussi un covecteur ; le terme est universellement adopté, mais « forme linéaire » a l'avantage de rappeler ce que fait l'objet. Un covecteur est un vecteur de l'espace dual, puisque $V^*$ est lui-même un espace vectoriel. Quand on dit covecteur, on a en tête un espace vectoriel privilégié, ici $V$, en référence auquel on considère $V^*$. En tant qu'espace vectoriel, $V^*$ a lui-même un dual, le double dual ou bidual $V^{**}$ : l'ensemble des objets qui prennent des formes linéaires et en font des nombres de façon linéaire.
+
+\video{01:03:57} La covariance des composantes signifie que, de
+\[
+{\underleftarrow{\omega}}=\sum_i\omega_i\,{\underleftarrow{\varepsilon}}^{(i)}=\sum_j\omega'_j\,{\underleftarrow{\varepsilon}}'^{(j)} ,
+\]
+qui sont deux développements du même objet, on tire
+\[
+\boxed{\omega'_i=\sum_j p^j{}_i\,\omega_j}
+\]
+où les $p^j{}_i$ sont les mêmes coefficients que ceux qui font passer des $\vec e_{(i)}$ aux $\vec e\,'_{(i)}$. En réalité, on montre que les $\omega_i$ se transforment ainsi et on vérifie par là qu'ils sont covariants ; mais il est important de sentir qu'il ne peut en être autrement. Il suffit à chaque fois de se demander ce qui se passe si on multiplie tous les vecteurs de base par deux.
+
+\video{01:05:59} On obtient la $i$-ième composante d'un vecteur $\vec v$ de $V$ en lui appliquant le $i$-ième élément de la base duale. En effet,
+\[
+{\underleftarrow{\varepsilon}}^{(k)}(\vec v)
+={\underleftarrow{\varepsilon}}^{(k)}\Bigl(\sum_i v^i\,\vec e_{(i)}\Bigr)
+=\sum_i v^i\,\underbrace{{\underleftarrow{\varepsilon}}^{(k)}\bigl(\vec e_{(i)}\bigr)}_{\textstyle\delta^k_i}
+=v^k ,
+\]
+par linéarité, puis par définition de la base duale. Les éléments de la base duale extraient les composantes du vecteur une à une.
+
+\video{01:07:54} De façon complètement symétrique, on obtient la $i$-ième composante d'une forme linéaire en l'appliquant au $i$-ième vecteur de base :
+\[
+\boxed{\begin{aligned}
+\omega_i&={\underleftarrow{\omega}}\bigl(\vec e_{(i)}\bigr)\\
+v^i&={\underleftarrow{\varepsilon}}^{(i)}(\vec v)
+\end{aligned}}
+\]
+Un même indice est toujours en haut des deux côtés, ou en bas des deux côtés, tout simplement parce que les deux membres varient de la même façon lors d'un changement de base. C'est une autre façon de s'en souvenir.
+
+\section*{Identification \texorpdfstring{$V\simeq V^{**}$}{V = V**}}
+
+\video{01:09:56} L'identification de $V$ avec son double dual,
+\[
+V\simeq V^{**},
+\]
+vient de ce qu'on peut voir un vecteur $\vec v\in V$ comme une forme linéaire sur $V^*$ :
+\[
+\begin{aligned}
+\vec v:\ V^*&\overset{\sim}{\longrightarrow}\mathbb{R}\\
+{\underleftarrow{\omega}}&\longmapsto \vec v({\underleftarrow{\omega}})\equiv{\underleftarrow{\omega}}(\vec v)\in\mathbb{R}
+\end{aligned}
+\]
+On postule que le vecteur appliqué à une forme linéaire donne exactement ce que donne la forme linéaire appliquée au vecteur. Cette définition est complètement canonique : on n'a besoin d'introduire aucune autre structure.
+
+\video{01:11:45} L'application ainsi définie est bien linéaire : pour $\alpha$ réel,
+\[
+\vec v\bigl({\underleftarrow{\omega}}+\alpha{\underleftarrow{\rho}}\bigr)
+=\bigl({\underleftarrow{\omega}}+\alpha{\underleftarrow{\rho}}\bigr)(\vec v)
+={\underleftarrow{\omega}}(\vec v)+\alpha\,{\underleftarrow{\rho}}(\vec v)
+=\vec v({\underleftarrow{\omega}})+\alpha\,\vec v({\underleftarrow{\rho}}) .
+\]
+
+\video{01:13:04} Tout ceci vaut en dimension finie, où l'espace dual a la même dimension que l'espace vectoriel et où il n'y a pas de subtilité liée à la continuité. En dimension infinie, comme en physique quantique, il faut faire attention : dans le dual topologique, on exige que les formes linéaires soient continues. L'espace-temps étant de dimension finie, pour autant qu'on sache, ce problème ne se pose pas.
+
+\section*{Isomorphisme entre \texorpdfstring{$V$ et $V^*$}{V et V*} associé à une forme bilinéaire}
+
+\video{01:14:02} Si on a une forme bilinéaire symétrique non dégénérée
+\[
+\begin{aligned}
+s:\ V\times V&\overset{\sim}{\longrightarrow}\mathbb{R}\\
+(\vec u,\vec v)&\longmapsto s(\vec u,\vec v)
+\end{aligned}
+\qquad\qquad
+\bigl(\forall\vec v,\ s(\vec u,\vec v)=0\bigr)\Longrightarrow\vec u=\vec 0 ,
+\]
+alors il existe un isomorphisme \textcolor{red!80!black}{\underline{\textcolor{black}{canonique}}} entre $V$ et $V^*$. Symétrique veut dire que $s(\vec u,\vec v)=s(\vec v,\vec u)$ ; non dégénérée, que seul le vecteur nul a un produit scalaire nul avec tous les vecteurs. En relativité générale, une telle forme s'appelle la métrique. L'isomorphisme n'est pas canonique dans l'absolu, mais relativement à l'existence de $s$.
+
+\video{01:16:30} Il est donné par l'application
+\[
+\begin{aligned}
+\underleftarrow{\mathrm{Bra}}:\ V&\overset{\sim}{\longrightarrow}V^*\\
+\vec v&\longmapsto\underleftarrow{\mathrm{Bra}}(\vec v)=s(\vec v,\cdot)
+\end{aligned}
+\qquad\text{où}\quad
+\begin{aligned}
+s(\vec v,\cdot):\ V&\longrightarrow\mathbb{R}\\
+\vec w&\longmapsto s(\vec v,\vec w)
+\end{aligned}
+\]
+Le point désigne une entrée ouverte, qui attend le vecteur qu'on lui fournit. À chaque vecteur, on associe donc la forme linéaire qui réalise le produit scalaire avec ce vecteur.
+
+\video{01:18:19} Cette application est linéaire, ce qui se vérifie tout de suite, et elle a un inverse, qui fait passer d'une forme linéaire à un vecteur :
+\[
+\begin{aligned}
+\overrightarrow{\mathrm{Ket}}:\ V^*&\longrightarrow V\\
+{\underleftarrow{\omega}}&\longmapsto\text{le vecteur }\vec v\text{ tel que }{\underleftarrow{\omega}}=s(\vec v,\cdot)
+\end{aligned}
+\]
+C'est le théorème de Fréchet--Riesz, qui se démontre en deux lignes : le produit scalaire avec un certain vecteur est évidemment une forme linéaire, mais en fait toute forme linéaire est de ce type, pour un vecteur qui lui correspond en propre et ne correspond à aucune autre.
+
+\video{01:20:22} Dès lors qu'on a une forme bilinéaire symétrique non dégénérée, ce qui sera le cas de la métrique en relativité générale, on peut donc passer d'un vecteur à la forme linéaire associée. C'est exactement ce qu'on fait en physique quantique, d'où les noms choisis : le bra associé à $|\psi\rangle$ est une forme linéaire qui, appliquée au ket $|\rho\rangle$, donne le produit hermitien :
+\[
+|\psi\rangle\longrightarrow\langle\psi|,\qquad
+\langle\psi|\,(|\rho\rangle)=\langle\psi|\rho\rangle .
+\]
+En géométrie différentielle, l'espace vectoriel sera celui des vitesses associées aux courbes, toujours en un point ; on introduira son dual, et la métrique établira la correspondance entre l'un et l'autre.
+
+\video{01:22:00} Il y a un moyen très simple d'obtenir les composantes, dans la base duale, de la forme linéaire associée à un vecteur. Soit $\mathcal{B}\longrightarrow\mathcal{B}^*$ une base et sa base duale. On a
+\[
+\vec v=\sum_i v^i\,\vec e_{(i)}\ \longrightarrow\
+\underleftarrow{\mathrm{Bra}}(\vec v)=\sum_j\underleftarrow{\mathrm{Bra}}(\vec v)_j\,{\underleftarrow{\varepsilon}}^{(j)} ,
+\]
+et ses composantes sont\footnote{NdR : la somme porte sur $j$ et non sur $i$ ; la formule est écrite correctement au tableau un peu plus loin, $v_i=\sum_j s_{ij}v^j$.}
+\[
+\boxed{\bigl[\underleftarrow{\mathrm{Bra}}(\vec v)\bigr]_i=\sum_i s_{ij}\,v^j}
+\]
+On le voit en se rappelant que la $i$-ième composante d'une forme linéaire s'obtient en l'appliquant au $i$-ième vecteur de base : dans le développement ci-dessus, ${\underleftarrow{\varepsilon}}^{(j)}(\vec e_{(i)})=\delta^j_i$ fait sortir la composante $i$.
+
+\video{01:25:11} Par un abus de notation courant, et normal tant l'écriture précédente est lourde, on note cette forme linéaire avec la même lettre $v$ que le vecteur :
+\[
+\fcolorbox{yellow!60!orange}{white}{$\displaystyle v_i=\sum_j s_{ij}\,v^j$}
+\]
+C'est ce qui fait dire ensuite que les $v_i$ sont les « composantes covariantes du vecteur ». Non : le vecteur $\vec v=\sum_i v^i\,\vec e_{(i)}$ n'a que des composantes contravariantes, comme tout vecteur. Mais si on convient de noter aussi $v$ la forme linéaire associée par l'isomorphisme canonique, celle-ci, comme toute forme linéaire, a des composantes covariantes, qui s'obtiennent à partir des composantes contravariantes du vecteur par cette formule.
+
+\video{01:27:12} Il ne s'agit pas d'une transposition, au sens où on écrirait en ligne les $v^1,v^2,\ldots,v^n$ : le $v_1$ en bas vaut $\sum_j s_{1j}v^j$.
+
+\video{01:27:50} L'abus consiste à noter avec la même lettre deux objets liés entre eux mais différents, l'un étant un vecteur et l'autre une forme linéaire, qui ne se transforment pas de la même façon lors d'un changement de base. C'est aussi ce qu'on fait en physique quantique en passant du ket $|\psi\rangle$ au bra $\langle\psi|$ : on garde la même lettre pour un autre objet, associé au premier par le produit hermitien. Là, les signes du bra et du ket montrent clairement la différence ; ici, c'est la position de l'indice : en haut, c'est le vecteur ; en bas, c'est la forme linéaire associée.
+
+\video{01:29:14} Il n'est d'ailleurs même pas la peine de préciser : toute composante d'un covecteur est covariante et toute composante d'un vecteur est contravariante. Les éléments de l'espace dual sont aussi des vecteurs, en tant qu'éléments de cet espace, mais on les appelle covecteurs parce qu'on garde toujours en tête l'espace vectoriel de base. Ici, ce sera l'espace vectoriel tangent : les vitesses sont des vecteurs, les formes linéaires sur ces vitesses sont des covecteurs.
+
+\section*{Tenseurs de rang \texorpdfstring{$(r,s)$}{(r,s)}}
+
+\video{01:30:36} Une fois qu'on a $V$ et $V^*$, on peut définir les tenseurs de rang $(r,s)$. Ils font souvent très peur, pour une raison assez peu compréhensible, car il n'y a rien de plus simple. Par définition, un tenseur de rang $(r,s)$ est une application multilinéaire
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node[anchor=base] at (-1.0,0) {$T:$};
+  \node[anchor=base] (a1) at (0,0) {$V^*$};
+  \node[anchor=base] at (0.55,0) {$\times$};
+  \node[anchor=base] (a2) at (1.1,0) {$V^*$};
+  \node[anchor=base] at (1.95,0) {$\times\cdots$};
+  \node[anchor=base] (a3) at (2.8,0) {$V^*$};
+  \node[anchor=base] at (3.4,0) {$\times$};
+  \node[anchor=base] (b1) at (3.95,0) {$V$};
+  \node[anchor=base] at (4.8,0) {$\times\cdots$};
+  \node[anchor=base] (b2) at (5.65,0) {$V$};
+  \draw[->] (6.2,0.1) -- node[above] {$\sim$} (7.2,0.1);
+  \node[anchor=base] at (7.6,0) {$\mathbb{R}$};
+  \node at (1.4,-0.5) {$\underbrace{\hspace{3.2cm}}_{\textstyle r}$};
+  \node at (4.8,-0.5) {$\underbrace{\hspace{2.1cm}}_{\textstyle s}$};
+  \node (Bs) at (2.8,1.3) {$\mathcal{B}^*$};
+  \node (B) at (4.5,1.2) {$\mathcal{B}$};
+  \draw[->] (a3) -- (Bs);
+  \draw[->] (b1) -- (B);
+  \node at (2.9,-1.55) {$\bigl({\underleftarrow{\omega}}^{(1)},{\underleftarrow{\omega}}^{(2)},\ldots,{\underleftarrow{\omega}}^{(r)},\vec v_{(1)},\ldots,\vec v_{(s)}\bigr)$};
+  \draw[|->] (6.2,-1.5) -- (7.0,-1.5);
+  \node at (7.8,-1.5) {$T(\qquad)$};
+\end{tikzpicture}
+\end{center}
+De même qu'une forme linéaire prend un vecteur et fait un nombre, et qu'une forme bilinéaire prend deux vecteurs et fait un nombre, un tenseur de rang $(r,s)$ prend $r$ formes linéaires et $s$ vecteurs et fait un nombre, de façon linéaire dans chacune des entrées. Les numéros entre parenthèses ne sont pas des composantes : ils désignent le premier covecteur, le deuxième, et ainsi de suite.
+
+\video{01:33:04} Puisqu'il y a des éléments de $V$ et des éléments de $V^*$, on choisit une base $\mathcal{B}$ pour les vecteurs et toujours sa base duale $\mathcal{B}^*$ pour les covecteurs, et non une base sans rapport avec la première. Si on change de base pour les vecteurs, on prend de nouveau la base duale pour les covecteurs. Tout est construit à partir d'un seul espace vectoriel $V$ : dès lors qu'on a $V$, on a $V^*$ et tous les espaces de tenseurs de rang $(r,s)$, qui sont eux aussi des espaces vectoriels.
+
+\video{01:34:35} Chacun des arguments se développe sur ces bases :
+\begin{center}
+\begin{tikzpicture}[>=to]
+  \node at (-1.1,0) {$\Bigl($};
+  \node (w1) at (-0.5,0) {${\underleftarrow{\omega}}^{(1)}$};
+  \node at (0.1,-0.1) {$,$};
+  \node (w2) at (0.7,0) {${\underleftarrow{\omega}}^{(2)}$};
+  \node at (1.9,-0.1) {$,\ \cdots$};
+  \node (wr) at (3.1,0) {${\underleftarrow{\omega}}^{(r)}$};
+  \node at (3.8,-0.1) {$,$};
+  \node (v1) at (4.6,0) {$\vec v_{(1)}$};
+  \node at (5.6,0) {$\cdots$};
+  \node (vs) at (6.6,0) {$\vec v_{(s)}$};
+  \node at (7.2,0) {$\Bigr)$};
+  \node (x1) at (-0.5,-1.6) {$\displaystyle\sum_{i_1}\omega^{(1)}_{i_1}\,{\underleftarrow{\varepsilon}}^{(i_1)}$};
+  \node (xr) at (3.1,-1.6) {$\displaystyle\sum_{i_r}\omega^{(r)}_{i_r}\,{\underleftarrow{\varepsilon}}^{(i_r)}$};
+  \node (y1) at (6.6,-1.6) {$\displaystyle\sum_{j_1}v^{j_1}_{(1)}\,\vec e_{(j_1)}$};
+  \draw[->] (w1) -- (x1);
+  \draw[->] (wr) -- (xr);
+  \draw[->] (v1) -- (y1);
+\end{tikzpicture}
+\end{center}
+et, par multilinéarité,
+\[
+T(\qquad)=\sum_{i_1}\cdots\sum_{i_r}\sum_{j_1}\cdots\sum_{j_s}
+\omega^{(1)}_{i_1}\cdots\omega^{(r)}_{i_r}\,v^{j_1}_{(1)}\cdots v^{j_s}_{(s)}\;
+\boxed{T\bigl({\underleftarrow{\varepsilon}}^{(i_1)},\ldots,{\underleftarrow{\varepsilon}}^{(i_r)},\vec e_{(j_1)},\ldots,\vec e_{(j_s)}\bigr)}
+\]
+
+\video{01:36:39} Sans les parenthèses et les flèches, on ne saurait très rapidement plus ce qui est un coefficient et ce qui est un vecteur ; mieux vaut donc, dans un premier temps qui dure longtemps, être rigoureux sur les notations.
+
+\video{01:37:01} Le nombre encadré se note $T^{i_1\cdots i_r}{}_{j_1\cdots j_s}$ : ce sont les coefficients du tenseur $T$ dans la base $\mathcal{B}$, ou dans les bases $\mathcal{B}$, $\mathcal{B}^*$, étant entendu qu'on prend toujours la base duale pour l'espace dual.
+
+\video{01:37:42} Si on passe de $\mathcal{B},\mathcal{B}^*$ à $\mathcal{B}',\mathcal{B}'^*$, ces composantes se transforment exactement comme il se doit :
+\[
+\fcolorbox{yellow!60!orange}{white}{$\displaystyle
+T'^{\,i_1\cdots i_r}{}_{j_1\cdots j_s}
+=\sum_{a_1}\cdots\sum_{a_r}\sum_{b_1}\cdots\sum_{b_s}
+(P^{-1})^{i_1}{}_{a_1}\cdots(P^{-1})^{i_r}{}_{a_r}\,
+(P)^{b_1}{}_{j_1}\cdots(P)^{b_s}{}_{j_s}\;
+T^{a_1\cdots a_r}{}_{b_1\cdots b_s}
+$}
+\]
+où $P$ est toujours celle qui fait la transition entre les $\vec e_{(i)}$ et les $\vec e\,'_{(i)}$. Les indices du haut, contravariants, se transforment avec la matrice inverse, et ceux du bas, covariants, avec la matrice $P$. C'est la simple application de la multilinéarité : on remplace les vecteurs de base par leur expression dans l'autre base, sachant que les coefficients de $P^{-1}$, en tant que matrice, font passer des ${\underleftarrow{\varepsilon}}^{(i)}$ aux ${\underleftarrow{\varepsilon}}'^{(j)}$.
+
+\section*{Convention d'Einstein}
+
+\video{01:40:55} Pourquoi peut-on supprimer la somme, en la laissant implicite, chaque fois qu'un même indice apparaît en haut et en bas ? Parce qu'on a toujours affaire à des objets linéaires. Reprenons l'exemple de $s$ :
+\[
+\begin{aligned}
+s(\vec u,\vec v)&=s\Bigl(\sum u^i\,\vec e_{(i)},\sum v^j\,\vec e_{(j)}\Bigr)\\
+&=\sum_i\sum_j u^iv^j\,\underbrace{s(\vec e_{(i)},\vec e_{(j)})}_{\textstyle s_{ij}}\\
+&=s\bigl(u^i\,\vec e_{(i)},v^j\,\vec e_{(j)}\bigr)\\
+&=u^iv^j\,s(\vec e_{(i)},\vec e_{(j)})
+\end{aligned}
+\]
+Dans les deux dernières lignes, les sommes sont sous-entendues.
+
+\video{01:43:11} En retirant la somme, on pourrait ne plus savoir où elle se trouve : est-ce la fonction appliquée à une somme, ou la somme des fonctions appliquées à chacun des termes ? Si les objets n'étaient pas linéaires, ce ne serait pas pareil et on ne pourrait pas supprimer la somme. Mais comme les tenseurs et les formes bilinéaires sont linéaires en chacune de leurs entrées, la somme des images est l'image de la somme : il n'y a pas d'ambiguïté, et on supprimera progressivement les sommes.
+
+\clearpage
+\section*{Annexe : photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\linewidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:02:00} à \vlien{00:12:51}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.67\linewidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:10:39} à \vlien{00:19:04}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:24:19} à \vlien{00:30:13}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:15:36} à \vlien{00:34:26}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.51\linewidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:36:38} à \vlien{00:39:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:44:11} à \vlien{00:46:59}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:43:11} à \vlien{00:49:35}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:24:22} à \vlien{00:55:51}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\linewidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:51:06} à \vlien{01:03:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:58:15} à \vlien{01:08:16}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{01:02:27} à \vlien{01:09:43}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{00:56:54} à \vlien{01:13:40}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\linewidth]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{01:10:19} à \vlien{01:18:22}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c013.jpg}
+\caption*{Photo c013 : tableau de \vlien{01:16:22} à \vlien{01:21:52}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/c014.jpg}
+\caption*{Photo c014 : tableau de \vlien{01:22:40} à \vlien{01:25:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/c015.jpg}
+\caption*{Photo c015 : tableau de \vlien{01:22:46} à \vlien{01:31:02}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c016.jpg}
+\caption*{Photo c016 : tableau de \vlien{01:33:02} à \vlien{01:38:47}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c017.jpg}
+\caption*{Photo c017 : tableau de \vlien{01:29:26} à \vlien{01:44:09}}
+\end{figure}
+
+\end{document}

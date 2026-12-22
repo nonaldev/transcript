@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/O3i1VSTg1uY?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/O3i1VSTg1uY}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,babel}
+% Repères en marge sans flottant : sinon \marginpar repousse des notes de bas de page à la page suivante
+\usepackage{marginnote}
+\let\marginpar\marginnote
+% Notations du tableau
+\newcommand{\ve}[1]{\vec{#1}}                          % vecteur
+\newcommand{\cov}[1]{\underset{\leftarrow}{#1}}        % covecteur (flèche dessous)
+\newcommand{\covn}[2]{\smash{\underset{\leftarrow}{#1}}_{#2}\vphantom{\underset{\leftarrow}{#1}}} % covecteur indicé
+\newcommand{\e}[1]{\vec{e}_{(#1)}}                     % vecteur de base
+\newcommand{\eps}[1]{\cov{\varepsilon}{}^{(#1)}}       % vecteur de la base duale
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\lin}{\overset{\sim}{\longrightarrow}}     % flèche avec le signe de linéarité
+\newcommand{\Pinv}[2]{[P^{-1}]^{#1}{}_{#2}}
+\DeclareMathOperator{\Bra}{Bra}
+\DeclareMathOperator{\Ket}{Ket}
+\DeclareMathOperator{\id}{id}
+
+\title{Relativité Générale (2026)\\ Exercices d'algèbre multilinéaire (vidéo 3)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Cadre des exercices 10, 11 et 12}
+
+\video{00:00:34} Cette séance termine la correction de la feuille d'exercices d'algèbre multilinéaire, avec les exercices 10, 11 et 12. On considère un espace vectoriel $V$ de dimension $n$ sur $\R$, dans lequel on peut choisir une base, parmi une infinité de bases possibles~:
+\[
+  \B=\{\e{i}\}_{i=1\ldots n}.
+\]
+On lui associe l'espace vectoriel dual $V^*$, formé des formes linéaires sur $V$, c'est-à-dire des applications linéaires de $V$ dans $\R$. Il est de même dimension que $V$. On y définit toujours, de manière unique et non ambiguë, la base duale
+\[
+  \B^*=\{\eps{j}\}_{j=1\ldots n},\qquad \eps{j}(\e{i})=\delta^j_i ,
+\]
+où $\delta^j_i$ vaut $1$ si $i=j$ et $0$ si $i\neq j$.
+
+\video{00:01:52} La spécificité des trois exercices est que $V$ est muni d'une certaine forme bilinéaire symétrique et non dégénérée $s$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V)  at (0,0)    {$V$};
+  \node (Vs) at (0,-1.5) {$V^*$};
+  \node (B)  at (3.1,0)    {$\B=\{\e{i}\}_{i=1\ldots n}$};
+  \node (Bs) at (3.1,-1.5) {$\B^*=\{\eps{j}\}_{j=1\ldots n}$};
+  \node[draw,align=center] (s) at (-4,0) {$s : V\times V\lin\R$\\[2pt] \small sym. \tikz[baseline=(x.base)]\node[draw,ellipse,inner sep=1pt] (x) {non dég.};};
+  \node at (3.1,-2.5) {$\eps{j}(\e{i})=\delta^j_i$};
+  \draw[->] (V)--(B);
+  \draw[->] (Vs)--(Bs);
+  \draw[->] (V)--(s);
+  \draw[<->] (V) to[bend right=45] (Vs);
+\end{tikzpicture}
+\end{center}
+
+\video{00:02:09} On a donc
+\[
+  s : V\times V \lin \R,\qquad (\ve u,\ve v)\longmapsto s(\ve u,\ve v),
+\]
+le petit signe $\sim$ placé sur la flèche indiquant la linéarité. On parle de \emph{forme} parce que l'application est à valeurs dans $\R$, et de forme \emph{bilinéaire} parce qu'elle est linéaire dans chacun de ses deux arguments. C'est un tenseur de rang $(0,2)$~: elle prend $0$ covecteur (élément de $V^*$) et $2$ vecteurs (éléments de $V$) pour en faire un nombre réel.
+
+\subsection*{Forme bilinéaire symétrique}
+
+\video{00:03:00} Dire que $s$ est symétrique, c'est dire que, quels que soient $\ve u$ et $\ve v$,
+\[
+  \boxed{\,s(\ve u,\ve v)=s(\ve v,\ve u).\,}
+\]
+
+\video{00:03:26} Par ailleurs, l'application bilinéaire $s$ est entièrement caractérisée par l'image des vecteurs d'une base quelconque, soit $n^2$ nombres~:
+\[
+  \boxed{\,s_{ij}=s(\e{i},\e{j}).\,}
+\]
+En effet, avec les conventions d'Einstein, $\ve u=u^i\,\e{i}$ et $\ve v=v^j\,\e{j}$~; par bilinéarité, les coefficients sortent, et
+\[
+  s(\ve u,\ve v)=\overset{(\B)}{s}{}_{ij}\,u^i v^j .
+\]
+Ces nombres dépendent de la base, puisqu'ils sont explicitement les images par $s$ des vecteurs de base. Lors d'un changement de base, la linéarité fait sortir deux fois la matrice de passage~: les indices de $s_{ij}$ sont covariants.
+
+\video{00:05:37} En écrivant de la même façon
+\[
+  s(\ve v,\ve u)=\overset{(\B)}{s}{}_{ji}\,u^i v^j ,
+\]
+on voit que la symétrie de $s$ implique
+\[
+  \boxed{\,s_{ij}=s_{ji}.\,}
+\]
+Si l'on insiste pour ranger ces nombres en carré, $i$ pour la ligne et $j$ pour la colonne, on obtient une matrice symétrique. Ce n'est cependant pas une matrice au sens ordinaire de matrice d'une application linéaire~: elle ne se transforme pas de la même façon dans un changement de base. La relation $s_{ij}=s_{ji}$ est vraie dans toutes les bases, mais il est toujours préférable de disposer de la définition intrinsèque de la symétrie, $s(\ve u,\ve v)=s(\ve v,\ve u)$ pour tous $\ve u,\ve v$.
+
+\subsection*{Forme bilinéaire non dégénérée}
+
+\video{00:08:14} La non-dégénérescence peut d'abord se voir sur les composantes. La matrice des $s_{ij}$ d'une forme bilinéaire symétrique peut toujours être diagonalisée dans une certaine base et, en renormalisant les vecteurs de base, on peut n'obtenir sur la diagonale que des $-1$, des $+1$ ou des $0$. Dire que $s$ est non dégénérée, c'est dire qu'il n'y a pas de $0$~:
+\begin{center}
+\begin{tikzpicture}
+  \node at (0,0)      {$-1$};
+  \node at (.6,-.5)   {$-1$};
+  \node at (1.2,-1)   {$+1$};
+  \node at (1.8,-1.5) {$+1$};
+  \node at (2.3,-1.95) {$0$};
+  \node at (2.65,-2.25) {$0$};
+  \draw (2.1,-2.2)--(2.5,-1.7);
+  \draw (2.45,-2.5)--(2.85,-2);
+  \draw[thick] (-.3,.3)--(-.5,.3)--(-.5,-2.55)--(-.3,-2.55);
+  \draw[thick] (2.85,.3)--(3.05,.3)--(3.05,-2.55)--(2.85,-2.55);
+\end{tikzpicture}
+\end{center}
+
+\video{00:09:36} Cette formulation n'est pas agréable, car elle oblige à se projeter dans une base arbitraire. La définition intrinsèque est la suivante~:
+\[
+  \bigl(\forall\,\ve v\in V,\ s(\ve u,\ve v)=0\bigr)\ \Longrightarrow\ \ve u=\ve 0 .
+\]
+Autrement dit, le vecteur nul est le seul vecteur dont le produit scalaire avec tous les autres vecteurs est nul. On dit ici «~produit scalaire~» en un sens étendu~: un produit scalaire est censé être défini positif, ce qui n'est pas forcément le cas de $s$, qui est seulement une forme bilinéaire symétrique non dégénérée.
+
+\video{00:11:20} L'objectif des trois exercices est de montrer que la donnée de $s$ induit un isomorphisme canonique entre $V$ et $V^*$. Canonique ne signifie pas ici indépendant de la forme bilinéaire~: c'est au contraire $s$ qui donne cet isomorphisme. À chaque élément de $V$, elle permet d'associer un élément de $V^*$ bien défini et désigné de manière unique~; inversement, à chaque forme linéaire, ou covecteur, elle associe un unique vecteur de $V$.
+
+\section*{Exercice 10~: théorème de représentation de Fréchet-Riesz}
+
+\video{00:12:53} On reste en dimension finie~; en relativité générale, la dimension est $4$. Des subtilités apparaissent en dimension infinie, mais on n'en a pas besoin ici. Il s'agit de montrer que toute forme linéaire est l'application «~produit scalaire avec un certain vecteur~»~:
+\[
+  \forall\,\cov\omega\in V^*,\quad \exists\,\ve w\in V,\quad \forall\,\ve u,\quad \cov\omega(\ve u)=s(\ve w,\ve u).
+\]
+
+\video{00:14:19} Pour un vecteur $\ve u$ donné, l'application
+\[
+  V\longrightarrow\R,\qquad \ve v\longmapsto s(\ve u,\ve v)
+\]
+est linéaire, puisque $s$ est linéaire par rapport à chacune de ses variables~: c'est donc une forme linéaire. On la note de façon naturelle $s(\ve u,\cdot)$~: lorsqu'on lui donne $\ve v$, celui-ci prend la place du point. Le théorème affirme qu'il n'y a pas d'autres formes linéaires que celles-ci, c'est-à-dire que tout $\cov\omega$ s'écrit
+\[
+  \cov\omega=s(\ve w,\cdot).
+\]
+
+\subsection*{Unicité}
+
+\video{00:16:19} On peut même écrire qu'il existe un \emph{unique} $\ve w$, en raison de la non-dégénérescence. S'il en existait deux, $\ve w_1$ et $\ve w_2$, on aurait, pour tout $\ve u$,
+\[
+  \cov\omega(\ve u)=\boxed{\,s(\ve w_1,\ve u)=s(\ve w_2,\ve u)\,}
+\]
+d'où
+\[
+  s(\ve w_1,\ve u)-s(\ve w_2,\ve u)=0
+\]
+(le nombre $0$) et, par linéarité,
+\[
+  \boxed{\,\forall\,\ve u\quad s(\ve w_1-\ve w_2,\ve u)=0\,}\ \longrightarrow\ \ve w_1-\ve w_2=\ve 0
+\]
+(le vecteur nul), par définition de la non-dégénérescence. Donc $\ve w_1=\ve w_2$~: s'il existe un tel vecteur, il n'en existe qu'un seul.
+
+\subsection*{Existence~: calcul explicite des composantes}
+
+\video{00:19:11} Reste à montrer qu'il en existe un, ce qui est le cœur du théorème. Une forme linéaire est entièrement caractérisée par l'image des vecteurs de base, puisque tout vecteur en est combinaison linéaire. On pose donc
+\[
+  \cov\omega(\e{i})=\omega_i\ \longrightarrow\ \boxed{\,\cov\omega=\omega_i\,\eps{i}\,}
+\]
+Pour $\ve u=u^j\,\e{j}$, il vient
+\[
+  \cov\omega(\ve u)=\omega_i\,u^j\,\underbrace{\eps{i}(\e{j})}_{\delta^i_j}=\boxed{\,\omega_i\,u^i\,}
+\]
+
+\video{00:23:15} On cherche alors $\ve w$ tel que $s(\ve w,\ve u)$ soit égal à cette expression pour tous les $\ve u$. Comme on l'a vu, avec $s_{ij}=s(\e{i},\e{j})$,
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (a) {$\exists!\,\ve w\in V,\ \forall\,\ve u,\quad \cov\omega(\ve u)=$};
+  \node[draw,ellipse,inner sep=1pt,right=0pt of a] (b) {$s(\ve w,\ve u)$};
+  \node[draw,inner sep=5pt,right=1.3cm of b] (c) {$s_{ij}\,w^j u^i$};
+  \node[right=.4cm of c] {$\forall\,\ve u,\ \forall\,\{u^i\}$};
+  \draw[->] (b)--(c);
+\end{tikzpicture}
+\end{center}
+La question est donc de savoir si, quel que soit $\cov\omega\in V^*$, c'est-à-dire quels que soient les $\omega_i$, il existe des $w^j$ tels que\footnote{NdR~: deux écritures du tableau sont à corriger. Il porte «~$\forall\,\ve w\in V^*$~» pour «~$\forall\,\cov\omega\in V^*$~» et, dans la formule qui suit, «~$\forall i\,\forall j$~» alors que $j$ est un indice de sommation~: seule la quantification sur $i$ a un sens.}
+\[
+  s_{ij}\,w^j=\omega_i\qquad \forall i\,\forall j .
+\]
+
+\video{00:26:17} La réponse est oui, précisément parce que $s$ est non dégénérée~: les $s_{ij}$, lus comme une matrice, forment une matrice inversible. Il existe donc des nombres, notés $\sigma^{kl}$ ($\sigma$ comme $s$, mais ce n'est pas la même chose), tels que
+\[
+  \exists\,\{\sigma^{kl}\}_{k,l}\ \text{tels que}\quad \sum_l \sigma^{kl}\,s_{lj}=\delta^k_j .
+\]
+En effet, les $\delta^k_j$ sont les éléments de la matrice identité, et cette relation se lit comme un produit de matrices.
+
+\video{00:28:13} Il suffit alors de multiplier les deux membres de l'équation cherchée par $\sigma^{ki}$ et de sommer sur $i$~:
+\[
+  \underbrace{\sigma^{ki}\,s_{ij}}_{\delta^k_j}\,w^j=\sigma^{ki}\,\omega_i
+  \qquad\text{soit}\qquad
+  \boxed{\,w^k=\sigma^{ki}\,\omega_i\,}
+\]
+Pour n'importe quel jeu de $\omega_i$, on peut donc former des $w^k$, $k=1\ldots n$, tels que $s(\ve w,\ve u)=\cov\omega(\ve u)$ pour tous les $\ve u$~; aucun $\ve u$ particulier n'a été choisi. Dans une autre base, la matrice inverse aurait d'autres coefficients, mais ce serait toujours la matrice inverse de celle qui représente $s$ dans la base où l'on travaille.
+
+\video{00:31:00} Le langage des matrices employé ici appelle de la prudence, car les $s_{ij}$ ne sont pas la matrice d'une application linéaire de $V$ dans $V$. Il ne s'agit que de manipulations algébriques, des sommes de produits de nombres, et aucune matrice n'a eu besoin d'être écrite. L'inversibilité vient de ce que la forme est non dégénérée~: sous forme diagonale, il n'y a pas de zéro.
+
+\video{00:33:08} Si l'on tenait à écrire des matrices, on aurait ici une matrice appliquée à un vecteur et donnant un covecteur~: ce serait la matrice d'une application linéaire non pas de $V$ dans $V$, mais de $V$ dans $V^*$.
+
+\subsection*{Existence~: démonstration par l'application $\Phi$}
+
+\video{00:35:24} On vient non seulement de montrer que $\ve w$ existe, mais aussi d'identifier ses composantes dans une base. L'énoncé proposait une indication qui évite ce calcul explicite~: considérer l'application
+\[
+  \Phi : V\longrightarrow V^*,\qquad \ve v\longmapsto s(\ve v,\cdot)
+\]
+et montrer qu'elle est linéaire et injective. Elle est linéaire parce que $s$ est bilinéaire.
+
+\video{00:36:36} Pour l'injectivité, il faut établir que
+\[
+  \ve v_1\neq\ve v_2\ \overset{?}{\Longrightarrow}\ \Phi(\ve v_1)\neq\Phi(\ve v_2),
+  \qquad\text{c'est-à-dire}\quad s(\ve v_1,\cdot)\neq s(\ve v_2,\cdot).
+\]
+Deux applications sont différentes s'il y a au moins un vecteur sur lequel elles ne donnent pas le même nombre. On raisonne à l'envers. Supposons que
+\[
+  s(\ve v_1,\cdot)=s(\ve v_2,\cdot)
+\]
+en tant qu'applications, donc pour tous les vecteurs auxquels on les applique~:
+\begin{align*}
+  &\forall\,\ve u\in V,\quad s(\ve v_1,\ve u)=s(\ve v_2,\ve u)\\
+  \Longrightarrow\ &\forall\,\ve u\in V,\quad s(\ve v_1,\ve u)-s(\ve v_2,\ve u)=0\in\R\\
+  \Longrightarrow\ &\forall\,\ve u,\quad s(\ve v_1-\ve v_2,\ve u)=0\\
+  \Longrightarrow\ &\ve v_1-\ve v_2=\ve 0\ \Longrightarrow\ \ve v_1=\ve v_2 ,
+\end{align*}
+l'avant-dernière implication étant la non-dégénérescence. Deux vecteurs différents ne peuvent donc pas avoir la même image~: $\Phi$ est injective.
+
+\video{00:40:07} Or $\dim V^*=\dim V$~: une application linéaire injective entre deux espaces vectoriels de même dimension est bijective. L'inverse $\Phi^{-1}$ existe donc.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node at (-1.1,0) {$\Phi :$};
+  \node[draw,circle,minimum size=8mm] (V) at (0,0) {$V$};
+  \node[draw,circle,minimum size=8mm] (W) at (3.4,0) {$V^*$};
+  \node (a) at (0,-1)    {$\Phi^{-1}(\cov\omega)$};
+  \node (b) at (3.4,-1)  {$\cov\omega$};
+  \node (c) at (0,-1.8)  {$\ve v$};
+  \node (d) at (3.4,-1.8){$s(\ve v,\cdot)$};
+  \draw[->] (V)--(W);
+  \draw[->] (b)--(a);
+  \draw[|->] (c)--(d);
+\end{tikzpicture}
+\end{center}
+
+\video{00:41:03} Soit $\cov\omega\in V^*$. Par définition de l'inverse, $\Phi\bigl(\Phi^{-1}(\cov\omega)\bigr)=\cov\omega$~; par définition de $\Phi$,
+\[
+  \Phi\bigl(\Phi^{-1}(\cov\omega)\bigr)=s\bigl(\Phi^{-1}(\cov\omega),\cdot\bigr).
+\]
+Par conséquent
+\[
+  \forall\,\cov\omega\quad \exists\,\ve w,\quad \cov\omega=s(\ve w,\cdot),
+  \qquad\text{avec}\quad \ve w=\Phi^{-1}(\cov\omega).
+\]
+Toute forme linéaire est le produit scalaire avec un certain vecteur, son antécédent par $\Phi$. Ici, $\ve w$ n'est pas construit explicitement~: ses composantes dans une base donnée sont celles déterminées plus haut à l'aide de la matrice inverse.
+
+\section*{Exercice 11~: forme linéaire conjuguée à un vecteur, l'application Bra}
+
+\video{00:44:21} L'appellation «~Bra~» est personnelle. Elle fait référence à la physique quantique, où kets et bras permettent de former des brackets, qui sont des produits scalaires. Le bracket de $\psi$ et $\varphi$ est par définition le produit hermitien du ket $|\psi\rangle$ avec le ket $|\varphi\rangle$~:
+\[
+  \langle\psi,\varphi\rangle=h\bigl(|\psi\rangle,|\varphi\rangle\bigr).
+\]
+L'espace vectoriel étant sur $\mathbb{C}$, $h$ n'est pas symétrique~: lorsqu'on inverse l'ordre des vecteurs, on obtient le complexe conjugué. La forme est dite sesquilinéaire, c'est-à-dire linéaire à droite et semi-linéaire à gauche.
+
+\video{00:45:52} Cette propriété est nécessaire pour qu'une norme positive soit associée à ce produit scalaire. Si l'on multiplie $\psi$ par $\lambda\in\mathbb{C}$, il sort de
+\[
+  h\bigl(\lambda|\psi\rangle,\lambda|\psi\rangle\bigr)
+\]
+un $\lambda^*$ à gauche et un $\lambda$ à droite\footnote{NdR~: au tableau, cette expression a été obtenue en modifiant la précédente, si bien qu'on y lit finalement $\langle\psi,\varphi\rangle=h(\lambda|\psi\rangle,\lambda|\psi\rangle)$, égalité qui n'est pas à prendre littéralement.}, soit un facteur $\lambda^*\lambda=|\lambda|^2$, ce qui assure que le résultat est bien réel~: le produit scalaire d'un vecteur quelconque avec lui-même est un nombre réel positif.
+
+\video{00:46:29} Dans le cas présent, l'espace vectoriel est réel et $s$ est une forme bilinéaire symétrique non dégénérée, mais la logique multilinéaire sous-jacente est la même. Le produit scalaire donné avec l'espace vectoriel établit une correspondance biunivoque canonique entre un vecteur et un covecteur associé, comme entre le ket et son bra~:
+\[
+  \underset{\text{ket}}{|\psi\rangle}\ \longleftrightarrow\ \underset{\text{bra}}{\langle\psi|}
+\]
+
+\subsection*{Définition de l'application Bra}
+
+\video{00:47:11} On appelle $\Bra$ l'application de $V$ dans $V^*$ qui, à un vecteur $\ve v$, associe la forme linéaire $\Bra(\ve v)$ définie comme suit~:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node at (-1.3,0) {$\underline{\underline{\Bra}} :$};
+  \node (V) at (0,0) {$V$};
+  \node (W) at (3,0) {$V^*$};
+  \node (v) at (0,-1) {$\ve v$};
+  \node (b) at (3,-1) {$\Bra(\ve v)$};
+  \node at (4.1,-1) {$:$};
+  \node (V2) at (4.9,-1) {$V$};
+  \node (R) at (8,-1) {$\R$};
+  \node (u) at (4.9,-2) {$\ve u$};
+  \node (bu) at (8,-2) {$[\Bra(\ve v)](\ve u)$};
+  \node at (8,-2.7) {$\equiv \underbrace{s(\ve v,\ve u)}_{\in\R}$};
+  \node[rotate=90] at (3,-1.7) {$=$};
+  \node at (3,-2.35) {$s(\ve v,\cdot)$};
+  \draw[->] (V)--(W);
+  \draw[|->] (v)--(b);
+  \draw[->] (V2)--(R);
+  \draw[|->] (u)--(bu);
+\end{tikzpicture}
+\end{center}
+À un vecteur donné, on associe l'application «~produit scalaire avec ce vecteur~»~: c'est ce qui fait passer canoniquement du ket au bra, d'où le nom.
+
+\video{00:49:26} On vérifie d'abord que $\Bra(\ve v)\in V^*$, c'est-à-dire que c'est une forme linéaire sur $V$. Elle prend un vecteur et en fait un nombre, et elle le fait de façon linéaire puisque $s$ est bilinéaire.
+
+\subsection*{L'application Bra est linéaire et bijective}
+
+\video{00:49:57} L'application $\Bra$ est précisément l'application $\Phi$ de l'exercice précédent~: elle est donc bijective. Pour sa linéarité en tant qu'application de $V$ dans $V^*$, soient $\ve v_1,\ve v_2\in V$ et $\lambda\in\R$~:
+\begin{align*}
+  \Bra(\ve v_1+\lambda\ve v_2)&=s(\ve v_1+\lambda\ve v_2,\cdot)\\
+  &=s(\ve v_1,\cdot)+\lambda\,s(\ve v_2,\cdot)\\
+  &=\Bra(\ve v_1)+\lambda\Bra(\ve v_2).
+\end{align*}
+La deuxième égalité se vérifie en appliquant les deux membres à un vecteur $\ve u$. Elle exprime la linéarité de $s$ par rapport à son premier argument, alors que $\Bra(\ve v)\in V^*$ utilisait la linéarité par rapport au second.
+
+\video{00:52:41} Une application linéaire bijective entre deux espaces vectoriels est par définition un isomorphisme. Le produit scalaire donne donc un isomorphisme canonique entre $V$ et $V^*$.
+
+\subsection*{Écriture de $s$ à l'aide du produit tensoriel}
+
+\video{00:53:12} Soient une base $\B$ de $V$ et sa base duale $\B^*$. On demande de montrer que le produit scalaire peut s'écrire
+\[
+  \boxed{\,s=s_{ij}\;\eps{i}\otimes\eps{j}\,}
+\]
+avec sommation sur $i$ et $j$. Il faut pour cela rappeler ce que signifie le produit tensoriel. Le tenseur $s$, de rang $(0,2)$, prend deux vecteurs et en fait un nombre~; chaque $\eps{i}$ est un covecteur, tenseur de rang $(0,1)$, qui prend un vecteur et en fait un nombre. Lorsqu'on donne deux vecteurs au produit tensoriel, le premier facteur prend le premier, le second facteur prend le second.
+
+\video{00:55:04} Plus généralement, on peut former le produit tensoriel d'un tenseur $T^{(r_1,s_1)}$, qui prend $r_1$ covecteurs et $s_1$ vecteurs, et d'un tenseur $T^{(r_2,s_2)}$, qui prend $r_2$ covecteurs et $s_2$ vecteurs. C'est un tenseur de rang $(r,s)$ avec $r=r_1+r_2$ et $s=s_1+s_2$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={align=center}]
+  % ligne du haut
+  \node (eq) at (2.6,2.4) {$s(\ve u,\ve v)=s_{ij}$};
+  \node[right=0pt of eq] (e1) {$\eps{i}$};
+  \node[right=0pt of e1] (o) {$\otimes$};
+  \node[right=0pt of o] (e2) {$\eps{j}$};
+  \node[right=0pt of e2] {$(\ve u,\ve v)$};
+  \node (p1) at ([shift={(-.45,-1.5)}]e1) {\small prend\\[-2pt]\small 1 vect.\\ $\to\R$};
+  \node (p2) at ([shift={(.45,-1.5)}]e2) {\small prend\\[-2pt]\small 1 vect.\\ $\to\R$};
+  \draw[->] (e1)--(p1);
+  \draw[->] (e2)--(p2);
+  % produit général
+  \node (T1) at (-1.2,0) {$T^{(r_1,s_1)}$};
+  \node (ot) at (0,0) {$\otimes$};
+  \node (T2) at (1.2,0) {$T^{(r_2,s_2)}$};
+  \node (a1) at (-1.5,-1.5) {\small prend $r_1$ covect.\\ \small $s_1$ vect.};
+  \node (a2) at (1.5,-1.5) {\small $r_2$ covect.\\ \small $s_2$ vect.};
+  \node (R1) at (-1.5,-2.8) {$\R$};
+  \node (R2) at (1.5,-2.8) {$\R$};
+  \draw[->] (T1)--(a1); \draw[->] (a1)--(R1);
+  \draw[->] (T2)--(a2); \draw[->] (a2)--(R2);
+  \node (rs) at (-4.4,1.5) {$(r,s)$};
+  \draw[->] (T1.north) to[bend right=20] node[above right,pos=.6] {\small $r=r_1+r_2$\\[-1pt] \small $s=s_1+s_2$} (rs);
+  \node (tot) at (5.4,-1.5) {$(r_1+r_2\ \text{cov.},\ s_1+s_2\ \text{vect.})$};
+  \draw[->] (a2)--(tot);
+\end{tikzpicture}
+\end{center}
+
+\video{00:56:30} Parmi les $r_1+r_2$ covecteurs et les $s_1+s_2$ vecteurs fournis, $T^{(r_1,s_1)}$ prend les $r_1$ premiers covecteurs et les $s_1$ premiers vecteurs, et $T^{(r_2,s_2)}$ prend les $r_2$ covecteurs et les $s_2$ vecteurs restants. Le résultat est le produit des deux nombres réels que chacun aurait donnés isolément.
+
+\video{00:57:30} Appliquée ici, cette définition donne
+\begin{align*}
+  s_{ij}\;\eps{i}\otimes\eps{j}\,(\ve u,\ve v)
+  &=s_{ij}\;\underbrace{\eps{i}(\ve u)}_{u^i}\underset{\R}{\times}\underbrace{\eps{j}(\ve v)}_{v^j}\\
+  &=s_{ij}\,u^i v^j=s(\ve u,\ve v),
+\end{align*}
+car le $i$-ème vecteur de la base duale prélève la $i$-ème composante du vecteur dans la base d'origine~: $\ve u=u^k\,\e{k}$ et $\eps{i}(\e{k})=\delta^i_k$. Les deux membres coïncident sur n'importe quel couple $(\ve u,\ve v)$, donc $s=s_{ij}\,\eps{i}\otimes\eps{j}$.
+
+\video{01:00:29} On demande aussi d'exprimer les coefficients $s_{ij}$. Avec $\ve u=u^i\,\e{i}$ et $\ve v=v^j\,\e{j}$, on a par linéarité
+\[
+  s(\ve u,\ve v)=u^i v^j\,s(\e{i},\e{j}),
+\]
+et il suffit d'identifier cette expression à $s_{ij}\,u^i v^j$, quels que soient $\ve u$ et $\ve v$, pour retrouver $s_{ij}=s(\e{i},\e{j})$.
+
+\subsection*{Composantes de $\Bra(\ve v)$ dans la base duale}
+
+\video{01:01:53} On cherche les composantes de $\Bra(\ve v)$ dans la base duale $\B^*$, en fonction des composantes de $\ve v$ dans la base $\B$. On rappelle que
+\[
+  \underset{\in V}{\ve v}\ \longrightarrow\ \underset{\in V^*}{\Bra(\ve v)}=s(\ve v,\cdot).
+\]
+
+\video{01:02:48} La méthode est toujours la même. La $i$-ème composante d'un vecteur s'obtient en lui appliquant le $i$-ème vecteur de la base duale, et la $i$-ème composante d'un covecteur en l'appliquant au $i$-ème vecteur de base~:
+\[
+  v^i=\eps{i}(\ve v),\qquad \omega_i=\cov\omega(\e{i}),
+\]
+puisque $\cov\omega=\omega_j\,\eps{j}$ et $\eps{j}(\e{i})=\delta^j_i$. Les indices se correspondent, en haut dans le premier cas, en bas dans le second.
+
+\video{01:04:14} On a donc
+\begin{align*}
+  \bigl[\Bra(\ve v)\bigr]_i=\bigl[\Bra(\ve v)\bigr](\e{i})&=s(\ve v,\e{i})\\
+  &=s_{kl}\,v^k\,\vec e^{\;l}_{(i)}\\
+  &=s_{kl}\,v^k\,\delta^l_i\\
+  &=s_{ki}\,v^k .
+\end{align*}
+
+\video{01:05:32} Dans cette écriture, les deux indices de $\vec e^{\;l}_{(i)}$ n'ont pas du tout le même statut, ce que rappellent la flèche et les parenthèses~: il ne s'agit pas d'un tenseur à deux indices. L'indice $(i)$ dit de quel vecteur de base on parle, l'indice $l$ dit quelle composante de ce vecteur on prend. Un vecteur de base développé sur la base dont il est membre n'est autre que lui-même, donc
+\[
+  \vec e^{\;l}_{(i)}=\delta^l_i .
+\]
+
+\video{01:07:35} Comme $s$ est symétrique, on obtient finalement
+\[
+  \boxed{\,\bigl[\Bra(\ve v)\bigr]_i=s_{ik}\,v^k\,}
+\]
+
+\subsection*{Descente des indices et mise en garde}
+
+\video{01:08:01} En général, on écrit
+\[
+  \text{«~}v_i=s_{ik}\,v^k\text{~»}
+\]
+et l'on dit que les composantes du produit scalaire permettent de \emph{descendre les indices}. On emploie la même lettre pour deux objets différents~: l'un est un vecteur, membre de $V$, avec ses indices en haut~; l'autre un covecteur, membre de $V^*$, avec ses indices en bas. Il est très dangereux de considérer $v$ comme un objet qui serait tantôt un vecteur, tantôt un covecteur~: $\ve v$ est un vecteur, et ce qui est un covecteur, c'est la forme linéaire $\Bra(\ve v)$ qui lui est canoniquement associée.
+
+\video{01:09:40} L'usage de garder la même lettre se justifie par l'absence de réelle ambiguïté, la position des indices indiquant de quel objet on parle. C'est la même idée que pour le bra associé à un ket~:
+\[
+  \psi\longrightarrow\psi,\qquad |\psi\rangle\longrightarrow\langle\psi| .
+\]
+Dans la notation de Dirac, la distinction est explicite grâce aux crochets, et la lettre commune montre que les deux objets sont appariés. De même, en géométrie différentielle ou en relativité générale, un même symbole avec l'indice en haut ou en bas désigne deux objets canoniquement associés moyennant l'existence du produit scalaire.
+
+\video{01:12:14} Il faut en revanche se méfier d'une phrase telle que «~$v^i$ sont les composantes contravariantes de $v$ et $v_i$ ses composantes covariantes~», comme si un même objet avait deux types de composantes. Soit il s'agit d'un vecteur, et il a des composantes contravariantes, soit il s'agit d'une forme linéaire, et elle a des composantes covariantes.
+
+\subsection*{L'isomorphisme Bra est canonique}
+
+\video{01:13:10} On demande de montrer que l'isomorphisme $\Bra$ est canonique, c'est-à-dire défini sans référence à un choix particulier de base. C'est évident sur la définition $\ve v\longrightarrow\Bra(\ve v)\equiv s(\ve v,\cdot)$, où aucune base n'apparaît. La question demande implicitement de montrer que l'expression en composantes reste la même lorsqu'on change de base.
+
+\video{01:14:24} On passe de la base $\B$ à une base $\B'$ par la «~matrice de passage~» «~$[P^i{}_j]$~», c'est-à-dire par les $n^2$ nombres tels que
+\[
+  \e{i}'=P^j{}_i\,\e{j}.
+\]
+Les composantes d'un vecteur, contravariantes, passent des «~non primes~» aux «~primes~» par la matrice inverse, et des «~primes~» aux «~non primes~» par les coefficients originaux~:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (a) at (0,0) {$v^i$};
+  \node (b) at (2.6,0) {$v'^i$};
+  \draw[->] (a)--node[below]{$[P^{-1}]$}(b);
+  \draw[->] (b) to[bend right=40] node[above]{$[P]$} (a);
+\end{tikzpicture}
+\end{center}
+
+\video{01:16:10} Les indices de $s_{ik}$ et de $v_i$ sont covariants~: ils se transforment dans l'autre sens, donc par la matrice inverse quand on passe des «~primes~» aux «~non primes~», deux fois pour $s_{ik}$ et une fois pour $v_i$. Dans la relation écrite dans $\B$, on remplace donc chaque terme\footnote{NdR~: dans cette formule et dans toute la suite du calcul, le tableau porte $v^l$ là où il faut lire $v'^l$ (composantes de $\ve v$ dans $\B'$)~: $v^k=P^k{}_l\,v'^l$.}~:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[draw,inner sep=6pt] (box) at (0,0)
+     {$v_i\;=\;\tikz[baseline=(q.base)]\node[draw,circle,inner sep=1pt](q){$s_{ik}$};\;v^k$};
+  \node at (2.3,0) {dans $\B$};
+  \node (vi) at (-3,-1.7) {$v_i=\Pinv{m}{i}\,v'_m$};
+  \node (s)  at (.4,-1.7) {$\Pinv{a}{i}\,\Pinv{b}{k}\,s'_{ab}$};
+  \node (vk) at (3.8,-1.7)  {$v^k=P^k{}_l\,v^l$};
+  \draw[->] ([xshift=-.85cm]box.south)--(vi);
+  \draw[->] ([xshift=.1cm]box.south)--(s);
+\end{tikzpicture}
+\end{center}
+
+\video{01:18:26} La relation devient, en intervertissant des nombres dans un produit de nombres,
+\[
+  \Pinv{m}{i}\,v'_m=\Pinv{a}{i}\,\underbrace{\Pinv{b}{k}\,P^k{}_l}_{\delta^b_l}\,s'_{ab}\,v^l
+  =\Pinv{m}{i}\,s'_{ml}\,v^l .
+\]
+La somme sur $k$ est l'élément $(b,l)$ de la matrice $P^{-1}P$, c'est-à-dire de la matrice identité. On a ensuite remplacé $b$ par $l$, puis renommé $m$ l'indice muet $a$.
+
+\video{01:22:01} On trouve ainsi la même matrice appliquée de chaque côté. Comme elle est inversible, les deux objets auxquels elle est appliquée sont égaux. Explicitement, on multiplie les deux membres par $P^i{}_r$ et on somme sur $i$~:
+\[
+  \underbrace{P^i{}_r\,\Pinv{m}{i}}_{[PP^{-1}]^m{}_r=\,\delta^m_r}\,v'_m
+  =\underbrace{P^i{}_r\,\Pinv{m}{i}}_{\delta^m_r}\,s'_{ml}\,v^l ,
+\]
+d'où\footnote{NdR~: avec la convention «~indice du haut pour la ligne, indice du bas pour la colonne~» employée juste avant, cette somme est l'élément $(m,r)$ de $P^{-1}P$ et non de $PP^{-1}$~; le résultat, $\delta^m_r$, est le même. Dans la formule encadrée, lire $v'^l$ au lieu de $v^l$.}
+\[
+  \boxed{\,v'_r=s'_{rl}\,v^l\,}
+\]
+Au nom près des indices, c'est la relation de départ, écrite cette fois avec les composantes dans $\B'$.
+
+\video{01:24:27} L'application $\ve v\longrightarrow\Bra(\ve v)\equiv s(\ve v,\cdot)$ est donc indépendante de la base, et l'expression en composantes qui fait descendre l'indice s'écrit exactement de la même façon dans toute base.
+
+\video{01:25:23} On pourrait en ce sens définir la forme linéaire associée à un vecteur directement par ses composantes dans une base donnée, puis vérifier que la définition ne dépend pas de la base choisie. Mais cela paraîtrait sortir du chapeau, et ce n'est pas ce qu'il faut faire. Il faut d'abord définir $\Bra(\ve v)$ de façon intrinsèque, en tant qu'objet de $V^*$~; une fois que l'on sait de quel objet on parle, on peut regarder comment ses composantes s'écrivent dans une base.
+
+\section*{Exercice 12~: l'application Ket}
+
+\video{01:27:16} Après le passage du vecteur à la forme linéaire associée, du ket au bra, on étudie le passage de la forme linéaire au vecteur qui lui est canoniquement associé. On appelle $\Ket$ l'application inverse de $\Bra$~:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,0) {$V$};
+  \node (W) at (3.2,0) {$V^*$};
+  \node (v) at (0,-1.2) {$\ve v$};
+  \node (b) at (3.2,-1.2) {$\Bra(\ve v)=s(\ve v,\cdot)$};
+  \draw[->] ([yshift=2pt]V.east)--node[above]{$\Bra$}([yshift=2pt]W.west);
+  \draw[->] ([yshift=-3pt]W.west)--node[below]{$\Ket$}([yshift=-3pt]V.east);
+  \draw[|->] (v)--(b);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Définition de l'application Ket}
+
+\video{01:28:22} On pourrait définir cette application par des composantes, mais on ne saurait pas alors de quoi l'on parle. On définit donc l'objet abstraitement, indépendamment d'une base. L'application inverse doit elle aussi faire intervenir $s : V\times V\to\R$, puisque c'est la donnée de $s$ qui rend l'isomorphisme canonique~:
+\[
+  \Ket : V^*\longrightarrow V,\qquad \cov\omega\longmapsto\Ket(\cov\omega)
+  \quad\text{tel que}\quad
+  \boxed{\,\forall\,\ve u\quad \cov\omega(\ve u)=s\bigl(\Ket(\cov\omega),\ve u\bigr)\,}
+\]
+c'est-à-dire $\cov\omega=s\bigl(\Ket(\cov\omega),\cdot\bigr)$.
+
+\video{01:31:13} Cette propriété définit entièrement $\Ket(\cov\omega)$. On a vu en effet à l'exercice 10, en vertu de la non-dégénérescence de $s$, que
+\[
+  \forall\,\cov\omega\in V^*,\quad \exists!\,\ve w,\quad \cov\omega=s(\ve w,\cdot),
+\]
+c'est-à-dire tel que, pour tout $\ve u$,
+\[
+  \cov\omega(\ve u)=s(\ve w,\cdot)(\ve u)=s(\ve w,\ve u)\in\R .
+\]
+C'est ce vecteur $\ve w$ que l'on appelle $\Ket(\cov\omega)$. L'application $\Ket$ associe donc à une forme linéaire le vecteur avec lequel elle réalise le produit scalaire.
+
+\subsection*{L'application Ket est linéaire}
+
+\video{01:33:43} Il faut montrer que $\Ket(\covn{\omega}{1}+\lambda\covn{\omega}{2})=\Ket(\covn{\omega}{1})+\lambda\Ket(\covn{\omega}{2})$. Quel que soit $\ve u$, par définition de $\Ket$,
+\begin{align*}
+  s\bigl(\Ket(\covn{\omega}{1}+\lambda\covn{\omega}{2}),\ve u\bigr)
+  &=\bigl(\covn{\omega}{1}\underset{\textcolor{red}{V^*}}{+}\lambda\underset{\textcolor{red}{V^*}}{\cdot}\covn{\omega}{2}\bigr)(\ve u)
+   =\covn{\omega}{1}(\ve u)\underset{\textcolor{red}{\R}}{+}\lambda\underset{\textcolor{red}{\R}}{\cdot}\covn{\omega}{2}(\ve u)\\
+  &=s\bigl(\Ket(\covn{\omega}{1}),\ve u\bigr)+\lambda\,s\bigl(\Ket(\covn{\omega}{2}),\ve u\bigr).
+\end{align*}
+
+\video{01:34:57} Dans la première expression de droite, l'addition et la multiplication par un scalaire sont celles de $V^*$. Dans la suivante, ce sont celles des nombres réels. L'égalité entre les deux est la définition même des opérations dans $V^*$, qui se font point par point.
+
+\video{01:36:41} En faisant passer tous les termes du même côté, la linéarité de $s$ par rapport à son premier argument donne
+\[
+  \forall\,\ve u\quad
+  s\bigl(\underbrace{\Ket(\covn{\omega}{1}+\lambda\covn{\omega}{2})-\Ket(\covn{\omega}{1})-\lambda\Ket(\covn{\omega}{2})}_{=\,\ve 0\,\in V},\ \ve u\bigr)=0 .
+\]
+Comme $s$ est non dégénérée, le vecteur en premier argument est le vecteur nul de $V$. Donc $\Ket(\covn{\omega}{1}+\lambda\covn{\omega}{2})=\Ket(\covn{\omega}{1})+\lambda\Ket(\covn{\omega}{2})$, et $\Ket$ est linéaire.
+
+\video{01:38:32} La non-dégénérescence est à chaque fois utilisée~: l'isomorphisme canonique entre $V$ et $V^*$ la nécessite. Elle signifie que la matrice qui représente $s$ est inversible en tant que matrice, et non que $s$ elle-même est inversible. Un inverse de $s : V\times V\to\R$ serait une application de $\R$ dans $V\times V$~; or on ne peut pas fabriquer deux vecteurs à partir d'un nombre, et beaucoup de couples de vecteurs donnent le même nombre. C'est pourquoi la matrice inverse a été notée $\sigma$ plus haut. On trouve souvent la notation $s^{-1}$ munie d'indices, \douteux{$[\;\;]^i{}_j$}, comme s'il s'agissait de la matrice d'une application $s^{-1}$, qui n'existe pas.
+
+\subsection*{L'application Ket est l'inverse de Bra}
+
+\video{01:40:22} On veut montrer que $\Bra\circ\Ket$ est l'identité, c'est-à-dire qu'en prenant le ket d'un covecteur, puis le bra de ce ket, on retombe sur le covecteur de départ.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (A) at (0,0) {$V^*$};
+  \node (B) at (2.8,0) {$V$};
+  \node (C) at (5.6,0) {$V^*$};
+  \node (a) at (0,-1.1) {$\cov\omega$};
+  \node (b) at (2.8,-1.1) {$\Ket(\cov\omega)$};
+  \node[right] at (3.8,-1.1) {tel que\quad $\cov\omega(\ve u)=s\bigl(\Ket(\cov\omega),\ve u\bigr)$};
+  \draw[->] (A)--node[above]{$\Ket$}(B);
+  \draw[->] (B)--node[above]{$\Bra$}(C);
+  \draw[|->] (a)--(b);
+  \node at (9,0) {$\ve v\longrightarrow\Bra\ve v=s(\ve v,\cdot)$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:41:10} Soit $\cov\omega\in V^*$. Le bra associé à un vecteur est la forme linéaire qui réalise le produit scalaire avec ce vecteur, donc
+\[
+  \forall\,\cov\omega\in V^*\quad
+  \Bra\circ\Ket(\cov\omega)=s\bigl(\Ket(\cov\omega),\cdot\bigr)=\cov\omega .
+\]
+La dernière égalité est la définition de $\Ket$~: appliquées à n'importe quel $\ve u$, les deux fonctions donnent le même nombre, ce sont donc les mêmes fonctions. Par conséquent
+\[
+  \boxed{\,\Bra\circ\Ket=\id\,}
+\]
+et, de même, $\Ket\circ\Bra=\id$~: en partant de $V$ et en y revenant, on retombe sur le même vecteur.
+
+\subsection*{Composantes du ket associé à une forme linéaire}
+
+\video{01:43:28} L'énoncé ne demande pas les composantes de $\Ket(\cov\omega)$, mais elles ont été obtenues à l'exercice 10. Si $\cov\omega=\omega_i\,\eps{i}$, alors
+\[
+  \boxed{\,(\Ket\cov\omega)^j=[s^{-1}]^{ji}\,\omega_i\,}
+\]
+où $[s^{-1}]^{ji}$ désigne les nombres notés $\sigma^{ji}$ plus haut.
+
+\video{01:45:27} Pour une application linéaire, la matrice de l'application inverse est la matrice inverse. Ici, cela n'a rien à voir~: $\sigma$ est la matrice inverse de celle qui représente la forme bilinéaire, mais ce n'est pas la matrice qui représenterait l'inverse de la forme bilinéaire, inverse qui n'existe pas. La notation $s^{-1}$ est donc un terrible abus, malheureusement toujours utilisé en relativité générale.
+
+\subsection*{Lien avec la métrique en relativité générale}
+
+\video{01:46:34} Dans l'espace-temps, un tel produit scalaire est donné~: c'est précisément la métrique, cœur de la relativité générale, de composantes $g_{ij}$ (ou $g_{\mu\nu}$). Le tenseur $g$, de rang $(0,2)$, réalise le produit scalaire entre deux vecteurs d'un même espace tangent. Il s'agit d'un champ~: en chaque point, on dispose d'un tenseur de rang $(0,2)$, qui permet de définir des angles et des normes de vecteurs, ou plutôt des pseudo-normes en raison de la signature.
+
+\video{01:48:05} À un vecteur de composantes $v^i$, on associe la forme linéaire de composantes
+\[
+  \boxed{\,v_j=g_{ij}\,v^i\,}
+\]
+et inversement, à un covecteur de composantes $\omega_i$, le vecteur de composantes
+\[
+  \boxed{\,\omega^j=g^{ji}\,\omega_i\,}
+\]
+en gardant la même lettre, comme si c'était le même objet.
+
+\video{01:48:57} On écrit parfois $[g^{-1}]^{ji}$, mais ce n'est pas l'inverse de la métrique, ce qui ne voudrait rien dire~: c'est l'inverse de la matrice qui représente la métrique dans une base. Souvent, on écrit simplement $g^{ij}$, et la position des indices suffit pour comprendre que l'on parle de la série de nombres qui fait passer du bra au ket, de la forme linéaire au vecteur.
+
+\video{01:50:16} On peut s'autoriser cette notation, que tout le monde utilise et qui ne présente pas de risque de confusion, à condition de se rappeler qu'il ne s'agit pas d'un même objet lu tantôt en composantes covariantes, tantôt en composantes contravariantes. Les nombres $g_{ij}$ et $g^{ij}$ sont reliés~: on obtient les uns à partir des autres en les rangeant en matrice et en prenant la matrice inverse. Mais ils ne traduisent pas une application linéaire dont l'autre serait l'inverse.
+
+\subsection*{Conclusion}
+
+\video{01:51:08} Le lien avec la notation de Dirac a été commenté tout au long des exercices. Enfin, le produit scalaire permet d'identifier canoniquement l'espace $V$ et son dual $V^*$~: dès lors que l'on dispose d'une forme bilinéaire symétrique non dégénérée, on associe à chaque élément de $V$ un élément de $V^*$, et inversement.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c006.jpg}
+  \caption*{Photo c006 : tableau de \vlien{00:00:12} à \vlien{00:34:41}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c009.jpg}
+  \caption*{Photo c009 : tableau de \vlien{00:00:12} à \vlien{00:46:29}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c017.jpg}
+  \caption*{Photo c017 : tableau de \vlien{00:00:12} à \vlien{01:34:20}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c004.jpg}
+  \caption*{Photo c004 : tableau de \vlien{00:00:51} à \vlien{00:23:10}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c000.jpg}
+  \caption*{Photo c000 : tableau de \vlien{00:02:15} à \vlien{00:09:27}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c001.jpg}
+  \caption*{Photo c001 : tableau de \vlien{00:08:51} à \vlien{00:12:42}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c002.jpg}
+  \caption*{Photo c002 : tableau de \vlien{00:10:42} à \vlien{00:15:18}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c003.jpg}
+  \caption*{Photo c003 : tableau de \vlien{00:16:12} à \vlien{00:19:13}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c005.jpg}
+  \caption*{Photo c005 : tableau de \vlien{00:16:43} à \vlien{00:27:10}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c007.jpg}
+  \caption*{Photo c007 : tableau de \vlien{00:35:02} à \vlien{00:39:26}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c008.jpg}
+  \caption*{Photo c008 : tableau de \vlien{00:35:17} à \vlien{00:43:47}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c010.jpg}
+  \caption*{Photo c010 : tableau de \vlien{00:44:35} à \vlien{00:52:27}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c012.jpg}
+  \caption*{Photo c012 : tableau de \vlien{00:53:33} à \vlien{01:01:48}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c011.jpg}
+  \caption*{Photo c011 : tableau de \vlien{00:53:57} à \vlien{00:56:36}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c013.jpg}
+  \caption*{Photo c013 : tableau de \vlien{01:02:12} à \vlien{01:04:33}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c014.jpg}
+  \caption*{Photo c014 : tableau de \vlien{01:02:15} à \vlien{01:13:13}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c015.jpg}
+  \caption*{Photo c015 : tableau de \vlien{01:06:58} à \vlien{01:17:37}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c016.jpg}
+  \caption*{Photo c016 : tableau de \vlien{01:13:58} à \vlien{01:25:29}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c019.jpg}
+  \caption*{Photo c019 : tableau de \vlien{01:27:53} à \vlien{01:39:44}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c018.jpg}
+  \caption*{Photo c018 : tableau de \vlien{01:29:17} à \vlien{01:38:20}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c020.jpg}
+  \caption*{Photo c020 : tableau de \vlien{01:40:45} à \vlien{01:49:33}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=.38\textheight,keepaspectratio]{figures/c021.jpg}
+  \caption*{Photo c021 : tableau de \vlien{01:48:18} à \vlien{01:51:45}}
+\end{figure}
+
+\end{document}

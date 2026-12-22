@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/W63WqSUI0Fc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/W63WqSUI0Fc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+% --- Ajouts au préambule
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,calc}
+\tikzset{>={Stealth[length=2mm]},ligne/.style={line width=.6pt},
+  hach/.style={pattern=north east lines,pattern color=black!45}}
+\newcommand{\Mc}{\mathcal{M}}
+\newcommand{\Oc}{\mathcal{O}}
+\newcommand{\Ck}{\mathcal{C}^{k}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\preim}[1]{\mathop{\text{préim}}\nolimits_{#1}}
+
+\title{Relativité Générale (2026) -- Séance 3a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chap.\ 2 : Espace-temps, variété différentielle}
+
+\video{00:00:30}L'idée directrice est de construire un espace-temps avec le moins de contraintes possible : uniquement celles que l'on souhaite garder de notre intuition. Il faudra peut-être un jour les abandonner, mais pas dans le cadre de la relativité générale. La physique est continue et différenciable : la trajectoire d'un corps physique dans l'espace-temps doit être continue, mais aussi différenciable. Par ailleurs, l'espace-temps est à quatre dimensions. Ce sont ces exigences qui conduisent aux premiers éléments de ce chapitre.
+
+\subsection*{I -- Topologie}
+
+\subsubsection*{1) Ensemble d'événements}
+
+\video{00:01:45}On part d'un ensemble, celui des événements. Les événements existent, en ce sens au moins que l'on peut les désigner et les distinguer : il se passe différentes choses, à différents instants et en différents lieux. Ils sont les éléments fondamentaux de l'espace-temps de la relativité générale.
+
+\subsubsection*{2) Topologie}
+
+\video{00:02:30}Pour pouvoir parler de la continuité d'une trajectoire, ou d'une ligne dans un espace en général, il faut introduire une topologie. On choisit un certain nombre de sous-ensembles de l'espace considéré et on les déclare \emph{ouverts}. Ils doivent respecter certaines propriétés :
+\begin{itemize}
+  \item l'ensemble vide et l'ensemble entier sont des ouverts ;
+  \item l'intersection de deux ouverts est un ouvert ;
+  \item les unions d'ouverts, y compris infinies, sont des ouverts.
+\end{itemize}
+
+\video{00:03:43}Un singleton est-il un ouvert ? Cela dépend de la topologie. Dans la topologie standard de la droite réelle, le singleton $\{a\}$, avec $a\in\R$, n'est pas un ouvert. Mais on peut toujours munir un ensemble quelconque de la topologie maximale, qui consiste à déclarer ouverts tous ses sous-ensembles : les axiomes sont vérifiés, même si ce n'est pas de grand intérêt, et dans ce cas les singletons sont des ouverts. De façon générale, à un ensemble $E$ on associe l'ensemble $\mathcal{P}(E)$ de ses sous-ensembles,
+\[
+  E \longrightarrow \mathcal{P}(E),
+\]
+et l'on est libre de choisir certains sous-ensembles parmi tous ceux-là et de les déclarer ouverts, à condition qu'ils vérifient les axiomes. À chaque topologie correspond une notion de continuité qui lui est propre, puisque la continuité est définie à partir des ouverts.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (0,0)--(5,0); \draw (2.5,-.12)--(2.5,.12);
+  \node[below] at (2.5,-.1) {$\{a\}$};
+  \draw[->] (2.7,-.65) to[out=-80,in=180] (3.15,-1) node[right] {$a\in\R$};
+\end{tikzpicture}
+\caption*{Un singleton de la droite réelle.}
+\end{figure}
+
+\video{00:07:55}Chaque fois qu'il sera question de $\R$ ou, de manière générale, de $\R^n$, on supposera qu'il s'agit de la topologie standard, celle que fournit la distance, par l'intermédiaire des boules ouvertes : on déclare ouvert l'ensemble des points $p$ situés à une distance euclidienne de $a$ strictement inférieure à $r$,
+\[
+  |p-a|<r .
+\]
+C'est cette inégalité stricte qui en fait un ouvert.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (0,0) circle (.8); \draw (-.07,-.07)--(.07,.07) (-.07,.07)--(.07,-.07);
+  \node[right] at (1.1,0) {$|p-a|<r$};
+\end{tikzpicture}
+\caption*{Boule ouverte de $\R^n$.}
+\end{figure}
+
+\subsubsection*{3) Voisinage}
+
+\video{00:03:13}De là découle la notion de voisinage : un voisinage d'un point est un ensemble dans lequel on peut insérer un ouvert qui contient le point et qui est entièrement contenu dans le voisinage. Cela correspond à l'intuition ordinaire.
+
+\subsubsection*{4) Limite}
+
+\video{00:06:13}Une suite d'éléments a une limite si, quel que soit le voisinage que l'on prend de l'élément limite, il existe un rang à partir duquel tous les éléments de la suite sont dans ce voisinage.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \foreach \x/\y in {0/0,.9/.2,1.5/.1,1.95/-.05,2.15/-.2}
+    \draw (\x-.08,\y-.08)--(\x+.08,\y+.08) (\x-.08,\y+.08)--(\x+.08,\y-.08);
+  \draw[hach] (2.35,-.4) circle (.6);
+  \fill (2.35,-.35) circle (1.6pt);
+  \begin{scope}[xshift=6cm]
+    \draw (0,-.2) circle (.6); \node at (0,-.2) {$\{a\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche : à partir d'un certain rang, la suite est dans le voisinage de la limite. À droite : un singleton déclaré ouvert.}
+\end{figure}
+
+Si la topologie est telle que le singleton $\{a\}$ est un ouvert, alors $\{a\}$ est un voisinage du point $a$, puisqu'il contient un ouvert qui contient $a$, à savoir lui-même. Pour qu'une suite converge vers $a$, il faut donc qu'à partir d'un certain rang elle soit contenue dans $\{a\}$ : seules convergent vers $a$ les suites qui finissent par être constantes et égales à $a$. Les notions de limite et de continuité dépendent ainsi de la topologie choisie, et l'on n'obtient pas nécessairement les notions ordinaires.
+
+\subsubsection*{5) Continuité}
+
+\video{00:08:40}La continuité est la raison même de l'introduction d'une topologie, qui est la notion minimale permettant d'en parler. On ne peut parler de continuité que si l'ensemble de départ et l'ensemble d'arrivée sont chacun munis d'une topologie, notées $\Oc_E$ et $\Oc_F$ ; sinon la notion n'a aucun sens.
+
+\begin{center}
+\begin{tikzcd}[row sep=small]
+  f:\ E \arrow[r] \arrow[d, shift left=1.2ex] & F \arrow[d] \\
+  \phantom{f:\ }\Oc_E & \Oc_F
+\end{tikzcd}
+\end{center}
+\[
+  f \text{ continue si }\ \forall B\in\Oc_F,\quad \preim{f}B\in\Oc_E .
+\]
+La préimage $\preim{f}B$ est le sous-ensemble de $E$ formé de tous les éléments dont l'image se trouve dans $B$. En français : $f$ est continue si l'image réciproque, ou préimage, de tout ouvert est un ouvert.
+
+\video{00:10:47}Cette définition n'est pas directement intuitive. On l'illustre avec une fonction de $\R$ dans $\R$ dans laquelle on a introduit une discontinuité. Si l'on prend dans l'espace d'arrivée un ouvert bien choisi, sa préimage est un segment qui n'est pas ouvert : la fonction échoue au test qui exige que la préimage de tout ouvert soit un ouvert.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw[->] (-.6,0)--(5,0) node[right] {$\R$};
+  \draw[->] (0,-.2)--(0,3.6) node[left] {$\R$};
+  % branche gauche et branche droite
+  \draw (.45,.5) to[out=75,in=180] (2,1.4);
+  \fill (2,1.4) circle (1.8pt);
+  \draw (2.2,2.3) to[out=60,in=180] (4.6,3);
+  % ouvert de l'arrivee
+  \draw[line width=1.4pt] (0,1.1)--(0,1.85);
+  \draw (-.14,1.1)--(.14,1.1) (-.14,1.85)--(.14,1.85);
+  \draw[dashed,thin] (.14,1.85)--(2.9,1.85);
+  \draw[dashed,thin] (.14,1.1)--(.88,1.1)--(.88,0);
+  % preimage
+  \draw[line width=1.4pt] (.88,0)--(2,0);
+  \draw (.78,-.15) to[out=40,in=-90] (.88,0) to[out=90,in=-40] (.78,.15);
+  \fill (2,0) circle (1.8pt);
+\end{tikzpicture}
+\caption*{Fonction discontinue : la préimage de l'ouvert marqué sur l'axe vertical n'est pas un ouvert.}
+\end{figure}
+
+\video{00:12:07}On démontre maintenant que cette définition implique la définition usuelle en termes de limite : si une suite de points a une limite, la suite des images admet également une limite, et cette limite est précisément l'image du point limite,
+\[
+  \{p_n\}_{n\in\mathbb{N}},\ \lim_{n\to\infty}p_n=L
+  \quad\Longrightarrow\quad
+  \{f(p_n)\}_{n\in\mathbb{N}},\ \boxed{\lim_{n\to\infty}f(p_n)=f(L)} .
+\]
+Autrement dit, la fonction ne fait pas de saut : même si les images de la suite suivent un parcours bizarre, la suite des images a une limite, et cette limite n'est pas l'image d'un autre point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (0,0) ellipse (1.5 and 1);
+  \foreach \x/\y in {-.8/-.1,-.35/.1,-.05/.06,.15/-.02}
+    \draw (\x-.07,\y-.07)--(\x+.07,\y+.07) (\x-.07,\y+.07)--(\x+.07,\y-.07);
+  \fill (.35,-.06) circle (1.6pt);
+  \begin{scope}[xshift=5cm]
+    \draw (0,0) ellipse (1.4 and 1.2);
+    \foreach \x/\y in {-.6/.4,-.4/-.5}
+      \draw (\x-.07,\y-.07)--(\x+.07,\y+.07) (\x-.07,\y+.07)--(\x+.07,\y-.07);
+    \draw[thin] (-.4,-.5)--(-.6,.4)--(-.05,-.05);
+    \fill (-.05,-.05) circle (1.6pt) node[below right] {$L$};
+    \fill (.45,-1.137) circle (2pt);
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche, la suite et sa limite dans l'ensemble de départ ; à droite, la suite des images et sa limite (topologie usuelle de $\R^2$). Le point marqué sur le bord illustre un point dont l'ensemble n'est pas un voisinage.}
+\end{figure}
+
+\video{00:14:29}Démonstration. On suppose $f:E\to F$ continue et $\lim p_n=L$.\footnote{NdR : sur le schéma du tableau, la limite de la suite des images est \douteux{notée $L$} ; il s'agit de $f(L)$.} Dire que la limite des $f(p_n)$ est $f(L)$ signifie que, quel que soit le voisinage de $f(L)$, aussi resserré soit-il, tous les éléments de la suite des images sont dedans à partir d'un certain rang. Soit donc $V$ un voisinage quelconque de $f(L)$. Par définition du voisinage, on peut glisser un ouvert entre le point et le voisinage ; ce ne serait pas possible si le point était sur le bord. Ainsi
+\[
+  \exists\, U \text{ ouvert de } F \text{ tel que } f(L)\in U \text{ et } U\subset V .
+\]
+Puisque $f$ est continue,
+\[
+  \preim{f}U \text{ est un ouvert de } E
+  \quad\Longrightarrow\quad \text{c'est un voisinage de } L .
+\]
+
+\video{00:17:24}En effet, $f(L)\in U$, donc $L$ appartient à la préimage de $U$ ; et cette préimage étant un ouvert, l'ouvert que l'on peut insérer entre $L$ et elle est elle-même. Or $L$ est la limite des $p_n$ : au bout d'un certain rang, tous les points de la suite sont dans tout voisinage de $L$, donc en particulier dans celui-là,
+\[
+  \exists N,\ \forall n\geq N,\quad p_n\in\preim{f}U
+  \quad\Longrightarrow\quad f(p_n)\in U\subset V .
+\]
+Quel que soit le voisinage $V$ de $f(L)$, tous les $f(p_n)$ sont donc dans $V$ à partir d'un certain rang, ce qui est la définition de la limite.
+
+\video{00:21:56}La définition mathématique (la préimage d'un ouvert est un ouvert) traduit donc bien l'idée intuitive de continuité, et elle implique la propriété plus opérationnelle que l'on a l'habitude de considérer : quand on tend vers un point, les images tendent vers l'image du point. D'un point de vue conceptuel, il faut retenir que, pour parler de continuité, il faut une topologie.
+
+\subsection*{III -- Variété topologique\footnote{NdR : le tableau passe de «~I~» à «~III~». D'après l'échange de \vlien{00:23:48}, la partie I du cours était l'introduction ; la partie «~Topologie~», notée I au tableau, est donc la partie II.}}
+
+\subsubsection*{1) Motivation}
+
+\video{00:23:59}On dispose de ce qu'il faut pour parler de continuité ; on veut aussi une notion de différenciabilité, et l'on veut donner un sens au fait que l'espace-temps est à quatre dimensions. La notion de variété topologique ne traite pas encore la différenciabilité, mais elle permet d'implémenter, de façon minimale, l'intuition quadridimensionnelle : on peut repérer n'importe quel point par quatre coordonnées, pas une de plus, pas une de moins.
+
+\video{00:25:12}En gros, une variété topologique (\emph{manifold} en anglais) est un
+\begin{center}
+  espace qu'on peut cartographier localement.
+\end{center}
+Le terme est technique, mais il correspond à l'intuition de ce qu'est une cartographie. On part d'un ensemble de points muni d'une topologie, donc d'un certain nombre d'ouverts qui peuvent s'intersecter, et l'on veut représenter localement cet espace sur une page, c'est-à-dire dans $\R^n$ : ce point-là de la carte, c'est celui-là dans l'espace.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw[rotate=25] (0,0) ellipse (2.2 and 1.7);
+  \draw[hach] (.45,.85) ellipse (.55 and .42);
+  \fill (.4,.9) circle (1.5pt) (.62,.8) circle (1.5pt) (-.5,.75) circle (1pt) (-.9,.7) circle (1pt);
+  \draw[hach] (-.75,-.35) ellipse (.6 and .42);
+  \draw (-.1,-.45) ellipse (.62 and .52);
+  \draw[->] (3.2,-1.4)--(3.2,1.3); \draw[->] (3.2,-1.4)--(6.6,-1.4);
+  \draw (4.8,-.2) ellipse (1 and .6);
+  \fill (4.7,-.15) circle (1.5pt) (4.95,-.2) circle (1.5pt);
+  \draw (1,.95) to[out=5,in=135] (4.2,.28);
+  \draw[->] (.62,.8) to[out=0,in=145] (4.85,-.1);
+\end{tikzpicture}
+\caption*{Un espace topologique, quelques ouverts, et la représentation de l'un d'eux sur une feuille de papier.}
+\end{figure}
+
+\video{00:26:31}Le cas typique est celui de la Terre. On peut faire une carte de la France, c'est-à-dire en faire une image dans un espace bien connu, la feuille de papier, qui est grosso modo un bout de $\R^2$. On peut de même faire une carte du Brésil. L'intérêt est de pouvoir désigner les points du vrai monde à partir de coordonnées dans la carte, par exemple $x$ et $y$, ou bien des angles, latitude et longitude. C'est ce que l'on appelle, y compris en mathématiques, une \emph{carte}. Si l'espace est à deux dimensions, l'image est dans $\R^2$ ; à trois dimensions, dans $\R^3$ ; à quatre dimensions, dans $\R^4$, etc. On peut aussi faire une carte beaucoup plus grande, contenant à la fois la France, le Brésil et tout ce qui est entre les deux.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  % Terre
+  \draw (0,0) circle (1.2);
+  \foreach \a in {.45,.9} \draw[thin,gray] (0,0) ellipse (\a*1.2 and 1.2);
+  \foreach \h in {-.6,0,.6} \draw[thin,gray] ({-sqrt(1.44-\h*\h)},\h) -- ({sqrt(1.44-\h*\h)},\h);
+  \draw[fill=white] (.35,.05) circle (.42); \draw[hach] (.35,.05) circle (.42);
+  % Bresil
+  \draw[->] (-.3,-.8)--(-.9,-2.3);
+  \begin{scope}[xshift=-2.2cm,yshift=-4.6cm]
+    \draw[->] (0,0)--(0,2.1) node[left] {\douteux{$\lambda$}};
+    \draw[->] (0,0)--(2.1,0) node[below] {\douteux{$\theta$}};
+    \draw (.95,1.05) ellipse (.65 and .75);
+    \draw (1.35,1.4) to[out=170,in=90] (.6,1.2) to[out=-70,in=120] (1.15,.85) to[out=-60,in=0] (.75,.6);
+  \end{scope}
+  % France
+  \draw[->] (.6,-.3)--(1.8,-2.3);
+  \begin{scope}[xshift=1.2cm,yshift=-4.6cm]
+    \draw[->] (0,0)--(0,2.1) node[left] {$y$};
+    \draw[->] (0,0)--(2.3,0) node[below] {$x$};
+    \draw plot[smooth cycle,tension=.35] coordinates
+      {(1,1.9)(1.3,1.6)(1.75,1.45)(1.6,.95)(1.75,.45)(1.35,.5)(1,.3)(.6,.4)(.65,.95)(.25,1.15)(.75,1.4)};
+  \end{scope}
+  % grande carte
+  \draw[->] (.77,.1) to[out=0,in=140] (4.1,-.5);
+  \begin{scope}[xshift=3.9cm,yshift=-2.6cm]
+    \draw (0,0)--(0,1.9) (0,0)--(2.4,0);
+    \draw plot[smooth cycle] coordinates {(.2,1.1)(.8,1.6)(1.35,1.4)(1.6,.9)(2.2,.6)(1.7,.15)(1,.35)};
+  \end{scope}
+  % planisphere
+  \begin{scope}[xshift=7.2cm,yshift=-2.6cm]
+    \draw (0,0)--(0,2.1) (3.4,0)--(3.4,2.1);
+    \draw[dashed,line width=1.2pt] (0,0)--(3.4,0) (0,2.1)--(3.4,2.1);
+    \draw (1,1.9) to[out=-10,in=100] (1.35,1.55) to[out=170,in=-80] (1,1.9);
+    \draw[thin,gray] (.85,1) ellipse (.5 and .55);
+    \draw[thin,gray] (1.85,.4) to[out=60,in=-60] (2.6,1.4) to[out=120,in=90] (1.8,1.05);
+    \draw (0,1.05)--(1.7,1.05) (1.55,1.15)--(1.65,0);
+  \end{scope}
+\end{tikzpicture}
+\caption*{La Terre, des cartes du Brésil et de la France, une carte plus grande contenant les deux, et un planisphère dont tous les points du bord supérieur (en tirets) sont le pôle Nord et tous ceux du bord inférieur le pôle Sud.}
+\end{figure}
+
+\video{00:28:54}La carte est une image du vrai monde, mais pas forcément fidèle dans le plein sens du terme. La surface de la Terre étant courbe, on ne peut pas la représenter sur une surface plate en respectant les angles et les distances ; mais ces notions n'ont pas encore été définies. Pour l'instant, outre les points qui le constituent, la seule structure présente dans le monde, ce pré-espace-temps en construction, est la topologie. On demande donc aux cartes d'être fidèles à ces deux structures :
+\begin{itemize}
+  \item du point de vue de la topologie : la notion de continuité dans la carte doit être la même que dans le vrai monde ;
+  \item du point de vue des ensembles : la carte est une bijection. À chaque point de la région cartographiée correspond un point unique de la carte, et réciproquement ; sinon, en désignant un point de la carte, on ne saurait pas duquel on parle.
+\end{itemize}
+
+\video{00:32:19}Peut-on faire une carte de toute la Terre ? Non. Ce n'est pas la déformation qui est en cause, car elle n'a pas de sens en l'absence de notion de distance ou d'angle : le problème est topologique. Dans un planisphère en latitude et longitude, tous les points du bord supérieur sont le pôle Nord, et tous ceux du bord inférieur, de latitude $-90$ degrés, sont le pôle Sud, quelle que soit la longitude. Un même point du monde se trouve à plusieurs endroits de la carte : celle-ci n'est pas fidèle.
+
+On ne peut donc pas exiger a priori qu'une seule carte couvre le monde entier. Certains espaces le permettent : si le monde était $\R^4$, la carte serait le monde lui-même. Mais un exemple aussi simple que la surface d'une sphère ne peut pas être cartographié par une seule carte de façon fidèle, au sens des ensembles et de la continuité. L'idée est donc de définir un espace-temps dont on puisse désigner les points par des coordonnées, de façon fidèle, sans imposer qu'une seule carte couvre tout. C'est ce que traduit la définition d'une variété topologique.
+
+\subsubsection*{2) Déf.}
+
+\video{00:35:12}Une variété topologique de dim.\ $n$ est :
+\begin{itemize}
+  \item un ensemble $\Mc$ ($\Mc$ comme \emph{manifold}) ;
+  \item muni d'une topologie $\Oc$ ;
+  \item (Hausdorff ;
+  \item second-comptable) ;
+  \item $\forall p\in\Mc$, $\exists\, U\in\Oc$, $p\in U$, et une application $x$ de $U$ dans $\R^n$ (carte),
+    \begin{itemize}
+      \item bijective de $U$ dans $x(U)\equiv \operatorname{Im}_x U$,
+      \item continue,
+      \item d'inverse $x^{-1}$ continu.\footnote{NdR : il faut aussi exiger que $x(U)$ soit un ouvert de $\R^n$, sans quoi la dimension $n$ n'est pas bien définie. Cette condition ne figure pas au tableau ; le professeur la mentionne plus loin (\vlien{01:26:52}) : une carte va «~d'un ouvert dans un ouvert~».}
+    \end{itemize}
+\end{itemize}
+
+\video{00:36:42}\emph{Hausdorff} signifie que, si deux points $a$ et $b$ sont distincts, il existe un ouvert contenant $a$ et un ouvert contenant $b$ qui n'ont pas d'intersection entre eux : on peut séparer les points par des ouverts. C'est le cas dans $\R^2$, où il suffit de prendre autour des deux points des boules assez petites, mais on peut construire des espaces pathologiques où ce n'est pas vrai ; on l'exige donc.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \foreach \x/\n in {0/a,1.6/b}{
+    \draw (\x,0) circle (.5);
+    \draw (\x-.1,-.1)--(\x+.1,.1) (\x-.1,.1)--(\x+.1,-.1);
+    \node[below] at (\x,-.5) {$\n$};}
+\end{tikzpicture}
+\caption*{Deux points distincts séparés par des ouverts disjoints.}
+\end{figure}
+
+\emph{Second-comptable} est également une propriété de la topologie : il en existe une base dénombrable. Ces deux propriétés, vérifiées par $\R^n$, sont mises entre parenthèses : elles font partie de la définition, mais elles ne servent qu'à éviter des pathologies que l'espace-temps n'a clairement pas.
+
+\video{00:39:11}Le point clé est le dernier. Autour de chaque point, il existe un ouvert et une application $x$ qui en réalise la cartographie dans $\R^n$. L'application est bijective de $U$ dans son image $x(U)$, sans être obligée de couvrir tout $\R^n$ : c'est la fidélité au sens des ensembles. Elle est continue et d'inverse continu : une courbe continue dans le monde est continue dans la carte et, à l'inverse, une courbe continue dans la carte est continue dans le vrai monde. C'est donc la fidélité maximale vis-à-vis des structures préexistantes sur la variété, qui est un ensemble muni d'une topologie.
+
+\video{00:42:52}La figure ci-dessous illustre cette définition. Autour du point $p$ du monde $\Mc$, un ouvert est représenté dans la carte $x$, avec ses coordonnées $x^1, x^2$ (ici deux, mais $n$ en général) ; le point $p$ s'y retrouve en $x(p)$, et $x^{-1}$ remonte de la carte vers le monde.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne,scale=1.05]
+  % M
+  \draw (-1.9,-.6) to[out=75,in=180] (1.6,1.5) to[out=0,in=80] (2.1,1.1) to[out=-100,in=70] (1.75,-.1)
+     to[out=185,in=20] (.2,-.35) to[out=200,in=80] (-1.1,-1.6) to[out=115,in=-80] (-1.75,-.45);
+  \node at (-1.6,.95) {$\Mc$};
+  % ouverts
+  \draw[green!50!black,hach] (.1,.35) ellipse (.8 and .52);
+  \draw[magenta!80!black,pattern=vertical lines,pattern color=magenta!50] (1.1,.65) ellipse (.75 and .58);
+  \begin{scope}\clip (.1,.35) ellipse (.8 and .52); \fill[violet,opacity=.45] (1.1,.65) ellipse (.75 and .58);\end{scope}
+  \draw[red] (-.55,.2) to[out=40,in=190] (.35,.55); \draw[blue] (-.15,.05) to[out=60,in=200] (.2,.75);
+  % x
+  \draw[orange!90!black,->] (.1,-.05)--(.1,-2.35) node[pos=.55,right] {$x$};
+  \draw[orange!90!black,->] (-.2,-2.35)--(-.2,-.05) node[pos=.45,left] {$x^{-1}$};
+  \begin{scope}[xshift=-1.5cm,yshift=-5cm]
+    \draw[->] (0,0)--(0,2.5) node[left] {$x^2$}; \draw[->] (0,0)--(3.1,0) node[below] {$x^1$};
+    \draw[green!50!black,hach] plot[smooth cycle] coordinates {(.3,1.45)(.9,2.1)(1.9,2.1)(2.6,1.3)(2.2,.45)(1.6,.2)(1.75,.8)(1.2,1.2)(.6,1.2)};
+    \draw[blue] (.85,1.65) to[out=-25,in=190] (2,1.75);
+    \draw[red] (1.65,2) to[out=-110,in=80] (1.95,.5);
+    \fill (1.58,1.6) circle (1.6pt); \node[right] at (1.6,1.42) {\small $x(p)$};
+  \end{scope}
+  % y
+  \draw[orange!90!black,->] (1.7,1)--(5,1) node[midway,above] {$y$};
+  \draw[orange!90!black,->] (5,.75)--(1.8,.75) node[midway,below] {$y^{-1}$};
+  \begin{scope}[xshift=6cm,yshift=-.9cm]
+    \draw[->] (0,-.2)--(0,2.5) node[left] {$y^2$}; \draw[->] (-.3,0)--(3.3,0) node[below] {$y^1$};
+    \draw[green!50!black,hach] plot[smooth cycle,tension=.7] coordinates
+      {(.35,1.2)(.9,1.85)(1.9,2.2)(2.8,1.8)(2.9,1.1)(2,.4)(1,.25)(1.1,.6)(1.9,.95)(2.2,1.45)(1.7,1.7)(1,1.45)};
+    \draw (2.43,1.75)--(2.57,1.89) (2.43,1.89)--(2.57,1.75);
+    \node[right] at (2.85,1.95) {$y(p)$};
+  \end{scope}
+  % z
+  \draw[->] (1.5,.35)--(4.2,-3) node[pos=.45,right] {$z$};
+  \draw[->] (3.85,-3.1)--(1.25,.2) node[pos=.4,left] {$z^{-1}$};
+  \node[orange!90!black] at (4.4,-.75) {bij.\ cont.};
+  \begin{scope}[xshift=3.3cm,yshift=-5.2cm]
+    \draw[->] (0,0)--(0,2.2); \draw[->] (0,0)--(3.3,0);
+    \draw[hach] plot[smooth cycle] coordinates {(.3,1.5)(1.1,2)(2.2,1.6)(2.7,.8)(2,.25)(1.15,.35)(1.25,.95)(.95,1.4)};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Le monde $\Mc$ et trois cartes : $x$ et $y$ couvrent la même région (en vert), $z$ une région différente (en rose) dont l'intersection avec la première est en violet.}
+\end{figure}
+
+Dans le planisphère habituel, si l'on incluait vraiment les deux pôles, on aurait aussi un problème de continuité ; mais cette carte n'est déjà même pas bijective.
+
+\video{00:46:01}Il peut y avoir d'autres cartes. La même région du monde peut être cartographiée par une nouvelle carte $y$, de coordonnées $y^1,y^2$, dans laquelle elle prend une tout autre allure ; peu importe, puisqu'il n'y a pas de notion de forme : on demande seulement que $y$ soit bijective, continue et d'inverse continu. Une carte $z$ peut aussi couvrir une région différente. Lorsque les deux régions se recouvrent, leur intersection, intersection de deux ouverts, est un ouvert, et un point $p$ qui s'y trouve a une représentation $x(p)$ dans une carte et une représentation $z(p)$ dans l'autre. On peut passer de l'une à l'autre.
+
+\begin{center}
+\begin{tikzcd}[column sep=large]
+  p \arrow[r,"x"] \arrow[dr,"z"'] & x(p) \arrow[d, leftrightarrow, bend left=40] \\
+  & z(p)
+\end{tikzcd}
+\qquad\qquad
+$\displaystyle z(p)=\left(z\circ x^{-1}\right)\big(x(p)\big)$
+\end{center}
+De l'image de $p$ dans la carte $x$, on remonte au point $p$ et l'on redescend dans la carte $z$ ; dans
+\[
+  z\circ \underbrace{x^{-1}\circ x}_{}\,(p),
+\]
+le groupe $x^{-1}\circ x$ est évidemment l'identité.
+
+\video{00:49:33}Ce passage d'une carte à l'autre est continu. Il n'est pas nécessaire de l'exiger, c'est une conséquence : $x^{-1}$ est continu, $z$ est continue, et la composition de deux fonctions continues est continue. Ce dernier point découle directement de la définition de la continuité. Pour trois ensembles
+\[
+  E \xrightarrow{\ f\ } F \xrightarrow{\ g\ } G ,
+\]
+si l'on prend un ouvert de $G$, sa préimage par $g$ est un ouvert de $F$ puisque $g$ est continue, et la préimage de celui-ci par $f$ est un ouvert de $E$ puisque $f$ est continue. La préimage par $f\circ g$\footnote{NdR : avec les flèches du tableau, $f:E\to F$ et $g:F\to G$, la composée est $g\circ f$, et non $f\circ g$ comme écrit au tableau et dit par le professeur.} d'un ouvert est donc un ouvert.
+
+\video{00:51:08}Le quantificateur «~$\forall p\in\Mc$~» signifie que l'ensemble du monde peut être couvert par des cartes ; sinon, ce n'est pas une variété. Il existe un recouvrement complet du monde par des ouverts, avec autant de cartes qu'il en faut (il se peut qu'une seule suffise), et toujours avec le même $n$, donné au départ : il n'y a pas une région du monde de dimension 3 et une autre de dimension 4. Une variété topologique de dimension $n$ est ainsi un ensemble de points que l'on peut cartographier fidèlement dans $\R^n$, au sens de la continuité et des ensembles.
+
+\subsubsection*{3) Atlas}
+
+\video{00:52:45}Ens.\ des cartes de la variété. C'est l'idée usuelle d'un atlas ; il faut que tous les points de la Terre soient couverts au moins une fois.
+
+\paragraph{Atlas maximal}
+
+\video{00:53:21}C'est l'ensemble de toutes les cartes possibles, compatibles avec les cartes initiales de la variété, celles avec lesquelles elle est donnée. Être compatibles veut dire que l'on peut passer de l'une à l'autre de façon bijective et continue, d'inverse continu, sur les ensembles de définition.
+
+Par exemple, à côté de la carte standard de la France, on peut en faire d'autres dans lesquelles la France a une tout autre tête. Dès lors que l'on déforme une carte sans la déchirer et sans en prendre un bout pour l'amener ailleurs de façon discontinue, elle reste tout à fait fidèle au sens de la topologie ; elle n'est ni meilleure ni moins bonne que la carte standard du point de vue des notions dont on dispose. L'atlas maximal contient ainsi une infinité continue de cartes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (0,0) ellipse (1.2 and 1); \draw (-.8,.7) to[out=-60,in=170] (.4,.4);
+  \draw (.1,.05) ellipse (.22 and .28); \draw (-.5,.1) to[out=-40,in=200] (-.05,-.05);
+  \draw[->] (.4,-.2)--(2,-1);
+  \begin{scope}[xshift=2.4cm,yshift=-2.2cm]
+    \draw[->] (0,0)--(0,1.8); \draw[->] (0,0)--(2,0);
+    \draw plot[smooth cycle,tension=.5] coordinates {(.3,.6)(.7,1.4)(1.2,1.3)(1.6,.8)(1.4,.25)(.9,.25)};
+  \end{scope}
+  \draw[->] (4.6,-1.2)--(5.4,-1.2);
+  \begin{scope}[xshift=5.9cm,yshift=-2.2cm]
+    \draw[->] (0,0)--(0,2); \draw[->] (0,0)--(2.6,0);
+    \draw plot[smooth cycle] coordinates {(.3,1.1)(.65,1.15)(1.1,1.7)(1.8,1.6)(2.1,1)(1.7,.55)(1.3,.7)(1.1,1.1)(.8,.9)(.5,.5)(.25,.65)};
+  \end{scope}
+  \begin{scope}[xshift=3.9cm,yshift=-4.9cm]
+    \draw[->] (0,0)--(0,2.1); \draw[->] (0,0)--(2.4,0);
+    \draw plot[smooth cycle] coordinates {(.2,.4)(.75,.55)(.95,1.1)(.9,1.8)(1.2,1.9)(1.4,1.2)(2,.5)(1.8,.15)(.9,.1)};
+  \end{scope}
+\end{tikzpicture}
+\caption*{La Terre et plusieurs cartes fidèles de la même région.}
+\end{figure}
+
+\video{00:55:31}À partir de chaque variété, donnée avec ses cartes initiales, on peut donc faire une variété munie d'un atlas maximal. C'est pratique pour les considérations générales : on n'a pas à se demander si telle carte est définie. Si elle n'y est pas, on la rajoute, puisqu'elle est tout aussi légitime que n'importe quelle autre.
+
+\subsubsection*{4) Changement de carte}
+
+\video{00:56:10}À partir de deux cartes $x$ et $y$, on définit les fonctions de changement de carte, aussi appelées fonctions de transition, qui font passer d'une carte à l'autre, dans un sens ou dans l'autre :
+\[
+  x,\,y \;\longrightarrow\;
+  \begin{aligned}
+    & x\circ y^{-1}\\
+    & y\circ x^{-1}
+  \end{aligned}
+\]
+En physique, on parlera de changement de système de coordonnées. Ces fonctions sont elles-mêmes continues et bijectives sur leur ensemble de définition, puisqu'à chaque point de la carte correspond un seul point dans le monde, et réciproquement.
+
+\video{00:57:21}La condition de continuité se visualise ainsi. Soit un ouvert $U$ autour du point $p$, une carte définie sur $U$, et une courbe continue dans le monde. Sa traduction dans la carte peut être n'importe quoi de continu. En revanche, il ne peut pas y avoir dans l'atlas de carte où cette courbe ait l'air discontinue, justement parce que la carte doit être continue.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw[rotate=12] (0,0) ellipse (2.1 and 1.2);
+  \draw[hach,rotate=12] (-.15,.15) ellipse (1.2 and .65); \node at (1.2,.95) {$U$};
+  \draw[red,line width=1.2pt] (-1.1,-.15) to[out=50,in=190] (0,.2) to[out=10,in=-130] (.6,.65);
+  \fill (0,.2) circle (1.6pt) node[below right,fill=white,inner sep=1pt,yshift=-2pt] {$p$};
+  \draw[->] (-.5,-.45)--(-1.3,-2.5);
+  \draw[->] (.4,-.4)--(1.9,-2.3);
+  \draw[orange!90!black] (.75,-1.35)--(1.6,-1.35) (1.175,-.95)--(1.175,-1.75);
+  \begin{scope}[xshift=-3cm,yshift=-5cm]
+    \draw[->] (0,-.2)--(0,2.1); \draw[->] (-.2,0)--(2.6,0);
+    \draw[orange!90!black] (.35,1.5) to[out=0,in=110] (1.1,.95) to[out=-70,in=220] (2,.6);
+  \end{scope}
+  \begin{scope}[xshift=1cm,yshift=-5cm]
+    \draw[->] (0,-.2)--(0,2.1); \draw[->] (-.2,0)--(2.6,0);
+    \draw[orange!90!black] (.2,.6) to[out=75,in=220] (.9,1.75);
+    \draw[orange!90!black] (1.3,1.7) to[out=-40,in=90] (1.9,.2);
+    \draw (-.1,.05)--(2.4,1.95) (1.15,2.1)--(1.45,0);
+  \end{scope}
+  \begin{scope}[xshift=5cm,yshift=-5cm]
+    \draw[->] (0,-.2)--(0,2.1); \draw[->] (-.2,0)--(2.6,0);
+    \draw[red] (.35,1.75) to[out=-70,in=120] (.65,1.3) to[out=45,in=90] (1.8,.95) to[out=-90,in=-60] (.7,.75)
+      to[out=120,in=-100] (.65,1.15) to[out=150,in=30] (.3,1.15);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Une courbe continue dans le monde et des images dans des cartes : image continue, possible ; image discontinue, impossible (barrée) ; image presque refermée, possible tant que les deux brins ne se touchent pas.}
+\end{figure}
+
+Il ne peut pas non plus y avoir de carte où la courbe se referme sur elle-même : deux points distincts du monde y seraient représentés par un même point, ce qui contredit la bijection. Elle peut en revanche s'en approcher autant que l'on veut. On peut déformer de façon continue, mais pas recoller des bouts, ni en déchirer pour les mettre ailleurs.
+
+\subsubsection*{5) Continuité d'une courbe (paramétrée)}
+
+\video{00:59:51}Le mot «~courbe~» (\emph{curve} en anglais) n'est pas à prendre au sens de la courbure : on pourrait aussi bien dire «~ligne~». Une courbe n'est pas seulement une trace, c'est-à-dire un ensemble de points sur la variété. Une même trace peut être parcourue de différentes façons : dans un sens, à l'envers, en revenant en arrière puis en repartant, ou même, en principe, en sautant d'un bout à l'autre. Pour traduire la notion de trajectoire, il faut aussi la manière dont on la parcourt, donc un paramètre qui évolue et fait passer de point en point.
+
+\video{01:01:44}Une courbe $\gamma$ sur $\Mc$ est donc une fonction de $[a,b]$ dans $\Mc$ :
+\begin{align*}
+  \gamma :\ [a,b]\subset\R &\longrightarrow \Mc\\
+  \lambda &\longmapsto p=\gamma(\lambda)
+\end{align*}
+où $\lambda$ est le paramètre ; $a$ et $b$ peuvent éventuellement être infinis. À chaque valeur du paramètre correspond un point, image du paramètre par la courbe. L'ensemble de paramétrage est un sous-ensemble de $\R$ ; c'est important.
+
+Deux courbes différentes peuvent avoir la même image dans la variété, sans être parcourues de la même façon. Le paramétrage fait partie de la définition de la courbe : «~reparamétrer une courbe~», c'est, strictement parlant, en faire une autre courbe, même si l'on est parfois un peu léger dans le vocabulaire.
+
+\video{01:04:08}Le point à souligner est le suivant :
+\begin{center}
+  Toute courbe continue a une représentation continue dans toute carte, et réciproquement.
+\end{center}
+Il s'agit, bien sûr, des cartes dans lesquelles la courbe apparaît : une courbe tracée en France ne se voit pas sur la carte du Brésil. Il y a équivalence entre la continuité dans le monde et la continuité dans la carte.
+
+\video{01:05:22}En effet, la trace de $\gamma$ dans la carte $x$ est simplement $x\circ\gamma$ : à mesure que le paramètre avance, les coordonnées se déplacent dans la carte.
+
+\begin{center}
+\begin{tikzcd}[row sep=large,column sep=large]
+  \overset{\textstyle(\R,\Oc_{\R})}{I} \arrow[r,"\gamma"] \arrow[dr,"x\circ\gamma"'] & (\Mc,\Oc) \arrow[d,"x"]\\
+  & \R^n
+\end{tikzcd}
+\qquad
+\begin{tikzpicture}[baseline=-2pt]
+  \draw[red,ligne] (0,0) to[out=50,in=180] (.8,.45) to[out=0,in=180] (2,-.35) to[out=0,in=-120] (2.6,.1);
+\end{tikzpicture}
+\end{center}
+Si $\gamma$ et $x$ sont continues, leur composée l'est aussi. Inversement, si la courbe est continue quand on la lit sur la carte, alors $\gamma$ est réellement continue dans la variété, puisque
+\[
+  \gamma=\underbrace{x^{-1}}_{}\circ\underbrace{(x\circ\gamma)}_{}
+\]
+et que $x^{-1}$ existe et est continu : c'est l'exigence de la définition d'une variété. Ainsi, toute courbe continue dans le monde se lit continûment dans la carte, et toute courbe tracée continûment sur la carte est continue dans le vrai monde.
+
+\subsection*{III -- Variété diff.\footnote{NdR : le numéro III est déjà celui de la partie «~Variété topologique~» ; il s'agit de la partie IV, annoncée comme telle par le professeur à \vlien{00:24:20}.}}
+
+\subsubsection*{1) Motivation}
+
+\video{01:07:31}On veut une notion de différenciabilité dans le monde, et l'on aimerait procéder comme pour la continuité. Ce n'est pas si simple. L'équivalence précédente s'appuie sur une structure dont la variété est munie dès le départ, sa topologie, et sur la topologie standard de $\R$ : c'est ce qui permet de dire intrinsèquement qu'une courbe est continue dans la variété. Y a-t-il de même une notion qui permette de dire qu'une courbe est différenciable dans la variété ? Non : il n'existe pas de notion intrinsèque de différenciabilité que l'on puisse définir de cette façon.
+
+\video{01:09:46}On est tenté de définir la différenciabilité de la courbe en la regardant dans une carte $x$. On est alors dans $\R^n$, où il s'agit d'analyse ordinaire. La courbe y est la fonction $x\circ\gamma$ du paramètre $\lambda$, et l'on regarde si, pour chacune des coordonnées $x^1,x^2,\dots,x^n$, la limite suivante existe :
+\[
+  \lim_{d\lambda\to0}\frac{x\circ\gamma(\lambda+d\lambda)-x\circ\gamma(\lambda)}{d\lambda} .
+\]
+Cela n'est pas possible directement dans la variété. On peut bien considérer les points $\gamma(\lambda)$ et $\gamma(\lambda+d\lambda)$, mais leur différence ne veut rien dire : dans $\R^n$, les points sont des nombres, dont on peut faire la différence ; dans la variété, ce ne sont que des points, que l'on représente par des nombres dans une carte. C'est l'idée centrale de la notion de variété.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (-3.4,.6) to[out=40,in=175] (3.6,1.6) to[out=-130,in=20] (1.5,-.6) to[out=180,in=0] (-.6,-.3)
+     to[out=180,in=80] (-2.9,-2.2) to[out=110,in=-90] (-3.35,.7);
+  \draw (-2.1,.2) to[out=60,in=170] (-1,.85) to[out=-10,in=150] (.1,.45) to[out=-30,in=210] (1.5,.55);
+  \node at (-1.85,.95) {$\gamma$};
+  \fill (.1,.45) circle (1.6pt) node[below left,xshift=3pt] {\small$\gamma(\lambda)$};
+  \fill (.42,.3) circle (1.6pt); \node[above right] at (.3,.5) {\small$\gamma(\lambda+d\lambda)$};
+  \draw[thin] (-.35,1.35) to[out=-20,in=110] (.1,.45) to[out=-60,in=150] (1.2,-.2);
+  \draw[green!50!black] (-1.75,.05) to[out=55,in=180] (-.75,1.05) to[out=0,in=170] (.9,.05) to[out=-10,in=-130] (2,.65);
+  \draw[->] (-.8,.75)--(-.8,-2.4) node[pos=.65,right] {$x$};
+  \draw[->] (1.8,.4)--(4.3,-2.2) node[pos=.5,above right] {$y$};
+  \begin{scope}[xshift=-2.4cm,yshift=-5.2cm]
+    \draw[->] (0,-.2)--(0,2.6) node[left] {$x^2$}; \draw[->] (-.2,0)--(3.2,0) node[below] {$x^1$};
+    \node at (-.7,-.35) {$\R^n$};
+    \draw[line width=1pt] (.2,1.5) to[out=45,in=180] (.8,1.85) to[out=0,in=180] (2.4,.6);
+    \draw[thin] (.25,1.85)--(1.5,1.85);
+    \draw[green!50!black] (.3,1.1)--(.75,1.75)--(1.2,1)--(2,1.6)--(2.65,.75);
+  \end{scope}
+  \draw[->] (.75,-4)--(2.6,-3.8) node[midway,below,draw,inner sep=3pt,yshift=-4pt] {$y\circ x^{-1}$};
+  \begin{scope}[xshift=3.4cm,yshift=-5.2cm]
+    \draw[->] (0,-.2)--(0,2.6); \draw[->] (-.2,0)--(3.4,0);
+    \draw (.5,2)--(1.2,1)--(2,1.5)--(2.3,1.05)--(3.1,1.5);
+  \end{scope}
+\end{tikzpicture}
+\caption*{La courbe $\gamma$ est différenciable dans la carte $x$ et ne l'est pas dans la carte $y$. La ligne brisée verte de la carte $x$ est l'image d'une autre courbe de la variété.}
+\end{figure}
+
+\video{01:12:31}Pourquoi, alors, ne pas déclarer qu'une courbe est différenciable si et seulement si sa trace dans la carte l'est ? Le problème est que, dans une autre carte $y$, la même courbe peut parfaitement avoir une trace anguleuse. On passe d'une trace à l'autre par la fonction de changement de carte $y\circ x^{-1}$, dont la structure de variété topologique exige seulement qu'elle soit continue : rien ne dit qu'elle est différenciable. On peut donc lire la continuité d'une courbe dans la continuité de son image dans une carte, et le résultat est le même dans n'importe quelle carte ; mais on ne peut pas faire de même pour la différenciabilité, puisqu'elle ne résiste pas au changement de carte.
+
+\video{01:23:21}Les notions que l'on veut pouvoir définir sont les suivantes :
+\begin{itemize}
+  \item courbe différenciable, $\gamma:\ \R\longrightarrow\Mc$ ;
+  \item fonction différenciable d'une variété dans $\R$, $f:\ \Mc\longrightarrow\R$, ou même d'une variété dans une autre. On veut que, d'un point de la variété à un point voisin, la fonction varie de façon continue et différenciable.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (-1.8,.1) to[out=80,in=180] (.2,1) to[out=0,in=110] (2,.6) to[out=-85,in=20] (1.3,-.5) to[out=195,in=0] (-.4,-.2)
+    to[out=180,in=75] (-1.4,-1.2) to[out=130,in=-90] (-1.85,.3);
+  \node at (1.6,.45) {$\Mc$};
+  \draw (-.17,.33)--(-.03,.47) (-.17,.47)--(-.03,.33);
+  \fill (.15,.45) circle (1.2pt) (0,.15) circle (1.2pt);
+  \node[right] at (2.8,.2) {$f:\ \Mc\longrightarrow\R$};
+\end{tikzpicture}
+\caption*{Une fonction définie sur la variété.}
+\end{figure}
+Pour cela, il faut une structure différentielle.
+
+\subsubsection*{2) Restriction d'atlas}
+
+\video{01:14:53}L'idée est de restreindre l'atlas maximal, qui contient toutes les cartes imaginables reliées par des transformations bijectives, continues et d'inverse continu. On ne conserve dans ce grand atlas que des cartes compatibles entre elles, au sens où ce qui est différenciable dans l'une l'est aussi dans l'autre. Autrement dit, on arrache des pages de l'atlas : la trace étant différenciable dans une certaine carte, on élimine toutes les cartes qui conduiraient à une trace non différenciable. C'est un peu brutal, mais on y est obligé.
+
+\video{01:16:00}S'il y avait une notion native de différenciabilité, on exigerait simplement des cartes qu'elles la respectent, comme elles respectent l'ensemble et la topologie. On ne peut pas se restreindre à des cartes respectant une propriété qui n'existe pas au départ ; au contraire, on crée cette propriété en limitant les cartes que l'on s'autorise.
+
+\video{01:16:55}Pour n'importe quelle courbe continue, on peut trouver une carte dans laquelle elle est différenciable,\footnote{NdR : c'est inexact en toute généralité. Par exemple, une courbe continue dont l'image remplit un ouvert d'une variété de dimension $n\geq2$ (courbe de Peano) n'est différenciable dans aucune carte.} puis ne garder que les cartes compatibles avec celle-là : on décrète ainsi que telle courbe est différenciable. On peut aussi exiger que certaines courbes, connues d'avance, soient différenciables, ce qui oblige à éliminer toutes les cartes où elles ne le seraient pas ; mais à trop exiger, cela peut devenir incompatible. Dans une carte donnée, on peut d'ailleurs toujours tracer une ligne brisée et la remonter dans la variété : c'est une courbe qui n'est pas différenciable.
+
+La question est de savoir s'il est toujours possible d'arracher des pages de façon à ne garder que des cartes compatibles entre elles du point de vue de la différenciabilité. La réponse est non : on ne peut pas toujours, quelle que soit la variété, produire un sous-atlas dont les fonctions de passage d'une carte à l'autre soient différenciables.
+
+\video{01:20:59}Si une seule carte couvre toute la variété, cette carte peut définir la structure différentielle : on décrète différenciable toute courbe qui l'est dans la carte. On peut ensuite rajouter toutes les cartes reliées à celle-là de façon différenciable, car elles ne perturbent pas la structure. Mais il n'est pas toujours possible de cartographier le monde avec une seule carte, ni, en général, de se restreindre à des cartes reliées de façon différenciable tout en couvrant toute la variété de façon cohérente. C'est en tout cas ainsi que l'on procède : on construit une structure différentielle à partir d'une variété préexistante, en restreignant l'atlas à des cartes compatibles entre elles.
+
+\subsubsection*{3) Compatibilité}
+
+\video{01:25:09}\textbf{Déf.}\ : 2 cartes $(U,x)$ et $(V,y)$ sont dites $\Ck$-compatibles si
+\[
+  x\circ y^{-1}\ \text{ et }\ y\circ x^{-1}\ \text{ est }\ \Ck\ \text{ sur }\ U\cap V
+  \qquad(\text{ou si } U\cap V=\varnothing).
+\]
+Il s'agit des fonctions de transition, qui font passer d'une carte à l'autre dans un sens ou dans l'autre.\footnote{NdR : en toute rigueur, $x\circ y^{-1}$ est définie sur $y(U\cap V)$ et $y\circ x^{-1}$ sur $x(U\cap V)$, qui sont des parties de $\R^n$, et non sur $U\cap V$.} $\Ck$ signifie $k$ fois continûment dérivable : $\mathcal{C}^0$ est la continuité, $\mathcal{C}^1$ la différenciabilité (continûment différenciable).
+
+\video{01:26:19}En réalité, une carte n'est pas juste l'application $x$, c'est aussi son ensemble de définition, d'où la notation $(U,x)$ : une carte va forcément d'un ouvert dans un ouvert. Deux cartes ne peuvent être compatibles ou non que sur la région où elles sont toutes les deux définies. Si $U\cap V$ est vide, la question ne se pose pas ; les cartes sont alors dites compatibles au sens où elles n'introduisent aucun problème vis-à-vis de la $\Ck$-différenciabilité.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (-2.3,-.3) to[out=80,in=180] (.3,1.6) to[out=0,in=120] (3,.4) to[out=-60,in=20] (1.5,-1.3) to[out=200,in=0] (-.6,-.85)
+    to[out=180,in=70] (-1.75,-2) to[out=130,in=-95] (-2.2,0);
+  \node at (-1.8,1.45) {$\Mc$};
+  \begin{scope}\clip (-.7,.1) ellipse (.85 and .65); \fill[pattern=north east lines,pattern color=red] (.5,.1) circle (.95);\end{scope}
+  \draw (-.7,.1) ellipse (.85 and .65) (.5,.1) circle (.95);
+  \node at (-1.1,.95) {$U$}; \node at (1.15,1.05) {$V$};
+  \draw[->] (-.85,-.25)--(-.85,-2.8) node[pos=.7,left] {$x$};
+  \draw[->] (.9,-.3)--(2.4,-2.4) node[pos=.85,right] {$y$};
+  \draw[->] (-1.5,-4)--(-1.5,-2.9); \draw[->] (-1.6,-3.9)--(-.4,-3.9);
+  \node at (-.1,-3.6) {$\R^n$};
+  \draw[->] (2.4,-4)--(2.4,-2.7); \draw[->] (2.3,-3.9)--(3.7,-3.9);
+\end{tikzpicture}
+\caption*{Deux cartes $(U,x)$ et $(V,y)$ ; l'intersection $U\cap V$ est en rouge.}
+\end{figure}
+
+\video{01:28:39}Dans une variété topologique, toutes les cartes sont $\mathcal{C}^0$-compatibles par définition, puisqu'il y a une notion native de continuité dans la variété et que toutes les cartes doivent respecter la topologie. Mais pour pouvoir parler de courbe différenciable, ou de fonction différenciable sur la variété, on veut une structure supplémentaire.
+
+\video{01:29:34}\textbf{Déf.}\ Une variété est dite $\Ck$ si $\exists$ atlas $\Ck$-compatible.
+
+\medskip
+\textbf{Déf.}\ : une variété différentielle est une variété $\mathcal{C}^\infty$-compatible. On dit aussi «~variété lisse~» (\emph{smooth manifold}) : les changements de cartes sont infiniment dérivables.
+
+\video{01:32:17}Donner une structure différentielle à une variété, c'est donc faire un choix de cartes : on sélectionne celles qui sont déclarées bonnes et qui n'entrent pas en conflit avec la notion de différenciabilité souhaitée ; les autres ne sont pas dans l'atlas. La suite du cours montrera que ce n'est pas toujours possible à partir d'une variété topologique, même si ça l'est la plupart du temps.
+
+\video{01:33:12}Plus troublant : pour une même variété topologique, il se peut que l'on puisse sélectionner de plusieurs façons différentes un ensemble de cartes $\mathcal{C}^\infty$-compatibles, ou même $\mathcal{C}^1$-compatibles, entre elles. On reprend l'exemple d'une courbe qui apparaît lisse dans une carte $x$ et anguleuse dans une carte $y$. On ne peut pas garder ces deux cartes dans le même atlas. On peut choisir $x$ et arracher $y$ ; mais on aurait pu décider que la bonne carte était $y$, et arracher $x$. La courbe tracée n'est alors plus différenciable, mais une autre, qui ne l'était pas, le devient.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[ligne]
+  \draw (0,2)--(0,0)--(2.4,0);
+  \draw (.3,1.5) to[out=20,in=100] (.95,1) to[out=-80,in=210] (2,.75);
+  \draw[->] (1.8,2.5)--(1.35,1.45) node[pos=.3,right] {$x$};
+  \draw[->] (-1.8,1.35) node[left] {$\Mc$}--(-.2,1.2);
+  \begin{scope}[xshift=4cm]
+    \draw (0,2)--(0,0)--(2.4,0);
+    \draw (.3,.8)--(.75,1.45)--(1.15,.55)--(1.45,.85)--(1.7,.3)--(2.3,.6);
+    \draw[->] (-.1,2.5)--(.3,1.55) node[pos=.3,right] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{La même courbe dans deux cartes $x$ et $y$ qui ne peuvent pas être gardées dans le même atlas.}
+\end{figure}
+
+\video{01:34:38}Les deux espaces différentiels obtenus ne sont pas d'accord sur la notion de différenciabilité. Sont-ils néanmoins équivalents, c'est-à-dire peut-on passer de l'un à l'autre ? Le vocabulaire est le suivant :
+\begin{itemize}
+  \item \emph{homéomorphe} : deux espaces sont homéomorphes s'il existe entre eux une bijection continue et d'inverse continu. Ils sont semblables du point de vue des ensembles et de la topologie ;
+  \item \emph{difféomorphe} : les deux espaces sont semblables du point de vue des ensembles, de la topologie et de la différenciabilité.
+\end{itemize}
+
+\clearpage
+\section*{Annexe -- Photos du tableau}
+\newcommand{\photo}[4]{\begin{figure}[H]\centering
+  \includegraphics[width=#2\linewidth]{figures/#1.jpg}%
+  \caption*{Photo \texttt{#1} -- tableau de \vlien{#3} à \vlien{#4}}\end{figure}}
+\photo{c002}{.9}{00:02:39}{00:22:43}
+\photo{c000}{.6}{00:04:06}{00:08:54}
+\photo{c001}{.65}{00:09:15}{00:18:34}
+\photo{c003}{.55}{00:13:21}{00:35:05}
+\photo{c004}{.9}{00:25:34}{00:42:14}
+\photo{c007}{.55}{00:35:44}{00:59:12}
+\photo{c005}{.9}{00:43:59}{00:52:12}
+\photo{c009}{.6}{00:52:54}{01:09:16}
+\photo{c010}{.9}{00:53:39}{01:22:31}
+\photo{c006}{.55}{00:54:30}{00:57:18}
+\photo{c008}{.5}{00:57:48}{01:05:21}
+\photo{c011}{1}{01:00:06}{01:27:47}
+\photo{c012}{1}{01:23:22}{01:36:53}
+
+\end{document}

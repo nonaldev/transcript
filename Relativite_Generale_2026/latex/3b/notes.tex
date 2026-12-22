@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/cFXQaX867FE?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/cFXQaX867FE}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,patterns,arrows.meta}
+\tikzset{>={Stealth[length=2.2mm]},
+  every picture/.style={line cap=round,line join=round,semithick},
+  hach/.style={pattern=north east lines,pattern color=#1!60},
+  croix/.pic={\draw (-.07,-.07)--(.07,.07) (-.07,.07)--(.07,-.07);}}
+% axes : #1 = origine, #2 = longueur horizontale, #3 = longueur verticale
+\newcommand{\axes}[3]{\draw[->] (#1) ++(-.15,0) -- ++({#2+.15},0); \draw[->] (#1) ++(0,-.15) -- ++(0,{#3+.15});}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Top}{\mathcal{O}}
+\newcommand{\At}{\mathcal{A}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\chapitre}[1]{\bigskip\begin{center}\Large\bfseries #1\end{center}}
+
+\title{Relativité Générale (2026) -- Séance 3b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{4) Courbes et applications différentiables}
+
+\video{00:00:16}Une structure différentielle est fournie par l'existence d'un
+\[
+\text{atlas } \C^k\text{-compatible},\qquad k\geq 1 .
+\]
+Il faut au moins $k=1$ pour parler de structure différentielle. Pour l'espace-temps, on prend en général $k=\infty$, ce qui est toujours possible en vertu d'un théorème de Whitney énoncé plus loin (voir la section 6).
+
+\video{00:01:34}Un tel atlas étant donné, on peut définir une courbe différentiable sur la variété. Une courbe
+\[
+\gamma:\ \R\longrightarrow\M\ \xrightarrow{\ x\ }\ \R^n,\qquad \lambda\longmapsto\gamma(\lambda)
+\]
+(définie sur $\R$ ou sur un intervalle de $\R$) \textbf{est dite différentiable en} $p=\gamma(\lambda)$ si
+\[
+\exists\,(U,x)\ \text{tq}\ \gamma(\lambda)\in U\quad\text{tq}\quad x\circ\gamma\ \text{soit}\ \C^1\ \text{en tant que fonction de }\R\text{ dans }\R^n .
+\]
+La donnée d'une carte comprend celle de l'ouvert $U$ sur lequel elle est définie. La courbe est une fonction de $\R$ dans la variété, la carte une fonction de la variété dans $\R^n$ : la composée $x\circ\gamma$ est donc une simple fonction de $\R$ dans $\R^n$, pour laquelle les mots différentiable, $\C^1$, $\C^2$, $\C^k$ ou $\C^\infty$ ont un sens. On définit de même une courbe $\C^k$ en $p$ en demandant que $x\circ\gamma$ soit $\C^k$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+  \draw (0.2,1.9) to[bend left=38] (4.4,3.45);
+  \draw (0.2,1.9) -- (1,0.1);
+  \draw (1,0.1) to[bend left=48] (4,1.35);
+  \draw (4.4,3.45) -- (4,1.35);
+  \node at (0.6,3.5) {$\M$};
+  \draw[hach=black] (2.45,2.75) circle (.72);
+  \draw (1.9,2.55) .. controls (2.2,3.1) and (2.5,2.85) .. (2.8,2.6) .. controls (3.1,2.35) and (3.3,2.6) .. (3.8,2.5);
+  \path (2.45,2.83) pic {croix};
+  \node[fill=white,inner sep=1pt,font=\footnotesize] (p) at (3.6,3.02) {$p=\gamma(\lambda)$};
+  \draw[very thin] (2.55,2.85) -- (p.west);
+  \draw[->,orange!90!black] (2.45,2.0) -- node[right,pos=.8] {$x$} (2.45,-.35);
+  \axes{1.5,-1.8}{2}{1.7}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Une courbe est lisse si elle est $\C^\infty$ en chaque point.}
+
+\video{00:05:27}Cette définition n'est bonne que si elle ne dépend pas de la carte $x$ choisie. Lorsqu'une propriété générale («~la courbe est différentiable au point $p$~») est définie en faisant appel à une carte particulière, il faut s'assurer que le résultat n'en dépend pas ; sinon, on n'a pas énoncé une propriété intrinsèque de la courbe, mais une propriété de la courbe vue par la carte. C'est précisément parce qu'on a «~arraché des pages~» de l'atlas que la définition est valable : on n'a gardé que des cartes telles que l'on passe de l'une à l'autre de façon différentiable, et même de façon lisse si l'on construit une structure lisse.
+
+\video{00:06:39}On peut de même définir une application différentiable d'une variété différentielle dans une autre. Soient deux variétés $M$ et $N$, chacune munie de sa topologie et d'un atlas lisse,
+\[
+(M,\Top_M,\At_\infty^{(M)})\ \xrightarrow{\ f\ }\ (N,\Top_N,\At_\infty^{(N)}),
+\]
+et un point $p$ de $M$, d'image $f(p)$.
+
+\video{00:08:39}On choisit une carte $x$ autour de $p$, à valeurs dans $\R^m$, et une carte $y$ autour de $f(p)$, à valeurs dans $\R^n$ ; les dimensions $m$ et $n$ ne sont pas forcément égales. L'application $f$ est différentiable en $p$ si sa traduction dans les cartes
+\[
+y\circ f\circ x^{-1}:\ \R^m\longrightarrow\R^n
+\]
+est différentiable : partant d'un point de $\R^m$, on remonte dans $M$, on applique $f$, puis on redescend dans $\R^n$. C'est une fonction de $\R^m$ dans $\R^n$, dont on sait dire si elle est continue, différentiable, $\C^k$ ou $\C^\infty$. Si elle est $\C^k$, on dit que $f$ est $\C^k$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.98]
+  % variété M
+  \node at (2.6,5.15) {$(M,\Top_M,\At_\infty^{(M)})$};
+  \draw[rotate around={10:(2.4,3.75)}] (2.4,3.75) ellipse (1.6 and 1.0);
+  \draw[cyan!70!black] (2.2,3.9) circle (.58);
+  \draw[orange!90!black,hach=orange] (2.75,3.9) ellipse (.62 and .4);
+  \path (2.5,3.9) pic {croix};
+  \node[fill=white,inner sep=.8pt,font=\footnotesize] at (2.72,3.9) {$p$};
+  \draw[->,cyan!70!black] (1.8,3.45) -- node[left,pos=.75] {$\tilde x$} (.95,2.25);
+  \begin{scope}[cyan!70!black]
+    \axes{0,1.0}{1.4}{1.2}
+    \draw[hach=cyan] (.65,1.55) ellipse (.42 and .28);
+  \end{scope}
+  \draw[->,orange!90!black] (2.75,3.45) -- node[left,pos=.65] {$x$} (2.75,1.3);
+  \axes{1.9,-.3}{1.95}{1.5}
+  \draw[orange!90!black,hach=orange] plot[smooth cycle,tension=.8] coordinates {(2.1,.35) (2.4,.85) (3.1,.85) (3.65,.45) (3.2,0) (2.75,.4) (2.4,.1)};
+  \node at (1.25,-.1) {$\R^m$};
+  % variété N
+  \node at (9,5.15) {$(N,\Top_N,\At_\infty^{(N)})$};
+  \draw[rotate around={-15:(8.9,3.6)}] (8.9,3.6) ellipse (1.65 and 1.05);
+  \draw[green!50!black,hach=green!50!black] (8.6,3.45) ellipse (.75 and .48);
+  \path (8.65,3.5) pic {croix};
+  \node[fill=white,inner sep=.8pt,font=\footnotesize] (fp) at (9.2,3.5) {$f(p)$};
+  \draw[->,green!50!black] (8.35,2.95) -- node[left] {$y$} (8.35,1.45);
+  \draw[->,red!80!black] (8.95,3.0) -- node[right,pos=.6] {$\tilde y$} (9.95,1.75);
+  \axes{7.4,-.3}{2.3}{1.6}
+  \draw[green!50!black,hach=green!50!black] (8.4,.55) ellipse (.75 and .65);
+  \begin{scope}[red!80!black]
+    \axes{10.1,.6}{1.4}{1.1}
+    \draw[hach=red] (10.75,1.15) ellipse (.45 and .3);
+  \end{scope}
+  \node at (10.1,-.3) {$\R^n$};
+  % flèches
+  \draw[->] (3.25,4.05) to[bend left=12] node[above] {$f$} (8.45,3.65);
+  \draw[->] (3.95,.45) -- node[below] {$y\circ f\circ x^{-1}$} (7.25,.45);
+\end{tikzpicture}
+\end{center}
+
+\video{00:10:49}Cette définition non plus ne dépend pas des cartes. Avec d'autres cartes $\tilde x$ et $\tilde y$, l'application $f$ est représentée par $\tilde y\circ f\circ\tilde x^{-1}$. En introduisant deux fois l'identité, sous la forme $y^{-1}\circ y$ et $x^{-1}\circ x$, on obtient l'égalité évidente
+\[
+\tilde y\circ f\circ\tilde x^{-1}
+=\underset{\textstyle\C^k}{\boxed{\tilde y\circ y^{-1}}}\circ\bigl(\,y\circ f\circ x^{-1}\,\bigr)\circ\underset{\textstyle\C^k}{\boxed{x\circ\tilde x^{-1}}}\ .
+\]
+
+\video{00:15:13}Les deux fonctions de transition encadrées sont $\C^k$ parce qu'on a choisi des atlas $\C^k$-compatibles. Par conséquent, $\tilde y\circ f\circ\tilde x^{-1}$ est $\C^k$ si et seulement si $y\circ f\circ x^{-1}$ l'est : dire que $f$ est $\C^k$ une fois traduite dans ces deux cartes-là, ou dans n'importe quelles autres, est la même chose. L'idée est donc de définir la différentiabilité d'une application, ou son caractère $\C^k$ ou $\C^\infty$, en la regardant dans des cartes quelconques ; pour que ce soit possible, il a fallu se restreindre à des cartes qui respectent le caractère $\C^k$.
+
+\section*{5) Difféomorphisme}
+
+\video{00:17:29}Soient deux variétés munies chacune d'une topologie et d'un atlas, $\C^1$-compatible dans un premier temps :
+\[
+\underbrace{(M,\Top_M,\At_M)}_{\C^1}\ \xrightarrow{\ f\ }\ \underbrace{(N,\Top_N,\At_N)}_{\C^1} .
+\]
+Les deux variétés sont dites \textbf{difféomorphes} si
+\[
+\exists\, f\ \text{différentiable, bijective et d'inverse différentiable} ;
+\]
+$f$ est alors appelé un \textbf{difféomorphisme}.
+
+\video{00:19:18}Un difféomorphisme établit une équivalence entre les deux espaces, qui deviennent indistinguables moyennant un renommage de leurs éléments. À tout point de $M$ on peut attribuer un point de $N$ d'une façon qui respecte tout ce qui est défini sur l'espace : la topologie, mais aussi la structure différentielle. C'est comme une traduction d'une langue dans une autre, à ceci près qu'elle est parfaite : tout ce que l'on est capable de dire sur l'un des ensembles se traduit exactement à l'identique sur l'autre.
+
+\video{00:20:16}C'est un cas particulier de la notion générale, très importante en mathématiques, d'homomorphisme\footnote{NdR : la notion d'équivalence décrite ici est celle d'\emph{isomorphisme} (homomorphisme bijectif dont l'inverse est aussi un homomorphisme). Pour les ensembles c'est la bijection, pour les espaces vectoriels l'application linéaire \emph{bijective} ; un homomorphisme d'espaces vectoriels est une application linéaire quelconque.}. Lorsque la seule structure est celle d'ensemble, il s'agit de la bijection ; pour une structure topologique, de l'homéomorphisme ; pour une structure différentielle, du difféomorphisme ; pour un espace vectoriel, de l'application linéaire, qui respecte la structure linéaire.
+
+\section*{6) «~Fun facts~»}
+
+\video{00:21:22}\textbf{On ne peut pas toujours munir une variété topologique $(\M,\Top,\At)$ d'une structure différentielle} ($\C^1$). Autrement dit, il n'est pas toujours possible d'arracher des pages de l'atlas de telle sorte qu'il n'y reste que des cartes $\C^1$-compatibles.
+
+\video{00:22:44}Le deuxième fait est le théorème de Whitney. Dès lors qu'il existe un atlas $\C^1$-compatible, c'est-à-dire une structure différentielle minimale, on peut en extraire un sous-atlas $\C^k$-compatible pour n'importe quel $k$ :
+\[
+\C^1\Longrightarrow\C^k\quad\forall k,\qquad\qquad \C^\infty\longrightarrow\text{lisse}.
+\]
+Il faut bien sûr continuer à arracher des pages, car parmi les fonctions de transition différentiables une fois, certaines ne le sont pas deux, trois ou douze fois. Mais de l'atlas maximal $\C^1$, qui contient toutes les cartes imaginables respectant la différentiabilité à l'ordre 1, on peut extraire des cartes qui soient $\C^2$-, $\C^3$- ou $\C^k$-compatibles. Le premier pas, la différentiabilité, est donc le seul difficile ; une fois qu'il est franchi, on peut aller jusqu'à $\C^\infty$, c'est-à-dire $\C^k$ quel que soit $k$. On considérera donc l'espace-temps comme une variété différentielle \emph{lisse} : ce n'est pas restrictif pour l'espace proprement dit, même si la structure est en elle-même plus restrictive.
+
+\video{00:25:11}\textbf{En dimension 1, 2 ou 3, on peut toujours} munir une variété topologique d'une structure différentielle $\C^1$, et donc aussi $\C^\infty$. En dimension 4, qui est celle de l'espace-temps, on ne le peut pas toujours ; cette dimension est particulièrement pathologique.
+
+\video{00:26:58}Par ailleurs, certaines variétés peuvent recevoir plusieurs structures différentielles différentes. On a vu l'exemple d'une courbe dont une carte donne une image lisse et une autre une image anguleuse. On ne peut pas garder les deux cartes dans le même atlas, car on ne saurait plus dire si une fonction est différentiable ou non ; mais on peut choisir de garder la première et d'arracher la seconde, ou l'inverse.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+  \draw (0,0) ellipse (1.75 and .8);
+  \draw (-1.3,.05) .. controls (-.9,.75) and (-.4,.5) .. (-.2,.1) .. controls (0,-.3) and (.3,-.15) .. (.8,-.1);
+  \draw[->] (-.7,.3) -- (-.85,-1.4);
+  \draw[->] (.55,-.2) -- (1.35,-1.4);
+  \axes{-1.6,-2.9}{1.5}{1.3}
+  \draw (-1.4,-1.95) .. controls (-.8,-1.7) and (-.9,-2.2) .. (-.95,-2.4) .. controls (-.95,-2.75) and (-.6,-2.65) .. (-.3,-2.5);
+  \axes{.9,-2.9}{1.8}{1.3}
+  \draw (1.1,-2.5) -- (1.4,-1.9) -- (1.75,-2.55) -- (2.1,-1.95) -- (2.45,-2.6);
+\end{tikzpicture}
+\end{center}
+
+\video{00:28:15}Les deux variétés obtenues n'ont pas les mêmes cartes, mais sont-elles difféomorphes ? Si oui, il s'agit du même espace dont on n'appelait simplement pas les points de la même façon, et il n'y a essentiellement qu'une seule structure différentielle. Cette propriété agréable est vraie en dimension 1, 2 ou 3 : toute autre structure différentielle équivaut à la première par difféomorphisme. En dimension 4 et au-delà, ce n'est plus vrai : on peut mettre sur le même espace plusieurs structures différentielles non difféomorphes, c'est-à-dire obtenir des espaces réellement différents du point de vue de la structure différentielle.
+
+\video{00:30:07}La question se pose y compris pour des espaces aussi simples que
+\[
+\boxed{\ \R^n\ }\qquad\text{: une seule structure différentielle, \textbf{sauf pour }}n=4 .
+\]
+Pour tous les autres $\R^n$, il n'y a que la structure standard, avec les boules et la distance euclidienne standard\footnote{NdR : les boules et la distance euclidienne définissent la \emph{topologie} standard ; la structure différentielle standard de $\R^n$ est celle de l'atlas engendré par la carte identité.}. Sur $\R^4$, il existe une infinité non dénombrable de structures différentielles distinctes. L'espace-temps, de toute façon, n'est pas $\R^4$, ne serait-ce qu'en raison des singularités des trous noirs.
+
+\video{00:30:58}D'autres résultats, profonds et difficiles à établir, ne servent à rien pour la relativité générale mais valent d'être cités pour leur beauté. Une variété \emph{compacte} (et non $\R^n$, qui part à l'infini) admet au plus un nombre fini de structures différentielles distinctes\footnote{NdR : c'est exact en toute dimension différente de 4. En dimension 4, il existe des variétés compactes qui admettent une infinité (dénombrable) de structures différentielles deux à deux non difféomorphes, par exemple la surface K3.}.
+
+\video{00:31:58}La plus simple des variétés compactes est la sphère $S^n$ : $S^1$ est le cercle, $S^2$ la sphère, $S^3$ l'hypersphère. Topologiquement, c'est un espace connexe, simplement connexe\footnote{NdR : le cercle $S^1$ n'est pas simplement connexe ; $S^n$ l'est pour $n\geq 2$.}, etc. Combien y a-t-il de structures différentielles distinctes, donnant des espaces non difféomorphes, sur $S^n$ en fonction de la dimension\footnote{NdR : pour $n\geq 5$, les nombres du tableau comptent les structures à difféomorphisme \emph{préservant l'orientation} près. Si l'on compte les espaces non difféomorphes sans tenir compte de l'orientation, certains nombres diminuent : 15 au lieu de 28 pour $n=7$.} ?
+
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \node at (0,1.35) {$S^n$};
+  \draw (0,.45) circle (.42);
+  \draw (0,-.75) ellipse (.45 and .55);
+  \draw (-.3,-.45) to[bend right=25] (.25,-.4) (-.38,-.75) to[bend right=25] (.3,-.7) (-.3,-1.05) to[bend right=25] (.2,-1.0);
+\end{tikzpicture}\qquad
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4.5pt}%
+\begin{tabular}{@{}c@{}}
+\begin{tabular}{l|*{12}{c}}
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\hline
+nb struct. diff. & 1 & 1 & 1 & \tikz[baseline=(q.base)]\node[circle,draw,inner sep=1.5pt] (q) {?}; & 1 & 1 & 28 & 2 & 8 & 6 & 992 & 1
+\end{tabular}\\[1.1cm]
+\begin{tabular}{l|*{8}{c}}
+$n$ (suite) & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20\\\hline
+nb struct. diff. & 3 & 2 & 16256 & 2 & 16 & 16 & 523264 & 24
+\end{tabular}
+\end{tabular}
+\end{center}
+
+\video{00:34:48}Pour $n=4$, on ne sait pas. On appelle \emph{sphères exotiques} les sphères dont la structure différentielle diffère de la structure canonique, et l'on ignore s'il en existe en dimension 4 ; c'est un vieux problème. Le nombre de structures sur $S^4$ est fini\footnote{NdR : cela n'est pas établi non plus. Le résultat de finitude cité plus haut ne vaut pas en dimension 4, et l'on ignore si le nombre de structures différentielles sur $S^4$ est fini.} et vaut au moins un, puisqu'il y a la structure standard. Les structures différentielles s'étudient notamment au moyen de ce qu'on appelle la théorie de la chirurgie.
+
+\video{00:36:27}Ces faits montrent que la situation n'est pas si simple : pouvoir dire que la trajectoire des corps est différentiable exige déjà une structure différentielle, laquelle se construit à partir d'une variété. L'espace-temps est d'abord un ensemble d'événements. Pour disposer d'une notion de continuité, on le munit d'une topologie, la continuité étant définie par le fait que l'image inverse d'un ouvert est un ouvert. La continuité est donc native sur la variété, et l'on exige naturellement que les cartes la respectent.
+
+\video{00:37:29}Pour la différentiabilité, on ne peut pas procéder ainsi, car il n'en existe pas de notion native sur la variété. La seule façon de faire est de l'identifier à la différentiabilité dans les cartes qui traduisent, localement, la variété dans $\R^n$. Comme les cartes compatibles avec la seule structure topologique peuvent être incompatibles entre elles à cet égard, il faut choisir à la main des cartes compatibles, si tant est que ce soit possible. Si l'on veut que la physique soit différentiable, on est obligé d'exiger que la variété espace-temps possède cette structure.
+
+\video{00:40:11}Toute la physique connue s'exprime en effet par des équations différentielles, qui disent comment l'évolution se fait de façon continue et différentiable. Ce n'est pas une justification, mais un constat : les phénomènes se laissent décrire avec une précision remarquable, au sein d'un espace-temps, par des lois continues, différentiables et déterministes. Est-ce absolument fondamental ? On ne le sait pas ; peut-être faudra-t-il un jour renoncer à la différentiabilité, voire à la continuité, et l'on changera alors les théories. Que la dimension 4 soit si spéciale du point de vue topologique et différentiel, et que l'espace-temps semble justement de dimension 4, reste à ce stade une anecdote, dont on ne peut rien tirer de plus.
+
+\video{00:41:55}Ainsi s'achève le chapitre consacré à l'espace-temps en tant que variété différentielle de dimension 4. Les structures minimales exigées sont les suivantes : une notion de continuité, c'est-à-dire un espace topologique ; la dimension 4, c'est-à-dire la possibilité de traduire, au moins localement, les points du monde dans $\R^4$ de façon fidèle (autour de chaque point, il existe une carte, application d'un ouvert dans un ouvert de $\R^4$, continue et d'inverse continu) ; enfin une structure différentielle. On ne sait pas si l'espace-temps est vraiment de dimension 4, mais on peut pour l'instant tout décrire avec ces quatre dimensions spatiales\footnote{NdR : il s'agit des quatre dimensions de l'espace-temps, et non de quatre dimensions d'espace.}. Cela ne veut pas dire que l'espace-temps soit $\R^4$.
+
+\video{00:43:20}La structure différentielle est indispensable, car la loi finale du monde est que tout corps soumis à aucune force va tout droit dans l'espace-temps. Pour pouvoir dire «~je vais tout droit~», il faut pouvoir dire que l'on a un vecteur tangent qui ne change pas quand on se déplace. Il manque encore des structures pour cela ; mais, en tant qu'espace, l'espace-temps est une variété topologique à quatre dimensions munie d'une structure différentielle.
+
+\chapitre{CHAP 3 : Espace vectoriel tangent}
+
+\section*{1) Intro}
+
+\video{00:44:10}La structure différentielle permet de construire une notion centrale, celle de \emph{vitesse d'une courbe}, qui traduit une direction et une rapidité de déplacement dans l'espace. Une courbe est une application d'un intervalle $I$ (ou de $\R$) dans la variété,
+\[
+\begin{array}{rcl}
+I&\xrightarrow{\ \gamma\ }&\M\\
+\lambda&\longmapsto&\gamma(\lambda)\in\M
+\end{array}
+\]
+où chaque valeur du paramètre donne un certain point. La courbe peut très bien revenir en arrière, puis repartir.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw (0,0) ellipse (2.1 and 1.35);
+  \draw (-1.6,0) .. controls (-1.2,.4) and (-.95,.35) .. (-.75,.15) .. controls (-.5,-.35) and (-.1,-.35) .. (.4,-.1) .. controls (.8,.1) and (1.0,.25) .. (1.1,.5);
+  \draw (-1.35,.2) -- (-.55,1.05);
+  \foreach \x/\y in {-1.35/.2,-.75/.15,-.5/-.16,-.15/-.28,.2/-.19,.6/0,.95/.23} \path (\x,\y) pic[scale=.8] {croix};
+  \draw[->,red!80!black] (-.95,.31) -- (-1.5,.08);
+\end{tikzpicture}
+\end{center}
+
+\video{00:45:06}On veut d'abord caractériser une \emph{direction} : aller par ici n'est pas la même chose qu'aller par là. On veut ensuite caractériser une \emph{vitesse}, au sens du rythme auquel on parcourt la courbe quand son paramètre varie : on va plus vite si, lorsque le paramètre augmente de 1, on se retrouve directement plus loin. Il ne s'agit pas d'une vitesse en mètres par seconde, puisqu'il n'y a pour l'instant aucune notion de distance. L'espace vectoriel tangent va permettre d'introduire un vecteur tangent à la courbe, qui en sera la vitesse ; en un point donné, il pourra avoir différentes directions, et différentes intensités suivant la vitesse à laquelle on parcourt la courbe.
+
+\video{00:47:16}Il n'y a pas de structure affine sur l'espace-temps. Les vecteurs dont il est question ne seront donc pas des vecteurs d'espace, entre deux points, qui n'existeront plus jamais, mais des \emph{vecteurs en un point}. La vitesse ordinaire de la physique classique est déjà un vecteur en un point, même si on l'obtient comme une limite à partir d'une origine et de vecteurs position :
+\[
+\vec v=\lim_{dt\to 0}\frac{\vec r(t+dt)-\vec r(t)}{dt} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw (-.1,2.1) .. controls (.8,2.6) and (2.0,2.4) .. (3.1,1.1);
+  \draw[->] (0,0) node[below left] {$O$} -- node[left] {$\vec r(t)$} (.8,2.35);
+  \draw[->] (0,0) -- node[below right] {$\vec r(t+dt)$} (2.0,2.1);
+  \node[above] at (.75,2.4) {$M(t)$};
+  \node[above right] at (1.95,2.1) {$M(t+dt)$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:48:26}Dans l'espace-temps, on ne peut pas obtenir une vitesse de cette manière, faute de vecteur position ; mais on peut accéder directement à la notion de vitesse. Moyennant quelques structures supplémentaires, on pourra ensuite construire d'autres grandeurs, en particulier une accélération dont on pourra dire qu'elle est égale à une force. Il s'agit de trouver le cadre qui permet d'exprimer les lois de la physique dans un monde qui n'a pas la structure affine.
+
+\video{00:49:35}Le point clé est que l'on sait ce qu'est une courbe différentiable : elle l'est si, traduite dans une carte, elle est différentiable. On a donc une courbe différentiable, mais on n'a pas pour autant \emph{la différentielle} de la courbe. La situation diffère de celle d'une fonction de $\R$ dans $\R$,
+\[
+\begin{array}{rcl}
+f:\ \R&\longrightarrow&\R\\
+x&\longmapsto&f(x)
+\end{array}
+\qquad\qquad
+f'(x)\equiv\lim_{dx\to 0}\frac{f(x+dx)-f(x)}{dx} ,
+\]
+où la différentiabilité fournit directement la dérivée.
+
+\video{00:51:14}De manière générale, dire qu'une courbe est différentiable revient essentiellement à dire qu'il existe une tangente en chaque point ; si elle l'est à l'ordre 2, il faut encore que la direction de cette tangente varie continûment, et même de façon différentiable. En géométrie habituelle, la tangente est la ligne droite qui approxime le mieux la courbe, celle qui est le plus proche possible à l'endroit où elles se touchent, en un seul point\footnote{NdR : une tangente peut recouper la courbe, ou la toucher en plusieurs points ; seul compte le comportement au voisinage du point de contact.}. Or la notion de droite n'existe pas dans une variété différentielle, en tout cas pas encore.
+
+\video{00:52:27}Il reste néanmoins l'idée qu'en chaque point la courbe a une certaine direction, et qu'en la parcourant au rythme d'un paramètre on se déplace plus ou moins vite. Il n'est pas besoin de droite pour dire «~je vais par là~». Les courbes qui passent par un même point et se distinguent par leur direction se traduisent, dans une carte, par des traces différentes. Dans la carte, on est dans $\R^n$, qui est un espace affine : il y existe des droites, et donc une notion de tangente.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % tangente à une courbe
+  \draw (-3.6,-.5) .. controls (-3.2,.35) and (-2.4,.55) .. (-1.2,-.1);
+  \draw (-3.9,.02) -- (-1.1,.62);
+  % faisceau de courbes
+  \foreach \a/\b in {20/-12,5/12,-25/15,-60/10,-100/-12,-125/12,-150/14,-175/-12,-200/10,150/-10,88/6,40/-8}
+    \draw (1.5,0) to[bend left=\b] ++(\a:1.15);
+  \fill (1.5,0) circle (1.3pt);
+  \draw[->] (1.5,0) to[bend left=8] (4.1,-1.6);
+  % carte
+  \axes{4.6,-2.9}{2.4}{2.3}
+  \foreach \a/\b in {20/-18,-15/14,-50/10,-85/8,-120/-10,-165/14,165/-12,130/-10}
+    \draw (5.6,-1.75) to[bend left=\b] ++(\a:.85);
+  \draw[thick] (4.95,-2.85) -- (6.13,-.83);
+\end{tikzpicture}
+\end{center}
+
+\video{00:54:07}On pourrait alors songer à définir la tangente à la courbe, dans la variété, comme l'image réciproque par une carte $x$ de la tangente à sa trace dans cette carte. La courbe étant différentiable si et seulement si sa trace l'est, cette dernière a bien une tangente en chaque point. Mais, une fois remontée dans $\M$, cette tangente n'a aucune raison d'avoir l'air droite, ce qui ne voudrait d'ailleurs rien dire : le dessin au tableau n'est qu'une représentation du vrai monde, où il n'y a pas de notion de droite. On n'exige d'une carte que la fidélité à la continuité ; la différentiabilité, au contraire, est définie à partir des cartes.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw (0,2.3) to[bend left=18] (4.6,3.9);
+  \draw (4.6,3.9) to[bend left=20] (5.3,.9);
+  \draw (5.3,.9) to[bend right=22] (.7,0);
+  \draw (.7,0) -- (0,2.3);
+  \node at (.55,3.35) {$\M$};
+  \coordinate (P) at (2.8,2.6);
+  \draw (1.5,1.8) .. controls (1.9,2.4) and (2.4,2.6) .. (P) .. controls (3.4,2.5) and (3.3,1.8) .. (4.6,2.1);
+  \draw[green!55!black,thick] (1.5,2.9) .. controls (2.0,2.65) and (2.4,2.6) .. (P) .. controls (3.4,2.6) and (3.8,2.9) .. (4.2,3.5);
+  \draw[red!80!black,thick] (2.1,3.2) .. controls (2.3,2.8) and (2.5,2.65) .. (P) .. controls (3.2,2.5) and (3.3,2.0) .. (3.35,1.4);
+  \fill (P) circle (1.5pt) node[above=2pt] {$p$};
+  % carte y
+  \draw[->] (1.6,1.75) -- node[left,pos=.65] {$y$} (-1.2,-.6);
+  \axes{-3.2,-3.4}{2.6}{2.7}
+  \draw (-2.75,-1.3) .. controls (-2.95,-2.3) and (-2.05,-2.5) .. (-1.85,-2.1) .. controls (-1.65,-1.7) and (-1.25,-1.7) .. (-.9,-2.1);
+  \draw[red!80!black,thick] (-2.45,-3.3) -- (-1.2,-.8);
+  \fill (-1.85,-2.1) circle (1.4pt) node[below right] {$p$};
+  % carte x
+  \draw[->] (3.2,1.1) -- node[right,pos=.6] {$x$} (3.2,-.7);
+  \axes{2.3,-3.4}{2.8}{2.5}
+  \draw (2.4,-1.45) .. controls (2.7,-1.5) and (2.85,-1.55) .. (3.1,-1.75) .. controls (3.45,-2.03) and (3.2,-3.0) .. (4.7,-2.95);
+  \draw[green!55!black,thick] (2.35,-1.15) -- (4.3,-2.71);
+  \fill (3.1,-1.75) circle (1.4pt) node[below left] {$p$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:55:57}Surtout, une autre carte $y$ traduirait la même courbe par une autre trace, dotée d'une autre tangente, dont la remontée dans $\M$ serait différente. Or on ne peut définir une propriété sur la variété en utilisant une carte que si le résultat n'en dépend pas, puisque les cartes sont arbitraires. On s'est arrangé pour qu'il en soit ainsi de la différentiabilité, mais cela ne s'étend pas à une «~droite tangente~», qui n'a pas de sens intrinsèque pour la variété.
+
+\video{00:57:06}Les deux courbes ainsi remontées vont pourtant dans la même direction : aucune ne pourrait partir franchement ailleurs. Peu importe que la tangente se prolonge au loin ; ce qui compte, c'est qu'au point considéré quelque chose varie de façon lisse. On retrouve l'idée que le vecteur à définir n'est pas un vecteur entre deux points, mais un vecteur en un point.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw (-1.0,-.75) .. controls (-.7,-.15) and (-.35,-.05) .. (0,.1) .. controls (.5,.3) and (1.2,-.35) .. (2.0,.2);
+  \draw[orange!90!black] (-1.15,-.42) -- (1.1,.6);
+  \draw[orange!90!black,dashed] (1.1,.6) -- (2.0,1.01);
+\end{tikzpicture}
+\end{center}
+
+\video{00:57:52}En un point, on peut donc avoir différentes courbes qui se traduisent par des directions différentes dans une carte. On utilise une carte pour dire ce qu'on appelle «~différent~», mais le résultat ne dépend pas de la carte choisie : si les directions sont différentes dans l'une, elles le sont aussi dans l'autre. Il y a bien une notion de direction, et c'est elle que l'on veut capturer. La rapidité de déplacement, elle, est donnée par le paramètre : on va d'autant plus vite, au sens du paramètre, que l'on parcourt une plus grande portion de la trajectoire pour un incrément de 1. On a donc tout ce qu'il faut pour construire une vitesse ; il reste à trouver la bonne façon d'exprimer «~je vais par là, et j'y vais à tel rythme~».
+
+\section*{2) Espace vectoriel des fonctions lisses sur $M$}
+
+\video{01:00:18}Cet espace est un intermédiaire dont on a besoin. L'idée profonde, très simple en réalité, est que, pour spécifier une direction, on va indiquer comment varient, lorsqu'on se déplace le long de la courbe, les fonctions définies sur la variété.
+
+\video{01:01:11}Considérons par exemple une salle, variété de dimension 3 en tant qu'espace, dans laquelle est défini un champ de température, que l'on peut représenter par ses courbes de niveau : la température est élevée autour d'un radiateur, décroît petit à petit, décroît encore plus du côté d'une fenêtre et remonte près d'un autre radiateur. Dire que l'on se déplace dans la direction où la température ne varie pas donne déjà une indication : on va soit dans un sens, soit dans l'autre. Si l'on dispose d'une seconde fonction (une densité, un champ électrique\dots), figurée en vert, et que l'on précise qu'elle décroît, on sait vraiment par où l'on va.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+  \clip (0,2.6) to[bend left=20] (4.9,3.1) -- (5.0,.35) to[bend right=14] (.8,-.1) -- cycle;
+  % température
+  \draw (1.5,2.0) ellipse (.55 and .25);
+  \draw (1.5,1.95) ellipse (1.1 and .65);
+  \draw (1.55,1.85) ellipse (1.65 and 1.15);
+  \draw (4.9,2.45) circle (.5);
+  \draw (4.9,2.45) circle (1.0);
+  % seconde fonction
+  \foreach \x in {.75,1.55,2.35,3.0,3.65,4.4}
+    \draw[green!55!black] (\x,3.1) .. controls (\x-.6,2.2) and (\x-.6,1.0) .. (\x+.15,-.1);
+  \end{scope}
+  \draw (0,2.6) to[bend left=20] (4.9,3.1) -- (5.0,.35) to[bend right=14] (.8,-.1) -- cycle;
+  \fill (1.35,1.94) rectangle (1.65,2.06);
+  \fill (4.82,2.36) rectangle (4.94,2.54);
+  \draw[densely dashed] (1.6,1.33) -- (4.5,1.33);
+  \fill (2.1,1.33) circle (2pt);
+  % carte
+  \draw[->] (.75,.9) to[bend right=10] (-.6,-.55);
+  \axes{-2.4,-2.4}{3.2}{2}
+  \draw (-1.6,-1.4) ellipse (.28 and .2) ellipse (.58 and .45);
+  \draw (-.75,-.8) to[bend left=30] (-.7,-2.0);
+  \draw (-.3,-.8) to[bend left=25] (-.2,-2.0);
+  \draw (.15,-1.0) to[bend left=25] (.2,-1.8);
+\end{tikzpicture}
+\end{center}
+
+\video{01:03:24}Ainsi, étant donné un ensemble de fonctions définies sur la variété, on peut caractériser une direction en disant comment varient toutes ces fonctions. On peut certes traduire le champ de température dans une carte, avec ses courbes de niveau, et travailler dans cette carte ; mais cette caractérisation des directions ne dépend ni d'une carte ni d'un système de coordonnées.
+
+\video{01:04:29}Considérons encore un trajet à la surface de la Terre : on part de Paris vers le pôle Nord, on redescend en passant par le Brésil, puis on revient. Un thermomètre emporté pendant ce trajet indique une température qui diminue d'abord, puis augmente, baisse brièvement, remonte, etc.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % globe
+  \draw (0,0) circle (1.6);
+  \draw (0,1.6) to[bend right=50] (0,-1.6);
+  \draw (0,1.6) to[bend right=18] (0,-1.6);
+  \draw (0,1.6) to[bend left=18] (0,-1.6);
+  \draw (0,1.6) to[bend left=50] (0,-1.6);
+  \draw (-1.28,.95) to[bend right=14] (1.28,.95);
+  \draw (-1.6,0) to[bend right=14] (1.6,0);
+  \draw (-1.28,-.95) to[bend right=14] (1.28,-.95);
+  \draw[very thick] (.45,.35) .. controls (.45,1.1) and (.2,1.45) .. (0,1.5) .. controls (-.5,1.3) and (-.95,.6) .. (-.95,-.1) .. controls (-1.0,-.9) and (-.6,-1.0) .. (-.3,-.75) .. controls (.1,-.5) and (.35,0) .. (.45,.35);
+  \fill (.45,.35) circle (2pt) node[right=1pt,fill=white,inner sep=1pt] {$p$};
+  % graphe
+  \draw[->] (3.2,-1.4) -- (9.2,-1.4) node[right] {$\lambda$};
+  \draw[->] (3.4,-1.6) -- (3.4,1.7) node[right] {$f\circ\gamma$};
+  \fill (3.8,-.2) circle (1.5pt);
+  \draw plot[smooth,tension=.55] coordinates {(3.8,-.2) (4.4,-.8) (4.9,-1.15) (5.15,-.75) (5.5,-.85) (5.8,-.3) (6.15,1.1) (6.6,.85) (7.5,.7) (8.0,.1) (8.3,-.25) (8.7,-.3) (9.1,-.9)};
+\end{tikzpicture}
+\end{center}
+
+\video{01:05:28}Soit $\gamma$ une trajectoire différentiable et $f$ une fonction différentiable sur la variété, à valeurs dans $\R$ s'il s'agit d'un scalaire comme la température. Dire que $f$ est différentiable, c'est dire que $f\circ x^{-1}$, fonction non plus du point mais de ses coordonnées, arbitrairement choisies, est différentiable. Dire que $\gamma$ est différentiable, c'est dire que $x\circ\gamma$ est différentiable, dans n'importe quelle carte puisqu'on a une structure différentielle.
+
+\begin{center}
+\begin{tikzcd}[column sep=4.2em,row sep=3.2em]
+\gamma:\ \R \arrow[r,"\gamma"] \arrow[dr,"x\circ\gamma"',green!45!black] \arrow[rr,bend left=38,green!45!black] & \M \arrow[r,"f"] \arrow[d,"x"] & \R\\
+& \R^n \arrow[ur,"f\circ x^{-1}"',green!45!black] &
+\end{tikzcd}
+\end{center}
+
+\video{01:07:24}Or, l'identité $x^{-1}\circ x$ pouvant être insérée entre $f$ et $\gamma$,
+\[
+f\circ\gamma=(f\circ x^{-1})\circ(x\circ\gamma) .
+\]
+Si $f$ et $\gamma$ sont différentiables, $f\circ\gamma$ l'est donc aussi. Comme c'est une fonction de $\R$ dans $\R$, elle a cette fois une véritable dérivée
+\[
+(f\circ\gamma)'(\lambda) .
+\]
+C'est le taux de variation avec lequel varie $f$ lorsqu'on passe au point $p$, au rythme du paramètre.
+
+\video{01:10:10}Chacune des fonctions différentiables que l'on peut définir sur la variété, et que l'on mesurerait par exemple avec un thermomètre, un voltmètre ou un densitomètre, évolue ainsi de façon différentiable le long de la courbe et possède à chaque instant un certain taux de variation. Ce taux dépend très exactement de la rapidité et de la direction du déplacement : par ici la température augmente, par là elle diminue, par là encore c'est le champ électrique qui évolue. On peut donc spécifier une direction et une intensité de déplacement par la manière dont varient toutes les fonctions différentiables sur la variété. C'est ce qui va caractériser la vitesse de la courbe.
+
+\video{01:11:35}On définit pour cela l'ensemble
+\[
+\C^\infty(\M)=\bigl\{\, f:\M\longrightarrow\R,\ f\ \text{est différentiable}\,\bigr\}
+\]
+au sens de la structure différentielle\footnote{NdR : il faut lire «~$f$ est lisse~», c'est-à-dire $f\circ x^{-1}$ de classe $\C^\infty$ dans toute carte $x$ de l'atlas lisse ; «~différentiable~» seul définirait un ensemble plus grand que $\C^\infty(\M)$.} : en tout point de $\M$, il y a une carte $x$, et $f\circ x^{-1}$, fonction de $\R^n$ dans $\R$, doit être différentiable. Il existe autant de telles fonctions que l'on veut ; on n'exige leur différentiabilité que pour pouvoir ensuite en prendre la dérivée.
+
+\video{01:12:55}C'est un espace vectoriel, c'est-à-dire un espace au sein duquel on peut faire des combinaisons linéaires ; il faut donc préciser l'addition et la multiplication par un scalaire. Pour $f,g\in\C^\infty(\M)$, on définit la somme point par point :
+\[
+\begin{array}{rcl}
+f+g:\ \M&\longrightarrow&\R\\
+p&\longmapsto&(f\mathbin{\textcolor{green!50!black}{+}}g)(p)=f(p)\mathbin{\textcolor{red!80!black}{+}}g(p) .
+\end{array}
+\]
+De même, pour $\lambda\in\R$ et $f\in\C^\infty(\M)$, on définit la multiplication par un scalaire :
+\[
+\lambda\cdot f:\ p\longmapsto(\lambda\mathbin{\textcolor{green!50!black}{\cdot}}f)(p)\equiv\lambda\mathbin{\textcolor{red!80!black}{\times}}f(p) .
+\]
+
+\video{01:14:14}Il s'agit d'un espace vectoriel sur le corps des réels. Mathématiquement, on pourrait aussi définir des fonctions complexes, mais la différentiabilité est plus délicate dans ce cas : il y a une condition supplémentaire, car la dérivée doit être la même dans toutes les directions sur $\mathbb{C}$\footnote{NdR : cette condition concerne les fonctions d'une \emph{variable} complexe. Pour une fonction à valeurs complexes sur une variété réelle, il suffit que les parties réelle et imaginaire soient lisses.}. Pour l'espace-temps, les fonctions réelles suffisent.
+
+\video{01:15:33}Tous les axiomes d'espace vectoriel sont vérifiés, par exemple
+\[
+\lambda(\mu f)=(\lambda\mu)f,\qquad \lambda(f+g)=\lambda f+\lambda g .
+\]
+C'est évident, car $\R$ est un espace vectoriel réel et les opérations de $\C^\infty(\M)$ (en vert ci-dessus) sont définies à partir de celles de $\R$ (en rouge) ; ce ne sont pas les mêmes, mais toutes les propriétés valables dans $\R$ le sont aussi dans $\C^\infty(\M)$.
+
+\section*{3) Vitesse d'une courbe différentiable}
+
+\video{01:17:30}Pour qu'une courbe ait une vitesse, il faut qu'elle soit différentiable. Soit donc une telle courbe
+\[
+\begin{array}{rcl}
+\gamma:\ I&\longrightarrow&\M\\
+\lambda&\longmapsto&\gamma(\lambda)
+\end{array}
+\]
+où $I$ est un intervalle de $\R$, ou $\R$ tout entier. On parle de la vitesse de la courbe elle-même, et non de celle d'un point qui se déplacerait dessus : la courbe est l'application qui associe un point à chaque valeur du paramètre, et elle contient en elle-même le rythme du déplacement. Elle peut passer plusieurs fois par le même point, ou s'y arrêter un moment, le paramètre évoluant sans que le point ne bouge.
+
+\video{01:18:55}\textbf{La \underline{vitesse} de $\gamma$ au point} $p=\gamma(\lambda_0)$, \textbf{de paramètre} $\lambda_0$\footnote{NdR : au tableau, l'indice $0$, ajouté après coup, ne figure que sur une partie des $\lambda$ (on y lit «~de paramètre $\lambda$~» et «~$p=\gamma(\lambda_0)$~») ; il est rétabli partout ici.}, \textbf{notée} $v_{\gamma,p}$, est (par définition) l'application linéaire de $\C^\infty(\M)$ dans $\R$
+\[
+\begin{array}{rcl}
+v_{\gamma,p}:\ \C^\infty(\M)&\xrightarrow{\ \sim\ }&\R\\[2pt]
+f&\longmapsto&v_{\gamma,p}(f)
+\end{array}
+\qquad\text{définie par}\qquad
+v_{\gamma,p}(f)\equiv\underbrace{(f\circ\gamma)'}_{\R\to\R}\Big|_{\lambda_0} .
+\]
+Le tilde sur la flèche indique que l'application est linéaire au sens des espaces vectoriels : l'image d'une combinaison linéaire est la combinaison linéaire des images.
+
+\video{01:20:56}Le nombre $v_{\gamma,p}(f)$ est ainsi le taux de variation de la fonction $f$ quand on se déplace le long de la courbe à la vitesse du paramètre. La fonction $f$ ne dépend pas de $\lambda$, mais du point ; comme on est en un certain point pour chaque $\lambda$, c'est $f\circ\gamma$ que l'on trace en fonction de $\lambda$, et dont on prend le taux de variation en $\lambda_0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \draw (0,2.2) to[bend left=26] (4.6,2.5) -- (4.4,.5) to[bend right=24] (.5,.1) -- cycle;
+  \draw (1.1,1.5) .. controls (1.7,2.3) and (2.4,2.2) .. (2.9,1.95) .. controls (3.3,1.7) and (3.6,1.6) .. (3.9,1.6);
+  \node at (1.15,2.1) {$\gamma$};
+  \foreach \x/\y/\r in {1.25/1.69/50,1.55/1.94/35,1.88/2.08/15,2.7/2.04/-22,3.15/1.8/-30,3.55/1.64/-12}
+    \draw[rotate around={\r:(\x,\y)}] (\x,\y-.08) -- (\x,\y+.08);
+  \fill (2.25,2.11) circle (1.6pt);
+  \node[below] at (2.25,2.08) {$p$};
+  \node[above,font=\footnotesize] at (2.3,2.1) {$\gamma(\lambda_0)$};
+  \begin{scope}[green!45!black,shift={(6.3,.2)}]
+    \draw[->] (-.3,0) -- (4.9,0) node[below] {$\lambda$};
+    \draw[->] (0,-.2) -- (0,2.6) node[above] {$f\circ\gamma(\lambda)$};
+    \draw plot[smooth,tension=.5] coordinates {(.3,.35) (.65,.85) (1.0,1.05) (1.3,.7) (1.5,.75) (1.75,1.6) (2.0,2.35) (2.4,2.2) (2.65,1.1) (3.0,.95) (3.15,.5) (3.7,.45) (4.1,.15)};
+    \draw[densely dotted] (1.4,0) -- (1.4,.69);
+    \draw (1.4,.08) -- (1.4,-.08) node[below] {$\lambda_0$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{01:23:08}La vitesse est donc la fonction qui, à chaque fonction définie sur la variété, associe son taux de variation. Le taux de variation d'une seule fonction ne suffirait pas à définir une direction, car plusieurs directions ou plusieurs vitesses peuvent être compatibles avec lui. En revanche, donner la façon dont varient \emph{toutes} les fonctions caractérise entièrement la direction et le taux du déplacement. En particulier, si l'on se déplaçait à un rythme deux fois plus grand, en se retrouvant au paramètre $n+1$ là où l'on était auparavant au paramètre $n+2$, toutes les fonctions varieraient deux fois plus vite.
+
+\video{01:24:30}Il ne serait pas nécessaire de considérer absolument toutes les fonctions. Dans un espace à quatre dimensions, il suffit de prendre quatre champs dont les gradients sont dirigés chacun dans une direction orthogonale\footnote{NdR : l'orthogonalité n'a pas de sens ici, faute de métrique sur la variété. Il suffit que les différentielles des quatre fonctions au point considéré soient linéairement indépendantes.}. Mais il n'y a pas de raison de se limiter : à chaque vitesse correspond la variation de n'importe quelle fonction, et toutes ces variations sont cohérentes entre elles, puisqu'elles proviennent d'un même déplacement dans l'espace. On obtient ainsi une bonne structure d'espace vectoriel.
+
+\video{01:25:28}Cette définition ne fait appel qu'à des notions mathématiques déjà en place. Puisque $\gamma$ et $f$ sont lisses, au sens donné par la structure différentielle, $f\circ\gamma$ est lisse en tant que fonction de $\R$ dans $\R$, et l'on sait en prendre la dérivée. On a donc caractérisé vers où l'on va et à quel rythme, c'est-à-dire la vitesse.
+
+\video{01:26:16}Il restera à montrer, à la prochaine séance, que l'ensemble de ces vitesses forme bien un espace vectoriel. On pourra alors tout reconstruire à partir de là sans avoir besoin de parler de position, de dérivée de position ou de différence de deux points, qui ne veulent rien dire. On s'appuie sur les courbes, car se déplacer a un sens, et se déplacer de façon différentiable en a un aussi, grâce à la structure différentielle.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/c000.jpg}
+  \caption*{Photo c000 : tableau de \vlien{00:00:21} à \vlien{00:13:18}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/c001.jpg}
+  \caption*{Photo c001 : tableau de \vlien{00:02:09} à \vlien{00:16:49}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/c002.jpg}
+  \caption*{Photo c002 : tableau de \vlien{00:08:33} à \vlien{00:22:37}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/c003.jpg}
+  \caption*{Photo c003 : tableau de \vlien{00:19:13} à \vlien{00:31:55}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figures/c004.jpg}
+  \caption*{Photo c004 : tableau de \vlien{00:25:01} à \vlien{00:33:41}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/c005.jpg}
+  \caption*{Photo c005 : tableau de \vlien{00:22:37} à \vlien{00:46:29}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.38\linewidth]{figures/c006.jpg}
+  \caption*{Photo c006 : tableau de \vlien{00:51:18} à \vlien{00:53:57}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/c007.jpg}
+  \caption*{Photo c007 : tableau de \vlien{00:28:48} à \vlien{00:59:36}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\linewidth]{figures/c008.jpg}
+  \caption*{Photo c008 : tableau de \vlien{01:03:24} à \vlien{01:11:25}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/c009.jpg}
+  \caption*{Photo c009 : tableau de \vlien{00:53:39} à \vlien{01:15:01}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/c010.jpg}
+  \caption*{Photo c010 : tableau de \vlien{00:54:33} à \vlien{01:16:55}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\linewidth]{figures/c011.jpg}
+  \caption*{Photo c011 : tableau de \vlien{01:04:18} à \vlien{01:20:22}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{figures/c012.jpg}
+  \caption*{Photo c012 : tableau de \vlien{01:04:21} à \vlien{01:27:08}.}
+\end{figure}
+
+\end{document}

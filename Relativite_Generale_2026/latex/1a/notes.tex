@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/l-udRd2737I?t=\tsec#1\relax}{#1}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/l-udRd2737I}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts au préambule
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,positioning,shapes.geometric,arrows.meta}
+% babel-french rend « : » actif, ce qui empêche \tsec de lire hh:mm:ss ;
+% \detokenize rétablit des « : » ordinaires (même lien, même affichage).
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/l-udRd2737I?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\barre}[1]{\tikz[baseline=(X.base)]{\node[inner sep=1.5pt](X){$#1$};\draw[thin](X.south west)--(X.north east);}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\R}{\mathcal{R}}
+
+\title{Relativité Générale (2026) -- Séance 1a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Introduction}
+
+\video{00:00:11}Cette première séance est un tour d'horizon, plus informel que les cours suivants : il s'agit de passer en revue une liste de sujets et de voir ce que chacun sait déjà de la relativité générale. Tous les cours sont interactifs, et les interruptions sont bienvenues à tout moment. Coordonnées inscrites au tableau :
+\begin{center}
+592 A\\
+413 A\\
+\texttt{parizot@apc.in2p3.fr}\\
+Youtube~: Etienne Parizot
+\end{center}
+
+\video{00:01:14}La relativité générale est un gros morceau de la physique. Après la physique classique sont venues deux révolutions majeures, la relativité et la physique quantique. Il y avait eu des révolutions auparavant, mais elles ne remettaient pas en cause la manière dont on se représente le monde.
+
+\video{00:01:36}La physique classique est essentiellement une formalisation de notre intuition physique. Il y a dans la réalité des régularités : quand on fait deux fois la même chose, il se passe deux fois la même chose. Ces régularités ont un aspect quantitatif : un objet lâché d'une même hauteur tombe toujours pendant le même nombre d'oscillations d'un pendule ; lâché de quatre fois plus haut, il lui en faut deux fois plus. Formaliser tout cela n'est pas bouleversant en soi ; ce qui l'est, c'est que cela marche si bien. À la fin du \textsc{xix}\textsuperscript{e}~siècle, on croyait avoir tout compris : on avait reconnu que les phénomènes électriques et magnétiques, entre lesquels on ne voit pourtant pas bien le rapport (la foudre, deux aimants qui se repoussent), sont une seule et même chose, qui est aussi la lumière. Avec peu d'ingrédients, la loi de Newton et les équations de Maxwell, on rend compte d'essentiellement tous les phénomènes qui nous sont directement accessibles.
+
+\video{00:04:06}La relativité est pourtant déjà inscrite dans ces équations. Les équations de Maxwell ne sont pas invariantes par changement de référentiel galiléen, ce qui semble remettre en cause le principe de relativité. Or ce principe est inévitable : la physique ne dépend pas de la manière dont on la regarde, donc de ce à quoi on rapporte la description qu'on en fait. La raison est maintenant connue : l'espace et le temps ne sont pas ce qu'on croyait. On ne sait toujours pas vraiment ce qu'ils sont, mais la relativité a identifié l'\emph{espace-temps}, et c'est lui qui va nous concerner pendant tout le cours. L'électromagnétisme contient aussi les photons, qui mènent à la physique quantique.
+
+\video{00:05:27}Le passage à l'espace-temps est la clé de la relativité en général, y compris de la relativité restreinte. Il s'accompagne d'un bouleversement d'ordre essentiellement métaphysique : il n'y a plus de notion d'instant. C'est très perturbant, et la plupart du temps on met cela sous le tapis : s'il n'y a plus d'instant, le futur est écrit, tout est donné en bloc. Cela veut dire aussi qu'on n'a pas tout compris. L'intuition fonctionnait très bien pour tout ce à quoi on avait eu affaire jusqu'au début du siècle dernier ; il faut prendre acte de ses limites et essayer de formaliser ce qui la remplace.
+
+\video{00:07:13}On va donc chercher ce qu'est un espace-temps le plus général possible, soumis à certains principes et à certaines contraintes imposés soit par la raison, soit par le constat. Certaines sont exigées par l'expérience : il y a trois dimensions d'espace, et on modélise donc l'espace avec trois dimensions, comme en physique classique, à ceci près qu'il y a maintenant un couplage entre l'espace et le temps. D'autres sont exigées par la logique : le monde ne peut pas être autocontradictoire.
+
+\video{00:08:10}L'idée est d'imposer a priori le moins de choses possible. La révolution de la relativité restreinte rend prudent : on pensait qu'il y avait un temps absolu, ce qui est assez naturel, et en fait non. Pour faire une théorie de l'espace-temps, il est inévitable de supposer un espace et un temps ; mais si la théorie est géométrique, il faut justement prendre garde à ne pas trop supposer de choses sur la géométrie de l'espace-temps.
+
+\section*{\texorpdfstring{Espace-temps $\longleftrightarrow$ champ gravitationnel}{Espace-temps et champ gravitationnel}}
+
+\video{00:09:34}Première idée à retenir de la relativité générale : il y a une correspondance, au moins, entre l'espace-temps et le champ gravitationnel :
+\[
+\boxed{\text{espace-temps}}\ \longleftrightarrow\ \text{champ gravitationnel}.
+\]
+
+\video{00:10:25}Deuxième idée : il y a une courbure de l'espace-temps, et elle est reliée à l'énergie :
+\[
+\text{courbure}\ \longleftrightarrow\ \text{énergie}.
+\]
+L'énergie intervient sous la forme de la masse et, plus généralement, d'un \emph{tenseur énergie-impulsion}. Ce tenseur avait déjà été introduit avant la relativité, notamment avec l'électromagnétisme : la notion était présente, mais pas très bien formalisée, et surtout pas encore en relation avec l'espace-temps.
+
+\section*{\texorpdfstring{Géométrie $\neq$ euclidienne}{Géométrie non euclidienne}}
+
+\video{00:11:57}La courbure est liée à une histoire de géométrie : la géométrie en jeu n'est pas la géométrie euclidienne. On ne sait que depuis le \textsc{xix}\textsuperscript{e}~siècle qu'il existe des géométries non euclidiennes, avec les travaux de Lobatchevski, de Bolyai et bien sûr de Riemann. Ce qui distingue une telle géométrie de la géométrie euclidienne touche à deux questions : celle des \emph{droites parallèles} et celle des \emph{distances}, le chemin le plus court n'étant pas forcément une droite.
+
+\video{00:13:43}L'histoire des droites parallèles est celle du fameux cinquième postulat d'Euclide. Parmi les axiomes de la géométrie euclidienne, celle à laquelle on pense tous spontanément, il y en a un qui dit, à peu près, que par un point donné passe une et une seule droite parallèle à une droite donnée. C'est tellement évident qu'on voudrait le déduire des autres axiomes ; pendant deux mille ans, les mathématiciens n'y ont pas réussi. On a fini par comprendre qu'on ne peut pas le faire, parce qu'il n'est pas nécessaire que ce postulat soit vrai. On peut très bien construire une géométrie parfaitement cohérente, qui vérifie tous les autres axiomes, mais où par un point peuvent passer plusieurs parallèles, ou aucune\footnote{NdR : le cas où il n'y a aucune parallèle (géométrie de la sphère) demande en réalité de modifier aussi d'autres axiomes d'Euclide, car ceux-ci, sans le cinquième postulat, entraînent déjà l'existence d'au moins une parallèle. Seul le cas où il y en a plusieurs conserve tous les autres axiomes.}. On obtient ainsi des géométries différentes.
+
+\video{00:15:37}La physique s'en est servie peu de temps après. À partir du moment où l'on ouvre l'esprit, on peut se dire que le monde n'est peut-être pas exactement tel que notre intuition le reconstruit. Il ne doit pas en être violemment différent, sinon cette intuition ne nous serait pas venue ; mais notre représentation est issue du monde dans le cadre de certains types d'expériences, à certaines échelles et dans certaines conditions.
+
+\video{00:16:37}L'enjeu n'est pas seulement de décrire la physique plus finement : ce sont des choses conceptuelles qui sont remises en cause. Ainsi la notion de simultanéité n'est pas un absolu. On pensait que deux événements ont lieu au même moment, oui ou non, indépendamment du temps que met le son à nous parvenir ; or cela dépend du référentiel. La physique ne dépend pas du référentiel, mais la lecture qu'on en a, si : qui est immobile dans cette pièce bouge par rapport à la voiture qui passe. On n'a pas fait exprès de réinterroger ces intuitions qui nous semblent fondamentales ; on est tombé sur le fait qu'elles ne le sont pas.
+
+\video{00:18:29}Pour calculer les distances intervient enfin un \emph{tenseur métrique}. La notion de tenseur est cruciale et sera redéfinie de façon fondamentale dans le cours ; d'autres exemples en sont le tenseur électromagnétique et le tenseur d'inertie. Les équations d'Einstein sont des équations tensorielles, et on verra pourquoi il faut qu'il en soit ainsi. La figure~\ref{fig:carte} rassemble les mots clés notés au tableau.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0135cm,y=-0.0135cm,every node/.style={font=\small},>={Stealth[length=2mm]}]
+\node[draw,rounded corners,inner sep=5pt] (et) at (250,75) {espace-temps};
+\node (cg) at (720,75) {champ gravitationnel};
+\draw[<->] (et)--(cg);
+\node (co) at (250,255) {courbure};
+\node[draw,ellipse,inner sep=3pt] (en) at (600,255) {\underline{énergie}};
+\node[draw,ellipse,inner sep=3pt] (ma) at (790,275) {masse};
+\node (ei) at (700,355) {tenseur én.-impulsion};
+\draw[<->] (co)--(en);
+\node[draw,inner sep=4pt] (ge) at (250,400) {géométrie};
+\node[left=0pt of ge] {$\neq$};
+\node (eu) at (290,450) {euclidienne};
+\draw[<->] (co)--(ge);
+\node (dp) at (270,550) {\underline{droites parallèles}};
+\node[draw,ellipse,inner sep=1pt,align=center] (tm) at (600,450) {tenseur\\métrique};
+\node[draw,ellipse,inner sep=3pt] (di) at (600,555) {distances~?};
+\node[align=left,anchor=west] (ch) at (735,550) {$\left\{\begin{tabular}{@{}l@{}}droite\\ chemin le $+$ court\end{tabular}\right.$};
+\end{tikzpicture}
+\caption{Les mots clés de la relativité générale.}\label{fig:carte}
+\end{figure}
+
+\section*{Vecteur, structure affine de l'espace}
+
+\video{00:20:25}On reverra aussi en profondeur ce qu'est un \fbox{vecteur}. Ce sera l'une des parties les plus délicates du cours. Rien n'y est compliqué, mais il faut repenser des évidences quotidiennes en amont, à partir de ce qui en est la source : la notion de vecteur n'apparaît pas dans la réalité physique et mathématique comme elle est apparue dans notre expérience quotidienne.
+
+\video{00:21:35}À l'école, un vecteur va d'un point à un autre, avec une direction et une longueur. On introduit donc les vecteurs à travers les vecteurs d'espace : à deux points est associé un vecteur. C'est ce qu'on appelle la \emph{structure affine de l'espace}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+\draw (-.1,-.1)--(.1,.1) (-.1,.1)--(.1,-.1);
+\draw (2.1,1.5)--(2.3,1.7) (2.1,1.7)--(2.3,1.5);
+\draw[->] (0,0)--(2.2,1.6);
+\node at (1.1,-.6) {structure affine de l'espace};
+\end{tikzpicture}
+\caption{À deux points est associé un vecteur.}
+\end{figure}
+
+\video{00:22:19}On dispose alors d'un espace vectoriel (comme $\mathbb{R}^n$) et de points, et on peut ajouter à un point un vecteur, ou douze fois un certain vecteur, pour obtenir un autre point. C'est cette structure qui devra être entièrement revue : elle n'existe pas dans l'espace-temps, ni dans l'espace tout court, notion qui d'ailleurs ne veut plus rien dire non plus.
+
+\section*{\texorpdfstring{Relativité restreinte $\longrightarrow$ généralisation : principe d'équivalence}{Relativité restreinte, généralisation : principe d'équivalence}}
+
+\video{00:23:42}Avant la relativité générale, il y avait déjà la relativité restreinte. La première en est une généralisation (en un sens qu'il faudra préciser), obtenue en ajoutant le \emph{principe d'équivalence}, qui porte sur l'égalité de la masse inertielle et de la masse gravitationnelle :
+\[
+\boxed{m_{\text{inert.}}=m_{\text{grav.}}}
+\]
+Cette égalité est très étrange, tellement étrange que ce n'est sans doute pas par hasard. Elle est si fondamentale qu'on essaie de la tester avec une précision toujours accrue : on en est à $10^{-15}$ près.
+
+\video{00:26:03}C'est déjà un mystère en physique classique. Cependant, pour la plupart des physiciens pendant très longtemps, et pour la plupart des gens encore maintenant, la distinction n'existe tout simplement pas : il y a la masse, et c'est la quantité de matière. Il faut donc d'abord réaliser qu'il y a deux notions différentes, puis se demander comment il se fait qu'elles soient égales.
+
+\subsection*{Espace, temps, matière}
+
+\video{00:26:51}De même que la masse est une quantité de matière, une longueur est une quantité d'espace et une durée une quantité de temps. Ce sont les trois ingrédients fondamentaux de la physique classique, c'est-à-dire de notre représentation du monde : des objets, de la matière, distribués dans l'espace et évoluant dans le temps selon certaines lois quantitatives.
+
+\video{00:28:20}À ces trois quantités sont associées des mesures. Comme il n'y a pas de grain d'espace, de temps ou de matière, on ne peut pas compter : il y a la même infinité de points entre deux points, quelle que soit la longueur. On postule donc une unité et on la reporte bout à bout. Cette procédure pratique sous-entend des tas d'hypothèses : qui dit que la règle ne change pas de longueur quand on la déplace ? Il faut aussi que le résultat soit indépendant de l'unité choisie, une unité deux fois plus petite donnant des valeurs numériques deux fois plus grandes. Cela marche bien et permet de faire toute la physique classique.
+
+\video{00:30:09}Mais en est-il ainsi en vrai ? Parler de distance entre deux points a-t-il même un sens ? Dans la \emph{formalisation mathématique}, oui : entre deux points il y a un vecteur, l'espace est modélisé par une structure affine, donc par un espace vectoriel associé, et sur cet espace vectoriel on met une norme, des produits scalaires, des angles, des longueurs. C'est une modélisation assez minimale et très naturelle de ce qu'on constate, et son succès prouve qu'elle n'est pas sortie du chapeau : elle correspond à une intuition profonde. Elle n'est cependant valable que jusqu'à un certain point, en première approximation.
+
+\video{00:31:59}Jusqu'à quel point ? Aller au-delà ne consiste pas à corriger des détails, mais induit un changement complet de perspective, comme pour la simultanéité. Cela oblige à repenser la façon dont on regarde le monde, sans changer la façon dont on y interagit : tant qu'on ne va pas à des vitesses proches de celle de la lumière, se mettre d'accord sur un temps universel marche si bien qu'on ne s'est aperçu de rien jusqu'à l'électromagnétisme.
+
+\video{00:32:47}Avec trois unités, le mètre, la seconde et le kilogramme, on fait toutes les grandeurs de la physique : une vitesse (des mètres par seconde), une énergie (des $\mathrm{kg\cdot m\cdot s^{-2}}$)\footnote{NdR : $\mathrm{kg\cdot m\cdot s^{-2}}$ est l'unité d'une force ; une énergie se mesure en $\mathrm{kg\cdot m^{2}\cdot s^{-2}}$.}, un moment cinétique, une viscosité, ou un coefficient de frottement, en l'occurrence sans dimension.
+
+\video{00:33:36}L'électromagnétisme ajoute une chose, la charge, mesurée en coulombs (ou, ce qui revient au même, le courant, en ampères, c'est-à-dire en coulombs par seconde). La différence est qu'il existe ici une unité spontanée, la charge élémentaire : mesurer une charge, c'est en fait compter des charges élémentaires. C'est par là que l'électromagnétisme conduit non seulement à la relativité mais aussi à la physique quantique. Peut-être découvrira-t-on un jour une quantité élémentaire d'espace ou de temps, un espace-temps discret ; mais ce n'est pas aussi simple que de postuler un grain d'espace. Par changement de référentiel, en relativité restreinte, il vient un facteur $\gamma$ : comment le grain élémentaire serait-il alors le même dans tous les référentiels ?
+
+\subsection*{Masse inertielle}
+
+\video{00:35:56}La masse intervient de deux façons différentes en physique classique. La première est la loi de Newton :
+\[
+\boxed{m_i\,\frac{d\vec v}{dt}=\vec f}
+\qquad\text{ou encore}\qquad
+\frac{d\vec p}{dt}=\vec f,\qquad \boxed{\vec p=m\vec v}
+\]
+Le vecteur $\vec p$ est la \emph{quantité de mouvement}, expression qui n'a pas d'équivalent en anglais et qui dit bien que le mouvement se quantifie. Il y a deux fois plus de mouvement si l'on va deux fois plus vite, mais aussi si la masse qui se déplace à la même vitesse est deux fois plus grande : si l'on casse un objet en deux, le mouvement de l'ensemble est la somme des mouvements de chacune des parties. Il est donc naturel de voir apparaître ici la quantité de matière.
+
+\video{00:37:40}Il est alors plus difficile de changer le mouvement d'une masse plus grande : pour une même force, un corps cent fois plus lourd subit cent fois moins d'accélération (un piano est plus dur à pousser qu'un petit objet). La masse qui intervient ici est la \emph{masse inertielle} $m_i$ : elle dit à quel point un corps résiste à l'application d'une force, c'est-à-dire au changement de vitesse.
+
+\subsection*{Masse gravitationnelle}
+
+\video{00:39:00}La masse intervient d'une autre façon dans une force particulière parmi toutes les autres (élastiques, électriques, etc.), la force gravitationnelle. Celle que le corps~1 exerce sur le corps~2 est attractive, proportionnelle aux masses et inversement proportionnelle au carré de la distance :
+\[
+\vec F_{\substack{\text{grav}\\ 1\to2}}=-G\,\frac{m_1m_2}{r^2}\,\vec u_{12}=m_2\,\vec g,
+\]
+où $\vec u_{12}$ est le vecteur unitaire qui va du point~1 au point~2 et $\vec g$ un champ gravitationnel. La masse est ici la \emph{masse gravitationnelle}, notion différente de la précédente : elle joue pour la force gravitationnelle le rôle que joue la charge pour la force électrostatique.
+
+\video{00:40:50}En réalité, il y a même deux notions distinctes de masse gravitationnelle : la masse gravitationnelle \emph{active}, qui dit avec quelle force un corps attire les autres, et la masse gravitationnelle \emph{passive}, qui dit avec quelle intensité il réagit à l'attraction qu'ils exercent sur lui. On pourrait en principe imaginer une espèce de fantôme qui attirerait les corps sans subir lui-même de force. On suppose que ces deux masses sont les mêmes ; la raison profonde est qu'en physique les actions sont des interactions. La masse gravitationnelle est conçue comme un coefficient de couplage au champ gravitationnel : un corps s'y couple de la même façon en induisant la gravitation et en la subissant.
+
+\subsection*{Égalité des deux masses}
+
+\video{00:43:10}Il y a donc en réalité trois notions de masse : les deux qui concernent la gravitation, et la masse inertielle. Qu'est-ce qui fait qu'elles sont égales ? C'est Galilée : tous les corps chutent de la même façon. En effet, pour un corps qui ne subit que la gravitation, la loi de Newton s'écrit
+\[
+m_i\,\frac{d\vec v}{dt}=m_g\,\vec g .
+\]
+Si ces deux masses, a priori différentes, s'avèrent être les mêmes, elles se simplifient, et l'accélération est la même dans le même champ de pesanteur quelle que soit la masse.
+
+\video{00:44:08}Si l'on conçoit la masse comme une quantité de matière, cette égalité est normale. L'inertie lui est proportionnelle : si l'on divise un système en trois, chaque partie porte un tiers de la quantité de mouvement. L'effet gravitationnel aussi : deux fois plus de matière a deux fois plus d'effet. C'est sans doute ainsi que les choses ont été conçues depuis toujours, la distinction entre inertiel et gravitationnel n'étant qu'une subtilité.
+
+\video{00:45:39}La relativité restreinte change la donne : la masse, c'est de l'énergie. L'énergie elle-même engendre-t-elle alors de la gravitation ? Quelque chose qui a de l'énergie mais pas de masse attire-t-il les corps ? De plus, avec $E=mc^2$, ou plutôt $E=\gamma mc^2$, ce dont on parle dépend du référentiel.
+
+\video{00:46:45}Or, dans la physique newtonienne, une force ne dépend pas du référentiel, et c'est la particularité de l'équation de Newton que d'être valable dans tous les \emph{référentiels galiléens}. Si l'on passe à un référentiel en mouvement rectiligne uniforme par rapport au premier, la vitesse change, $\vec v=\vec v\,'+\vec v_0$, où $\vec v_0$ est la vitesse du second référentiel par rapport au premier. Mais $\vec v_0$ est constante, donc
+\[
+d\vec v=d\vec v\,'+\barre{d\vec v_0},
+\]
+et la loi reste valable avec la même force.
+
+\video{00:48:24}Si au contraire $E=\gamma mc^2$, la masse change quand on change de référentiel. Tout cela était assez confus au début : on parlait de «~masse en mouvement~», ce qu'on ne fait plus, parce que l'inertie ne se manifeste pas de la même façon dans un autre référentiel dès qu'on va à des vitesses proches de celle de la lumière. L'argument de la quantité de matière ne peut donc plus tenir.
+
+\video{00:49:09}Les deux concepts apparaissent alors bien différents : la masse inertielle intervient tout le temps, quelle que soit la force ; la masse gravitationnelle concerne spécifiquement la gravitation. Si deux concepts différents s'avèrent égaux, il doit y avoir un lien entre gravitation et inertie. Einstein, qui a trouvé $E=mc^2$, était peut-être mieux placé que les autres pour se reposer la question.
+
+\video{00:50:17}Cette égalité paraît tellement folle que, si elle est vraie, ce doit être un principe profond, et non une égalité approchée ou due au hasard. Le \emph{principe d'équivalence} affirme qu'il ne s'agit pas d'une même valeur de deux choses différentes, mais d'une seule et même notion.
+
+\section*{Annuler la gravitation}
+
+\video{00:50:58}Que tous les corps chutent de la même façon a une conséquence supplémentaire : on peut annuler la gravitation, en se mettant dans le bon référentiel. Par un changement de référentiel galiléen, rien ne se passe, les accélérations et les forces restent les mêmes. Par un changement de référentiel qui n'est pas galiléen, il apparaît des forces d'inertie.
+
+\video{00:52:13}Pour un changement de référentiel quelconque, de $\R$ à $\R'$,
+\[
+\underset{\substack{\downarrow\\ \R}}{\vec a}=\underset{\substack{\downarrow\\ \R'}}{\vec a\,'}+\vec a_e+\vec a_c,
+\]
+où $\vec a_e$ est l'accélération d'entraînement, indépendante de la vitesse, et $\vec a_c$ l'accélération de Coriolis, qui en dépend (d'où la force $-2m\,\vec\omega\wedge\vec v_{\text{relative}}$). La loi $m\vec a=\vec f$ devient donc $m\vec a\,'=\vec f-m\vec a_e-m\vec a_c$, où la masse est la masse inertielle. En séparant dans $\vec f$ la gravitation, où intervient la masse gravitationnelle $m_g$, et les forces non gravitationnelles $\vec f_{\text{n.g.}}$, on obtient
+\[
+\boxed{m_i\vec a\,'=\barre{m_g\vec g}-\barre{m_i\vec a_e}-m_i\vec a_c}+\vec f_{\text{n.g.}}
+\]
+
+\video{00:53:53}Si l'on se place dans un référentiel accéléré avec l'accélération $\vec g$ par rapport au premier, c'est-à-dire si l'on se laisse tomber (c'est le fameux ascenseur en chute libre), les deux termes barrés s'en vont, à condition que $m_g=m_i$, comme cela semble être le cas expérimentalement. Dans ce nouveau référentiel, il n'y a plus du tout de force de gravitation.
+
+\video{00:54:50}La gravitation n'est-elle pas alors, tout simplement, le signe qu'on n'est pas dans le bon référentiel ? On ne la sent que parce qu'il y a le sol. Dans un ascenseur en chute libre (expérience de pensée d'Einstein), un corps qu'on lâche reste à côté de soi : il n'y a pas de force de gravitation. De même, si l'on se déplace d'un côté en lâchant un objet, on ne dit pas que l'objet est attiré de l'autre. Le référentiel naturel n'est donc pas celui de la Terre, même supposé galiléen au sens antérieur, mais celui qui est en chute libre. Dans le référentiel de la Terre, la force gravitationnelle est une force d'inertie. Il n'y a pas à expliquer la gravitation, puisqu'il n'y en a pas ; il y a éventuellement à expliquer pourquoi le sol nous pousse vers le haut.
+
+\video{00:57:21}Il y a toutefois une petite difficulté : cela ne peut se faire que localement. À l'échelle de la Terre, le référentiel naturel en un lieu est en chute libre dans une direction, et en un autre lieu dans une autre direction : ce n'est pas le même référentiel. Dès lors que le champ gravitationnel, au sens ordinaire, n'est pas homogène, c'est-à-dire qu'il n'a pas la même intensité ou pas la même direction en chaque point, on ne peut pas en annuler complètement les effets.
+
+\video{00:59:30}En réalité, on peut partout annuler la gravitation, mais il reste des effets gravitationnels contenus dans les \emph{gradients} du champ gravitationnel, dans le langage antérieur, c'est-à-dire dans son inhomogénéité. C'est ce qu'on appelle les \emph{forces de marée}, qui viennent de ce que la force gravitationnelle n'est pas la même en deux points différents. Ce sont elles qui portent la spécificité de ce qu'on appelle les effets gravitationnels. C'est un changement assez profond de point de vue sur la gravitation.
+
+\subsection*{Comparaison avec la force électrostatique}
+
+\video{01:00:52}Le même raisonnement ne vaut-il pas pour n'importe quelle force ? Pour un corps qui subit la seule force électrostatique, on a\footnote{NdR : d'après l'équation de la section précédente, l'accélération du membre de gauche est celle mesurée dans le nouveau référentiel, $\vec a\,'$ ; aucun prime n'est visible au tableau, en partie masqué à cet endroit.}
+\[
+m_i\vec a=q\barre{\vec E}-m_i\barre{\vec a_e}-m_i\vec a_c
+\]
+et, dans le référentiel qui a pour accélération
+\[
+\vec a_e=\vec E\,\frac{q}{m_i},
+\]
+la force électrique disparaît aussi : c'est une «~chute libre électrostatique~».
+
+\video{01:02:28}La différence majeure est que cela ne marche que pour les corps qui ont la bonne charge, ou plus exactement le bon rapport $\frac{q}{m}$. Plus généralement, on peut annuler pour un corps donné n'importe quelle force : par rapport à lui-même, un corps ne bouge jamais. Mais on ne peut pas annuler la force électrique pour l'ensemble des corps. La particularité de la gravitation est qu'on peut l'annuler pour tout le monde, parce que tous les corps chutent de la même façon. Aucune autre force n'a cette propriété d'\emph{universalité} : la gravitation est complètement différente des autres forces, et il faut la traiter autrement.
+
+\section*{Un effet géométrique}
+
+\video{01:04:39}L'idée est qu'on peut associer la gravitation à un effet géométrique, à condition de casser l'idée préconçue que la géométrie de l'espace-temps est une géométrie affine, celle de Minkowski, et d'admettre une géométrie plus générale. D'où vient l'idée ? On peut voir le problème de façons très différentes, et de toute façon on serait tombé dessus, puisque c'est un fait. Pour l'histoire de cette naissance, la biographie d'Einstein par Abraham Pais est recommandée : elle est instructive sur la physique comme sur la pensée et les enjeux.
+
+\video{01:06:16}Une première façon d'en avoir l'intuition est que la gravitation concerne tous les corps au même chef. Or ce qui est le même pour tous, c'est l'espace-temps : le monde, ce sont des choses, y compris des systèmes quantiques, disposées dans l'espace et qui évoluent dans le temps. L'espace permet de repérer les corps les uns par rapport aux autres ; sans lui, on ne pourrait pas même distinguer deux corps.
+
+\video{01:07:20}Le temps, lui, reste un mystère absolu, encore plus grand après la relativité. On se dit spontanément que le passé n'existe plus, que le futur n'existe pas encore et que ce qui existe pour de vrai est ce qui est maintenant ; la relativité restreinte nous dit que «~maintenant~» ne veut rien dire.
+
+\video{01:08:04}L'espace et le temps sont donc le cadre dans lequel se déroule la physique. Le champ gravitationnel peut être différent ici et là, mais en un point donné n'importe quel corps subit la même chose. Une fois retirés tous les effets physiques particuliers (attractions, frottements, etc.), la chose universelle qui reste est l'espace-temps. Si les effets gravitationnels sont universels, c'est, on le sait maintenant, parce qu'ils sont la géométrie de l'espace-temps.
+
+\video{01:10:10}La relativité générale est en ce sens une théorie de l'espace-temps : elle dit quelle est la structure de sa géométrie et comment celle-ci est influencée par l'énergie, en fait par le tenseur énergie-impulsion. Elle ne dit pas ce qu'\emph{est} l'espace-temps. De même, jusqu'à un certain moment de l'histoire, la théorie de la chaleur disait comment la chaleur passe d'un corps à un autre (loi de Fourier, etc.), et non ce qu'est la chaleur ; on sait maintenant que c'est la manifestation macroscopique d'une énergie désordonnée à l'échelle microscopique. Pour l'espace-temps, on n'en est pas là du tout.
+
+\subsection*{Courbure et trajectoires}
+
+\video{01:12:16}La seconde chose est que, par chance, on avait découvert un siècle plus tôt les géométries non euclidiennes. Sur une sphère, une ligne droite est un arc de grand cercle. Deux personnes qui partent de l'équateur et vont tout droit vers le nord démarrent parallèlement (si «~parallèle~» a un sens, ce qu'il faudra voir), et pourtant elles se rapprochent (figure~\ref{fig:sphere}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95,>={Stealth[length=2.2mm]}]
+\draw[thick] (0,0) circle (2.6);
+\begin{scope}
+\clip (0,0) circle (2.6);
+\draw plot[smooth] coordinates {(-2.6,-.4)(-1.3,-.7)(-.1,-.88)(1.38,-.85)(2.6,-.5)};
+\draw plot[smooth] coordinates {(-2.3,-1.5)(-1.1,-1.9)(-.2,-2)(.9,-1.97)(2.3,-1.5)};
+\draw plot[smooth] coordinates {(-2.5,1.05)(-1.2,.55)(-.05,.42)(1.2,.5)(2.5,.9)};
+\draw plot[smooth] coordinates {(-1.9,1.97)(-.95,1.45)(0,1.28)(.9,1.32)(1.9,1.65)};
+\draw plot[smooth] coordinates {(-1.15,2.4)(-2,.85)(-2.2,.05)(-2.12,-1.1)(-1.8,-2.2)};
+\draw plot[smooth] coordinates {(-.75,2.7)(-1.2,.55)(-1.3,-.7)(-1.15,-1.8)(-.8,-2.7)};
+\draw plot[smooth] coordinates {(-.3,2.7)(-.05,1)(-.1,-.9)(-.2,-2.7)};
+\draw plot[smooth] coordinates {(.4,2.7)(1.05,1.05)(1.38,-.85)(1.1,-2.7)};
+\end{scope}
+\draw[very thick,->] (-1.3,-.7)--(-1.25,.15);
+\draw[very thick,->] (-.1,-.88)--(-.07,-.03);
+\end{tikzpicture}
+\caption{Deux trajets partis parallèlement de l'équateur vers le nord.}\label{fig:sphere}
+\end{figure}
+
+\video{01:13:22}Or deux corps qui démarrent parallèlement et sont attirés vers le centre de la Terre convergent de la même façon. Ce n'est encore qu'un argument «~avec les mains~», mais il donne l'idée que des effets de courbure peuvent influer sur les trajectoires. Les vrais effets gravitationnels sont précisément dans l'inhomogénéité du champ, donc dans le fait qu'aucun référentiel n'annule tout globalement.
+
+\video{01:14:22}Un ascenseur aux parois rigides reste ce qu'il est, à cause des forces interatomiques. Mais si on l'atomise, en retirant tous les liens entre ses points, ce n'est plus qu'une poussière de points disposée en forme d'ascenseur, dont chacun tombe indépendamment. Le champ étant inhomogène, ces points ne tombent pas dans la même direction, et les plus proches de la Terre sont plus accélérés que les autres. L'ensemble est donc comprimé latéralement et étiré en longueur : c'est l'effet «~spaghetti~» (figure~\ref{fig:spaghetti}), alors qu'on a juste laissé les choses se faire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.9,>={Stealth[length=2.2mm]}]
+\draw[thick] (0,0) ellipse (1.1 and 1.4);
+\begin{scope}[shift={(.0,-.1)},rotate=52.6]
+\draw[thick,->] (0,.07)--(3.45,.07);
+\draw[thick] (0,-.07)--(3.3,-.07);
+\foreach \t in {1.35,1.55,...,2.6} {\fill (\t,.42) circle (.035); \fill (\t,-.42) circle (.035);}
+\foreach \t in {-.21,0,.21} {\fill (1.35,\t) circle (.035); \fill (2.55,\t) circle (.035);}
+\end{scope}
+\draw[<->] (-2.1,1.5)--(-1.4,.85);
+\end{tikzpicture}
+\caption{Un ascenseur atomisé en chute libre vers la Terre : l'effet «~spaghetti~».}\label{fig:spaghetti}
+\end{figure}
+
+\section*{Espace-temps de Minkowski et référentiels}
+
+\video{01:15:42}Ce n'est pas simplement l'espace qu'on va courber : c'est l'espace-temps qui est concerné. La révolution majeure est de concevoir l'espace et le temps comme une seule entité géométrique. Ce n'est pas Einstein qui l'a vraiment réalisé, c'est Minkowski, en 1908, trois ans après la relativité restreinte : il a vu dans les équations d'Einstein un espace géométrique avec une métrique particulière. Cet espace de Minkowski a encore la propriété «~magique~» d'être affine, et c'est pourquoi on peut encore parler, en relativité restreinte, de référentiel global.
+
+\video{01:16:50}Des difficultés commencent cependant quand on se met à tourner. On considère en général des référentiels en translation, éventuellement accélérée. Or un référentiel est rigide : ses points sont ceux qui restent à une distance fixe de l'observateur, qui les emporte tous avec lui, qu'il se déplace ou qu'il tourne, même si aucun objet ne les matérialise.
+
+\video{01:18:40}Qu'un observateur tourne sur lui-même en une seconde : le point de son référentiel situé à l'endroit du Soleil, à 150 millions de kilomètres, décrit en une seconde un arc de cercle de 150 millions de kilomètres de rayon. Dans ce référentiel, le Soleil se déplace donc bien plus vite que la vitesse de la lumière. Il faut donc faire attention à ce que l'on veut dire quand on se place dans un tel référentiel et qu'on affirme ensuite qu'on ne peut pas dépasser la vitesse de la lumière.
+
+\video{01:19:56}Einstein était ainsi particulièrement bien placé pour penser en termes géométriques. Il était d'abord passé à côté de l'idée que ce qu'il avait trouvé était un objet géométrique, l'espace-temps, mais il l'a ensuite parfaitement comprise. Si cet objet, avec sa géométrie particulière, ne peut pas rendre compte des effets gravitationnels, peut-être y a-t-il moyen de s'en sortir en relâchant cette géométrie.
+
+\section*{La fin de la structure affine}
+
+\video{01:21:36}Il reste donc les forces de marée, liées à l'inhomogénéité, qui peuvent se traiter géométriquement si l'on formule les choses proprement. Pour cela, il faudra abandonner cet aspect majeur qui fait qu'on définit un vecteur d'espace $\vv{AB}$ entre un point $A$ et un point $B$, et par là une distance, qui n'est rien d'autre que la norme de ce vecteur (figure~\ref{fig:affine}). Tout cela va voler en éclats : en relativité générale, on ne peut pas parler de vecteur d'espace entre deux points.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+\node (v) at (0,1.8) {vect.};
+\node[draw,ellipse,thick,inner sep=3pt] (af) at (2.2,1.8) {affine};
+\draw (af.south west) rectangle (af.north east);
+\node at (.75,1.75) {,};
+\node[draw,rounded corners,inner sep=4pt] (ab) at (3.1,0) {$\vv{AB}$};
+\node[left=0pt of ab] {$\Bigl($};
+\node[right=0pt of ab] (ab2) {$\cdot\ \vv{AB}\,\Bigr)^{1/2}$};
+\draw[-] (af)--(ab);
+\draw[->] (ab.north west) to[out=165,in=-50] (v);
+\end{tikzpicture}
+\caption{Structures vectorielle et affine, vecteur $\protect\vv{AB}$ et distance.}\label{fig:affine}
+\end{figure}
+
+\video{01:22:36}Beaucoup d'autres choses volent alors en éclats. Dans $\dfrac{d\vec v}{dt}$, la vitesse est le taux de variation de la position, $\vec v=\dfrac{d\vec r}{dt}$, où $\vec r$ est le vecteur qui va de l'origine du repère jusqu'au point considéré (figure~\ref{fig:position}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+\draw (-.1,-.1)--(.1,.1) (-.1,.1)--(.1,-.1);
+\draw[->] (0,0)--(1,1.6) node[midway,right=2pt] {$\vec r$};
+\node at (-.2,-.35) {$O$};
+\node at (1.1,1.9) {$\douteux{M}$};
+\node[draw,rounded corners,inner sep=6pt] (n) at (4,1.9) {$m_i\,\dfrac{d\vec v}{dt}=\vec f$};
+\node[draw,ellipse,inner sep=2pt] (d) at (4.9,0) {$\dfrac{d\vec r}{dt}$};
+\draw[->] ($(n.center)+(-.05,.2)$)--(d);
+\end{tikzpicture}
+\caption{Vecteur position et vitesse.}\label{fig:position}
+\end{figure}
+
+\video{01:23:01}Dans un espace courbe, ce vecteur n'existe pas. Il suffit de penser à la surface de la Terre : quel est le vecteur qui relie Paris à Varsovie ? À moins de traverser par un tunnel dans l'espace à trois dimensions, il ne va pas tout droit, et entre les différents trajets courbes on ne sait lequel prendre (figure~\ref{fig:paris}). Peut-on d'ailleurs reporter «~le même~» vecteur à partir d'un autre point ? Ces vecteurs n'appartiennent pas au même plan tangent. Un espace courbe, ne serait-ce que la surface d'une sphère, n'a pas la structure affine et ne permet pas de définir des vecteurs d'espace.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95,>={Stealth[length=2.2mm]}]
+\draw[thick] (0,0) circle (2.6);
+\begin{scope}[gray]
+\clip (0,0) circle (2.6);
+\draw plot[smooth] coordinates {(-2.6,-.4)(-1.3,-.7)(-.1,-.88)(1.38,-.85)(2.6,-.5)};
+\draw plot[smooth] coordinates {(-2.3,-1.5)(-1.1,-1.9)(-.2,-2)(.9,-1.97)(2.3,-1.5)};
+\draw plot[smooth] coordinates {(-1.9,1.97)(-.95,1.45)(0,1.28)(.9,1.32)(1.9,1.65)};
+\draw plot[smooth] coordinates {(-1.15,2.4)(-2,.85)(-2.2,.05)(-2.12,-1.1)(-1.8,-2.2)};
+\draw plot[smooth] coordinates {(-.75,2.7)(-1.2,.55)(-1.3,-.7)(-1.15,-1.8)(-.8,-2.7)};
+\end{scope}
+\coordinate (P) at (.1,.3); \coordinate (V) at (1.15,.85);
+\draw[thick] (P) to[bend left=55] (V);
+\draw[thick] (P)--(V);
+\draw[thick] (P) to[bend right=55] (V);
+\fill (P) circle (.05) node[left] {\footnotesize Paris};
+\fill (V) circle (.05) node[above] {\footnotesize Varsovie};
+\draw (1.38,-.85)--(2.2,.05);
+\fill (1.38,-.85) circle (.05);
+\end{tikzpicture}
+\caption{Quel vecteur entre deux points d'une sphère ? (Même dessin au tableau que la figure~\ref{fig:sphere}, complété.)}\label{fig:paris}
+\end{figure}
+
+\video{01:24:12}Sans vecteurs d'espace, il n'y a pas non plus de vitesse, en tout cas pas comme cela. C'est pourquoi un peu de mathématiques est nécessaire : il faut remonter en amont de notions complètement familières pour les introduire sans supposer à l'espace une structure qu'il n'a pas. On réussira à définir une vitesse sans passer par un vecteur position, non parce qu'on ne veut pas de celui-ci, mais parce qu'il n'y a pas moyen de le définir ; on pourra alors réécrire la physique à partir de la vitesse et non à partir des positions. Le gros bout du cours sera donc de définir une notion de vecteur \emph{en un point} d'un espace qui n'a pas intrinsèquement de structure affine, c'est-à-dire d'espace vectoriel entre les points.
+
+\video{01:25:39}La suite, après la pause, portera sur la relativité restreinte et sur son lien avec la relativité générale. Il y a plusieurs façons de le voir. On peut considérer la relativité restreinte comme un cas particulier de la relativité générale, celui où il n'y a pas de champ gravitationnel, et en ce sens la seconde est bien une généralisation. Mais il y a aussi entre les deux une rupture conceptuelle complète : l'espace est affine dans un cas et ne l'est pas dans l'autre. Généraliser la relativité restreinte a donc nécessité un saut conceptuel majeur, qui est ce qu'a fait Einstein.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:21} à \vlien{00:00:39}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:21:16} à \vlien{00:35:38}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.6\textwidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:39:18} à \vlien{00:52:03}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\textwidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:21:16} à \vlien{00:57:09}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:21:16} à \vlien{01:26:44} (fin de séance).}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,646 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/SVD5c1Wkd-o?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/SVD5c1Wkd-o}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\xix}{\xi_{(x)}}
+\newcommand{\xiy}{\xi_{(y)}}
+\newcommand{\preim}{\operatorname{preim}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Relativité Générale (2026) -- Séance 6b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{2) Fibré tangent sur une variété différentiable (suite)}
+
+\video{00:00:17} À partir d'une variété différentiable, donc dotée d'un atlas $\Cinf$, on a construit un nouvel espace à partir de la collection de tous les espaces tangents, de dimension $n$, en chaque point :
+\[
+(M,\mathcal{O},\mathcal{A}^{\infty})\;\longrightarrow\;(TM,\mathcal{O}_{\text{initiale}},\mathcal{A}^{\infty\,?}),
+\qquad
+\mathcal{A}^{\infty}\ni(\U,x),\qquad \mathcal{A}^{\infty\,?}\ni(T\U,\xix).
+\]
+La topologie $\mathcal{O}_{\text{initiale}}$ est la topologie initiale des applications $\xix$, et l'atlas est formé des cartes $(T\U,\xix)$, chacune issue d'une carte $(\U,x)$ de la variété.
+
+\video{00:01:31} Il reste à montrer que cet atlas est lui aussi $\Cinf$. En réalité, il n'est pas encore tout à fait établi que les $(T\U,\xix)$ sont bien des cartes. Tous les points sont couverts, on l'a vu ; mais pour que $(T\U,\xix)$ soit une carte, il faut que $\xix$ soit bijective (sur son image), ce qu'on a vu, qu'elle soit continue, ce que garantit le choix de la topologie, et que son inverse soit continu, ce qui n'a pas encore été montré.
+
+\video{00:02:25} La continuité de l'inverse se ramène à une propriété simple de la topologie initiale. L'application
+\[
+\xix : T\U \longrightarrow \R^{2n}
+\]
+n'atteint pas $\R^{2n}$ tout entier. De manière générale, étant donné un ensemble de fonctions
+\[
+A \xrightarrow{\;\{f_i\}\;} B ,
+\]
+la topologie initiale sur $A$ est la topologie minimale qui rend toutes les $f_i$ continues, et l'on peut montrer qu'une fonction $g$ à valeurs dans $A$ vérifie :
+\[
+g \text{ est continue ssi les } f_i\circ g \text{ sont continues.}
+\]
+
+\video{00:04:23} On applique ce résultat à $g=\xix^{-1}$, définie sur l'image de $T\U$ par $\xix$. Les fonctions qui définissent la topologie initiale étant les $\xiy$, il suffit de montrer que
+\[
+\xiy\circ\xix^{-1}\ \text{ est continue},\quad \forall y\quad\text{(en fait }\Cinf).
+\]
+Or ce sont là les fonctions de changement de carte, qui font passer de la carte $x$ à la carte $y$ autour d'un point $p$ donné. On va montrer directement qu'elles sont $\Cinf$ ; \emph{a fortiori} elles seront continues, et les $\xix^{-1}$ le seront aussi.
+
+\video{00:06:37} C'est également ce qui garantira que l'on a une variété \emph{différentielle}. Pour pouvoir dire quand une fonction est différentiable en regardant sa traduction dans les coordonnées, il faut que la différentiabilité demeure quand on change de coordonnées, donc de carte. Toutes les fonctions de changement de carte doivent ainsi être elles-mêmes différentiables, et même $\Cinf$ si l'on veut une variété lisse. L'atlas constitué de tous les $(T\U,\xix)$, formés à partir de toutes les cartes $(\U,x)$ données avec la variété, sera alors directement un atlas $\Cinf$.
+
+\video{00:07:34} On considère la variété $M$ et, en chaque point, la fibre au-dessus de ce point. Le mot «~fibre~» est parlant : comme dans une botte d'asperges, les fibres sont collées les unes à côté des autres. Elles sont représentées ici à une dimension alors qu'elles en ont toutes $n$. C'est la topologie qui les colle, c'est-à-dire qui leur donne une structure d'ensemble ; sans elle, ce ne seraient que des espaces différents et indépendants. Cette topologie est donnée au fibré \emph{via} l'atlas que l'on est en train de construire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},line cap=round,scale=1.0]
+% variété
+\draw[thick] plot[smooth] coordinates {(1.1,4.9) (0.2,5.15) (0.5,6.1) (1.8,6.95) (3.6,7.2) (5.2,6.9) (5.6,6.2) (4.9,5.65) (3.3,5.75) (2.2,5.2) (1.5,4.6) (1.1,4.9)};
+\node at (0.75,5.45) {$M$};
+% ouverts
+\draw (2.75,6.35) ellipse (1.2 and 0.42);
+\node[left] at (1.6,6.2) {$\U$};
+\draw (3.75,6.3) ellipse (1.2 and 0.45);
+\node[right] at (4.9,6.25) {$\V$};
+% fibres
+\foreach \x in {1.85,2.25,3.15,3.5,3.95,4.4} \draw (\x,5.45)--(\x,8.5);
+\draw[blue!70!black] (2.8,5.3)--(2.8,8.6);
+\fill[blue!70!black] (2.8,6.3) circle (1.8pt) node[below right=-2pt] {$p$};
+\fill[blue!70!black] (2.8,7.85) circle (1.8pt) node[left=-1pt] {$X$};
+% cartes x et y
+\draw[->] (1.75,6.0)--(0.75,3.55) node[pos=0.72,left] {$x$};
+\draw[->] (0,1.9)--(0,3.4) node[left] {$\R^n$};
+\draw[->] (-0.1,2)--(1.4,2);
+\draw[->] (4.2,5.8)--(5.5,4.0) node[pos=0.6,right] {$y$};
+\draw[->] (5.1,2.4)--(5.1,3.7) node[left] {$\R^n$};
+\draw[->] (5.0,2.5)--(6.5,2.5);
+% carte TU
+\draw[->,thick,olive] (2.25,5.4) .. controls (2.1,3.5) .. (2.0,0.95);
+\node[right,olive] at (2.1,2.0) {$(T\U,\xix)$};
+\draw[->,olive] (1.6,-0.6)--(1.6,0.8) node[left] {$\R^{2n}$};
+\draw[->,olive] (1.5,-0.5)--(3.0,-0.5);
+\draw[->,blue!70!black] (2.85,7.8) .. controls (4.0,4.6) and (4.0,2.5) .. (4.1,0.35);
+\node[blue!70!black] at (4.6,-0.1) {$\bigl(x^i\circ\pi(X),\,\dd x^i(X)\bigr)$};
+% carte TV
+\draw[->,thick,red!70!black] (4.75,6.0) .. controls (6.6,5.2) .. (8.2,3.35);
+\node[right,red!70!black] at (7.3,4.75) {$(T\V,\xiy)$};
+\draw[->,red!70!black] (8.2,1.5)--(8.2,3.0) node[right] {$\R^{2n}$};
+\draw[->,red!70!black] (8.1,1.6)--(9.6,1.6);
+\node[right,red!70!black] at (8.5,2.15) {$\bigl(y^i\circ\pi(X),\,\dd y^i(X)\bigr)$};
+% transition
+\draw[->] (2.3,0.75) .. controls (4,1.75) and (6,1.9) .. (8.0,2.1);
+\node at (6.35,1.4) {$\xiy\circ\xix^{-1}$};
+\end{tikzpicture}
+\caption*{Un même vecteur $X$, tangent en $p$, lu dans les deux cartes $(T\U,\xix)$ et $(T\V,\xiy)$.}
+\end{figure}
+
+\video{00:08:15} L'ouvert $\U$ est envoyé dans $\R^n$ par la carte $x$, l'ouvert $\V$ dans $\R^n$ par la carte $y$. À $\U$ est associé $T\U$, préimage de $\U$ par la projection canonique, qui prend toute la fibre, c'est-à-dire tous les espaces tangents en tous les points de $\U$ ; $\xix$ l'envoie dans $\R^{2n}$. De même, à $\V$ est associée la carte $(T\V,\xiy)$, qui envoie aussi dans $\R^{2n}$. Ce sont deux façons de désigner le même vecteur, lu dans la carte issue de $x$ ou dans la carte issue de $y$.
+
+\video{00:09:53} Dans la carte $(T\U,\xix)$, les coordonnées de $X$ sont d'abord les $n$ coordonnées $x^i\circ\pi(X)$ du point de base $p=\pi(X)$ auquel ce vecteur est tangent, puis les $n$ coordonnées de $X$ dans la base des $\partial/\partial x^i$. Pour obtenir ces dernières, on applique à $X$ le $i$\textsuperscript{e} vecteur de la base duale :
+\[
+X = X^i\left(\frac{\partial}{\partial x^i}\right)_{p},
+\qquad
+X^i=\dd x^i(X),
+\]
+puisque, par définition de la base duale, $\dd x^i$ appliqué à $\partial/\partial x^j$ donne $\delta^i_j$. Les $2n$ coordonnées de $X$ sont donc
+\[
+\Bigl(\,x^i\circ\underbrace{\pi(X)}_{p}\,,\ \underbrace{\dd x^i(X)}_{\substack{\text{coord. de }X\text{ dans}\\ \left\{\left(\partial/\partial x^i\right)_{\pi(X)}\right\}}}\Bigr).
+\]
+
+\video{00:12:30} Dans l'autre carte, le même vecteur a pour coordonnées celles du même point, mais dans la carte $y$, et celles du même vecteur, mais dans la base des $\partial/\partial y^i$ au point $p=\pi(X)$ :
+\[
+\Bigl(\,y^i\circ\underbrace{\pi(X)}_{p}\,,\ \underbrace{\dd y^i(X)}_{\substack{\text{coord. de }X\text{ dans}\\ \left\{\left(\partial/\partial y^i\right)_{\pi(X)}\right\}}}\Bigr).
+\]
+
+\subsection*{Fonction de transition (changement de carte)}
+
+\video{00:14:45} La question est de savoir comment on passe de l'un de ces $\R^{2n}$ à l'autre, c'est-à-dire d'étudier la \textbf{fonction de transition} (changement de carte)
+\[
+\xiy\circ\xix^{-1} : \R^{2n}\longrightarrow\R^{2n}.
+\]
+On part des coordonnées du point du fibré dans une carte, on remonte dans le fibré et on redescend de l'autre côté dans une autre carte. Cette fonction doit être continue pour que $TM$ soit une variété, et $\Cinf$ pour que ce soit une variété différentielle. La réponse est oui, de façon évidente : il suffit d'écrire la fonction, et elle est $\Cinf$ parce que l'atlas de $M$ est $\Cinf$.
+
+\video{00:16:44} On part de $2n$ nombres : les coordonnées $p^1,\dots,p^n$ du point $p$ dans la carte $x$, et les coordonnées du vecteur dans la base des $\partial/\partial x^i$. On leur associe $2n$ nouveaux nombres, les coordonnées du même point dans la carte $y$ et celles du même vecteur dans la base associée à $y$ :
+\[
+\bigl(\underbrace{p^1,p^2,\dots,p^n}_{x(p),\ \ p=\pi(X)},\,X^1_{(x)},\dots,X^n_{(x)}\bigr)
+\;\longmapsto\;
+\bigl(\underbrace{y^1(p),\dots,y^n(p)}_{y\circ x^{-1}(p^1,\dots,p^n)},\,X^1_{(y)},\dots,X^n_{(y)}\bigr).
+\]
+
+\video{00:18:56} Cette fonction est-elle $\Cinf$ ? Pour les $n$ premières composantes, on a
+\[
+y^1(p)=y^1\circ x^{-1}(p^1,\dots,p^n),\quad\dots,\quad y^n(p)=y^n\circ x^{-1}(p^1,\dots,p^n).
+\]
+Ce n'est rien d'autre que $y\circ x^{-1}$ appliquée aux $n$ premiers nombres, et $y\circ x^{-1}$ est $\Cinf$ car $\mathcal{A}^{\infty}_M$ est $\Cinf$ : dire que l'atlas est $\Cinf$, c'est dire que ses fonctions de changement de carte le sont.
+
+\video{00:20:18} Reste à montrer que les $X^i_{(y)}$ s'obtiennent aussi par une fonction $\Cinf$. Ce sont les composantes contravariantes d'un vecteur, dont on connaît la loi de changement de base :
+\[
+X^i_{(y)}=\sum_j\underbrace{\left(\frac{\partial y^i}{\partial x^j}\right)}_{\partial_j\left(y^i\circ x^{-1}\right)}X^j_{(x)},
+\qquad y^i\circ x^{-1}\ \text{ étant }\Cinf.
+\]
+Ce sont donc des combinaisons linéaires des $X^j_{(x)}$, à condition que les coefficients existent. Or $\partial y^i/\partial x^j$ est une notation : $y^i$ dépend du point, et ce que l'on dérive par rapport à la $j$\textsuperscript{e} variable est la fonction $y^i\circ x^{-1}$. Il suffirait que celle-ci soit $\mathcal{C}^1$ pour que la dérivée existe ; en l'occurrence, elle est même $\Cinf$.
+
+\video{00:22:03} Ainsi, comme on a un atlas $\Cinf$ sur $M$, on a un atlas $\Cinf$ sur $TM$ : le fibré tangent hérite directement de la structure différentielle de la variété. Cette construction est complètement générale, universelle et canonique. Dès que l'on a une variété différentielle, on a un fibré tangent, collection de tous les espaces tangents, muni naturellement d'une structure différentielle.
+
+\video{00:22:40} C'est cette structure qui permet de définir ce qu'est un champ de vecteurs lisse. Un champ de vecteurs associe à chaque point de la variété un vecteur de l'espace tangent en ce point, donc un élément du fibré tangent. L'évolution de cet élément dans le fibré peut être lue dans une carte, comme l'évolution de ses coordonnées ; si celle-ci est $\Cinf$, on dit que le champ de vecteurs est $\Cinf$. Il faut une carte pour lire cette propriété, mais celle-ci ne dépend pas de la carte choisie, précisément parce que le passage d'une carte à une autre est toujours $\Cinf$. Il s'agit donc bien d'une propriété intrinsèque du champ de vecteurs défini sur la variété.
+
+\subsection*{e) Définition : fibré}
+
+\video{00:25:09} En mathématiques, un \textbf{fibré} est un triplet $(E,\pi,B)$ :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+\node (E) at (-0.75,0) {$(E,$}; \node (P) at (0,0) {$\pi,$}; \node (B) at (0.65,0) {$B)$};
+\node[align=center] (e) at (-3.6,-1.5) {espace total\\(variété diff.)};
+\node[align=center] (p) at (0,-1.7) {projection canonique\\surj., $\Cinf$};
+\node[align=center] (b) at (3.6,-1.5) {«~espace de base~»\\(variété diff.)};
+\draw[->] (E)--(e); \draw[->] (P)--(p); \draw[->] (B)--(b);
+\node (E2) at (7,0) {$E$}; \node (B2) at (7,-1.6) {$B$};
+\draw[->] (E2)--(B2) node[midway,left] {$\pi$};
+\end{tikzpicture}
+\end{figure}
+
+\noindent tel que
+\[
+\forall p\in B,\qquad \preim_{\pi}(p)\simeq F,\qquad F\ \text{: la \textbf{fibre}.}
+\]
+
+\video{00:25:44} L'espace total $E$ est l'ensemble du fibré ; dans le cas du fibré tangent, c'est la collection de tous les espaces tangents. L'application $\pi : E\to B$ doit être surjective, ce qui signifie qu'il y a une fibre au-dessus de chaque point. Elle doit aussi être $\Cinf$, ce qui n'a de sens que si $E$ et $B$ ont tous deux une structure différentielle. Pour le fibré tangent, c'est évident : parmi les $2n$ coordonnées, celles du point et celles du vecteur, la projection ne retient que celles du point. Lue dans une carte, c'est l'identité sur les $n$ premières variables. L'espace de base est alors la variété elle-même.
+
+\video{00:27:40} Il faut enfin que la préimage de tout point $p$ de l'espace de base soit isomorphe à un même ensemble $F$, appelé la fibre ; dans le cas présent, ce sera l'espace vectoriel. L'exemple à garder en tête est le cylindre, le plus simple et le seul que l'on puisse dessiner : une dimension pour l'espace de base, une dimension pour la fibre, donc un espace total à deux dimensions. L'espace de base est la boucle, l'espace total est le cylindre, et la projection donne, pour un élément du cylindre, le point correspondant sur la boucle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.6 and 0.5);
+\foreach \x/\b in {-1.6/0,-0.9/-0.413,0.3/-0.491,1.15/-0.347} {\draw (\x,\b-1.1)--(\x,\b+2.2);}
+\end{tikzpicture}
+\end{figure}
+
+\video{00:28:54} On parle de \textbf{fibré vectoriel} quand la fibre $F$ est un espace vectoriel, ce qui est le cas du fibré tangent, pour lequel $F=\R^n$.
+
+\subsection*{f) Fibré tangent}
+
+\video{00:29:10} Les éléments clés ayant été démontrés, on peut donner la définition complète. Le \textbf{fibré tangent} est $(TM,\pi,M)$ :
+\[
+\begin{tikzcd}
+TM \arrow[d,"\pi"] \\ M
+\end{tikzcd}
+\qquad\qquad
+TM=\dot{\bigcup_{p\in M}}\,T_pM .
+\]
+L'union est disjointe : tous les espaces tangents sont différents, mais une structure les relie. La projection attribue à chaque élément de $TM$ le point $p$ tel que cet élément appartienne à $T_pM$. On ne parle pas d'\emph{un} fibré tangent mais \emph{du} fibré tangent, hérité directement de la variété en tant que variété différentielle.
+
+\section*{3) Champ de vecteur lisse}
+
+\subsection*{a) Déf.}
+
+\video{00:31:07} \textbf{Définition.} Un \textbf{champ de vecteur lisse} est une section lisse de $TM$.
+
+\video{00:31:49} \textbf{Définition.} Une \textbf{section} d'un fibré est une application $\sigma$, de $B$ dans $E$ (de l'espace de base dans l'espace total) :
+\[
+\sigma : B\longrightarrow E\qquad\text{telle que}\qquad \boxed{\;\pi\circ\sigma=\id_B\;}
+\]
+
+\video{00:33:06} Pour le fibré tangent, la préimage par $\pi$ d'un point $p\in M$ est l'espace $T_pM$ tout entier :
+\[
+\begin{tikzcd}[row sep=normal]
+ & TM \arrow[d,"\pi"] \\
+\R^n\simeq T_pM & p\in M \arrow[l] \\
+\R^n\simeq T_qM & q\in M \arrow[l]
+\end{tikzcd}
+\]
+Abstraitement, la fibre est $\R^n$, et chaque $T_pM$ lui est isomorphe ; on peut dire aussi que $T_qM$ est la fibre de $q$. Ces espaces sont cependant tous différents : il n'existe aucun moyen de dire qu'un vecteur de la fibre en $p$ est «~le même~» qu'un vecteur de la fibre en $q$. En revanche, une structure globale permet de dire que l'on passe d'une fibre à une autre de façon continue, et même différentiable.
+
+\video{00:34:21} Les fibres ne peuvent pas être $\R^n$ en un point et $\R^m$ en un autre : elles doivent toutes être isomorphes à un même objet. Cet objet n'est pas forcément un espace vectoriel, car il existe des fibrés non vectoriels ; mais ici la fibre sera toujours $\R^n$, où $n$ est la dimension topologique de la variété. Quant à l'espace de base, parfois appelé simplement «~la base~», c'est la variété, donc l'espace-temps en relativité générale.
+
+\video{00:35:17} On construira de la même façon le fibré cotangent, en associant à chaque point non plus l'espace tangent mais l'espace cotangent, ensemble des covecteurs, c'est-à-dire des formes linéaires : on prend le dual en chaque point, on fait la collection de tous les duals, et l'atlas est donné avec. Viendra ensuite le fibré tensoriel.
+
+\video{00:35:54} Cette construction est indispensable : sans elle, on ne peut même pas définir un champ de vecteurs continu. Un champ de vecteurs est un vecteur en chaque point ; pour dire qu'il est continu, et même différentiable, il faut que tous les espaces tangents appartiennent à un même ensemble muni d'une structure différentielle. On en aura besoin pour dériver un champ de vecteurs, et par exemple pour dire qu'une courbe est une droite, c'est-à-dire qu'en chaque point la dérivée est nulle. D'habitude, tout cela est caché : dans $\R^n$, on identifie l'espace tangent en chaque point, qui est lui-même $\R^n$, à l'espace tangent en tout autre point. C'est la structure affine. L'espace-temps n'est pas affine, et l'on est donc obligé de faire toute cette construction.
+
+\video{00:37:27} Un champ de vecteurs est donc une application $\X$ de $M$ dans $TM$,
+\[
+\begin{tikzcd}[row sep=large]
+TM \arrow[d,"\pi"] \\
+M \arrow[u,bend left=60,"\X"]
+\end{tikzcd}
+\qquad\text{telle que}\quad \pi\circ\X=\id_M .
+\]
+À chaque point de $M$ on associe un vecteur de la fibre de ce point-là, et non de la fibre du point d'à côté : si l'on reprojette, on retombe sur le point dont on est parti.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},line cap=round]
+\draw[thick] (0,0) .. controls (1.2,0.55) and (2.6,0.5) .. (4.1,-0.35) .. controls (4.2,0.1) and (4.9,0.2) .. (5.1,1.1) .. controls (3.6,1.8) and (1.2,2.1) .. (0.25,1.05);
+\draw[thick] (0,0)--(0.2,1.3);
+\draw (1.6,-1)--(1.6,4); \draw (2.6,-0.9)--(2.6,3.2);
+\fill (1.6,0.95) circle (2pt); \fill (2.6,1.0) circle (2pt);
+\draw (1.5,3.2)--(1.7,3.2); \draw (1.5,2.6)--(1.7,2.6); \draw (2.5,2.6)--(2.7,2.6);
+\end{tikzpicture}
+\caption*{La variété et deux de ses fibres, représentées à une dimension ; sur chacune, le point de base et des vecteurs en ce point.}
+\end{figure}
+
+\video{00:38:54} La projection $\pi$ est surjective, et tous les points d'une même fibre se projettent sur le même point de base : il n'y a donc pas d'application $\pi^{-1}$. C'est pourquoi l'on parle de la préimage du point $p$. On rencontre parfois la notation $\pi^{-1}(p)$, mais il ne s'agit pas d'un élément : c'est l'ensemble de tous les antécédents de $p$, précisément toute la fibre. La condition $\pi\circ\X=\id_M$ n'est que la façon formelle de dire que l'on attribue à chaque point un vecteur en ce point.
+
+\video{00:40:18} Un fibré comporte une subtilité. Considérons comme espace de base une boucle, et associons à chaque point une fibre $\R$. En reliant les fibres entre elles avec la topologie habituelle, on obtient un cylindre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.3 and 0.42);
+\draw (0,1.7) ellipse (1.3 and 0.42);
+\draw (-1.3,0)--(-1.3,2.4); \draw (1.3,0)--(1.3,2.4);
+\foreach \x/\b in {-0.75/-0.343,-0.2/-0.415,0.5/-0.388} {\draw (\x,\b-1.1)--(\x,2.6);}
+\end{tikzpicture}
+\end{figure}
+
+\noindent Mais il existe une autre façon de fabriquer un fibré de fibre $\R$ sur cette même boucle : la bande de Möbius. La continuité est assurée de proche en proche, de fibre à fibre, mais, quand on revient au point de départ, la fibre a été retournée. La bande de Möbius possède elle aussi une structure différentielle, mais ce n'est pas le même espace. Le fibré tangent de la boucle est toujours le cylindre ; la bande de Möbius n'est le fibré tangent d'aucune variété.
+
+\video{00:42:09} Les propriétés locales n'impliquent donc pas l'unicité de la structure globale. Comme une variété, qui est l'ensemble de toutes ses cartes, y compris la façon dont elles se recollent, un fibré ne se réduit pas à la donnée d'une fibre $\R$ en chaque point. On dit qu'un fibré est \textbf{localement trivial}\footnote{NdR : avec la définition donnée en e), où l'on demande seulement que toutes les préimages $\preim_\pi(p)$ soient isomorphes à $F$, la trivialité locale n'est pas automatique ; elle fait partie de la définition usuelle d'un fibré.} : autour de chaque point $p$, il existe un voisinage $\U$ tel que
+\[
+\preim_{\pi}(\U)\simeq \U\times F .
+\]
+Localement, le fibré ressemble à un produit cartésien, avec les coordonnées du point et les coordonnées dans la fibre. Mais la structure locale peut être la même, celle de $\R^2$ topologiquement, sans que l'espace obtenu en rebouclant de proche en proche à grande échelle soit le même.
+
+\video{00:44:12} Dans le cas du fibré tangent, tout est très simple. La variété $M$ peut être compliquée (dans le cas de l'espace-temps, il y aura même des singularités : la singularité initiale du Big Bang, les trous noirs) ; mais, une fois $M$ donnée en tant que variété différentiable, $TM$ est fixé sans ambiguïté. À chaque carte de $M$ on associe une carte du fibré\footnote{NdR : le tableau porte $(\U,\xix)$ ; il s'agit de la carte $(T\U,\xix)$.},
+\[
+(\U,x)\longrightarrow(\U,\xix),
+\]
+et le recollement des cartes sur la variété donne le recollement des cartes sur le fibré.
+
+\video{00:45:44} Un champ de vecteurs est donc une application d'une variété $\Cinf$ dans une variété $\Cinf$. C'est ce qui permet de dire si cette application est ou non $\Cinf$ : on lit $M$ dans $\R^n$ et $TM$ dans $\R^{2n}$,
+\[
+\begin{tikzcd}
+M \arrow[r,"\X"] \arrow[d,"x"'] & TM \arrow[dr,"\xix"] & \\
+\R^n \arrow[rr] & & \R^{2n}
+\end{tikzcd}
+\]
+et l'on pose :
+\[
+\X\ \text{lisse ssi}\quad
+\underbrace{\xix\circ\X\circ x^{-1}}_{\R^{2n}\,\leftarrow\, TM\,\leftarrow\, M\,\leftarrow\,\R^n}
+\ \text{est }\Cinf\qquad(\R^n\to\R^{2n}).
+\]
+L'application $x^{-1}$ fait remonter de $\R^n$ dans la variété, $\X$ fait passer de $M$ dans $TM$, et la carte $\xix$ ramène dans $\R^{2n}$.
+
+\video{00:48:44} On sait maintenant dire qu'un champ de vecteurs est lisse, mais cela ne dit pas ce qu'est sa dérivée. La situation est la même que pour les fonctions. Une fonction $f$ de la variété dans $\R$ se lit dans une carte :
+\[
+\begin{tikzcd}
+M \arrow[r,"f"] \arrow[d,"x"'] & \R \\
+\R^n \arrow[ur] &
+\end{tikzcd}
+\qquad\qquad
+f\ \text{lisse ssi}\ \underbrace{f\circ x^{-1}}_{\R^n\to\R}\ \text{est }\Cinf .
+\]
+
+\video{00:49:49} Cette définition ne donnait pas la dérivée de $f$. Il a fallu introduire le gradient $\dd f$ qui, appliqué à un vecteur, donne ce que le vecteur donne sur la fonction $f$, le vecteur étant lui-même défini comme la dérivée directionnelle le long d'une certaine courbe, c'est-à-dire comme la vitesse de cette courbe :
+\[
+\dd f(X)=X(f),\qquad X\ \to\ v_{\gamma,\gamma(\douteux{\lambda})}\ :\ \text{«~dérivée directionnelle de } f\text{ suivant }\gamma\text{~»}.
+\]
+On dit souvent «~dans la direction de $X$~», mais il n'y a pas que la direction, il y a aussi l'intensité : c'est la courbe $\gamma$, compte tenu de son paramétrage, qui contient les deux.
+
+\video{00:51:29} Pour définir la dérivée d'une fonction, il a donc fallu non pas une nouvelle structure, mais une nouvelle notion, celle de vecteur. En géométrie différentielle et en relativité générale, un vecteur \emph{est} une dérivée directionnelle. Ainsi $\left(\dfrac{\partial}{\partial x^1}\right)$ est un vecteur : c'est la vitesse de la courbe coordonnée sur la variété, paramétrée par la coordonnée elle-même.
+
+\video{00:52:35} Peut-on faire de même pour dériver des vecteurs ? La réponse est oui : c'est la dérivée covariante, qui sera introduite à la prochaine séance. Pour l'heure, on complète la construction ; après les champs de vecteurs lisses viendront les champs de covecteurs lisses, puis les champs tensoriels lisses.
+
+\subsection*{b) \douteux{Notation} $\Gamma(TM)$}
+
+\video{00:54:25} On note $\Gamma(TM)$ l'ensemble des champs de vecteurs lisses :
+\[
+\Gamma(TM)=\bigl\{\,\X,\quad \X : M\to TM,\ \Cinf,\quad\text{avec } \pi\circ\X=\id_M\,\bigr\}.
+\]
+
+\video{00:55:33} Cet ensemble peut être muni d'une structure, en fait de $\Cinf(M)$-module, en lui ajoutant des opérations :
+\begin{itemize}
+\item une opération d'addition point par point ;
+\item une opération de multiplication par un scalaire ($\R$).
+\end{itemize}
+
+\video{00:56:48} \textbf{Addition.} Soient $\X,\Y\in\Gamma(TM)$. On forme le champ de vecteurs $\X+\Y$ en additionnant les champs point par point, puisque l'on sait additionner des vecteurs en un point donné :
+\begin{align*}
+(\X+\Y)\in\Gamma(TM):\quad M&\longrightarrow TM\\
+p&\longmapsto \X(p)+\Y(p)\ \in T_pM .
+\end{align*}
+Ce vecteur agit sur les fonctions par
+\[
+\forall f\in\Cinf(M),\qquad (\X+\Y)(p)\,(f)=\X(p)f+\Y(p)f ,
+\]
+où un vecteur appliqué à $f$ donne la dérivée directionnelle de $f$, dans la direction et avec l'intensité du vecteur.
+
+\video{00:59:16} \textbf{Notation.} On adopte une notation un peu abusive, mais qui ne prête pas à confusion : on fait agir un \emph{champ} $\X$ sur une fonction $f$. Normalement, ce qui agit sur une fonction est un vecteur en un point. Si $X\in T_pM$, $Xf$ est parfaitement défini :
+\[
+X=X^i_{(x)}\left(\frac{\partial}{\partial x^i}\right)_p,
+\qquad
+Xf=X^i_{(x)}\left(\frac{\partial f}{\partial x^i}\right)_p ,
+\]
+où les $X^i_{(x)}$ sont les coordonnées de $X$ dans la carte $x$ (somme sur $i$ de $1$ à $n$). C'est la dérivée de $f$ au point $p$ en suivant la courbe dont $X$ est la vitesse. Un vecteur en un point est ainsi une application qui attribue à chaque fonction un nombre :
+\begin{align*}
+X\in T_pM,\qquad X:\ \Cinf(M)&\longrightarrow\R\\
+f&\longmapsto Xf .
+\end{align*}
+
+\video{01:00:46} Un champ de vecteurs, lui, prend normalement un point et donne un vecteur. Ce que l'on veut dire en écrivant $\X(f)$, c'est qu'en chaque point $p$ le vecteur $\X(p)$ agit sur la fonction. Le point «~$\cdot$~» marquant la place de l'argument :
+\begin{align*}
+\text{«~}\X(f)\text{~»}=\boxed{\X(\cdot)f}\,:\quad M&\longrightarrow\R\\
+p&\longmapsto\bigl[\X(\cdot)f\bigr](p)=\X(p)\,f .
+\end{align*}
+
+\video{01:03:15} Un vecteur en un point attribue un nombre à chaque fonction ; un champ de vecteurs, avec un vecteur différent en chaque point, attribue un nombre en chaque point, donc une fonction :
+\begin{align*}
+\text{«~}\widetilde{\X}\text{~»}:\quad \Cinf(M)&\longrightarrow\Cinf(M)\\
+f&\longmapsto \X f :\quad
+\begin{aligned}[t]
+M&\to\R\\[-2pt]
+p&\mapsto\X(p)f
+\end{aligned}
+\end{align*}
+Vu ainsi, $\X$ associe à chaque fonction $\in\Cinf(M)$ une fonction $\in\Cinf(M)$.
+
+\video{01:05:33} L'abus de notation tient à ce que cet objet devrait porter une autre lettre, par exemple avec un tilde : $\X$ est une application de $M$ dans $TM$, une section du fibré tangent, et l'on fait ici comme si c'était une application de $\Cinf(M)$ dans $\Cinf(M)$, ce qui n'a rien à voir. On note pourtant les deux de la même façon, car il n'y a pas d'ambiguïté.
+
+\video{01:07:19} \textbf{Multiplication par un scalaire.} Soient $\alpha\in\R$ et $\X\in\Gamma(TM)$. Alors $\alpha\cdot\X\in\Gamma(TM)$ est le champ de vecteurs
+\begin{align*}
+\alpha\cdot\X:\quad M&\longrightarrow TM\\
+p&\longmapsto(\alpha\underset{\substack{\downarrow\\ \Gamma(TM)}}{\cdot}\X)(p)\equiv\alpha\underset{\substack{\downarrow\\ T_pM}}{\cdot}\bigl(\X(p)\bigr).
+\end{align*}
+Le premier «~$\cdot$~» est la multiplication par un scalaire dans $\Gamma(TM)$, le second la multiplication par un scalaire dans $T_pM$. Deux fois un champ de vecteurs, par exemple, c'est en chaque point deux fois le vecteur.
+
+\video{01:09:04} $\Gamma(TM)$, avec ces opérations «~point par point~», est un espace vectoriel.
+
+\subsection*{Multiplication par une fonction $\Cinf(M)$}
+
+\video{01:10:12} On veut faire mieux que multiplier tous les vecteurs partout par un même nombre. On peut vouloir multiplier un vecteur par $2$ ici, par $3$ là, par $-5$ ailleurs, c'est-à-dire déformer le champ localement en gardant tous les vecteurs parallèles à eux-mêmes. Pour que le champ obtenu reste lisse, il faut multiplier par des nombres qui varient eux-mêmes de façon lisse sur la variété, donc par une fonction lisse.
+
+\video{01:11:45} Soient $f\in\Cinf(M)$ et $\X\in\Gamma(TM)$. On définit le champ de vecteurs
+\begin{align*}
+f\cdot\X:\quad M&\longrightarrow TM\\
+p&\longmapsto\bigl[f\underset{\substack{\downarrow\\ \in\,\Gamma(TM)}}{\cdot}\X\bigr](p)\equiv f(p)\cdot\X(p).
+\end{align*}
+Comme il s'agit d'une section, composer ce champ avec $\pi$ redonne l'identité.
+
+\video{01:14:05} Cette application est différente de la précédente. La multiplication par un scalaire est une application
+\[
+\R\times\Gamma(TM)\longrightarrow\Gamma(TM),
+\]
+tandis que la multiplication par une fonction est une application
+\[
+\Cinf(M)\times\Gamma(TM)\longrightarrow\Gamma(TM).
+\]
+
+\video{01:15:07} Avec l'addition et la multiplication par un nombre, $\Gamma(TM)$ a une structure d'espace vectoriel. Avec la même addition et la multiplication par une fonction, c'est-à-dire par un nombre différent en chaque point, ce n'est plus le cas. Tous les axiomes de composition, de distributivité, etc.\ sont pourtant vérifiés, puisque tout se passe point par point ; mais il y a une différence majeure :
+\[
+\R\ \text{est un \underline{corps}},\qquad\qquad \Cinf(M)\ \neq\ \text{corps : c'est un anneau.}
+\]
+
+\video{01:16:24} Dans $\R$, tout élément autre que $0$ a un inverse :
+\[
+\forall\alpha\in\R,\ \alpha\neq0,\ \exists\beta,\quad \alpha\beta=1 .
+\]
+Dans $\Cinf(M)$, il y a des fonctions qui ne sont pas la fonction nulle et qui n'ont pourtant pas d'inverse. Une fonction n'est pas la fonction nulle dès qu'en un point elle ne vaut pas $0$ ; mais il suffit qu'elle s'annule en un point pour qu'il n'existe aucune fonction $g$ telle que
+\[
+f\cdot g=1
+\]
+(la fonction qui vaut $1$ partout), car, la multiplication de $\Cinf(M)$ se faisant point par point, aucune valeur de $g$ au point où $f$ s'annule ne peut donner $1$.
+
+\video{01:18:08} Une structure qui a les propriétés d'un espace vectoriel, mais définie sur un anneau et non sur un corps, s'appelle un \textbf{module}. $\Gamma(TM)$ est ainsi un $\R$-espace vectoriel, et un
+\[
+\boxed{\ \Cinf(M)\text{-module}\ }
+\]
+
+\video{01:18:41} La différence clé est qu'un espace vectoriel a toujours une base (avec l'axiome du choix), alors qu'un module n'en a pas forcément. Cela change tout, y compris sur l'espace-temps : il n'existe pas nécessairement une base de l'espace des champs de vecteurs. Cela dépend de la variété.
+
+\video{01:19:20} Dans certains cas, une telle base existe. Le cas évident est $\R^n$, ou disons le plan euclidien. Considérons un champ de vecteurs lisse sur le plan. On peut le décomposer sur deux champs de vecteurs, $\X$ et $\Y$, qui donnent en chaque point $p$ les mêmes vecteurs unitaires :
+\[
+\X(p)=\vec u_x,\qquad \Y(p)=\vec u_y .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},x=1cm,y=1cm]
+\begin{scope}
+\foreach \a/\b/\c/\d in {3.5/-2.35/2.25/-0.4, 4.05/-3.9/3.78/-2.7, 4.55/-4.25/4.9/-3.25, 5.25/-4.45/5.8/-3.7, 6.1/-3.45/7.15/-3.12, 7.65/-3.15/8.9/-3.22, 5.05/-3.0/6.0/-2.28, 6.18/-2.13/7.35/-1.55} \draw[->,thick] (\a,\b)--(\c,\d);
+\draw[->,red!70!black,thick] (5.05,-3.0)--(5.05,-2.3) node[left] {$\vec u_y$};
+\draw[->,red!70!black,thick] (5.05,-3.0)--(5.85,-3.0) node[below] {$\vec u_x$};
+\end{scope}
+\begin{scope}[shift={(11,-3.4)}]
+\draw[->,thick] (0,0)--(0.9,0) node[midway,below] {$\vec u_x$};
+\draw[->,thick] (0,0)--(0,0.9) node[left] {$\vec u_y$};
+\draw[->,thick] (1.3,0)--(2.2,0) node[midway,below] {$\vec u_x$};
+\draw[->,thick] (3.3,-0.1)--(3.3,0.9) node[left] {$\vec u_y$};
+\end{scope}
+\end{tikzpicture}
+\caption*{Un champ de vecteurs lisse du plan, décomposé en un point sur la base $(\vec u_x,\vec u_y)$, et les champs constants $\vec u_x$ et $\vec u_y$.}
+\end{figure}
+
+\video{01:20:32} On a ainsi une base locale en chaque point, et le vecteur du champ en ce point est un certain nombre de fois $\vec u_x$ plus un certain nombre de fois $\vec u_y$. C'est tout l'intérêt de travailler avec des fonctions de $\Cinf(M)$ : n'importe quel champ de vecteurs lisse du plan s'écrit
+\[
+\boxed{\,f(x,y)\,\vec u_x+g(x,y)\,\vec u_y\,}
+\]
+Avec $\vec u_x$ et $\vec u_y$ les mêmes partout, on s'appuie ici sur la structure affine ; mais, de manière générale, c'est cela, une base de champs de vecteurs : un certain nombre de champs de vecteurs tels que tout champ s'écrive comme une combinaison des champs de base, quitte à ce que les coefficients ne soient pas les mêmes en chaque point.
+
+\video{01:21:42} On ne peut pas forcément le faire sur toute variété, et il n'est pas besoin d'aller chercher des variétés très complexes : il suffit de penser à la sphère. En chaque point $p$, on peut évidemment prendre une base de $T_pM$, par exemple le vecteur dans la direction de la latitude et le vecteur dans la direction de la longitude. On peut même prendre une carte $(\theta,\varphi)$ et, en chaque point de cette carte, la base
+\[
+\left(\frac{\partial}{\partial\theta}\right)_p,\qquad\left(\frac{\partial}{\partial\varphi}\right)_p .
+\]
+Mais cette carte ne couvre pas toute la sphère.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=1.8mm]},line cap=round]
+\draw[thick] (0,0) circle (1.8);
+% parallèles
+\foreach \y in {1.25,0.45,-0.6,-1.25} {\pgfmathsetmacro{\r}{sqrt(1.8*1.8-\y*\y)} \draw (-\r,\y) arc[start angle=180,end angle=360,x radius=\r,y radius=0.2*\r];}
+% méridiens
+\foreach \a in {0.55,1.3} {\draw (0,1.8) arc[start angle=90,end angle=270,x radius=\a,y radius=1.8]; \draw (0,1.8) arc[start angle=90,end angle=-90,x radius=\a,y radius=1.8];}
+% carte et base locale
+\draw[blue!70!black] (0.1,-0.3) rectangle (1.02,0.6);
+\draw[blue!70!black] (1.15,-0.1)--(1.5,0.02)--(1.5,0.6)--(1.15,0.52)--cycle;
+\draw[->,blue!70!black,thick] (0.53,0.1)--(0.53,0.55);
+\draw[->,blue!70!black,thick] (0.53,0.1)--(0.95,0.14);
+% sphère peignée
+\begin{scope}[shift={(4.6,0.5)}]
+\draw[thick] (0,0) circle (1.15);
+\draw (0.15,0.35) to[bend left=12] (0.8,0.42);
+\draw (0.2,0.2) to[bend left=12] (0.8,0.12);
+\draw (0.2,0.05) to[bend left=12] (0.6,-0.22);
+\draw (-0.9,-0.25) to[bend right=12] (-0.35,-0.02);
+\draw (-0.75,-0.5) to[bend right=12] (-0.2,-0.15);
+\draw (-0.45,-0.75) to[bend right=12] (-0.1,-0.35);
+\draw (0.15,-0.2)--(0.2,-0.5);
+\end{scope}
+\end{tikzpicture}
+\caption*{À gauche, la sphère, une carte et la base locale associée ; à droite, la sphère «~peignée~».}
+\end{figure}
+
+\video{01:22:35} En fait, aucune base n'est possible. C'est le théorème du hérisson : on ne peut pas peigner une sphère de façon continue, il y a forcément un épi quelque part. Autrement dit, un champ de vecteurs lisse sur la sphère s'annule forcément quelque part. Il est donc impossible de trouver deux champs de vecteurs formant une base de l'ensemble des champs de vecteurs sur la sphère : chacun d'eux s'annule quelque part, et là où il vaut $0$, il ne peut pas faire une base.
+
+\video{01:23:54} Il n'est donc pas du tout garanti que sur une variété, et en particulier sur l'espace-temps, il y ait une base globale de champs de vecteurs sur laquelle on puisse décomposer n'importe quel champ, même avec des coefficients locaux. C'est lié au fait que $\Cinf(M)$ n'est pas un corps mais un anneau, d'où le nom particulier de $\Cinf(M)$-module.
+
+\video{01:24:14} Chaque carte donne cependant une base. À une carte $(\U,x)$ est associée en chaque point $p$ une base de $T_pM$, que l'on peut étendre en une base de $T\U$\footnote{NdR : $T\U$ n'est pas un espace vectoriel ; il s'agit d'une base de l'ensemble $\Gamma(T\U)$ des champs de vecteurs lisses sur $\U$, en tant que $\Cinf(\U)$-module. De même plus loin pour «~base de $TM$~».}, la partie de $TM$ restreinte aux points couverts par la carte :
+\[
+(\U,x)\longrightarrow
+\underbrace{\left(\frac{\partial}{\partial x^i}\right)_p}_{T_pM}
+\longrightarrow
+\underbrace{\left(\frac{\partial}{\partial x^i}\right)_{\!\bullet}}_{T\U}
+\]
+où le point «~$\bullet$~» marque la place de l'argument : à chaque point $p$, on associe la base en ce point. C'est une base de $T\U$, mais pas une base de $TM$ si la carte ne couvre pas toute la variété. Si une carte couvre toute la variété, elle fournit une base globale de $TM$. Pour la sphère, c'est une propriété topologique, aucune carte ne couvre le tout ; on ne peut donc pas obtenir ainsi une base des champs de vecteurs, et de toute façon il n'en existe pas.
+
+\video{01:25:56} Cela n'empêchera pas d'utiliser ces bases : chaque carte est associée à une base en chaque point, et à une base de $T\U$. Mais il faut faire attention : on ne peut travailler ainsi que localement.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:04:00} à \vlien{00:15:42}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:08:30} à \vlien{00:24:43}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:18:22} à \vlien{00:30:22}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:25:34} à \vlien{00:48:17}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:27:31} à \vlien{00:46:29}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:29:28} à \vlien{00:37:23}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:31:19} à \vlien{00:50:48}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:49:38} à \vlien{00:59:15}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:52:36} à \vlien{01:01:15}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:57:18} à \vlien{01:11:13}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{01:00:24} à \vlien{01:06:58}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:07:49} à \vlien{01:21:37}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{01:12:37} à \vlien{01:26:23} (fin de séance)}
+\end{figure}
+
+\end{document}

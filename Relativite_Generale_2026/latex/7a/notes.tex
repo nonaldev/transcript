@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/NMlHarBPxro?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/NMlHarBPxro}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric}
+
+\title{Relativité Générale (2026) -- Séance 7a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Fibré tangent}
+
+\video{00:00:00}La séance précédente a introduit une notion clé, celle de fibré tangent, qui rassemble les objets construits jusque-là. La notion de vitesse $v_\gamma$ d'une courbe a d'abord permis de définir l'espace vectoriel tangent $T_pM$, ensemble des vecteurs en $p$. On en déduit son dual $T_p^*M$, ensemble des covecteurs, c'est-à-dire des applications linéaires de $T_pM$ dans $\mathbb{R}$, puis $T_p^{(r,s)}M$, ensemble des tenseurs de rang $(r,s)$.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node (v) at (0,0) {$v_\gamma$};
+  \draw (2.1,0.4) -- (2.1,-2.1);
+  \node[anchor=west] (a) at (2.2,0) {$T_pM$};
+  \node[anchor=west] at (2.2,-0.8) {$T_p^*M$};
+  \node[anchor=west] at (2.2,-1.6) {$T_p^{(r,s)}M$};
+  \draw[->] (v) -- (2,0);
+  \node[draw,ellipse,inner sep=3pt] (tm) at (6.1,0) {$TM$};
+  \draw[->] (a) -- (tm);
+  \node[anchor=west] at (6.8,-0.16) {$=\displaystyle\dot{\bigcup_{p\in M}}\,T_pM$};
+  \node at (6.1,0.68) {\rotatebox{-90}{$\in$}};
+  \node at (6.1,1.15) {$\mathcal X$};
+  \draw[->] (6.1,-0.5) -- (6.1,-1.3);
+  \node at (6.1,-1.6) {structure diff.\ canonique};
+\end{tikzpicture}
+\end{center}
+
+\video{00:01:05}Un tenseur de rang $(r,s)$ est une fonction qui prend $r$ covecteurs et $s$ vecteurs et qui donne un nombre, de façon multilinéaire. Il suffit par conséquent de connaître son image pour les vecteurs de base ; ces images sont ses composantes :
+\[
+T\big(\underset{\leftarrow}{\varepsilon}^{(1)},\dots,\underset{\leftarrow}{\varepsilon}^{(r)},\vec e_{(1)},\dots,\vec e_{s}\big)=T^{1\dots r}{}_{\douteux{1\dots s}} .
+\]
+Les composantes d'un tenseur de rang élevé sont très nombreuses et portent beaucoup d'indices, ce qui peut effrayer sur le papier, mais il ne s'agit que de multilinéarité : tout vecteur étant combinaison linéaire des vecteurs de base, appliquer le tenseur revient à multiplier ses composantes par celles des vecteurs et des covecteurs. C'est aussi ce qui permet de retirer les signes somme lorsqu'un indice est répété (convention d'Einstein).
+
+\video{00:03:20}À partir des espaces tangents $T_pM$ en chaque point, on construit $TM$ en prenant la collection de tous les espaces tangents, pour tous les points de la variété\footnote{NdR : le tableau porte $\mathcal X\in TM$. Un champ de vecteurs $\mathcal X$ n'est pas un élément de $TM$ mais une section de $TM$ ; c'est sa valeur $\mathcal X(p)$ qui appartient à $T_pM\subset TM$.}. Il existe sur $TM$ une \emph{structure différentielle canonique} : il n'y a rien à introduire de plus. Elle est nécessaire pour dire qu'un champ de vecteurs, de covecteurs ou de tenseurs de rang $(r,s)$ est lisse, car il faut pour cela disposer de cartes, reliées entre elles par des fonctions $\mathcal C^\infty$. Un champ de vecteurs est lisse si, regardées dans une carte, ses coordonnées varient de façon $\mathcal C^\infty$.
+
+\video{00:05:03}Un champ de vecteurs est une section lisse de $TM$ : à chaque point $p$ il attribue un vecteur en ce point.
+\[
+\boxed{\;
+\begin{array}{l@{\qquad}l}
+\text{section} & \mathcal X:\ M\longrightarrow TM\\[4pt]
+\pi\circ\mathcal X=\mathrm{id}_M & \phantom{\mathcal X:\ }p\longrightarrow \mathcal X(p)\in T_pM
+\end{array}\;}
+\]
+Ici $\pi$ est la projection canonique. Au-dessus de chaque point de la variété se trouve une fibre, l'espace vectoriel tangent en ce point : on la dessine comme une ligne, mais c'est tout un espace vectoriel de dimension $n$. À un vecteur $X$ pris sur une fibre, la projection canonique associe le point $p$ dont il est vecteur tangent.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm]
+  \draw (890,235) -- (1330,240) .. controls (1305,290) and (1320,325) .. (1345,340) -- (848,340) -- cycle;
+  \draw (917,85) -- (952,282);
+  \draw (1026,85) -- (1010,282);
+  \draw (1105,35) -- (1075,268);
+  \draw (1222,30) -- (1170,262);
+  \draw (1342,60) -- (1280,275);
+  \fill (1205,105) circle[radius=1.7pt] node[right=2pt] {$X$};
+  \fill (1170,262) circle[radius=1.3pt];
+  \node[below] at (1185,264) {\small $p=\pi(X)$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:06:56}Les cartes naturelles qui définissent la structure différentielle de $TM$ s'obtiennent à partir de celles de $M$. Soit une carte $(\mathcal U,x)\in\mathcal A$, atlas de $M$. Soit $X\in TM$ ; alors $\exists\,p,\ X\in T_pM$. On construit la carte $(T\mathcal U,\xi_{(x)})$ en donnant à $X$ d'abord les coordonnées du point $p$, puis les coordonnées du vecteur dans une base de $T_pM$. On pourrait choisir n'importe quelle base, mais il est naturel de prendre la base de $T_pM$ associée à $x$, soit $\left\{\frac{\partial}{\partial x^i}\right\}$, puisqu'un vecteur est une dérivée directionnelle :
+\[
+\boxed{\;\xi_{(x)}(X)=\big(x^1(p),\dots,x^n(p),\,X^1_{(x)},\dots,X^n_{(x)}\big)\;}
+\qquad\text{où}\qquad
+X=\sum_i X^i\left(\frac{\partial}{\partial x^i}\right)_{\!p}.
+\]
+À chaque carte de l'atlas de la variété correspond ainsi, de façon extrêmement naturelle, une carte de l'atlas du fibré tangent.
+
+\video{00:10:48}Le point clé est le changement de carte. Si l'on construit une autre carte de $TM$, fondée cette fois sur une carte $(\mathcal V,y)$ qui recouvre partiellement la première, le passage des coordonnées issues de $x$ aux coordonnées issues de $y$ se fait par des fonctions $\mathcal C^\infty$. Il s'agit donc bien d'une structure différentielle, et elle est canonique puisque rien n'a été introduit de plus.
+
+\video{00:11:30}L'ensemble des champs de vecteurs, c'est-à-dire l'ensemble des sections lisses de $TM$, est noté
+\[
+\boxed{\;\Gamma(TM)\;}
+\]
+
+\video{00:12:04}La même construction s'effectue à partir des espaces cotangents. On définit le \emph{fibré cotangent}
+\[
+T^*M=\dot{\bigcup_{p\in M}}\,T_p^*M .
+\]
+Soit $\omega\in T^*M$ ; alors $\exists!\,p,\ \omega\in T_p^*M$. Ce point est unique, car deux points différents ont des espaces tangents, cotangents ou tensoriels différents : on ne peut pas comparer les espaces vectoriels en des points différents.
+
+\video{00:13:58}Il est naturel d'associer à $\omega$ les coordonnées du point $p$, qui disent de quel point il s'agit, puis les composantes de $\omega$ dans la base duale de $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}$, qui est précisément la base $\{(dx^i)_p\}$ :
+\[
+\omega=\omega_i\,(dx^i)_p ,
+\]
+\[
+\omega=\Big(x^1(p),\dots,x^n(p),\ \omega\Big(\frac{\partial}{\partial x^1}\Big),\dots,\omega\Big(\frac{\partial}{\partial x^n}\Big)\Big).
+\]
+L'égalité de la seconde ligne désigne les coordonnées de $\omega$ dans la carte\footnote{NdR : le tableau écrit « $\omega=(\dots)$ » ; en toute rigueur le membre de droite n'est pas $\omega$ mais l'image de $\omega$ par la carte de $T^*M$ associée à $x$, comme $\xi_{(x)}(X)$ pour un vecteur.}.
+
+\video{00:15:36}La $i$-ème composante d'une forme linéaire s'extrait en effet en appliquant cette forme au $i$-ème vecteur de base : $\omega_i=\omega\big(\frac{\partial}{\partial x^i}\big)$. De même, la $i$-ème composante d'un vecteur s'obtient en faisant agir sur lui le $i$-ème vecteur de la base duale, si bien que la carte de $TM$ s'écrit aussi
+\[
+\xi_{(x)}(X)=\big(x^1,\dots,x^n,\ dx^1(X),\dots,dx^n(X)\big),
+\qquad
+x^i=\big(x\circ\pi(X)\big)^i .
+\]
+La seconde relation rend explicite la dépendance en $X$ : le point $p$ est le projeté $\pi(X)$, que l'on lit dans la carte $x$ et dont on prend la $i$-ème composante. Tout s'exprime donc en fonction de $X$ et de fonctions de la carte, et c'est sous cette forme que l'on voit que le passage de la carte $x$ à la carte $y$ est $\mathcal C^\infty$.
+
+\video{00:18:12}Un champ de covecteurs est alors une section lisse de $T^*M$ :
+\[
+\begin{aligned}
+\sigma:\ M&\longrightarrow T^*M\\
+p&\longmapsto \omega\in T_p^*M
+\end{aligned}
+\qquad\qquad
+\pi\circ\sigma=\mathrm{id}_M .
+\]
+La condition $\pi\circ\sigma=\mathrm{id}_M$, selon laquelle on revient à l'endroit d'où l'on est parti, est une façon un peu lourde mais mathématiquement élégante et précise de dire qu'on attribue à chaque point un covecteur en ce point-là, et pas en un autre. En physique, les champs sont au moins deux fois différentiables, et on peut les prendre lisses sans problème.
+
+\video{00:19:39}Le passage des coordonnées de $\omega$ dans la carte associée à $(\mathcal U,x)$ à ses coordonnées dans la carte associée à un autre système de coordonnées $y$ est lui aussi $\mathcal C^\infty$. La démonstration, laissée en exercice, suit celle faite pour $TM$ ; elle montre que la structure différentielle de $T^*M$ est donnée avec celle de $M$.
+
+\video{00:20:53}On procède de même pour $T_p^{(r,s)}M$ : l'union de ces espaces pour tous les points $p$ forme le fibré tensoriel. On lui associe des cartes dont les $n$ premières coordonnées sont celles du point $p$ et les suivantes les composantes du tenseur dans la base associée à la carte, c'est-à-dire la base des $\frac{\partial}{\partial x^i}$ pour la partie vecteur et la base duale des $dx^i$, gradients des fonctions coordonnées $x^i$, pour la partie covecteur.
+
+\begin{center}\rule{0.3\linewidth}{0.4pt}\end{center}
+
+\video{00:22:04}On sait désormais ce qu'est un champ de vecteurs lisse, donc différentiable, mais on ne sait pas dériver un champ de vecteurs : on peut dire qu'il est différentiable, mais on n'a aucun moyen de dire quelle est sa dérivée.
+
+\video{00:22:29}Cette situation s'est déjà présentée au tout début, avec les fonctions. Une fonction $f:M\to\mathbb{R}$ est lisse sur $M$ ($f\in\mathcal C^\infty(M)$) si
+\[
+\forall\,(\mathcal U,x),\qquad f\circ x^{-1}\in\mathcal C^\infty(\mathbb{R}^n),
+\]
+c'est-à-dire si, vue dans toute carte, elle est une fonction lisse de $\mathbb{R}^n$ dans $\mathbb{R}$\footnote{NdR : en toute rigueur, $f\circ x^{-1}$ n'est définie que sur l'ouvert $x(\mathcal U)\subset\mathbb{R}^n$ ; il faut lire $f\circ x^{-1}\in\mathcal C^\infty(x(\mathcal U))$.}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0052cm,y=-0.0052cm,>=stealth]
+  % variété
+  \draw (240,295) .. controls (290,150) and (520,60) .. (870,55)
+        .. controls (905,60) and (885,90) .. (865,140)
+        .. controls (835,215) and (805,270) .. (820,320)
+        -- (530,322) .. controls (430,335) and (365,390) .. (355,475)
+        -- (255,240);
+  % lignes de niveau
+  \draw[gray] (580,205) ellipse[x radius=0.0052*225cm,y radius=0.0052*85cm];
+  \draw[gray] (540,210) ellipse[x radius=0.0052*110cm,y radius=0.0052*48cm];
+  \draw[gray] (790,95) .. controls (850,60) and (855,200) .. (745,285);
+  % domaine de carte
+  \begin{scope}
+    \clip[rotate around={28:(425,270)}] (425,270) ellipse[x radius=0.0052*140cm,y radius=0.0052*72cm];
+    \foreach \k in {250,285,...,620} \draw (\k,400) -- (\k+70,130);
+  \end{scope}
+  \draw[rotate around={28:(425,270)}] (425,270) ellipse[x radius=0.0052*140cm,y radius=0.0052*72cm];
+  \node at (480,388) {$\mathcal U$};
+  % flèches
+  \draw[->] (322,360) -- (285,690);
+  \node at (215,520) {$x$};
+  \draw[->] (530,285) -- (840,550);
+  \node at (735,395) {$f$};
+  \node at (930,570) {$\mathbb{R}$};
+  \draw[->] (155,950) -- (155,690);
+  \draw[->] (105,908) -- (365,908);
+  \node at (190,1030) {$\mathbb{R}^n$};
+  \draw[->] (385,812) -- (835,640);
+\end{tikzpicture}
+\end{center}
+
+\video{00:24:14}La structure différentielle assure que cette définition est bonne : elle ne dépend pas de la carte choisie. Les changements de cartes donnent en effet
+\[
+f\circ x^{-1}=\underbrace{f\circ y^{-1}}\circ\underbrace{\big(y\circ x^{-1}\big)},
+\]
+où $y\circ x^{-1}$ est $\mathcal C^\infty$ par compatibilité des cartes ; si $f\circ y^{-1}$ est $\mathcal C^\infty$, $f\circ x^{-1}$ l'est donc aussi. Une fonction lisse dans une carte le reste dans une autre, et une fonction qui ne l'est pas ne le devient pas.
+
+\video{00:25:16}Savoir définir une fonction lisse ne suffisait pas pour autant à la dériver. C'est là qu'a été introduite la notion de \emph{vecteur}, à travers celle de \emph{vitesse} d'une courbe. Faute de vecteur position, la vitesse ne peut pas être définie comme $d\vec r/dt$ ; on la définit comme une \fbox{dérivation directionnelle}, opération qui prend une fonction et donne sa dérivée dans une certaine direction. C'est d'ailleurs la dérivation qui définit la direction, et non l'inverse. Au point $\gamma(\lambda)$,
+\[
+\begin{aligned}
+v_{\gamma,\gamma(\lambda)}:\ \mathcal C^\infty(M)&\longrightarrow\mathbb{R}\\
+f&\longmapsto (f\circ\gamma)'\big|_{\lambda}
+\end{aligned}
+\]
+La fonction $f\circ\gamma$ va de $\mathbb{R}$ dans $\mathbb{R}$ : on la dérive et on regarde la valeur obtenue au point correspondant. À une carte est associée une base privilégiée de l'espace vectoriel des vitesses, $\left(\frac{\partial}{\partial x^i}\right)_p$.
+
+\video{00:27:37}La démarche est la même pour un champ de vecteurs lisse : pour le dériver, on généralise cette idée et on cherche à définir une \emph{dérivation directionnelle}, $\nabla$, appelée \emph{dérivée covariante}. La dérivée est le produit de la dérivation : on introduit l'opérateur qui réalise la dérivée. La vitesse prend une fonction et donne sa dérivée ; l'opérateur $\nabla$ prendra un champ de vecteurs et donnera le vecteur dérivé.
+
+\video{00:29:25}De même que le taux de variation d'une fonction sur la variété dépend de la direction dans laquelle on se déplace, la dérivée d'un champ de vecteurs dépend de la direction suivie. Dans $\mathbb{R}^3$ standard, par exemple, un champ peut tourner lorsqu'on suit une certaine ligne et rester identique à lui-même dans une autre direction : sa dérivée est nulle dans la seconde direction, et non nulle dans la première. On définit donc une dérivation dans la direction d'un vecteur donné en chaque point.
+
+\video{00:31:12}On note
+\[
+\nabla_{\mathcal X}\,\mathcal Y\ :\ \text{dérivée du champ de vecteurs $\mathcal Y$ dans la direction du champ $\mathcal X$.}
+\]
+L'expression « dans la direction de » est la plus utilisée, mais elle n'est pas pleinement satisfaisante, car un vecteur n'est pas seulement une direction : c'est aussi une intensité. Il s'agit de la dérivée obtenue en se déplaçant à la vitesse associée au vecteur $\mathcal X$ ; si l'on se déplace deux fois plus vite, la dérivée est deux fois plus grande.
+
+\video{00:32:41}Soit $\mathcal Y$ un champ de vecteurs lisse et $\mathcal X$ un second champ (en jaune), dessinés en identifiant le plan tangent à la variété elle-même. La dérivée de $\mathcal Y$ dans la direction de $\mathcal X$ dit comment varie $\mathcal Y$ lorsque, partant d'un point, on va dans la direction indiquée par $\mathcal X$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0078cm,y=-0.0078cm,>=stealth]
+  % voisinage du point
+  \begin{scope}
+    \clip (203,318) ellipse[x radius=0.0078*58cm,y radius=0.0078*40cm];
+    \foreach \k in {110,125,...,290} \draw[gray] (\k,360) -- (\k+40,276);
+  \end{scope}
+  \draw[gray] (203,318) ellipse[x radius=0.0078*58cm,y radius=0.0078*40cm];
+  % champ Y
+  \foreach \a/\b/\c/\d in {97/300/115/100, 90/525/90/350, 163/525/185/370, 237/523/290/360,
+     318/520/400/380, 398/540/520/440, 190/300/305/162, 275/315/470/210, 400/325/627/272,
+     523/373/762/360, 693/230/893/207, 870/328/1083/340}
+     \draw[->] (\a,\b) -- (\c,\d);
+  % champ X
+  \begin{scope}[yellow!70!black]
+  \foreach \a/\b/\c/\d in {240/195/410/192, 490/182/676/135, 755/107/880/45, 440/325/607/348,
+     247/410/400/430, 447/422/598/465, 333/510/495/540, 573/553/740/600, 180/570/340/645,
+     395/685/540/795, 600/855/705/1015}
+     \draw[->] (\a,\b) -- (\c,\d);
+  \draw[->,very thick] (195,318) -- (365,328);
+  \node at (840,660) {$\mathcal X$};
+  \end{scope}
+  \fill (195,318) circle[radius=2pt];
+  \node at (245,105) {$\vec{\mathcal Y}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+En un point donné, cette dérivée ne dépend que du vecteur $\mathcal X$ en ce point, peu importe ce que vaut $\mathcal X$ ailleurs. Elle dépend en revanche du comportement de $\mathcal Y$ dans un voisinage du point, puisqu'il faut voir comment $\mathcal Y$ varie quand on s'en éloigne.
+
+\video{00:34:47}On peut donc dériver un champ de vecteurs par rapport à un seul vecteur aussi bien que par rapport à un champ de vecteurs. Avec un vecteur en un point, on obtient la dérivée en ce point, qui est un vecteur ; avec un champ de vecteurs, on obtient un vecteur en chaque point, donc à nouveau un champ de vecteurs.
+
+\video{00:35:57}Le problème est qu'on ne peut pas définir cette dérivée sans introduire de nouvelle structure, toujours pour la même raison : on ne peut pas comparer des vecteurs en des points différents. La définition habituelle de la vitesse,
+\[
+\vec v=\frac{d\vec r}{dt}=\lim_{dt\to0}\frac{\vec r(t+dt)-\vec r(t)}{dt},
+\]
+n'a de sens que lorsque le champ $\vec r$ existe et que tous les plans tangents peuvent être comparés. Il en va de même pour le champ électrique. Les dérivées spatiales qui interviennent dans
+\[
+\operatorname{div}\vec E=\frac{\rho}{\varepsilon_0}
+\]
+reposent sur des expressions de la forme
+\[
+\frac{\vec E(M+dM)-\vec E(M)}{dM},
+\]
+dont rien n'a de sens sur une variété : faire la différence de deux vecteurs qui ne sont pas au même point n'a pas le moindre sens.
+
+\video{00:38:14}Puisqu'aucune structure ne permet de comparer les vecteurs pour dire de combien ils ont varié, il faut \emph{postuler} que la dérivée d'un certain champ de vecteurs dans la direction d'un autre a telle ou telle valeur. Contrairement aux structures vues précédemment, toutes données avec la variété et ses cartes, celle-ci n'est pas canonique, et l'on dispose d'un choix considérable.
+
+\video{00:39:20}Postuler une possibilité, c'est choisir une dérivée directionnelle :
+\[
+\boxed{\nabla}\ \left\{
+\begin{array}{l}
+\text{connexion affine}\\[2pt]
+\text{dérivée covariante}
+\end{array}\right.
+\]
+Ce sont deux notions légèrement distinctes, mais semblables dans le contexte de la relativité générale et des fibrés vectoriels comme le fibré tangent ou le fibré cotangent ; on emploie indifféremment les deux termes.
+
+\video{00:40:54}Un argument supplémentaire fait apparaître la nécessité de cet objet. Puisqu'on sait définir la lissité d'un champ de vecteurs en regardant ce qui se passe dans une carte, pourquoi ne pas définir de même sa dérivée dans une carte ?
+
+\begin{center}
+\begin{tikzpicture}[x=0.0068cm,y=-0.0068cm,>=stealth]
+  \foreach \a/\b/\c/\d in {138/350/205/155, 228/120/345/5, 250/387/355/260, 385/212/563/97,
+     343/477/500/395, 535/383/745/345, 810/332/1045/385}
+     \draw[->] (\a,\b) -- (\c,\d);
+  \draw[->,gray] (625,75) -- (870,30);
+  \node at (690,130) {$\vec V$};
+  \draw[gray] (745,310) .. controls (790,270) and (880,235) .. (1010,215);
+  \node[draw,gray,ellipse,inner sep=1pt,text=black] at (1290,200) {$\gamma(\lambda)=(x(\lambda),y(\lambda))$};
+  \draw[->] (215,460) -- (215,695) node[midway,left] {$(T\mathcal U,\xi_{(x)})$};
+  \draw[->] (190,1010) -- (190,775);
+  \draw[->] (150,975) -- (410,975);
+  \node at (110,790) {$\mathbb{R}^{2n}$};
+  \node at (720,790) {$\mathcal X(p)\in T_pM$};
+  \node at (790,960) {$(x^1,\dots,x^n,X^1,X^2,\dots,X^n)$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Dans la carte associée à $x$, à valeurs dans $\mathbb{R}^{2n}$, le vecteur $\mathcal X(p)\in T_pM$ a pour coordonnées $(x^1,\dots,x^n,X^1,X^2,\dots,X^n)$ : $n$ coordonnées pour le point et $n$ pour le vecteur. Dire que le champ est lisse, c'est dire que les fonctions
+\[
+X^1(x^1,\dots,x^n),\quad X^2(x^1,\dots,x^n),\quad\dots,\quad X^n(x^1,\dots,x^n),
+\]
+coordonnées du vecteur en chaque point, sont lisses.
+
+\video{00:43:33}Or ces fonctions sont très faciles à dériver. On pourrait donc prendre comme dérivée du champ le vecteur dont les composantes, dans la base des $\frac{\partial}{\partial x^i}$, sont les dérivées de ces fonctions :
+\[
+\begin{pmatrix}
+\dot X^1(x^1,\dots,x^n)\\
+\dot X^2(x^1,\dots,x^n)\\
+\vdots\\
+\dot X^n(x^1,\dots,x^n)
+\end{pmatrix}
+\left(\frac{\partial}{\partial x^i}\right),
+\]
+soit, le long d'une courbe paramétrée par $\lambda$, les composantes $\dfrac{dX^1}{d\lambda}(\dots),\ \dots,\ \dfrac{dX^n}{d\lambda}(\dots)$.
+
+\video{00:44:30}C'est ce que l'on fait d'habitude, par exemple pour un champ de vecteurs $\vec V$ à deux dimensions, développé sur la base cartésienne standard :
+\[
+\vec V(x,y)=V_x(x,y)\,\vec u_x+V_y(x,y)\,\vec u_y .
+\]
+Lorsqu'on se déplace le long d'une courbe $\gamma(\lambda)=(x(\lambda),y(\lambda))$, le champ devient une fonction $\vec V(\lambda)$, et
+\[
+\lim_{d\lambda\to0}\frac{\vec V(\lambda+d\lambda)-\vec V(\lambda)}{d\lambda}
+=\frac{dV_x}{d\lambda}\,\vec u_x+\frac{dV_y}{d\lambda}\,\vec u_y .
+\]
+On peut réexprimer ce résultat à partir des dérivées partielles, $\frac{dV_x}{d\lambda}$ contenant par exemple le terme $\frac{\partial V_x}{\partial x}\frac{dx}{d\lambda}$ : sa valeur dépend de la courbe suivie. C'est bien la dérivée du champ $\vec V$ dans la direction de la courbe, parcourue à la vitesse du paramètre $\lambda$.
+
+\video{00:46:36}Cette définition dépend cependant de la carte. Si l'on change de carte, les fonctions composantes restent lisses, puisque c'est précisément ce que garantit la structure différentielle, mais leurs dérivées ne sont plus les mêmes. On pourrait objecter que la base a changé elle aussi ; mais le vecteur qui a pour composantes les dérivées des composantes dans la base des $\frac{\partial}{\partial x^i}$ et celui que l'on construit de la même façon dans la base de l'autre carte ne sont pas, en général, le même vecteur.
+
+\video{00:47:44}On le voit immédiatement en coordonnées polaires. Le même champ de vecteurs, au même point repéré cette fois par $(r,\theta)$, c'est-à-dire dans une autre carte, s'écrit
+\[
+\vec V(r,\theta)=V_r(r,\theta)\,{\underbrace{\vec u_r}}+V_\theta(r,\theta)\,\underbrace{\vec u_\theta} .
+\]
+Pour le dériver le long d'une courbe, on ne peut pas se contenter de dériver les composantes, car les vecteurs de base changent eux aussi d'un point à l'autre :
+\[
+\frac{d\vec V}{d\lambda}=\frac{dV_r}{d\lambda}\,\vec u_r+\frac{dV_\theta}{d\lambda}\,\vec u_\theta
++V_r\,\boxed{\frac{d\vec u_r}{d\lambda}}+V_\theta\,\boxed{\frac{d\vec u_\theta}{d\lambda}} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.0062cm,y=-0.0062cm,>=stealth]
+  \draw[->] (248,900) -- (248,155) node[left] {$y$};
+  \draw[->] (125,738) -- (900,738) node[right] {$x$};
+  \draw[thick,yellow!70!black] (310,372) .. controls (400,365) and (480,390) .. (550,435)
+        .. controls (680,510) and (760,610) .. (805,705);
+  \draw[dashed] (248,738) -- (550,435);
+  \draw[->] (550,435) -- (665,330) node[right] {$\vec u_r$};
+  \draw[->] (550,435) -- (445,315) node[above] {$\vec u_\theta$};
+  \draw[->,gray] (615,478) -- (740,390);
+  \draw[->,gray] (615,478) -- (525,353);
+  \fill (550,435) circle[radius=1.5pt];
+  \fill (615,478) circle[radius=1.5pt];
+\end{tikzpicture}
+\end{center}
+
+\video{00:50:17}La différence cruciale avec une variété quelconque est que ces termes supplémentaires ont ici un sens, parce que l'on est dans un espace affine, $\mathbb{R}^2$ ou $\mathbb{R}^n$, où l'on peut comparer les vecteurs en deux points différents :
+\[
+\frac{d\vec u_r}{d\lambda}=\lim_{d\lambda\to0}\frac{\vec u_r(\lambda+d\lambda)-\vec u_r(\lambda)}{d\lambda} .
+\]
+C'est aussi ce que l'on avait fait implicitement en coordonnées cartésiennes : $\vec u_x$ est le même en tout point, donc sa dérivée est nulle.
+
+\video{00:51:26}Dans le cas d'une variété, dériver les composantes ne pose pas de difficulté, mais on ne peut pas comparer la base des $\frac{\partial}{\partial x^i}$ en un point à la base en un autre point. Dans un espace qui n'est pas affine, la dérivée des vecteurs de base ne peut pas être calculée : il faut la postuler. On décrète que, lorsqu'on se déplace dans telle direction, la dérivée de tel vecteur de base vaut tant. Cela paraît fou, mais il n'y a pas d'autre façon de faire.
+
+\video{00:52:48}Encore faut-il que ce décret soit cohérent. Est-il possible de décréter ces dérivées sans conflit nulle part ? La réponse est oui : c'est la dérivée covariante. N'y a-t-il qu'une seule façon de le faire ? Ce serait l'idéal pour un mathématicien, car la dérivée serait alors canonique, donnée avec la variété ; mais il y en a en réalité une infinité gigantesque. Cette infinité est naturelle, parce qu'il y a une infinité de façons de voir la même variété et, en quelque sorte, de lui donner une forme.
+
+\video{00:53:54}Pour le physicien, qui s'intéresse à l'espace-temps, la question est alors de savoir quel est le bon choix dans la nature, puisque même la divergence de $\vec E$ suppose de postuler ce que sont les dérivées. La connexion, ou dérivée covariante, associée à l'espace-temps physique est tirée des équations d'Einstein. La relativité générale est en ce sens une prescription : parmi l'infinité des choix qui permettent de définir la dérivée d'un champ de vecteurs, elle dit lequel faire, donc ce que valent en chaque point les dérivées des champs de vecteurs de base dans toutes les directions possibles, telles que $d\vec u_r/d\lambda$. Ce choix est un postulat au niveau mathématique ; en relativité générale, il est déterminé par le champ de matière, en résolvant les équations d'Einstein.
+
+\section*{5/ Dérivée covariante, \texorpdfstring{$\nabla_X$}{nabla X}}
+
+\video{00:56:16}La dérivée covariante permet de dériver non seulement des champs de vecteurs, mais aussi des champs de covecteurs et des champs de tenseurs de n'importe quel rang. Le choix est gigantesque pour fixer la dérivée d'un champ de vecteurs dans la direction d'un autre ; mais, ce choix fait, il n'en reste plus aucun pour les covecteurs ni pour les tenseurs quelconques : tout est spécifié.
+
+\subsection*{a) Pour une fonction}
+
+\video{00:57:40}On part de ce que l'on sait faire, la dérivée directionnelle d'une fonction $f\in\mathcal C^\infty(M)$ : $v_\gamma(f)=(f\circ\gamma)'$. Un vecteur $X$ appliqué à une fonction est donc déjà une dérivée directionnelle, que l'on renote afin de pouvoir généraliser :
+\[
+\nabla_X f\equiv X(f).
+\]
+
+\video{00:59:14}Cet opérateur est une dérivation : la dérivée d'une somme de fonctions est la somme des dérivées,
+\[
+\nabla_X(f+g)=\nabla_X(f)+\nabla_X(g).
+\]
+Il est également additif par rapport à la direction dans laquelle on dérive,
+\[
+\nabla_{X+Y}(f)=\nabla_X(f)+\nabla_Y(f),
+\]
+ce qui résulte de la définition de l'addition dans l'espace vectoriel des vitesses :
+\[
+\begin{array}{@{}c@{\;}c@{\;}c@{\;}c@{\;}c@{}}
+\nabla_{X+Y}f & & \nabla_Xf & & \nabla_Yf\\[3pt]
+(X+Y)(f) & = & X(f) & + & Y(f) .
+\end{array}
+\]
+
+\video{01:00:52}On a même plus que l'additivité : avec $g\in\mathcal C^\infty(M)$, et non simplement un nombre,
+\[
+\nabla_{X+gY}f=\nabla_{\mathcal X}f+g\cdot\nabla_{\mathcal Y}f .
+\]
+En un point $p$, le second terme vaut $g(p)$ fois la dérivée de $f$ dans la direction $\mathcal Y(p)$. C'est la \emph{$\mathcal C^\infty(M)$-linéarité} : le champ $\mathcal Y$ peut être redimensionné de façon différente en chaque point.
+
+\video{01:04:46}Enfin, puisqu'il s'agit de la dérivée ordinaire d'un produit de fonctions, la règle de Leibniz est vérifiée :
+\[
+\begin{aligned}
+\nabla_X(fg)\equiv X(fg)&=f\cdot X(g)+X(f)\cdot g\\
+&=(\nabla_Xf)\,g+f\,(\nabla_Xg).
+\end{aligned}
+\]
+
+\subsection*{b/ Généralisation}
+
+\video{01:04:15}On veut définir une dérivation des champs de tenseurs, $\nabla_{\mathcal X}T^{(r,s)}$, qui conserve toutes ces propriétés. La dérivée d'un champ de tenseurs doit être un champ de tenseurs de même rang,
+\[
+\nabla_{\mathcal X}T^{(r,s)}\ \longrightarrow\ \in\Gamma\big(T^{(r,s)}\big),
+\]
+et, si l'on dérive seulement en un point, dans la direction d'un vecteur, un tenseur de même rang en ce point.
+
+\video{01:05:46}On veut d'abord que la dérivée d'une somme soit la somme des dérivées :
+\[
+\nabla_{\mathcal X}\big(T_1^{(r,s)}+T_2^{(r,s)}\big)=\nabla_{\mathcal X}T_1+\nabla_{\mathcal X}T_2 .
+\]
+Les deux tenseurs doivent être de même rang, sans quoi leur somme n'a pas de sens ; le signe $+$ du membre de gauche est l'addition dans $\Gamma\big(T^{(r,s)}M\big)$, où $T^{(r,s)}M$ est le fibré tensoriel de rang $(r,s)$ associé à $M$.
+
+\video{01:07:13}On veut ensuite la $\mathcal C^\infty$-linéarité par rapport à la direction : pour $f\in\mathcal C^\infty(M)$,
+\[
+\nabla_{\mathcal X+f\mathcal Y}\,T^{(r,s)}=\nabla_{\mathcal X}T^{(r,s)}+f\,\nabla_{\mathcal Y}T^{(r,s)} .
+\]
+
+\video{01:08:07}On veut enfin la règle de \textbf{Leibniz}, qui peut s'écrire de plusieurs façons. La plus naturelle utilise le produit tensoriel $T_1^{(r_1,s_1)}\otimes T_2^{(r_2,s_2)}$. Le tenseur $T_1$ prend $r_1$ covecteurs et $s_1$ vecteurs, $T_2$ prend $r_2$ covecteurs et $s_2$ vecteurs ; leur produit tensoriel prend $r_1+r_2$ covecteurs et $s_1+s_2$ vecteurs, et leur associe
+\[
+T_1\big(r_1\ 1^{\text{ers}},\ s_1\ 1^{\text{ers}}\big)\times T_2\big(r_2\ \text{derniers},\ s_2\ \text{derniers}\big).
+\]
+La règle de Leibniz s'écrit alors
+\[
+\nabla_{\mathcal X}(T_1\otimes T_2)=\nabla_{\mathcal X}T_1\otimes T_2+T_1\otimes\nabla_{\mathcal X}T_2 .
+\]
+
+\video{01:11:28}Toute dérivation obéit à cette règle. Ce n'est pas un postulat : il suffit d'écrire la variation, le nouveau moins l'ancien divisé par la différence, et de développer au premier ordre\footnote{NdR : cet argument vaut pour les fonctions ou dans un espace affine. Pour des tenseurs sur une variété, la différence entre deux points différents n'a pas de sens, comme le cours l'a souligné ; la règle de Leibniz y est une exigence imposée à $\nabla$, ce que le professeur dit d'ailleurs ensuite.}.
+
+\video{01:11:53}Une autre façon d'écrire la règle, également utile, porte sur un tenseur appliqué à ses arguments. Pour un champ de covecteurs $\omega$ et un champ de vecteurs $\mathcal Y$,
+\[
+\nabla_{\mathcal X}\,\omega(\mathcal Y)=(\nabla_{\mathcal X}\omega)(\mathcal Y)+\omega(\nabla_{\mathcal X}\mathcal Y).
+\]
+
+\video{01:13:54}De même, pour un champ de tenseurs $T$ de rang $(1,2)$ appliqué à un champ de covecteurs $\omega$ et à deux champs de vecteurs $Y$ et $Z$,
+\[
+\begin{aligned}
+\nabla_X\,T(\omega,Y,Z)={}&(\nabla_XT)(\omega,Y,Z)\\
+&+T(\nabla_X\omega,Y,Z)\\
+&+T(\omega,\nabla_XY,Z)\\
+&+T(\omega,Y,\nabla_XZ).
+\end{aligned}
+\]
+Les quatre objets $T$, $\omega$, $Y$ et $Z$ dépendent du point et peuvent varier : on les fait varier un par un, sans toucher aux autres. Faire varier deux objets à la fois donnerait un terme du deuxième ordre, qui disparaît à la limite infinitésimale.
+
+\video{01:17:07}Telles sont les exigences qui caractérisent une dérivée directionnelle. Prescrire une opération qui les satisfait, appelée dérivée covariante, suffit pour savoir dériver les tenseurs de quelque rang que ce soit. C'est possible, et il n'y a pas qu'une façon de le faire. Le seul pas délicat est de fixer la dérivée d'un champ de vecteurs dans toutes les directions : on peut y postuler ce que l'on veut. Il suffit même de le faire pour les vecteurs de base, puisque tout vecteur se développe, au moins localement, comme une combinaison de vecteurs de base.
+
+\subsection*{c) Réalisation concrète : connexion / dérivée covariante}
+
+\video{01:20:54}On commence par le cas le plus simple qui n'ait pas encore été traité. Les fonctions, tenseurs de rang $(0,0)$, l'ont été ; on passe aux tenseurs de rang $(1,0)$ et on dérive le champ $Y$ dans la direction de $X$, soit $\nabla_XY$. Dans une carte $(\mathcal U,x)$, on dispose de la base naturelle $\left(\frac{\partial}{\partial x^i}\right)$, sur laquelle on développe les deux champs, au moins dans l'ouvert $\mathcal U$ :
+\[
+Y=Y^i_{(x)}\left(\frac{\partial}{\partial x^i}\right),\qquad
+X=X^i_{(x)}\left(\frac{\partial}{\partial x^i}\right).
+\]
+
+\video{01:22:37}On applique alors la $\mathcal C^\infty$-linéarité par rapport à la direction, puis la règle de Leibniz, avec sommation sur $i$ et sur $j$ :
+\[
+\begin{aligned}
+\nabla_XY=\nabla_{X^i\frac{\partial}{\partial x^i}}\left(Y^j\frac{\partial}{\partial x^j}\right)
+&=X^i\,\nabla_{\frac{\partial}{\partial x^i}}\left(Y^j\frac{\partial}{\partial x^j}\right)\\
+&=X^i\left(\nabla_{\frac{\partial}{\partial x^i}}Y^j\right)\frac{\partial}{\partial x^j}
+ +X^iY^j\,\boxed{\nabla_{\frac{\partial}{\partial x^i}}\left(\frac{\partial}{\partial x^j}\right)} .
+\end{aligned}
+\]
+Dans le premier terme, $Y^j$ est une fonction. Or on sait dériver une fonction, puisque $\nabla_Xf=X(f)$ : ce terme fait simplement intervenir $\frac{\partial Y^j}{\partial x^i}$.
+
+\video{01:25:18}Le second terme contient la dérivée d'un vecteur par rapport à un vecteur, et rien ne permet de dire qu'elle vaut ceci plutôt que cela. On ne peut pas la définir par une différence, qui porterait sur deux vecteurs n'appartenant pas au même espace. Le champ $\frac{\partial}{\partial x^j}$ est bien différentiable, mais la valeur de sa dérivée n'est pas donnée : il faut la décider.
+
+\video{01:26:26}On décide que cette dérivée est un certain vecteur $\vec\Gamma_{ji}$, qui dépend de ce que l'on dérive et de la direction dans laquelle on dérive. Par convention, $\vec\Gamma_{ji}$ est la dérivée du $j$-ème vecteur de base dans la direction du $i$-ème. L'autre convention existe aussi, mais cela n'a pas d'importance\footnote{NdR : l'ordre des indices $j$ et $i$ n'est indifférent que si $\Gamma^k{}_{ji}=\Gamma^k{}_{ij}$, c'est-à-dire pour une connexion sans torsion, comme en relativité générale. Pour une connexion quelconque, il faut préciser la convention.}. Ce vecteur se développe à son tour sur la base :
+\[
+\nabla_{\frac{\partial}{\partial x^i}}\left(\frac{\partial}{\partial x^j}\right)
+=\vec\Gamma_{ji}=\sum_{k=1}^{n}\Gamma^{k}_{(x)\,ji}\left(\frac{\partial}{\partial x^k}\right).
+\]
+L'indice $(x)$ rappelle que ce sont les coordonnées d'un vecteur dans la base associée à la carte $x$.
+
+\video{01:28:06}Une fois ces valeurs décrétées, on obtient
+\[
+\nabla_XY=X^i\left(\frac{\partial Y^j}{\partial x^i}\right)\left(\frac{\partial}{\partial x^j}\right)
++X^iY^j\,\Gamma^k{}_{ji}\left(\frac{\partial}{\partial x^k}\right).
+\]
+Comme $X$ et $Y$ sont quelconques, on connaît la dérivée de n'importe quel champ de vecteurs dans la direction de n'importe quel vecteur dès lors que l'on connaît celle des $\frac{\partial}{\partial x^j}$ dans la direction des $\frac{\partial}{\partial x^i}$. Le résultat est bien un champ de vecteurs : en chaque point, c'est un nombre fois un vecteur plus un nombre fois un vecteur.
+
+\video{01:29:07}Le choix est colossal : il porte sur $n^3$ fonctions lisses quelconques, une pour chaque $k$, chaque $i$ et chaque $j$. Pour l'espace-temps, cela fait $4\times4\times4=64$ fonctions $\in\mathcal C^\infty(M)$, plus exactement définies sur l'ouvert $\mathcal U$ de la carte\footnote{NdR : le tableau porte « $64$ fonctions $\in\mathcal C^\infty(M)$ » ; comme le professeur le précise oralement, il s'agit de fonctions définies sur $\mathcal U$, donc d'éléments de $\mathcal C^\infty(\mathcal U)$.}, appelées \textbf{fonctions coefficients de la connexion}.
+
+\video{01:30:23}Il faudra s'assurer que le résultat est le même dans une autre carte. Ce n'est pas un problème : une fois postulée la dérivée de $\frac{\partial}{\partial x^j}$ dans la direction de $\frac{\partial}{\partial x^i}$, c'est un vecteur, qui est ce qu'il est, et dont il suffit de chercher les composantes dans la base associée à $y$.
+
+\video{01:31:43}Le décompte se comprend ainsi : il faut prescrire la dérivée de chacun des quatre vecteurs de base dans la direction de chacun des quatre vecteurs de base, soit $16$ dérivées, et chacune est un vecteur à quatre composantes, d'où $16\times4=64$ fonctions. La linéarité fait le reste : sachant dériver les vecteurs de base dans la direction des vecteurs de base, on sait tout dériver.
+
+\video{01:33:14}Cette énorme liberté est normale. Les surfaces ci-dessous sont toutes la même variété $S^2$, la sphère à deux dimensions.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0058cm,y=-0.0058cm,>=stealth]
+  % sphère
+  \draw (295,735) ellipse[x radius=0.0058*178cm,y radius=0.0058*192cm];
+  \begin{scope}
+    \clip (295,735) ellipse[x radius=0.0058*178cm,y radius=0.0058*192cm];
+    \draw (235,545) .. controls (150,660) and (120,760) .. (145,890);
+    \draw (280,540) .. controls (205,690) and (190,790) .. (205,900);
+    \draw (325,540) .. controls (275,690) and (270,800) .. (290,940);
+    \draw (350,545) .. controls (350,690) and (355,810) .. (395,950);
+    \draw (375,580) .. controls (395,690) and (410,790) .. (440,890);
+    \draw (110,600) .. controls (230,690) and (340,705) .. (475,700);
+    \draw (110,735) .. controls (230,790) and (340,800) .. (475,795);
+    \draw (120,845) .. controls (230,890) and (330,885) .. (475,850);
+  \end{scope}
+  \draw[->,thick] (203,778) -- (222,690);
+  \draw[->,thick] (275,793) -- (283,703);
+  \draw[->,thick] (352,798) -- (350,703);
+  \draw[->,thick] (203,778) -- (262,788);
+  \draw[->,thick] (275,793) -- (337,799);
+  \node at (130,1030) {$S^2$};
+  % sphère déformée
+  \draw plot[smooth cycle,tension=0.6] coordinates {(525,622) (430,548) (330,465) (275,350) (250,255)
+     (290,213) (345,258) (375,297) (382,205) (410,205) (445,275) (490,330) (466,240) (500,130) (580,93) (645,130)
+     (640,210) (612,300) (640,365) (710,397) (800,415) (870,470) (897,550) (860,630) (780,660)
+     (670,632) (610,575) (565,535) (540,560)};
+  \draw (375,297) .. controls (395,380) and (425,420) .. (460,418)
+        .. controls (505,400) and (480,365) .. (440,345) .. controls (410,330) and (390,320) .. (375,297);
+  \draw (268,355) .. controls (300,345) and (310,330) .. (328,310);
+  \draw (330,465) .. controls (370,450) and (395,430) .. (410,405);
+  \draw (440,530) .. controls (465,490) and (465,470) .. (460,450);
+  \draw (490,585) .. controls (495,520) and (510,490) .. (560,440);
+  \draw (495,155) .. controls (550,175) and (600,170) .. (645,160);
+  \draw (470,230) .. controls (505,265) and (560,260) .. (622,252);
+  \draw (563,130) .. controls (550,210) and (575,270) .. (625,325);
+  \draw (490,330) .. controls (535,348) and (580,350) .. (620,346);
+  \draw (518,358) .. controls (545,440) and (660,490) .. (785,578);
+  \draw (655,625) .. controls (640,560) and (650,520) .. (675,490);
+  \draw (735,655) .. controls (730,590) and (745,530) .. (775,470);
+  \draw (830,648) .. controls (805,590) and (830,540) .. (850,485);
+  \draw[->,thick] (560,438) -- (628,385);
+  \draw[->,thick] (668,497) -- (715,428);
+  \draw[->,thick] (560,438) -- (615,470);
+  \draw[->,thick] (668,497) -- (722,530);
+  % ellipsoïde
+  \begin{scope}[rotate around={-13:(825,1095)}]
+    \draw (825,1095) ellipse[x radius=0.0058*280cm,y radius=0.0058*150cm];
+    \clip (825,1095) ellipse[x radius=0.0058*280cm,y radius=0.0058*150cm];
+    \foreach \k in {620,720,820,930,1030}
+      \draw (\k+45,930) .. controls (\k-5,1050) and (\k-5,1140) .. (\k+15,1260);
+    \foreach \m in {1035,1095,1165}
+      \draw (530,\m) .. controls (700,\m+15) and (950,\m+10) .. (1130,\m-10);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Rien ne les distingue du point de vue de la structure différentielle, du fibré tangent ou du fibré cotangent : une courbe tracée sur l'une peut être tracée à l'identique sur l'autre, et il existe une correspondance carte à carte entre les atlas, une à une entre les plans tangents, les vecteurs et les tenseurs. Penser qu'une forme dessinée différemment est une autre variété est une vue de l'esprit, car la variété est définie intrinsèquement. Ce qui diffère, c'est le plongement dans un espace extérieur.
+
+\video{01:35:02}Dès lors que l'on définit une dérivée covariante $\nabla$, la situation change. Dire que la dérivée de tel champ de vecteurs dans telle direction vaut tant n'est pas fourni avec la variété : on le postule. Tant qu'aucun choix n'est fait, toutes ces variétés sont la même ; munies de dérivées covariantes différentes, elles ne sont plus les mêmes en tant que variétés munies d'une connexion.
+
+\video{01:36:29}Il existe une façon naturelle de déterminer ces choix, au moyen d'un plongement dans un espace supérieur. On a une idée de ce que signifie aller tout droit à la surface de la Terre ; mais dire qu'un trajet n'est pas droit, c'est s'appuyer sur une structure affine qui permet d'affirmer que le vecteur vitesse n'est pas le même ici et là. À la surface même, à deux dimensions, on pourrait décréter que c'est le même. Si deux directions en deux points différents apparaissent différentes, c'est parce que l'on voit la Terre plongée dans l'espace euclidien à trois dimensions, où il y a un sens à comparer des vecteurs.
+
+\video{01:38:23}Voir la variété plongée dans un espace extérieur donne donc un choix privilégié de dérivée covariante : si l'on veut que ce choix respecte la notion de dérivée de l'espace à trois dimensions, une certaine connexion est imposée. On peut ainsi hériter d'une connexion, c'est-à-dire d'une dérivée covariante, sur une variété, à partir de la connexion de la variété dans laquelle elle est plongée.
+
+\video{01:39:53}Jusqu'à présent, l'espace-temps était une variété, une topologie et un atlas. C'est en réalité davantage : il faut y ajouter une dérivée covariante et, comme on le verra, une métrique :
+\[
+\big(\mathcal M,\mathcal O,\mathcal A,\nabla^{\douteux{\text{L.C.}}},g\big).
+\]
+
+\video{01:40:18}De même qu'un plongement dans un espace euclidien, une métrique permet de prescrire une dérivée covariante particulière, sans qu'il soit besoin de plonger la variété à l'extérieur : c'est la \emph{connexion de Lévi-Civita}, utilisée en relativité générale. La métrique n'est pas non plus intrinsèque à la variété : il faut la prescrire, et ce sont les équations d'Einstein qui le font, en donnant les équations auxquelles elle obéit compte tenu de la distribution de matière. La connexion de Lévi-Civita a la propriété que les lignes droites sont les chemins les plus courts, ou en tout cas les plus longs ou extrémaux.
+
+\video{01:42:03}Il importe de retenir que, sur une variété différentielle, le choix de la dérivée covariante est gigantesque. Il y a une infinité de façons de plonger la même variété dans un espace ambiant, et à chaque plongement dans l'espace euclidien à trois dimensions correspond une connexion particulière ; il existe même des connexions qui ne reflètent aucun plongement particulier dans un espace supérieur.
+
+\video{01:43:07}Tant qu'il s'agit seulement de dire que tel champ de vecteurs ou de tenseurs est lisse, la structure du fibré suffit, et elle est canonique. Pour dire quelle est sa dérivée, il faut la postuler ou, en physique, tirer de principes physiques les fonctions arbitraires qui la définissent : c'est ce que fait la relativité générale.
+
+\video{01:43:51}Une connexion est une manière de relier les espaces tangents entre différents points, d'où son nom, et c'est ce qui permet de définir la dérivée d'un champ de vecteurs ou de tenseurs.
+
+\video{01:44:17}La suite du cours montrera qu'une fois postulées les dérivées des vecteurs de base, le reste se déduit par combinaison : on sait alors dériver les formes linéaires et les tenseurs de rang $(r,s)$ quelconque. La dérivée covariante permettra ensuite de définir la courbure, la torsion, qui sera nulle en relativité générale, puis les lignes droites, c'est-à-dire les géodésiques.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c000.jpg}
+\caption*{Tableau de \vlien{00:02:06} à \vlien{00:02:48}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\linewidth]{figures/c001.jpg}
+\caption*{Tableau de \vlien{00:05:48} à \vlien{00:12:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c004.jpg}
+\caption*{Tableau de \vlien{00:08:54} à \vlien{00:21:37}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c002.jpg}
+\caption*{Tableau de \vlien{00:09:30} à \vlien{00:15:42}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c003.jpg}
+\caption*{Tableau de \vlien{00:12:36} à \vlien{00:20:55}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/c006.jpg}
+\caption*{Tableau de \vlien{00:26:04} à \vlien{00:40:41}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c005.jpg}
+\caption*{Tableau de \vlien{00:32:55} à \vlien{00:36:02}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c008.jpg}
+\caption*{Tableau de \vlien{00:37:14} à \vlien{00:47:35}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c007.jpg}
+\caption*{Tableau de \vlien{00:41:29} à \vlien{00:46:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c009.jpg}
+\caption*{Tableau de \vlien{00:43:59} à \vlien{00:56:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/c010.jpg}
+\caption*{Tableau de \vlien{00:59:45} à \vlien{01:11:37}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c011.jpg}
+\caption*{Tableau de \vlien{01:06:52} à \vlien{01:19:07}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c012.jpg}
+\caption*{Tableau de \vlien{01:30:41} à \vlien{01:45:06} (fin de séance)}
+\end{figure}
+
+\end{document}

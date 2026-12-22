@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/4z0vYNGsRUk?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/4z0vYNGsRUk}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+% Guillemets si babel-french est absent
+\AtBeginDocument{\providecommand{\og}{«~}\providecommand{\fg}{~»}}
+% Vitesse de la courbe gamma et dérivations usuelles
+\newcommand{\Vg}{\mathcal{V}_{\gamma}}
+\newcommand{\dd}[1]{\frac{\partial}{\partial x^{#1}}}
+\newcommand{\dpt}[1]{\dot{x}_{\gamma}^{\,#1}}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}(M)}
+\newcommand{\Gx}[2]{\underset{(x)}{\Gamma}{}^{#1}_{\ #2}}
+\newcommand{\Gy}[2]{\underset{(y)}{\Gamma}{}^{#1}_{\ #2}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{Relativité Générale (2026) -- Séance 8}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+%=====================================================================
+\section*{Fin du chapitre sur les connexions}
+
+\subsection*{Rappels : champs de vecteurs et dérivée directionnelle}
+
+\video{00:00:12}
+La séance précédente a introduit les fonctions coefficients de la connexion, $\Gamma^{i}_{\ jk}$, sans leur donner de nom et sans terminer le chapitre. L'espace tangent $T_pM$ en chaque point conduit au fibré tangent, réunion des $T_pM$ :
+\[
+T_pM \longrightarrow TM=\dot{\bigcup}\; T_pM .
+\]
+Il existe sur $TM$ une structure différentielle naturelle, qui permet de définir un champ de vecteurs lisse, donc différentiable. Mais il ne suffit pas qu'il soit différentiable : encore faut-il savoir le différentier. Il a donc fallu généraliser la dérivée directionnelle, que l'on sait appliquer aux fonctions.
+
+\video{00:01:42}
+La dérivée directionnelle d'une fonction est précisément l'action d'un vecteur du plan tangent. Un vecteur en un point prend une fonction et en fait un nombre :
+\[
+\begin{aligned}
+\underset{\in T_pM}{X} :\ \Cinf &\longrightarrow \RR\\
+f &\longmapsto Xf
+\end{aligned}
+\]
+Si maintenant $\mathcal{X}$ est un champ de vecteurs, c'est-à-dire une section lisse du fibré tangent, on obtient un nombre en chaque point, donc une autre fonction :
+\[
+\begin{aligned}
+\mathcal{X}\in\Gamma(TM) :\ \Cinf &\longrightarrow \Cinf\\
+f &\longmapsto \mathcal{X}(f)
+\end{aligned}
+\qquad\text{avec}\qquad
+\begin{aligned}
+\mathcal{X}(f) :\ M &\longrightarrow \RR\\
+p &\longmapsto \mathcal{X}(p)f
+\end{aligned}
+\]
+
+\video{00:03:19}
+En toute rigueur, un champ de vecteurs est une application de $M$ dans $TM$, qui associe à un point $p$ un vecteur \emph{au point $p$} :
+\[
+\boxed{\ \text{Champ de vecteurs}\qquad
+\begin{aligned}
+\mathcal{X} :\ M &\longrightarrow TM\\
+p &\longmapsto \mathcal{X}(p)\in T_pM
+\end{aligned}\ }
+\]
+Il est donc incohérent, au sens strict, d'appliquer un champ de vecteurs à une fonction. La notation $\mathcal{X}(f)$ est un abus : il s'agit en fait de $\mathcal{X}(\cdot)f$, qui prend le point où l'on se trouve, donne le vecteur en ce point, et applique ce vecteur à $f$, ce qui fait un nombre : la dérivée directionnelle de $f$ au point $p$. Cet abus mérite d'être souligné, mais il est très naturel.
+
+\video{00:06:26}
+Cette dérivation dans la direction d'un vecteur, ou d'une courbe (un vecteur est toujours la vitesse d'une courbe, et même d'une infinité de courbes), se généralise en un objet $\nabla_X$. Sur une fonction, c'est simplement l'action du vecteur :
+\[
+Xf\ \longrightarrow\ \nabla_X f = Xf .
+\]
+Il est ici indifférent que $X$ soit un vecteur ou un champ de vecteurs, selon que l'on regarde en un point ou partout sur la variété. On veut étendre cette dérivée à un champ de tenseurs quelconque de rang $(r,s)$ :
+\[
+\nabla_X\, T^{(r,s)}\qquad
+\begin{array}{@{}r@{\quad}ll}
+\searrow & \text{champ de vecteurs} & (1,0)\\
+& \text{champ de covecteurs} & (0,1)\\
+& \text{champ de tenseurs} & (r,s)
+\end{array}
+\]
+
+\subsection*{Rappels : dérivée covariante et coefficients de la connexion}
+
+\video{00:08:34}
+La dernière séance a montré comment dériver un champ de vecteurs. Le résultat principal est qu'aucune façon naturelle de le faire n'est donnée avec la variété : il faut introduire une structure supplémentaire, et cette structure est précisément la connexion. La dérivée $\nabla_X T$ d'un tenseur est un tenseur de même rang : la dérivée directionnelle d'un champ de vecteurs est un champ de vecteurs, celle d'un champ de covecteurs est un champ de covecteurs, etc.
+
+\video{00:09:46}
+\textbf{$\mathcal{C}^\infty$-linéarité.} Par rapport à la direction de dérivation, la dérivée covariante est non seulement linéaire mais $\Cinf$-linéaire : pour $f\in\Cinf$,
+\[
+\nabla_{X+fY}\,T=\nabla_X T+f\,\nabla_Y T .
+\]
+En particulier $\nabla_{X^i\dd{i}}T=X^i\,\nabla_{\dd{i}}T$, même si les $X^i$ dépendent du point. Par rapport à l'argument que l'on dérive, il n'y a que la linéarité :
+\[
+\nabla_X(T_1+\lambda T_2)=\nabla_X T_1+\lambda\,\nabla_X T_2,\qquad \lambda\in\RR .
+\]
+
+\video{00:10:40}
+Si $\lambda$ est remplacé par une fonction $f\in\Cinf$, on ne peut pas sortir $f$ en facteur, puisque $\nabla_X$ est une dérivation : il faut appliquer la règle de Leibniz,
+\[
+\nabla_X(f\,T)=f\,\nabla_X T+\underbrace{(\nabla_X f)}_{Xf}\,T .
+\]
+
+\video{00:11:45}
+Ces règles ont été appliquées à un champ de vecteurs $V=V^j\dd{j}$, dont les composantes $V^j$ sont des fonctions de $\Cinf$ :
+\[
+\begin{aligned}
+\nabla_{X^i\dd{i}}V
+&=X^i\,\nabla_{\dd{i}}\Bigl(\underset{\in\,\Cinf}{V^j}\,\dd{j}\Bigr)\\
+&=X^i\,\frac{\partial V^j}{\partial x^i}\Bigl(\dd{j}\Bigr)
++X^iV^j\,\underbrace{\Bigl(\nabla_{\dd{i}}\dd{j}\Bigr)}_{\textstyle \Gx{k}{ji}(p)\,\bigl(\dd{k}\bigr)}
+\end{aligned}
+\]
+Le dernier terme est la dérivée directionnelle d'un vecteur de base dans la direction d'un autre vecteur de base. Rien de ce qui est donné avec la variété ne dit ce qu'il vaut ; c'est à nous de l'imposer, et choisir une connexion, c'est précisément dire ce qu'est ce vecteur.
+
+\video{00:13:17}
+C'est un champ de vecteurs, du moins sur l'ouvert où la carte est définie (une seule carte ne couvre pas forcément toute la variété). Il se développe donc sur la base des $\dd{k}$, et ses composantes se notent par définition $\Gx{k}{ji}$. Ce sont les \emph{fonctions coefficients} de la connexion : des fonctions, car elles ont une valeur en chaque point $p$ ; elles dépendent aussi de la carte choisie. On les appelle aussi \emph{symboles de Christoffel} (terme en général réservé à un cas particulier de connexion, mais employé en réalité dans tous les cas), ou encore \og les gamma\fg{} de la connexion.
+
+\video{00:14:58}
+La composante d'un vecteur s'extrait en lui appliquant le $k$-ième vecteur de la base duale :
+\[
+\boxed{\ \Gx{k}{ji}=dx^k\Bigl(\nabla_{\dd{i}}\dd{j}\Bigr)\ }
+\]
+La convention est de placer à droite l'indice par rapport auquel on dérive. Elle n'aura bientôt plus d'importance : on s'intéressera aux connexions dites sans torsion, pour lesquelles les coefficients sont symétriques en leurs deux indices du bas.
+
+\video{00:15:53}
+Cette définition donne la transformation des coefficients dans une autre carte $y$ : il suffit de remplacer chacun des vecteurs et covecteurs au moyen du changement de carte. On obtient schématiquement
+\[
+\Gy{k}{ji}=\bigl(\ \ \bigr)\bigl(\ \ \bigr)\bigl(\ \ \bigr)\,\Gx{a}{bc}+\underline{\ \partial^2\ } ,
+\]
+c'est-à-dire la transformation standard d'un tenseur, plus un terme contenant une dérivée seconde. Si le changement de carte est non linéaire, les coefficients peuvent donc être nuls dans une carte et non nuls dans une autre : $\Gamma$ n'est pas un tenseur. Un exemple sera traité plus tard, celui du plan euclidien à deux dimensions : les coefficients sont nuls dans la carte cartésienne standard et ne le sont plus en coordonnées polaires, car le passage de l'une aux autres est non linéaire.
+
+\video{00:17:45}
+Pour l'instant, on ne sait ainsi dériver que les vecteurs, et il a fallu pour cela postuler un objet supplémentaire, avec une liberté énorme. À chaque forme de variété plongée dans un espace plus grand correspond une connexion différente\footnote{NdR : pas toujours ; deux plongements de formes différentes peuvent induire la même connexion (un plan et ce même plan enroulé en cylindre, localement).}, et il y a encore plus de choix que cela, puisque certaines connexions ne se déduisent pas du plongement dans un espace euclidien de dimension supérieure. Le risque serait de devoir introduire un nouvel objet du même type pour les covecteurs, puis pour les tenseurs de rang $(r,s)$. Ce n'est pas la peine, comme on va le voir.
+
+%=====================================================================
+\subsection*{Dérivée covariante d'un champ de covecteurs}
+
+\video{00:18:50}
+Comment dérive-t-on un champ de covecteurs ? Faut-il une structure supplémentaire, ou la connexion déjà introduite suffit-elle ? Soit $\omega$ une section du fibré cotangent, $\omega\in\Gamma(T^*M)$ : en chaque point, $\omega(p)$ est une forme linéaire. On le dérive dans la direction d'un certain vecteur, en se plaçant dans une carte. Par $\Cinf$-linéarité, les $X^i$, qui sont des fonctions, sortent en facteur :
+\[
+\nabla_{X^i\dd{i}}\underset{\in\,\Gamma(T^*M)}{\omega}
+=\underset{\in\,\Cinf}{X^i}\,\nabla_{\dd{i}}\bigl(\omega_j\,dx^j\bigr),
+\]
+où $\omega$ a été développé sur la base duale associée à la même carte.
+
+\video{00:20:56}
+La règle de Leibniz donne ensuite, exactement comme pour les vecteurs,
+\[
+\nabla_{X^i\dd{i}}\omega=\Bigl[X^i\,\nabla_{\dd{i}}\omega_j\Bigr]dx^j+X^i\,\omega_j\,\Bigl(\nabla_{\dd{i}}dx^j\Bigr).
+\]
+Le premier terme est connu : c'est la dérivée directionnelle d'une fonction, $X^i\,\partial\omega_j/\partial x^i$. Le second fait tomber sur le même os que la dernière fois. Tout ce que l'on peut en dire est que c'est un covecteur, donc qu'il se développe sur la base duale, avec certains coefficients :
+\[
+\nabla_{\dd{i}}dx^j=\underleftarrow{\Delta}{}^{j}_{\ i}=\Delta^{j}_{\ li}\,dx^l .
+\]
+L'indice de dérivation $i$ reste placé en dernier. On a donc
+\[
+\boxed{\ \nabla_X\omega=X^i\,\frac{\partial\omega_j}{\partial x^i}\,dx^j+X^i\,\omega_j\,\Delta^{j}_{\ ki}\,dx^k\ }
+\]
+
+\video{00:23:51}
+Il semble à nouveau qu'il ait fallu introduire arbitrairement des fonctions coefficients. Il y en a $n^3$, soit 64 dans l'espace-temps à quatre dimensions, comme pour les $\Gamma$ ; la situation deviendrait vite ingérable s'il fallait en introduire de nouvelles pour chaque rang de tenseur. C'est là qu'intervient la contrainte de Leibniz.
+
+\video{00:24:40}
+Appliquons $\omega$ à un champ de vecteurs $V$. En chaque point, un covecteur appliqué à un vecteur donne un nombre, $\omega(p)\bigl(V(p)\bigr)\in\RR$ ; donc $\omega(V)$ est une fonction. Quand la quantité dérivée dépend de plusieurs éléments qui peuvent varier, la dérivée prend en compte la variation de chacun, les autres étant fixes ; s'ils varient en même temps, l'effet est d'ordre 2, alors que la dérivée ne retient que l'ordre 1. C'est la règle de Leibniz :
+\[
+\underbrace{\nabla_X\bigl(\overbrace{\omega(V)}^{\in\,\Cinf}\bigr)}_{X(\omega(V))}
+=\underbrace{(\nabla_X\omega)}_{}(V)+\omega\bigl(\underbrace{\nabla_X V}_{}\bigr).
+\]
+Le membre de gauche est connu, puisque la dérivée covariante d'une fonction est le champ de vecteurs appliqué à cette fonction ; le dernier terme l'est aussi, puisqu'on sait dériver un champ de vecteurs. Le terme cherché, $\nabla_X\omega$, est donc entièrement déterminé : il n'y a aucun choix pour les coefficients $\Delta$.
+
+\video{00:27:17}
+Par linéarité et Leibniz, il suffit de connaître la dérivée d'un covecteur de base. On applique donc l'idée précédente au covecteur $dx^j$ et au vecteur $\dd{k}$. Comme il s'agit de la base duale, $dx^j\bigl(\dd{k}\bigr)=\delta^j_k$ : cette fonction vaut en tout point 1 si $j=k$, 0 sinon. Elle est constante, et sa dérivée est nulle :
+\[
+\nabla_{\dd{i}}\Bigl[dx^j\Bigl(\dd{k}\Bigr)\Bigr]=\nabla_{\dd{i}}\,\delta^j_{\ k}=0 .
+\]
+
+\video{00:30:04}
+D'autre part, la règle de Leibniz développe cette même quantité :
+\[
+\begin{aligned}
+0=\nabla_{\dd{i}}\Bigl[dx^j\Bigl(\dd{k}\Bigr)\Bigr]
+&=\Bigl(\nabla_{\dd{i}}dx^j\Bigr)\Bigl(\dd{k}\Bigr)+dx^j\Bigl(\nabla_{\dd{i}}\dd{k}\Bigr)\\
+&=\bigl(\Delta^{j}_{\ li}\,dx^l\bigr)\Bigl(\dd{k}\Bigr)+\Gamma^{j}_{\ ki}
+=\Delta^{j}_{\ ki}+\Gamma^{j}_{\ ki} .
+\end{aligned}
+\]
+Le premier terme contient l'objet cherché, où $dx^l\bigl(\dd{k}\bigr)=\delta^l_k$ ; le second est par définition le $\Gamma$ déjà connu, $j$-ième composante de la dérivée covariante du vecteur $k$ dans la direction du vecteur $i$. Par conséquent
+\[
+\boxed{\ \Delta^{j}_{\ ki}=-\,\Gamma^{j}_{\ ki}\ }
+\]
+La connexion qui permet de dériver les champs de vecteurs permet donc aussi de dériver les champs de covecteurs, avec un signe moins à la place du signe plus. Ces manipulations n'utilisent que la définition de la dérivée covariante : les conditions de linéarité et la règle de Leibniz.
+
+\video{00:34:18}
+En résumé, en dérivant dans la direction $\dd{i}$ (une composante de $X$ vaut 1, les autres 0), la $j$-ième composante du covecteur obtenu est
+\[
+\boxed{\ \Bigl[\nabla_{\dd{i}}\omega\Bigr]_j=\frac{\partial\omega_j}{\partial x^i}-\Gamma^{k}_{\ ji}\,\omega_k\ }
+\]
+à rapprocher de ce que l'on avait pour les champs de vecteurs :
+\[
+\boxed{\ \Bigl[\nabla_{\dd{i}}V\Bigr]^j=\frac{\partial V^j}{\partial x^i}+\Gamma^{j}_{\ ki}\,V^k\ }
+\]
+
+\video{00:36:37}
+Dans les deux cas, la dérivée covariante n'est pas seulement la dérivée des composantes : il y a en plus une combinaison linéaire des composantes avec les coefficients de la connexion. Ce sont les mêmes coefficients $\Gamma$ ; seul le signe change.
+
+%=====================================================================
+\subsection*{Dérivée covariante d'un champ de tenseurs}
+
+\video{00:37:12}
+Les éléments sont réunis pour définir la dérivée covariante de n'importe quel tenseur. Prenons un tenseur de rang $(1,1)$. On ne sait pas a priori le dériver, mais il prend un covecteur et un vecteur et en fait un nombre ; $T(\omega,V)$ est donc une fonction, que l'on sait dériver. Par Leibniz,
+\[
+\underbrace{\nabla_X\bigl[T^{(1,1)}(\omega,V)\bigr]}_{\substack{X(T(\omega,V))\\[2pt] \text{OK}}}
+=\underbrace{(\nabla_X T)}_{}(\omega,V)
++T(\underbrace{\nabla_X\omega}_{\substack{\text{OK}\\[2pt] -\Gamma}},V)
++T(\omega,\underbrace{\nabla_X V}_{\substack{\text{OK}\\[2pt] \Gamma}}).
+\]
+Tous les termes sont connus sauf le premier du membre de droite, qui est donc déterminé. Ici encore, la variation simultanée de plusieurs éléments est d'ordre 2, voire 3.
+
+\video{00:40:13}
+La généralisation au rang $(r,s)$ est identique. On ne sait pas a priori calculer $\nabla_X T^{(r,s)}$, mais on sait calculer la dérivée de la fonction
+\[
+\nabla_X\bigl[T^{(r,s)}(\omega_1,\dots,\omega_r,V^1,\dots,V^s)\bigr].
+\]
+On dérive d'abord $T$ sans toucher aux arguments, terme que l'on cherche, puis chacun des arguments l'un après l'autre, ce que l'on sait faire. Chaque indice contravariant apporte un terme en $+\Gamma$, chaque indice covariant un terme en $-\Gamma$.
+
+\video{00:43:45}
+Pour un tenseur de rang plus élevé, comme $\nabla_{\dd{i}}T^{(2,1)}$, on peut aussi partir de l'écriture en composantes. Pour un tenseur de rang $(1,2)$ :
+\[
+\nabla_X T=\nabla_X\Bigl(T^{i}_{\ jk}\,dx^j\otimes dx^k\otimes\dd{i}\Bigr),
+\qquad
+T^{i}_{\ jk}=dx^i\Bigl(T\Bigl(\dd{j},\dd{k}\Bigr)\Bigr).
+\]
+En effet, la $i$-ième composante d'un vecteur s'obtient en lui appliquant le $i$-ième vecteur de la base duale, et la $i$-ième composante d'un covecteur en le faisant agir sur le $i$-ième vecteur de base.
+
+\video{00:46:34}
+On applique alors Leibniz, en prenant les facteurs un par un :
+\[
+\nabla_X T=\bigl(\nabla_X T^{i}_{\ jk}\bigr)\,dx^j\otimes dx^k\otimes\dd{i}
++T^{i}_{\ jk}\,\bigl(\nabla_X dx^j\bigr)\otimes dx^k\otimes\dd{i}+\cdots
+\]
+Chacun des termes est connu, et la relation finale s'écrit sans difficulté ; elle est laissée en exercice. L'essentiel est que le passage à la dérivée covariante d'un tenseur de rang $(r,s)$ quelconque est trivial.
+
+%=====================================================================
+\subsection*{NB : connexion sans torsion}
+
+\video{00:48:24}
+Dernier point de ce chapitre :
+\[
+\boxed{\ \begin{aligned}
+&\text{\underline{NB} : On dit que la connexion est sans torsion}\\
+&\qquad\text{si}\quad \Gx{i}{jk}=\Gx{i}{kj}\qquad \forall\, i,j,k\ \text{ et }\ \forall\,(U,x).
+\end{aligned}\ }
+\]
+
+\video{00:49:13}
+Si cette propriété est vraie dans une carte $x$, elle l'est dans toutes les cartes. Il suffit pour le voir de se rappeler la loi de changement de carte, calculée explicitement à la séance précédente :
+\[
+\boxed{\ \Gy{i}{jk}=\Bigl(\frac{\partial y^i}{\partial x^a}\Bigr)\Bigl(\frac{\partial x^b}{\partial y^j}\Bigr)\Bigl(\frac{\partial x^c}{\partial y^k}\Bigr)\,\Gx{a}{bc}
++\frac{\partial y^i}{\partial x^l}\,\frac{\partial^2x^l}{\partial y^j\,\partial y^k}\ }
+\]
+Le premier terme est la partie \og tensorielle\fg{} de la connexion ; le point clé est que le second dépend de la dérivée seconde.
+
+\video{00:51:08}
+Intervertissons les deux indices du bas dans la carte $y$. Le premier terme ne change pas, puisque par hypothèse l'interversion ne change rien dans la carte $x$. Le second non plus, car dériver par rapport à $y^j$ puis $y^k$, ou l'inverse, donne la même chose (\douteux{Schwarz}). La propriété d'être sans torsion, dont l'écriture semble dépendre de la carte, n'en dépend donc pas. On introduira plus tard, probablement à la prochaine séance, le tenseur de torsion, et l'on verra que c'est effectivement une propriété tensorielle.
+
+\video{00:52:44}
+L'intérêt de cette notion est qu'en relativité générale toutes les connexions sont sans torsion. La position des deux indices du bas n'a alors plus d'importance.
+
+%=====================================================================
+\section*{CHAP. 5 : Transport parallèle, géodésique, courbure}
+
+\video{00:54:05}
+On disposait jusqu'à présent d'une variété lisse : un ensemble de points muni de sa topologie et de son atlas $\mathcal{C}^\infty$. On y ajoute maintenant une dérivée covariante. Le choix en est gigantesque, mais on en suppose une définie. L'objet considéré est donc
+\[
+(\mathcal{M},\mathcal{O},\mathcal{A}_\infty,\nabla).
+\]
+La courbure ne sera pas abordée en détail dans cette séance.
+
+\subsection*{1) Champ de vecteur parallèlement transporté (le long d'une courbe)}
+
+\video{00:54:42}
+La connexion permet de définir un transport parallèle ; c'est pour pouvoir dériver des champs de vecteurs qu'elle a été introduite. Un champ de vecteurs parallèlement transporté le long d'une courbe est un champ qui ne varie pas quand on se déplace le long de cette courbe. Cela ne veut pas dire que le vecteur est le même tout au long de la courbe : dire que deux vecteurs en deux points différents sont les mêmes n'a aucun sens. Mais, maintenant que l'on a une dérivée covariante, \og ne pas varier\fg{} veut simplement dire que la dérivée est nulle.
+
+\subsubsection*{a) Déf.}
+
+\video{00:55:55}
+Soit $\mathcal{X}\in\Gamma(TM)$ (un champ de vecteurs lisse), soit
+\[
+\boxed{\ \begin{aligned}\gamma :\ \RR&\longrightarrow M\\ \lambda&\longmapsto\gamma(\lambda)\end{aligned}\ }\qquad\text{courbe lisse.}
+\]
+On dit que $\mathcal{X}$ est parallèlement transporté le long de $\gamma$ si sa dérivée dans la direction de la vitesse $\Vg$ de la courbe est nulle :
+\[
+\boxed{\ \nabla_{\Vg}\,\mathcal{X}=0\ }
+\]
+
+\video{00:56:41}
+Dans le plan euclidien, avec la connexion plate, un vecteur transporté le long de $\gamma$ parallèlement à lui-même ne change pas : c'est le même vecteur partout (figure de gauche).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0082cm,y=-0.0082cm,>=stealth,line cap=round]
+  % courbe plane et vecteurs transportés
+  \draw[thick] plot[smooth] coordinates {(77,365)(105,315)(152,268)(213,236)(285,225)(350,230)(443,260)(535,293)(632,316)(743,315)(805,290)(855,258)};
+  \foreach \x/\y in {105/315,152/268,213/236,285/225,350/230,443/260,535/293,632/316,743/315}
+    \draw[->,red!60!black] (\x,\y) -- ++(9,-112);
+  \node at (825,325) {$\gamma$};
+  % sphère
+  \draw[thick] (1400,300) circle[radius=225];
+  \draw[gray] plot[smooth] coordinates {(1330,98)(1262,185)(1230,290)(1243,400)(1290,496)};
+  \draw[gray] plot[smooth] coordinates {(1383,80)(1370,170)(1364,290)(1370,420)(1395,522)};
+  \draw[gray] plot[smooth] coordinates {(1425,90)(1465,140)(1495,240)(1511,370)(1508,496)};
+  \draw plot[smooth] coordinates {(1176,268)(1260,315)(1360,345)(1510,364)(1616,342)};
+  \draw plot[smooth] coordinates {(1198,395)(1280,422)(1390,438)(1500,432)(1603,395)};
+  \draw plot[smooth] coordinates {(1236,145)(1275,195)(1330,228)(1375,238)};
+  \draw[very thick,green!45!black] plot[smooth] coordinates {(1330,228)(1375,238)(1440,243)(1530,237)(1611,218)};
+  \draw[->,thick,blue!50!black] (1375,238) -- (1378,178);
+  \draw[->,thick,blue!50!black] (1407,241) -- (1430,187);
+  \draw[->,thick,blue!50!black] (1440,243) -- (1480,196);
+  \draw[->,thick,blue!50!black] (1488,241) -- (1538,200);
+  \draw[->,thick,blue!50!black] (1552,233) -- (1607,200);
+\end{tikzpicture}
+\caption*{Transport parallèle d'un vecteur le long d'une courbe $\gamma$ du plan euclidien (à gauche) et le long d'un parallèle de la sphère ronde (à droite).}
+\end{figure}
+
+\video{00:57:10}
+Sur la sphère ronde, prenons un vecteur pointant vers le nord et transportons-le le long d'un parallèle (figure de droite). On pourrait croire qu'il suffit de garder un vecteur qui pointe toujours vers le nord. C'est vrai le long de l'équateur, mais pas le long d'un autre parallèle : transporté parallèlement à lui-même, le vecteur tourne peu à peu par rapport au nord. C'est la connexion qui le dit, en exigeant que la dérivée dans la direction de la vitesse soit nulle. Le résultat est ici affirmé sans calcul.
+
+\video{00:58:47}
+L'équation $\nabla_{\Vg}\mathcal{X}=0$ est la définition du transport parallèle : en suivant la courbe, la dérivée est nulle. Il ne s'agit d'ailleurs pas seulement de la direction, mais aussi de la longueur ; il n'y a pas ici de longueur au sens métrique, mais il y a un sens à dire, dans un espace vectoriel, qu'un vecteur est le double d'un autre. Tous les vecteurs du champ sont ainsi le transport parallèle d'un vecteur choisi n'importe où sur la courbe.
+
+\video{00:59:36}
+La dérivée est prise au rythme du paramètre : une courbe n'est pas seulement l'ensemble de ses points, c'est l'application $\lambda\mapsto\gamma(\lambda)$, qui dit comment elle est parcourue. Le transport dépend donc du paramétrage de la courbe\footnote{NdR : la vitesse $\Vg$ dépend bien du paramétrage, mais pas le transport parallèle. Un changement de paramètre multiplie $\Vg$ par une fonction $h$, et $\nabla_{h\Vg}\mathcal{X}=h\,\nabla_{\Vg}\mathcal{X}$ par $\mathcal{C}^\infty$-linéarité : la condition $\nabla_{\Vg}\mathcal{X}=0$ est inchangée.}.
+
+\subsubsection*{b) Eq. du transport parallèle}
+
+\video{00:59:53}
+On veut écrire en coordonnées l'équation de ce transport. On se place dans une carte $(U,x)$, où
+\[
+X=X^i\,\dd{i}
+\]
+est le vecteur que l'on transporte le long de $\gamma$.
+
+\video{01:01:55}
+Il faut aussi exprimer la vitesse $\Vg$. C'est le vecteur qui à une fonction $f$ associe $(f\circ\gamma)'$ : quand on se déplace sur la courbe, on change de point, donc la valeur de $f$ varie, et l'on regarde à quel rythme. Pour faire apparaître les coordonnées, on lit la courbe dans la carte : on descend dans $\RR^n$ par $x$, puis on remonte par $x^{-1}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0075cm,y=-0.0075cm,>=stealth,line cap=round,line join=round]
+  % variété
+  \draw (165,390) .. controls (190,250) and (420,100) .. (915,120)
+        .. controls (940,122) and (940,135) .. (920,155)
+        .. controls (850,225) and (790,285) .. (755,358)
+        -- (615,360) .. controls (480,375) and (340,405) .. (290,432)
+        .. controls (262,455) and (262,540) .. (240,540)
+        .. controls (218,535) and (228,420) .. (225,330)
+        .. controls (225,305) and (220,297) .. (212,295);
+  % ouvert U et courbe
+  \draw (480,252) ellipse[x radius=118,y radius=57];
+  \draw[thick] plot[smooth] coordinates {(365,318)(390,268)(470,237)(560,270)(630,270)(695,240)};
+  \fill (390,268) circle[radius=7];
+  \node at (330,280) {$\lambda$};
+  \node at (722,242) {$\gamma$};
+  \node at (625,180) {$U$};
+  % carte
+  \draw[->] (462,258) -- node[right,pos=0.6] {$x$} (365,605);
+  % R^n
+  \draw[->] (257,880) -- (257,650);
+  \draw[->] (215,865) -- (505,865);
+  \node[left] at (235,655) {$\RR^n$};
+  \fill (325,777) circle[radius=5];
+\end{tikzpicture}
+\caption*{Lecture de la courbe $\gamma$ dans une carte $(U,x)$.}
+\end{figure}
+
+\video{01:03:12}
+On dérive alors une fonction composée, de $\RR$ dans $\RR$, par la règle de la chaîne\footnote{NdR : sous $(f\circ x^{-1}\circ x\circ\gamma)'$, la flèche du tableau entre les deux $\RR^n$ ne correspond à aucune application de la composée. La suite complète est $\RR\xleftarrow{f}M\xleftarrow{x^{-1}}\RR^n\xleftarrow{x}M\xleftarrow{\gamma}\RR$.} :
+\[
+\begin{aligned}
+\Vg(f)=\underset{\RR\,\leftarrow\,M\,\leftarrow\,\RR}{(f\circ\gamma)'}
+&=\underset{(\RR\,\leftarrow\,\RR^n)\,\leftarrow\,(\RR^n\,\leftarrow\,M\,\leftarrow\,\RR)}{(f\circ x^{-1}\circ x\circ\gamma)'}\\[4pt]
+&=\underset{\RR\,\xleftarrow{x^i}\,M\,\xleftarrow{\gamma}\,\RR}{(x^i\circ\gamma)'}\;
+\underset{\RR\,\xleftarrow{f}\,M\,\xleftarrow{x^{-1}}\,\RR^n}{\partial_i(f\circ x^{-1})}
+=\dpt{i}\,\frac{\partial f}{\partial x^i}
+\end{aligned}
+\]
+où $\partial_i(f\circ x^{-1})$ est pris au point de $\RR^n$ image de $\gamma(\lambda)$ par la carte, et vaut par définition $\partial f/\partial x^i$. Les $x^i\circ\gamma$ sont les coordonnées du point de la courbe atteint au paramètre $\lambda$, et $\dpt{i}$ est leur dérivée par rapport à $\lambda$.
+
+\video{01:06:10}
+Par conséquent,
+\[
+\boxed{\ \Vg=\dpt{i}\,\dd{i}\ }
+\]
+Les composantes de la vitesse sont les dérivées, par rapport au paramètre, des coordonnées du point atteint.
+
+\video{01:06:54}
+Il reste à développer $\nabla_{\Vg}X=0$ en utilisant Leibniz et la $\Cinf$-linéarité. Comme on dérive un vecteur, les coefficients de la connexion vont apparaître :
+\[
+\begin{aligned}
+\nabla_{\Vg}\Bigl(X^j\dd{j}\Bigr)
+&=\bigl(\nabla_{\Vg}X^j\bigr)\dd{j}+X^j\,\nabla_{\dpt{i}\dd{i}}\dd{j}\\
+&=\dpt{i}\,\frac{\partial X^k}{\partial x^i}\,\dd{k}+\dpt{i}\,X^j\,\Gamma^{k}_{\ ji}\,\dd{k}=0\\
+&=\Bigl(\dpt{i}\,\frac{\partial X^k}{\partial x^i}+\dpt{i}\,X^j\,\Gamma^{k}_{\ ji}\Bigr)\dd{k}=0 .
+\end{aligned}
+\]
+Dans le premier terme, $\nabla_{\Vg}X^j$ est la dérivée d'une fonction, c'est-à-dire le vecteur $\Vg$ appliqué à cette fonction ; l'indice muet $j$ y a été renommé $k$ pour mettre $\dd{k}$ en facteur. Dans le second, $\nabla_{\dd{i}}\dd{j}=\Gamma^{k}_{\ ji}\dd{k}$ par définition des $\Gamma$.
+
+\video{01:11:56}
+Un vecteur est nul si toutes ses composantes sont nulles. L'équation du transport parallèle est donc
+\[
+\boxed{\ \dpt{i}\,\frac{\partial X^k}{\partial x^i}+\dpt{i}\,X^j\,\Gx{k}{ji}=0\ }\qquad\forall\,k,
+\]
+les indices $i$ et $j$ étant sommés, et les $\Gamma$ étant les coefficients dans la carte où l'on se place.
+
+\video{01:12:50}
+La connexion est donnée, sans quoi parler de transport parallèle n'aurait aucun sens ; la courbe aussi, donc les $\dpt{i}$. Les inconnues sont les $X^k$. Le point important est qu'il s'agit d'un système d'équations différentielles couplées du premier ordre. Si l'on donne une condition initiale, c'est-à-dire le vecteur $X$ au point de départ $p_0$, l'intégration du système donne le vecteur partout le long de la courbe.
+
+\video{01:15:16}
+Cette équation se trouve souvent écrite autrement. Comme $\dpt{i}=\frac{d}{d\lambda}(x^i\circ\gamma)$, le premier terme est
+\[
+\underbrace{\dpt{i}\,\frac{\partial X^k}{\partial x^i}}_{}
+=\underbrace{\frac{d}{d\lambda}(x^i\circ\gamma)\;\frac{\partial X^k}{\partial x^i}}_{\text{\og}\,\frac{dX^k}{d\lambda}\,\text{\fg}}
+\qquad\text{d'où}\qquad
+\boxed{\ \text{\og}\,\frac{dX^k}{d\lambda}\,\text{\fg}+\Gamma^{k}_{\ ji}\,X^j\,\dpt{i}=0\ }
+\]
+
+\video{01:16:19}
+Les guillemets rappellent que $X^k$ n'est pas une fonction de $\lambda$ : c'est une fonction du point, et c'est le point qui est une fonction de $\lambda$. On dérive en fait $X^k\circ\gamma$ par rapport à $\lambda$. Il n'y a pas vraiment d'ambiguïté, d'où l'usage de cette écriture.
+
+\subsubsection*{c) Généralisation}
+
+\paragraph*{$\bullet$ Transport parallèle d'un champ de covecteurs.}\mbox{}\par
+
+\video{01:19:43}
+La difficulté de notation est la même que pour la dérivée partielle par rapport à $x$ : on dérive une fonction qui ne dépend pas de $x$, mais qui en dépend via la carte. Les guillemets sont donc conservés.
+
+\video{01:20:06}
+Le transport parallèle d'un champ de covecteurs le long de $\gamma$ est défini de la même façon,
+\[
+\boxed{\ \nabla_{\Vg}\,\omega=0\ }
+\]
+et le calcul se déroule de manière identique avec $\omega=\omega_j\,dx^j$ :
+\[
+\nabla_{\Vg}\bigl(\omega_j\,dx^j\bigr)=\bigl(\nabla_{\Vg}\omega_j\bigr)dx^j+\omega_j\,\nabla_{\dpt{i}\dd{i}}dx^j .
+\]
+Comme on dérive cette fois un covecteur, $+\Gamma$ est remplacé par $-\Gamma$ :
+\[
+\boxed{\ \text{\og}\,\frac{d\omega_i}{d\lambda}\,\text{\fg}-\Gamma^{k}_{\ ij}\,\omega_k\,\dpt{j}=0\ }
+\]
+C'est encore une équation du premier ordre, que l'on résout dès lors que l'on a une condition initiale.
+
+\paragraph*{$\bullet$ Transport parallèle d'un champ de tenseurs.}\mbox{}\par
+
+\video{01:22:02}
+On peut transporter de même n'importe quel champ de tenseurs. Abstraitement, l'équation est toujours la même : la dérivée de l'objet le long de la courbe est nulle,
+\[
+\boxed{\ \nabla_{\Vg}\,T=0\ }
+\]
+Dans une carte, il y a un terme en $+\Gamma$ pour chaque indice contravariant et un terme en $-\Gamma$ pour chaque indice covariant. Par exemple, pour un tenseur de rang $(1,1)$ :
+\[
+\boxed{\ \text{\og}\,\frac{d}{d\lambda}T^{i}_{\ j}\,\text{\fg}+\Gamma^{i}_{\ ak}\,T^{a}_{\ j}\,\dpt{k}-\Gamma^{b}_{\ jk}\,T^{i}_{\ b}\,\dpt{k}=0\ }
+\]
+
+\video{01:24:00}
+L'écriture en composantes est toujours un peu fastidieuse ; conceptuellement, il faut retenir que la donnée d'une connexion donne un transport parallèle, et permet de transporter des vecteurs, des covecteurs, des tenseurs, et donc aussi des champs de métriques, une métrique étant un tenseur de rang $(0,2)$.
+
+\bigskip
+
+\video{01:24:25}
+La connexion ne donne pas pour autant une notion globale de parallélisme sur la variété. Il reste impossible de comparer deux vecteurs, ou deux tenseurs, en deux points différents. On sait seulement ce que veut dire \og ne pas varier\fg{} le long d'une courbe : non pas garder le même vecteur, mais avoir une dérivée nulle.
+
+\video{01:25:07}
+La particularité d'un espace plat est que le transport parallèle d'un point à un autre ne dépend pas du chemin suivi : un vecteur propagé parallèlement à lui-même par deux chemins différents donne à l'arrivée le même vecteur (figure de gauche). On peut alors déclarer égaux deux vecteurs en deux points différents s'ils se correspondent par transport parallèle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0082cm,y=-0.0082cm,>=stealth,line cap=round]
+  % deux chemins dans un espace plat
+  \draw plot[smooth] coordinates {(160,530)(180,430)(225,345)(365,292)(490,218)(620,160)(720,155)(830,170)};
+  \draw plot[smooth] coordinates {(160,530)(215,492)(262,495)(315,560)(390,603)(475,550)(580,452)(680,488)(770,530)(870,470)(1010,290)(1030,245)(970,232)(895,200)(830,170)};
+  \draw[->,very thick] (160,530) -- (100,370);
+  \draw[->] (160,530) -- (85,458);
+  \draw[->] (192,400) -- (152,290);
+  \draw[->] (475,226) -- (430,108);
+  \draw[->] (482,542) -- (437,424);
+  \draw[->,thick] (830,170) -- (785,45);
+  \fill (160,530) circle[radius=6] (830,170) circle[radius=6];
+  % sphère
+  \draw[thick] (1420,400) circle[radius=230];
+  \draw[gray] plot[smooth] coordinates {(1222,282)(1320,322)(1430,335)(1540,318)(1618,282)};
+  \draw[gray] plot[smooth] coordinates {(1218,510)(1320,540)(1430,548)(1530,538)(1622,510)};
+  \draw plot[smooth] coordinates {(1191,390)(1290,422)(1430,437)(1560,422)(1649,390)};
+  \draw plot[smooth] coordinates {(1420,180)(1350,240)(1318,320)(1308,425)(1325,530)(1355,620)};
+  \draw[gray] plot[smooth] coordinates {(1420,180)(1432,300)(1434,437)(1428,628)};
+  \draw plot[smooth] coordinates {(1420,180)(1500,240)(1540,320)(1556,422)(1540,530)(1500,615)};
+  \draw[->,thick] (1341,255) -- (1317,325);
+  \draw[->,thick] (1308,425) -- (1311,500);
+  \draw[->,thick] (1434,437) -- (1434,512);
+  \draw[->,thick] (1556,422) -- (1553,497);
+\end{tikzpicture}
+\caption*{Transport parallèle par deux chemins différents : dans un espace plat (à gauche) et sur la sphère (à droite).}
+\end{figure}
+
+\video{01:25:53}
+Sur la sphère, au contraire, transportons un vecteur vers le sud jusqu'à l'équateur, tournons à angle droit le long de l'équateur, puis remontons : le vecteur obtenu n'est pas celui du départ, il a tourné (figure de droite). Il n'y a donc aucun sens à dire que le vecteur ici est \og le même\fg{} que celui de là-bas, puisqu'un autre chemin aurait donné un autre vecteur.
+
+\video{01:26:31}
+C'est une caractéristique de la connexion, qui peut être avec ou sans courbure. La courbure caractérise la façon dont un vecteur se modifie lorsqu'on parcourt une petite courbe fermée infinitésimale autour d'un point. Au retour au point de départ, les vecteurs de départ et d'arrivée appartiennent au même espace ; on peut donc les comparer, et leur différence est caractérisée par le \douteux{vecteur} de courbure\footnote{NdR : l'objet qui caractérise cette différence est le tenseur de courbure.}.
+
+\video{01:27:36}
+Une connexion donnée n'a a priori aucune raison d'être plate. Ce sont les équations d'Einstein qui diront quelle est la connexion de l'espace-temps. On tirera la connexion d'une métrique ; on introduira donc aussi les métriques.
+
+\video{01:28:01}
+La prochaine séance appliquera le transport parallèle à la courbe elle-même. Une géodésique est une courbe dont le vecteur vitesse est parallèlement transporté le long de la courbe elle-même :
+\[
+\boxed{\ \nabla_{\Vg}\,\Vg=0\ }
+\]
+C'est l'idée de \og vitesse constante\fg{}, à ceci près que ce n'est pas $\mathcal{V}=\text{constante}$ : c'est la dérivée de la vitesse qui est nulle.
+
+%=====================================================================
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+Les photos sont données dans l'ordre où le contenu a été écrit. Chacune est prise juste avant un effacement ; la zone claire est celle qui est effacée ensuite.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo 1 (\texttt{c000}) : tableau de \vlien{00:04:06} à \vlien{00:08:30}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo 2 (\texttt{c003}) : tableau de \vlien{00:06:21} à \vlien{00:21:16}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo 3 (\texttt{c006}) : tableau de \vlien{00:09:30} à \vlien{00:42:41}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo 4 (\texttt{c001}) : tableau de \vlien{00:09:57} à \vlien{00:12:00}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo 5 (\texttt{c002}) : tableau de \vlien{00:12:12} à \vlien{00:18:46}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo 6 (\texttt{c005}) : tableau de \vlien{00:21:28} à \vlien{00:37:08}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo 7 (\texttt{c004}) : tableau de \vlien{00:25:07} à \vlien{00:33:44}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo 8 (\texttt{c007}) : tableau de \vlien{00:34:49} à \vlien{00:49:02}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo 9 (\texttt{c008}) : tableau de \vlien{00:38:26} à \vlien{00:53:00}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo 10 (\texttt{c010}) : tableau de \vlien{00:47:26} à \vlien{01:05:51}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo 11 (\texttt{c011}) : tableau de \vlien{00:54:18} à \vlien{01:07:16}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{Photo 12 (\texttt{c012}) : tableau de \vlien{00:56:42} à \vlien{01:18:04}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo 13 (\texttt{c009}) : tableau de \vlien{00:56:51} à \vlien{01:00:18}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c013.jpg}
+\caption*{Photo 14 (\texttt{c013}) : tableau de \vlien{01:06:27} à \vlien{01:28:26} (fin de séance).}
+\end{figure}
+
+\end{document}

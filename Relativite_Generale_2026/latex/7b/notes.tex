@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/ll13s7ZywEg?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/ll13s7ZywEg}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric}
+% --- Notations du cours
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[1]{\frac{\partial}{\partial #1}}
+\newcommand{\der}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\nab}[1]{\nabla_{\!\frac{\partial}{\partial #1}}}
+\newcommand{\cadre}[2]{{\color{#1}\boxed{\color{black}#2}}}
+
+\title{Relativité Générale (2026) -- Séance 7b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Connexion / dérivée covariante}
+
+\video{00:00:16} On reprend la connexion, ou dérivée covariante, $\boxed{\nabla}$ : la variété est munie d'une structure supplémentaire, $(\mathcal M,\mathcal O,\mathcal A,\nabla,\douteux{g})$, avec, sur les fonctions, $\nabla_X f = X(f)$. Dériver un champ de vecteurs quelconque $\mathcal Y$ dans la direction $\mathcal X$ se ramène, par linéarité et règle de Leibniz, à la dérivée des vecteurs de base :
+\begin{align*}
+\nabla_{\mathcal X}\,\mathcal Y
+ = \nabla_{X^i\frac{\partial}{\partial x^i}}\left(Y^j\pd{x^j}\right)
+&= X^i\,\nab{x^i}\left(Y^j\pd{x^j}\right)\\
+&= X^i\left(\nab{x^i}Y^j\right)\pd{x^j} + X^iY^j\,\cadre{red}{\nab{x^i}\left(\pd{x^j}\right)}
+\end{align*}
+c'est-à-dire
+\[
+\boxed{\;\nabla_{\mathcal X}\,\mathcal Y = X^i\left(\der{Y^j}{x^i}\right)\left(\pd{x^j}\right) + X^iY^j\,\Gamma^k_{\ ji}\left(\pd{x^k}\right)\;}
+\]
+Il suffit, comme pour tout objet linéaire, de connaître l'action sur les vecteurs de base pour connaître l'action sur n'importe quel vecteur : on sait dériver tous les champs de vecteurs dès lors qu'on sait dériver les champs de vecteurs de base.
+
+\video{00:01:16} L'ingrédient fondamental, encadré en rouge ci-dessus, est la dérivée d'un vecteur de base dans la direction d'un autre vecteur de base. C'est un vecteur, que l'on développe sur la base :
+\[
+\cadre{red}{\nab{x^i}\left(\pd{x^j}\right)}\;\longrightarrow\;
+\vec\Gamma_{ji}=\sum_{k=1}^{n}\Gamma^k_{(x)\,ji}\left(\pd{x^k}\right)
+\;\longrightarrow\; n^3 \text{ fonctions lisses qcq}
+\]
+(64 fonctions $\in C^\infty(\mathcal M)$), appelées \textbf{fonctions coefficients de la connexion}. Il n'y a a priori aucun moyen de les déterminer : c'est une chose nouvelle. Dire qu'un champ de vecteurs est différentiable a un sens intrinsèque, mais dire quelle est sa dérivée doit être postulé. Le choix est gigantesque ; choisir ces coefficients, c'est choisir une connexion.
+
+\video{00:01:48} Dans la direction d'un vecteur de base, les composantes de $\mathcal X$ se réduisent à un symbole de Kronecker, et il reste
+\[
+\nab{x^i}\left(Y^{\douteux{j}}\pd{x^j}\right)=\left(\der{Y^j}{x^i}\right)\left(\pd{x^j}\right)+Y^j\,\Gamma^k_{\ ji}\left(\pd{x^k}\right).
+\]
+
+\video{00:03:51} Par définition,
+\[
+\boxed{\;\nab{x^i}\,\pd{x^j}=\Gamma^k_{(x)\,ji}\,\pd{x^k}\;}
+\]
+où l'indice $(x)$ rappelle qu'il s'agit des coefficients dans la carte $x$. Dans une autre carte, les coefficients sont évidemment différents, puisqu'on dérive un autre vecteur, dans la direction d'un autre vecteur, et qu'on développe le résultat sur une autre base.
+
+\video{00:04:31} La composante $j$ de la dérivée d'un vecteur $V$ s'écrit alors
+\[
+\cadre{red}{\;\left(\nab{x^i}V\right)^{j}=\der{V^j}{x^i}+\Gamma^j_{(x)\,ki}\,V^k\;}
+\]
+avec une somme implicite sur $k$. Cela se retrouve en deux lignes à partir de la définition, mais il est bon de le savoir, quitte à se trouver un moyen mnémotechnique : la $j$-ième composante de la dérivée de $V$ est la dérivée de la $j$-ième composante de $V$, plus un terme, avec un coefficient $\Gamma$, qui vient de la dérivée des vecteurs de base.
+
+\video{00:07:24} Une partie est donc la dérivée des composantes elles-mêmes ; l'autre mélange les composantes, comme avec $\vec u_r$ et $\vec u_\theta$ : la dérivée de $\vec u_r$ est $\vec u_\theta$ et celle de $\vec u_\theta$ est $-\vec u_r$, de sorte que dériver un vecteur ayant des composantes sur $\vec u_r$ et $\vec u_\theta$ les remélange. Ce mélange est défini par les coefficients de la connexion. Dans le cas plat euclidien, avec $\vec u_x$ et $\vec u_y$, les $\Gamma$ sont nuls et la dérivée du vecteur se réduit à celle de ses composantes ; ce n'est pas le cas en général.
+
+\section*{c) Changement de carte}
+
+\video{00:08:41} On passe à une carte $(V,y)$ et on cherche les coefficients de la connexion dans cette carte. Le plus simple est d'exprimer d'abord les $\Gamma^k_{\ ji}$ de façon intrinsèque. Par définition, $\Gamma^k_{\ ji}$ est la $k$-ième composante du vecteur $\nab{x^i}\pd{x^j}$. Or la $k$-ième composante d'un vecteur s'obtient en lui appliquant le $k$-ième vecteur de la base duale, ce qui est évident mais très utile : dans
+\[
+\varepsilon^{(i)}\left(\sum_j x^j\,\vec e_{(j)}\right),
+\]
+la somme sort par linéarité, $\varepsilon^{(i)}$ appliqué à $\vec e_{(j)}$ donne $\delta^i_j$, et seule la composante $i$ subsiste.
+
+\video{00:11:33} La base duale étant ici celle des $\dd x^k$, on obtient la formule importante qui définit les coefficients de la connexion :
+\[
+\cadre{red}{\;\Gamma^k_{(x)\,ji}\equiv \dd x^k\left(\nab{x^i}\,\pd{x^j}\right)\;}
+\]
+
+\video{00:12:16} De la même façon, dans la carte $y$, avec la base et la base duale associées à $y$ :
+\[
+(V,y)\;\longrightarrow\;\Gamma^k_{(y)\,ji}=\boxed{\dd y^k\left(\nab{y^i}\,\pd{y^j}\right)}
+\]
+Il n'y a plus qu'à calculer, par linéarité, en reliant les deux bases.
+
+\video{00:13:01} Les indices $i,j,k$ étant déjà pris, on somme sur $a,b,c$ :
+\[
+\left|\;
+\begin{aligned}
+\pd{y^i}&=\der{x^a}{y^i}\,\pd{x^a}\\[2pt]
+\dd y^k&=\der{y^k}{x^c}\,\dd x^c\\[2pt]
+\pd{y^j}&=\der{x^b}{y^j}\,\pd{x^b}
+\end{aligned}\right.
+\]
+Il ne faut avoir aucune hésitation sur ces relations : on passe d'une base à l'autre par la matrice de passage, et par la matrice inverse pour les formes linéaires. Le moyen mnémotechnique est toujours le même : quand l'indice est en bas, la nouvelle carte est en bas ; quand l'indice est en haut, la nouvelle carte est en haut.
+
+\video{00:14:41} En remplaçant dans l'expression de $\Gamma^k_{(y)\,ji}$ :
+\[
+\Gamma^k_{(y)\,ji}=\der{y^k}{x^c}\,\dd x^c\left[\;\cadre{cyan}{\nabla_{\!\der{x^a}{y^i}\frac{\partial}{\partial x^a}}\left(\der{x^b}{y^j}\,\pd{x^b}\right)}\;\right]
+\]
+
+\video{00:26:11} On développe le terme encadré en bleu. La dérivée dans la direction d'une combinaison est la combinaison des dérivées, dont les coefficients sortent ; puis on applique la règle de Leibniz au produit (on dérive le premier facteur sans toucher au second, plus le premier facteur inchangé fois la dérivée du second) :
+\begin{align*}
+\textcolor{cyan}{\square}
+&=\der{x^a}{y^i}\,\nab{x^a}\left(\der{x^b}{y^j}\,\pd{x^b}\right)\\
+&=\der{x^a}{y^i}\left[\left(\nab{x^a}\der{x^b}{y^j}\right)\pd{x^b}+\der{x^b}{y^j}\,\nab{x^a}\pd{x^b}\right]\\
+&=\der{x^a}{y^i}\,\pd{x^a}\left(\der{x^b}{y^j}\right)\pd{x^b}+\der{x^a}{y^i}\,\der{x^b}{y^j}\,\nab{x^a}\pd{x^b}\\
+&=\frac{\partial^2x^b}{\partial y^i\,\partial y^j}\,\pd{x^b}+\der{x^a}{y^i}\,\der{x^b}{y^j}\,\nab{x^a}\pd{x^b}
+\end{align*}
+
+\video{00:29:53} La troisième ligne utilise le fait que $\der{x^b}{y^j}$ est une fonction. On veut en effet que $\nabla_X$ réalise la dérivée directionnelle dans la direction $X$ ; pour les fonctions, cet objet existe déjà, c'est précisément le vecteur $X$, d'où $\nabla_Xf=Xf$. Simplement, $\nabla_X$ peut s'appliquer à autre chose que des fonctions, tandis que $X$ ne s'applique qu'à une fonction (ou à une forme linéaire, par identification au double dual). La quatrième ligne vient de ce que
+\[
+\cadre{olive}{\der{x^a}{y^i}\,\pd{x^a}}=\pd{y^i}.
+\]
+
+\video{00:31:48} Il reste à appliquer $\der{y^k}{x^c}\,\dd x^c$. C'est une forme linéaire, et les dérivées partielles sont des nombres, qui sortent par linéarité. Le premier terme donne
+\[
+\der{y^k}{x^c}\,\der{x^a}{y^i}\,\pd{x^a}\left(\der{x^b}{y^j}\right)\underbrace{\dd x^c\left(\pd{x^b}\right)}_{\textcolor{magenta}{\delta^c_b}}
+=\der{y^k}{x^c}\,\frac{\partial^2x^c}{\partial y^i\,\partial y^j},
+\]
+car $\dd x^c$ appartient à la base duale ; le $\delta^c_b$ remplace $x^b$ par $x^c$. Avec le second terme, on obtient
+\[
+\der{y^k}{x^c}\,\frac{\partial^2x^c}{\partial y^i\,\partial y^j}
++\der{y^k}{x^c}\,\der{x^a}{y^i}\,\der{x^b}{y^j}\;\underbrace{\dd x^c\left(\nab{x^a}\pd{x^b}\right)}_{=\,\Gamma^c_{(x)\,ba}}
+\]
+où l'on reconnaît, par définition, la $c$-ième composante de la dérivée du vecteur $b$ dans la direction $a$, c'est-à-dire un coefficient de la connexion dans la carte $x$. Ce genre de manipulation est plus simple à faire sur une feuille qu'au tableau.
+
+\video{00:38:04} Le changement de carte s'écrit donc\footnote{NdR : l'ordre des indices du bas est inversé au tableau (et à l'oral). Avec la définition $\Gamma^k_{(x)\,ji}\equiv \dd x^k\bigl(\nabla_{\partial/\partial x^i}\,\partial/\partial x^j\bigr)$ et le calcul qui précède, il faut lire $\Gamma^c_{(x)\,ba}$ et non $\Gamma^c_{(x)\,ab}$.}
+\[
+\cadre{red}{\;\Gamma^k_{(y)\,ji}=\left(\der{y^k}{x^c}\right)\left(\der{x^a}{y^i}\right)\left(\der{x^b}{y^j}\right)\Gamma^c_{(x)\,ab}
++\boxed{\der{y^k}{x^c}\,\frac{\partial^2x^c}{\partial y^i\,\partial y^j}}\;}
+\]
+
+\video{00:40:51} Outre la formule elle-même, dont on se sert souvent, le point clé est le suivant : sans le dernier terme, on reconnaîtrait le changement de composantes d'un tenseur. Soit par exemple un tenseur $T$ de rang $(1,2)$. Ses coefficients sont toujours le tenseur appliqué aux vecteurs de base, l'image de n'importe quel antécédent s'en déduisant par combinaison linéaire. On change de carte à la volée :\footnote{NdR : au tableau, un $\partial$ superflu précède $\partial y^\ell$ au dénominateur du premier facteur de la dernière ligne.}
+\begin{align*}
+T^\alpha_{(x)\,\beta\gamma}&\equiv T\left(\dd x^\alpha,\pd{x^\beta},\pd{x^\gamma}\right)\\
+&=T\left(\der{x^\alpha}{y^\ell}\,\dd y^\ell,\;\der{y^m}{x^\beta}\,\pd{y^{\douteux{m}}},\;\der{y^n}{x^\gamma}\,\pd{y^n}\right)\\
+&=\left(\der{x^\alpha}{y^\ell}\right)\left(\der{y^m}{x^\beta}\right)\left(\der{y^n}{x^\gamma}\right)T^\ell_{(y)\,mn}
+\end{align*}
+Chaque indice en haut est transformé par la matrice avec la nouvelle base en haut, chaque indice en bas par la matrice avec la nouvelle base en bas. Cela doit devenir quasi automatique, et se redémontre au besoin en une ligne.
+
+\video{00:45:08} Le premier terme de la transformation de $\Gamma$ est exactement de cette forme : les sommes sur $a$, $b$ et $c$ se contractent et il reste $k$, $j$ et $i$. Mais il y a le second terme. Ce n'est donc pas parce qu'il a trois indices que $\Gamma$ est un tenseur : \textbf{les coefficients de la connexion $\Gamma^i_{\ jk}$ ne sont pas les coefficients d'un tenseur}. C'est très important, et très significatif mathématiquement et physiquement.
+
+\video{00:46:51} La même connexion a évidemment des coefficients différents dans une autre base, mais surtout ces coefficients peuvent être nuls dans une base et non nuls dans une autre. C'est très différent d'un tenseur : si tous les coefficients d'un tenseur sont nuls, c'est le tenseur nul ; quoi qu'il prenne, il donne zéro, et il est nul dans toutes les bases, comme le montre la formule de transformation.
+
+\video{00:47:56} Dans un espace euclidien en coordonnées cartésiennes, les coefficients de la connexion sont nuls : pour dériver un champ de vecteurs exprimé comme combinaison linéaire de $\vec u_x,\vec u_y,\vec u_z$, il suffit de dériver les composantes une à une, parce que les vecteurs de base ne changent pas. Quand ils changent d'un point à un autre, il faut ajouter la dérivée du vecteur lui-même. C'est ce qui se produit, ne serait-ce que dans le plan, pour le passage
+\begin{center}
+\begin{tikzpicture}[baseline]
+\node[draw,ellipse,inner sep=2pt] (A) at (0,0) {$(x,y)$};
+\node[draw,ellipse,inner sep=2pt] (B) at (3,0) {$(r,\theta)$};
+\draw[->] (A)--(B);
+\end{tikzpicture}
+\end{center}
+Il n'est donc pas surprenant que les $\Gamma^i_{\ jk}$ ne forment pas un tenseur, puisqu'ils peuvent être nuls dans une carte et pas dans l'autre.
+
+\video{00:49:38} Les coefficients se comportent comme ceux d'un tenseur, plus une partie différente, qui fait intervenir non seulement les dérivées premières des coordonnées (la «~matrice de changement de base~»), mais aussi leurs dérivées secondes. Un changement de coordonnées non linéaire fait donc apparaître un terme qui détruit les $\Gamma=0$ que l'on avait dans une certaine base. Le passage de $(x,y)$ à $(r,\theta)$ dans le plan euclidien est justement hautement non linéaire ($r=\sqrt{x^2+y^2}$, $x=r\cos\theta$) : il y a des dérivées secondes, et les coefficients de la connexion dans la carte $(r,\theta)$ ne sont pas nuls. Il faut en tenir compte en dérivant un champ de vecteurs : on ne dérive pas seulement les composantes, mais aussi les vecteurs de base.
+
+\video{00:51:12} Quel est alors cet objet, si ce n'est pas un tenseur ? C'est une connexion : une structure supplémentaire que l'on met sur la variété, un ensemble de fonctions qui dit comment dériver les champs de vecteurs. Cette structure est intrinsèque et peut se lire dans une carte au moyen de coefficients, mais ceux-ci ne sont pas ceux d'un tenseur.
+
+\video{00:53:08} Le choix de cette structure est libre : c'est la différence entre ce qui est canonique et ce qui ne l'est pas. Avec les cartes et l'atlas différentiable seuls, rien ne donne un sens à la dérivée d'un vecteur dans la direction d'un vecteur. Comme dire qu'un champ de vecteurs est différentiable a un sens, on a envie de définir une dérivation sur la variété ; c'est possible, mais il y a un choix gigantesque. On comprend d'où il vient : on peut donner à une même variété des tas de formes différentes, et à chaque forme correspond une notion différente de ce que signifie, pour un vecteur, ne pas changer quand on se déplace.
+
+\video{00:54:06} On pourra alors définir très simplement une ligne droite : c'est une ligne dont le vecteur vitesse est toujours le même, c'est-à-dire dont la dérivée de la vitesse est nulle. S'il change, il y a accélération et ce n'est pas une droite. Encore faut-il avoir défini la dérivée de la vitesse ; savoir que la vitesse est lisse ne suffit pas.
+
+\video{00:54:40} En physique, la loi fondamentale reste celle de la physique newtonienne : un corps qui ne subit aucune force va tout droit, sa vitesse a une dérivée nulle. La relativité générale ne change pas la dynamique, mais la géométrie de l'espace-temps : on ne peut plus définir des vecteurs identiques en des points différents, d'où le besoin d'une structure supplémentaire qui dise quand le vecteur vitesse ne change pas.
+
+\video{00:55:26} Mathématiquement, le choix est gigantesque ; la relativité générale est la théorie qui dit quel est le choix que fait la nature. C'est celui où la connexion est obtenue à partir des équations d'Einstein,
+\[
+G_{\mu\nu}=8\pi G\,T_{\mu\nu},
+\]
+qui relient la distribution de masse et d'énergie dans l'univers à la géométrie en tout point. La dérivée covariante ainsi choisie est celle pour laquelle la trajectoire des corps libres est une ligne droite : en chaque point de la trajectoire, jusqu'à ce que le corps rencontre le sol, la dérivée de la vitesse est nulle. Cela paraît étrange, mais il est possible de définir dans tout l'espace-temps une dérivée covariante spécifique qui ait cette propriété.
+
+\video{00:57:42} En pratique, la connexion est donnée, par exemple, carte par carte. Autour de chaque point de la variété $\mathcal M$ il existe des cartes, et l'on peut cartographier de nombreuses manières ; mais, pour une carte donnée, formée d'un ouvert $\mathcal U$ et d'une fonction $x$ à valeurs dans $\mathbb R^n$, la connexion est représentée par les coefficients $\Gamma^i_{\ jk}$ dans cette carte.
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+% variété
+\draw (0.9,3.1) .. controls (-.6,2.3) and (-1.5,.6) .. (-1,-.7)
+  .. controls (-.5,-1.8) and (.3,-1.5) .. (1.2,-.9)
+  .. controls (2.2,-.3) and (3,-.1) .. (3.7,0)
+  .. controls (4,.3) and (3.7,1.9) .. (3,2.8)
+  .. controls (2.4,3.6) and (1.6,3.4) .. cycle;
+\node at (.1,3.1) {$\mathcal M$};
+% domaine de carte
+\begin{scope}[shift={(1,.8)},rotate=38]
+  \draw (0,0) ellipse (1.15 and .62);
+  \begin{scope}
+  \clip (0,0) ellipse (1.15 and .62);
+  \begin{scope}[rotate=-38]
+  \foreach \t in {-.75,-.45,-.15,.15} \draw (\t,-1.2)--(\t,.25);
+  \foreach \t in {-.75,-.4,-.05,.3} \draw (-1.2,\t-.3)--(.9,\t+.45);
+  \end{scope}
+  \end{scope}
+\end{scope}
+\node[right] at (1.95,1.45) {$(\mathcal U,x)$};
+\draw (1.15,.92)--(1.35,.92) (1.25,.82)--(1.25,1.02);
+\draw[->] (1.35,.85)--(3.6,-1.35);
+% R^n
+\draw[->] (3.8,-2.3)--(6,-2.3);
+\draw[->] (4,-2.5)--(4,-.8);
+\node at (5,-1.1) {$\mathbb R^n$};
+\node[draw,ellipse,inner sep=1pt] (G) at (7.2,-2.3) {$\Gamma^i_{(x)\,jk}$};
+\node[right] at (G.east) {$=\;\boxed{\dd x^i\left(\nab{x^k}\,\pd{x^j}\right)}$};
+\end{tikzpicture}
+\end{center}
+Le choix est infini, mais, une fois fait, il doit être cohérent.
+
+\video{00:58:55} En effet, $\Gamma^i_{(x)\,jk}$ est la $i$-ième composante de la dérivée du vecteur $\pd{x^j}$ dans la direction $k$. Le vecteur dérivé est un vecteur objectif, que l'on peut exprimer dans une autre carte ; ce sont ses composantes, les coefficients, qui dépendent de la carte choisie.
+
+\video{01:00:34} Ces coefficients servent à déterminer la dérivée de n'importe quel champ de vecteurs. En écrivant le vecteur dérivé plutôt que ses seules composantes :
+\[
+\underbrace{\left(\nab{x^i}Y_{(x)}\right)}_{}=\der{Y^j_{(x)}}{x^i}\left(\pd{x^j}\right)+\underbrace{\Gamma^j_{(x)\,ki}}_{}\,Y^k_{(x)}\left(\pd{x^j}\right)
+\]
+Une fois ces fonctions choisies, on sait dériver les champs de vecteurs ; on verra que l'on sait aussi dériver les champs de tenseurs de rang quelconque, simplement en appliquant la règle de Leibniz.
+
+\video{01:02:34} Ce même vecteur peut être développé sur la base des $\pd{y^j}$. L'écriture est la même, avec les composantes dans la base $y$ et de nouveaux coefficients de la connexion ; le calcul précédent dit comment passer des coefficients dans la base $x$ aux coefficients dans la base $y$. On se donne donc arbitrairement les fonctions $\Gamma$, dans la carte ou dans l'ensemble de cartes que l'on veut si une seule carte ne couvre pas tout. Sur les recouvrements, l'objet doit être le même en chaque point, et pour cela les coefficients doivent se transformer selon la formule établie plus haut.
+
+\video{01:03:57} Les connexions utilisées pour les champs de jauge (\douteux{Yang--Mills}), qui donnent aussi une dérivée covariante, relèvent de la même notion.
+
+\section*{Ex : espace 2D euclidien}
+
+\video{01:05:20} On prend d'abord $(x,y)$, coordonnées cartésiennes :
+\[
+\Gamma^{\,i}_{\text{cart}\;jk}=0\qquad\forall\, i,j,k .
+\]
+La dérivée d'un vecteur dans la direction $x$, par exemple, est donc la dérivée de ses composantes par rapport à $x$, et c'est tout.
+
+\video{01:06:31} Une fois la connexion donnée, en fait, on a tout :
+\begin{itemize}
+\item un \emph{transport parallèle} : ce que signifie, pour un vecteur, ne pas changer quand on le propage à travers l'espace. Sans connexion, on ne pouvait pas relier un vecteur en un point à un vecteur en un autre point ;
+\item une \emph{ligne droite} : une ligne dont la vitesse ne change pas, la dérivée de la vitesse étant nulle ;
+\item une \emph{courbure} : l'objet qui dit ce qui se passe quand on déplace un vecteur sans le faire changer le long d'une trajectoire et que l'on revient au point de départ.
+\end{itemize}
+
+\video{01:07:33} C'est ce que l'on avait vu qualitativement sur la surface de la Terre. On part du pôle Nord le long d'un méridien, tout droit vers le sud, avec un vecteur qui pointe toujours vers le sud. Arrivé à l'équateur, on se déplace vers l'est sans changer la direction du vecteur, qui pointe toujours vers le sud, puis on remonte le long d'un méridien, toujours sans la changer. De retour au point de départ, on n'a jamais changé la direction du vecteur, et pourtant ce n'est plus la même direction.
+\begin{center}
+\begin{tikzpicture}[scale=2,
+  declare function={
+    px(\lo,\la)=cos(\la)*sin(\lo);
+    py(\lo,\la)=sin(\la)*cos(22)-cos(\la)*cos(\lo)*sin(22);}]
+\draw (0,0) circle (1);
+\foreach \lo/\m in {-75/-32,-50/-57,-25/-65,0/-67,25/-65,50/-57,75/-32}
+  \draw[gray] plot[domain=\m:90,samples=40] ({px(\lo,\x)},{py(\lo,\x)});
+\draw[gray] plot[domain=-89:89,samples=50] ({px(\x,0)},{py(\x,0)});
+\draw[gray] plot[domain=-105:105,samples=50] ({px(\x,40)},{py(\x,40)});
+% trajet
+\draw[very thick] plot[domain=90:0,samples=40] ({px(0,\x)},{py(0,\x)});
+\draw[very thick] plot[domain=0:50,samples=30] ({px(\x,0)},{py(\x,0)});
+\draw[very thick] plot[domain=0:90,samples=40] ({px(50,\x)},{py(50,\x)});
+% vecteur transporté (vers le sud)
+\foreach \lo in {0,12.5,25,37.5,50}
+  \draw[->,thick,red] plot[domain=0:-20,samples=8] ({px(\lo,\x)},{py(\lo,\x)});
+\foreach \la in {89,50} {
+  \draw[->,thick,red] plot[domain=\la:\la-22,samples=8] ({px(0,\x)},{py(0,\x)});
+  \draw[->,thick,red] plot[domain=\la:\la-22,samples=8] ({px(50,\x)},{py(50,\x)});}
+\end{tikzpicture}
+\end{center}
+
+\video{01:08:13} Pour dire que l'on ne change pas la direction du vecteur, il faut savoir ce qu'est la dérivée d'un vecteur. Le schéma fait appel à une intuition de ce que signifie ne pas changer de direction pour la variété plongée dans l'espace euclidien : il y a une connexion implicite. Une variété plongée dans un espace euclidien a en effet une notion naturelle de connexion, héritée de la métrique euclidienne ambiante. La \emph{sphère ronde} des mathématiciens est précisément la sphère munie de la connexion héritée de son plongement comme une sphère dans l'espace euclidien ; à la sphère ellipsoïdale, qui est aussi une sphère, correspond une autre connexion.
+
+\video{01:09:54} Si le vecteur revient avec une direction différente, c'est que la connexion n'est pas plate : la platitude est une propriété de la connexion, et l'on verra comment tirer de celle-ci le tenseur de courbure.
+
+\video{01:10:29} Quand les coefficients de la connexion sont nuls partout, l'espace est plat. Mais, même dans un espace plat, un changement non linéaire de coordonnées, comme le passage à $(r,\theta)$, donne des coefficients non nuls : $\Gamma$ n'étant pas un tenseur, il n'y a aucune raison qu'ils restent nuls. On note $\Gamma^{\,i}_{\text{polaire}\;jk}$ les coefficients dans la carte polaire ; chaque indice vaut $r$ ou $\theta$, soit $2^3=8$ coefficients, $\Gamma^r_{\ rr},\ \Gamma^r_{\ r\theta},\ \Gamma^r_{\ \theta r}$, etc. Ils se représentent sous forme matricielle ; on affirme ici que
+\[
+\boxed{\;\Gamma^{\,r}_{\text{pol}\;ij}=\begin{bmatrix}0&0\\[2pt]0&-r\end{bmatrix},\qquad
+\Gamma^{\,\theta}_{\text{pol}}=\begin{bmatrix}0&\frac1r\\[4pt]\frac1r&0\end{bmatrix}\;}
+\]
+la première matrice contenant $\Gamma^r_{\ rr},\Gamma^r_{\ r\theta},\Gamma^r_{\ \theta r},\Gamma^r_{\ \theta\theta}$ et la seconde les quatre autres coefficients.
+
+\video{01:12:09} Ces coefficients ont déjà été utilisés maintes fois : ils sont sous-jacents à toute dérivation de vecteurs en coordonnées polaires. On écrivait simplement
+\[
+\frac{\dd\vec u_r}{\dd t}=\dot\theta\,\vec u_\theta ,
+\]
+résultat que l'on obtenait explicitement en exprimant $\vec u_r$ comme $r\cos\theta\,\vec u_x+r\sin\theta\,\vec u_y$\footnote{NdR : expression donnée à l'oral ; le vecteur unitaire est $\vec u_r=\cos\theta\,\vec u_x+\sin\theta\,\vec u_y$, sans le facteur $r$.} et en dérivant. On se sert alors du fait que la dérivée d'un vecteur quand on se déplace a un sens intrinsèque, grâce à la structure affine : on fait la différence des deux vecteurs, on divise et on prend la limite. Dans le cas général on ne le peut pas ; quand on le peut, on trouve évidemment la même chose.
+
+\video{01:13:05} À partir de ces coefficients, on peut retrouver l'expression d'une droite : l'équation de la géodésique sera traitée la prochaine fois.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/c000.jpg}
+\caption*{c000 : tableau de \vlien{00:00:21} à \vlien{00:03:00}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{figures/c001.jpg}
+\caption*{c001 : tableau de \vlien{00:00:21} à \vlien{00:06:54}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/c004.jpg}
+\caption*{c004 : tableau de \vlien{00:04:00} à \vlien{00:38:02}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/c003.jpg}
+\caption*{c003 : tableau de \vlien{00:05:00} à \vlien{00:24:46}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/c002.jpg}
+\caption*{c002 : tableau de \vlien{00:13:36} à \vlien{00:16:33}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/c005.jpg}
+\caption*{c005 : tableau de \vlien{00:15:33} à \vlien{01:00:21}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{figures/c006.jpg}
+\caption*{c006 : tableau de \vlien{00:17:58} à \vlien{01:13:37}}
+\end{figure}
+
+\end{document}

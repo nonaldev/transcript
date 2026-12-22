@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/Dot6E8NN_K8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/Dot6E8NN_K8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+
+\title{Relativité Générale (2026) -- Séance 9a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chap 5 : transport parallèle, géodésique, courbure}
+
+\video{00:00:46}Le cadre est celui d'une variété munie de sa structure topologique, de sa structure différentielle et d'une dérivée covariante associée à une connexion :
+\[
+(\mathcal{M},\mathcal{O},\mathcal{A}_\infty,\nabla).
+\]
+La dérivée covariante permet de dériver des champs de vecteurs, de covecteurs et, plus généralement, de tenseurs de rang $(r,s)$ quelconque. Elle a servi à définir le transport parallèle, qui permet de transporter un vecteur d'un point à un autre en suivant une courbe $\gamma$ paramétrée par $\lambda$ :
+\[
+\gamma:\mathbb{R}\to M,\qquad \lambda\mapsto\gamma(\lambda).
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  % courbe et vecteurs transportés
+  \draw[thick] (0,0) .. controls (.5,-.3) and (1.3,-.35) .. (1.65,.5)
+     .. controls (1.95,1.35) and (2.5,2.0) .. (3.2,2.05)
+     .. controls (3.9,2.05) and (4.1,1.65) .. (5.1,1.8);
+  \fill (0,0) circle (1.6pt) (.55,-.19) circle (1.6pt) (5.1,1.8) circle (1.6pt);
+  \foreach \x/\y in {0/0,.55/-.19,1.12/-.15,1.75/.78,2.4/1.73,3.2/2.05,4.05/1.83,4.7/1.77,5.1/1.8}
+     \draw[->,red!75!black,thick] (\x,\y) -- ++(.22,1);
+  \node[right] at (1.95,.75) {$\gamma$};
+  \node[below,font=\small] at (-.15,-.1) {$T_pM$};
+  \node[below,font=\small] at (.75,-.25) {$T_qM$};
+  % lecture dans la carte
+  \node (g) at (-3.2,2.5) {$\gamma:\mathbb{R}\to M$};
+  \node (gl) at (-2.9,1.9) {$\lambda\mapsto\gamma(\lambda)$};
+  \node (rn) at (-3.9,-1) {$\mathbb{R}^n$};
+  \draw[->] (gl.south) to[bend right=25] node[left] {$x$} (rn.north);
+  \node[right] at (-3.3,-1.3) {$x^1_\gamma(\lambda)\ \cdots\ x^n_\gamma(\lambda)$};
+\end{tikzpicture}
+\caption*{Transport parallèle d'un vecteur le long de $\gamma$, et lecture de la courbe dans une carte $x$.}
+\end{figure}
+
+\video{00:02:03}Dire que le vecteur «~ne change pas~» lorsqu'on se promène le long de la courbe n'a pas de sens si l'on entend par là comparer le vecteur en un point à celui en un autre point : ils n'appartiennent pas au même espace, l'un étant dans $T_pM$ et l'autre dans $T_qM$. En revanche, la dérivée covariante permet de dire que la dérivée du champ de vecteurs est nulle. Le transport parallèle d'un vecteur $V$ (ou plus généralement d'un tenseur) le long de la courbe consiste donc à emporter le vecteur de sorte qu'à chaque instant sa dérivée dans la direction de la vitesse, au rythme du paramètre, soit nulle :
+\[
+\boxed{\nabla_{v_\gamma}V=0}
+\]
+Ce n'est pas $V$ qui est constant, c'est sa dérivée qui est nulle.
+
+\video{00:03:23}Dans une carte $x$, à valeurs dans $\mathbb{R}^n$, le point $\gamma(\lambda)$ atteint par la courbe au paramètre $\lambda$ a pour coordonnées $x^1_\gamma(\lambda),\dots,x^n_\gamma(\lambda)$. La vitesse est un vecteur de l'espace tangent au point considéré ; dans la base des $\dfrac{\partial}{\partial x^i}$ associée à cette carte, ses composantes sont, par définition du vecteur vitesse, les dérivées de ces fonctions de $\lambda$ (avec une somme implicite sur $i$) :
+\[
+\boxed{v_\gamma=\dot x^i_\gamma\,\frac{\partial}{\partial x^i}}
+\]
+
+\video{00:04:44}Pour écrire explicitement dans la carte l'équation abstraite du transport parallèle, on développe aussi $V=V^j\,\dfrac{\partial}{\partial x^j}$ dans cette carte et on utilise la linéarité par rapport à la direction de dérivation :
+\[
+\dot x^i_\gamma\,\nabla_{\frac{\partial}{\partial x^i}}\!\left(V^j\frac{\partial}{\partial x^j}\right)=0 .
+\]
+On applique ensuite Leibniz, puisque la fonction $V^j$ et le vecteur $\partial/\partial x^j$ varient tous deux le long de la courbe. La dérivée covariante d'une fonction dans la direction d'un vecteur est directement le vecteur appliqué à la fonction, d'où le premier terme\footnote{NdR : sur la photo, l'indice de $V$ dans ce premier terme se lit $i$ ; il faut $j$, soit $\dot x^i_\gamma\,\frac{\partial V^j}{\partial x^i}\,\frac{\partial}{\partial x^j}$.}
+\[
+\dot x^i_\gamma\,\frac{\partial V^{\douteux{i}}}{\partial x^i}\,\frac{\partial}{\partial x^j}+\cdots
+\]
+Dans le second terme apparaît la dérivée de $\partial/\partial x^j$ dans la direction $\partial/\partial x^i$ ; par définition des coefficients $\Gamma$, c'est le champ de vecteurs $\Gamma^k{}_{ji}\,\dfrac{\partial}{\partial x^k}$. En renommant l'indice muet $j$ du premier terme pour mettre $\partial/\partial x^k$ en facteur :
+\[
+\dot x^i_\gamma\,\frac{\partial V^k}{\partial x^i}\,\frac{\partial}{\partial x^k}
++\dot x^i_\gamma\,V^j\,\Gamma^k{}_{ji}\,\frac{\partial}{\partial x^k}=0 .
+\]
+C'est un vecteur développé sur les vecteurs de base ; s'il est nul, chacune de ses composantes est nulle. L'équation du transport parallèle est donc
+\[
+\boxed{\forall k,\quad \dot x^i_\gamma\,\frac{\partial V^k}{\partial x^i}+\dot x^i_\gamma\,V^j\,\Gamma^k{}_{ji}=0}
+\]
+
+\video{00:07:52}On ne peut pas mettre $\dot x^i_\gamma$ en facteur et simplifier : c'est le piège de la notation d'Einstein. Il y a une somme sur $i$, et c'est la somme de ces termes qui est nulle, non chacun d'eux. D'ailleurs, si l'on simplifiait par $\dot x^i_\gamma$, plus rien ne dépendrait de la courbe, et l'on ne décrirait plus le transport parallèle d'un vecteur le long d'une courbe. La situation est différente pour $\partial/\partial x^k$ : on n'a pas divisé par un vecteur, on a identifié les composantes d'un vecteur nul.
+
+\video{00:09:13}Le premier terme, $\dot x^i_\gamma\,\dfrac{\partial V^k}{\partial x^i}$, peut se noter entre guillemets «~$\dfrac{dV}{d\lambda}$~». Le vecteur $V$ ne dépend pas de $\lambda$, il dépend du point ; mais comme on parcourt la variété le long de la courbe en fonction de $\lambda$, il faut comprendre, pour la composante $k$, la dérivée de la fonction
+\[
+\bigl(V^k\circ x^{-1}\circ x\circ\gamma\bigr)(\lambda).
+\]
+C'est déjà le cas pour $\dot x^i_\gamma$ : $x^i$ est une coordonnée d'un point, et ne dépend de $\lambda$ que parce que ce point est atteint au paramètre $\lambda$. Ce que l'on entend en réalité est
+\[
+\dot x^i_\gamma=\frac{d}{d\lambda}\bigl(x^i\circ\gamma\bigr),
+\]
+où $\gamma$ va de $\mathbb{R}$ dans la variété et $x^i$ de la variété dans $\mathbb{R}$ : c'est la dérivée d'une fonction de $\mathbb{R}$ dans $\mathbb{R}$. L'expression de «~$dV/d\lambda$~» est alors simplement la règle de dérivation des fonctions composées (\emph{chain rule}), en introduisant $x^{-1}\circ x$ : on descend le point dans la carte, puis on remonte. C'est la même astuce que dans la définition
+\[
+\frac{\partial f}{\partial x^i}\equiv\partial_i\bigl(f\circ x^{-1}\bigr).
+\]
+
+\video{00:11:55}Que se passe-t-il par changement de paramétrage ? Une courbe sur la variété n'est pas juste un ensemble de points : c'est l'ensemble de points avec son défilement en fonction du paramètre. Puisqu'une courbe est donnée avec son paramétrage, parler de «~reparamétrage~» revient en fait à changer de courbe, en passant à
+\[
+\tilde\gamma:\mathbb{R}\to M,\qquad \lambda\mapsto\gamma\circ\mu(\lambda),
+\qquad\text{où}\quad \mu:\mathbb{R}\to\mathbb{R}\ \text{ est } C^\infty .
+\]
+Au paramètre $\lambda$, la courbe $\tilde\gamma$ se trouve là où $\gamma$ se trouve au paramètre $\mu(\lambda)$. On peut partir du même point et arriver au même point, mais on n'y va pas de la même façon : on peut s'arrêter un moment, reprendre, faire des retours en arrière. Dès lors que ces fonctions sont $C^\infty$, on a toujours une courbe lisse ; on peut définir en chaque point son vecteur vitesse et appliquer la loi du transport parallèle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \draw (-.05,-.4) -- (0,0) .. controls (.3,.45) and (.8,.65) .. (1.45,.6);
+  \draw[loosely dotted,thick] (1.5,.58) -- (2.3,.35);
+  \draw (2.3,.35) .. controls (2.8,.3) and (3.4,.6) .. (3.8,1.1);
+  \fill (0,0) circle (2pt) (3.8,1.1) circle (2pt);
+  \foreach \x/\y in {0/0,.42/.43,1.3/.61,2.85/.43,3.8/1.1}
+     \draw[->,red!75!black,thick] (\x,\y) -- ++(.04,.8);
+\end{tikzpicture}
+\caption*{Le vecteur transporté le long de la courbe, du point de départ au point d'arrivée.}
+\end{figure}
+
+\video{00:13:53}Obtient-on le même vecteur transporté si l'on reparamètre ainsi la courbe ? La réponse est oui. La nouvelle vitesse, appliquée à une fonction $f$, donne en effet
+\[
+v_{\tilde\gamma}f=(f\circ\tilde\gamma)'=(f\circ\gamma\circ\mu)'=\mu'\,(f\circ\gamma)'=\mu'\,v_\gamma f ,
+\]
+où $f\circ\gamma$ est dérivée au paramètre $\mu(\lambda)$, c'est-à-dire au point où l'on se trouve. D'où
+\[
+\boxed{v_{\tilde\gamma}=\mu'\,v_\gamma}\qquad\qquad \dot x^i_{\tilde\gamma}=\mu'\,\dot x^i_\gamma .
+\]
+Ce qui compte est le rythme de défilement du paramètre au point où l'on se trouve : si on le multiplie par $2$, la vitesse est deux fois plus grande. Ce $\mu'$ peut dépendre de la position le long de la courbe, et il peut être négatif.
+
+\video{00:16:38}Dans l'équation du transport parallèle, les deux termes sont alors multipliés par $\mu'$ et rien d'autre ne change : c'est la même équation. On le voit aussi sur la forme abstraite, par $C^\infty$-linéarité de $\nabla$ par rapport à la direction : $\nabla_{\mu'v_\gamma}V=\mu'\,\nabla_{v_\gamma}V$, de sorte que si $\nabla_{v_\gamma}V=0$, alors $\nabla_{v_{\tilde\gamma}}V=0$. Si $\mu'$ s'annule, c'est que l'on s'est arrêté quelque part : pendant que le paramètre défile sur place, le vecteur ne change pas, et il repart de là quand on repart. L'équation du transport parallèle reste donc la même par reparamétrage. La situation sera différente pour les géodésiques.
+
+\section*{2) Géodésique version 1 : $(\mathcal{M},\mathcal{O},\mathcal{A},\nabla)$}
+
+\subsection*{a) Déf.}
+
+\video{00:18:01}Il s'agit d'une «~version 1~» de la géodésique, car il y aura une version 2, associée à la métrique. Le bon terme pour cette version 1 est \emph{autoparallèlement transportée}.
+
+\medskip
+\noindent\textbf{Déf. :} une courbe $\gamma$ est dite \emph{autoparallèlement transportée} si
+\[
+\forall\lambda,\qquad \nabla_{v_\gamma}v_\gamma=0 .
+\]
+
+\video{00:19:12}Autrement dit, la dérivée du vecteur vitesse dans la direction de ce même vecteur, au rythme de parcours de la courbe, est nulle. C'est la meilleure façon de dire que la vitesse ne change pas le long de la courbe : on ne peut pas comparer les vitesses en des points différents, mais on peut dire que la dérivée de la vitesse est nulle à chaque endroit. Dans le plan euclidien, on se représente ainsi une droite, avec un vecteur vitesse dirigé le long d'elle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \draw (-.3,-.5) .. controls (-.1,-.05) and (.4,.55) .. (1.2,.6)
+      .. controls (2,.62) and (2.4,.38) .. (3.1,.5) .. controls (3.5,.6) and (3.8,.8) .. (4.2,1.05);
+  \fill (.08,.07) circle (1.5pt);
+  \draw[->,red!75!black,thick] (.08,.07) -- (.5,.62) node[above left] {$v_\gamma$};
+  \draw[->,red!75!black,thick] (.52,.43) -- (1.02,.66);
+  \draw[->,red!75!black,thick] (1.3,.6) -- (2.05,.53);
+  \draw[->,red!75!black,thick] (2.4,.45) -- (2.95,.5);
+  \draw[->,red!75!black,thick] (3.25,.54) -- (3.95,.88);
+  \node at (-.55,-.1) {$\gamma$};
+  \begin{scope}[shift={(6,-.6)}]
+    \draw (0,0) -- (4.2,2.1);
+    \foreach \a/\b in {0/.35,.55/1.0,1.15/1.95,2.4/3.0,3.4/4.2}
+      \draw[->,red!75!black,thick] (\a,.5*\a) -- (\b,.5*\b);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Vecteurs vitesse le long d'une courbe $\gamma$ (à gauche) ; cas d'une droite du plan euclidien (à droite).}
+\end{figure}
+
+\video{00:20:37}Exprimons cette condition dans une carte, où $v_\gamma=\dot x^j_\gamma\,\dfrac{\partial}{\partial x^j}$. Par Leibniz (une fonction fois un vecteur, les deux pouvant changer),
+\[
+\nabla_{v_\gamma}\!\left(\dot x^i_\gamma\frac{\partial}{\partial x^i}\right)
+=\bigl(\nabla_{v_\gamma}\dot x^i_\gamma\bigr)\frac{\partial}{\partial x^i}
++\dot x^i_\gamma\,\nabla_{\dot x^{\douteux{j}}\frac{\partial}{\partial x^j}}\frac{\partial}{\partial x^i}.
+\]
+Dans le premier terme, la dérivée covariante d'une fonction est le vecteur appliqué à la fonction. Dans le second, la linéarité par rapport à la direction fait sortir $\dot x^j_\gamma$, et la dérivée de $\partial/\partial x^i$ dans la direction $\partial/\partial x^j$ est, par définition des coefficients de la connexion, un champ de vecteurs développé sur la même base. En renommant $k$ l'indice muet du premier terme, on obtient
+\[
+v_\gamma(\dot x^k_\gamma)\,\frac{\partial}{\partial x^k}
++\dot x^i_\gamma\,\dot x^j_\gamma\,\Gamma^k_{(x)\,ij}\,\frac{\partial}{\partial x^k}.
+\]
+
+\video{00:23:42}Or $v_\gamma$ appliqué à une fonction est la dérivée de la fonction composée avec $\gamma$, et $\dot x^k_\gamma$ est déjà $(x^k\circ\gamma)'$ : en dérivant une deuxième fois le long de $\gamma$, on trouve la dérivée seconde $\ddot x^k_\gamma$. Finalement
+\[
+\nabla_{v_\gamma}v_\gamma=\Bigl(\ \underbrace{\ddot x^k_\gamma+\Gamma^k{}_{ij}\,\dot x^i\dot x^j}_{=\,0}\ \Bigr)\frac{\partial}{\partial x^k}=0 .
+\]
+
+\video{00:24:40}Ce calcul tient en une ligne : on développe la vitesse dans la base associée à une carte, puis on applique Leibniz et la définition de la dérivée d'un champ de vecteurs par rapport à un champ de vecteurs. Cette dernière n'était pas prédéfinie. Même en sachant, grâce à la structure différentielle de la variété transposée au fibré tangent, qu'un champ de vecteurs est lisse, on ne peut pas le dériver tant qu'on n'a pas spécifié comment, c'est-à-dire tant qu'on n'a pas défini les dérivées des vecteurs d'une base dans la direction des vecteurs de cette base. Tout le reste s'obtient ensuite par linéarité ; c'est cela que donne la connexion.
+
+\video{00:25:59}Pour une courbe autoparallèlement transportée, ce vecteur est nul, donc chacune de ses composantes est nulle. En renommant les indices, on obtient, quel que soit $i$, l'équation des géodésiques :
+\[
+\boxed{\ddot x^i_\gamma+\Gamma^i{}_{jk}\,\dot x^j\dot x^k=0}
+\qquad\Longleftrightarrow\qquad
+\boxed{\nabla_{v_\gamma}v_\gamma=0}
+\]
+Une telle courbe peut s'appeler une géodésique, ou une droite, au sens où son vecteur vitesse ne change pas : une droite sur la variété et, pour nous, une droite dans l'espace-temps. C'est peut-être la seule formule qu'il faille vraiment savoir par cœur : une dérivée seconde, et une dérivée première «~au carré~» avec le facteur $\Gamma$. C'est donc la connexion qui dit ce qu'est une droite.
+
+\subsection*{b) Ex. : plan $\mathbb{R}^2$ «~euclidien~»}
+
+\video{00:27:56}Prenons l'exemple du plan $\mathbb{R}^2$ «~euclidien~». La variété $M$ est ici $\mathbb{R}^2$. On la munit d'une carte cartésienne
+\[
+C_{\mathrm{id}}:\ M\to\mathbb{R}^2,\qquad
+\underset{\in M}{(x,y)}\mapsto\bigl(C^1_{\mathrm{id}}(x,y),\,C^2_{\mathrm{id}}(x,y)\bigr).
+\]
+La variété est aussi $\mathbb{R}^2$, mais il faut distinguer le point $(x,y)$ de la variété et ses coordonnées dans la carte. On choisit la carte «~identité~», $C_{\mathrm{id}}(x,y)=(x,y)$, qui attribue au point $(x,y)$ de la variété le point $(x,y)$ de $\mathbb{R}^2$, vu différemment\footnote{NdR : le tableau porte deux fois $C^1_{\mathrm{id}}$ ; la seconde ligne est $C^2_{\mathrm{id}}(x,y)=y$.} :
+\[
+C^1_{\mathrm{id}}(x,y)=x,\qquad C^1_{\mathrm{id}}(x,y)=y .
+\]
+\begin{center}
+\begin{tikzcd}[row sep=small]
+\mathbb{R}^2 & \\
+M \arrow[u] \arrow[r,"C_{\mathrm{id}}"] & \mathbb{R}^2
+\end{tikzcd}
+\end{center}
+
+\video{00:30:35}C'est un peu pédant, mais l'intérêt est d'exprimer ce qu'est une droite dans ce formalisme, pour pouvoir ensuite changer de carte et passer par exemple en coordonnées polaires. Une autre carte, $p$ comme polaire, va en effet aussi de la variété dans $\mathbb{R}^2$, mais d'une autre façon :
+\[
+p:\ M\to\mathbb{R}^2,\qquad (x,y)\mapsto(r,\theta),
+\qquad\text{où}\quad
+\begin{cases} x=r\cos\theta\\ y=r\sin\theta\end{cases}
+\qquad r=\sqrt{x^2+y^2},
+\]
+et $\theta=\arctan(y/x)$.\footnote{NdR : $\theta=\arctan(y/x)$ n'est valable que pour $x>0$. De plus, $(r,\theta)$ n'est pas une carte sur tout $\mathbb{R}^2$ : l'origine, au moins, doit être exclue.}
+
+\video{00:31:28}Pour l'instant, $\mathbb{R}^2$ n'est qu'une variété topologique. On lui donne une structure différentielle en décrétant que la carte identité est dans l'atlas. La garder oblige à arracher de nombreuses autres cartes, légitimes pour la variété topologique (elles donnent une bijection continue, d'inverse continue, entre l'ouvert de la variété et son image dans $\mathbb{R}^2$), mais qui ne sont pas $C^\infty$-compatibles avec la carte identité. On garde toutes les cartes $C^\infty$-compatibles avec elle, et uniquement celles-là. Ce choix est naturel mais pas obligé : en dimension $2$, partir d'une autre carte donnerait une autre variété, mais difféomorphe à la première ; on pourrait en renommer les éléments de telle sorte qu'on ne voie plus la différence.
+
+\video{00:33:20}À ce stade, on n'a pas encore le plan euclidien au sens de la dérivée covariante. Le mot «~euclidien~» est mis entre guillemets parce qu'il sous-entend une notion de distance, $\sqrt{(y_2-y_1)^2+\cdots}$, et une structure affine, dont on ne se sert pas ici : on a seulement la variété $\mathbb{R}^2$ et sa structure différentielle.
+
+\video{00:34:28}Il reste à choisir les fonctions coefficients de la connexion, et le choix est gigantesque : il y a $n^3$ fonctions, soit ici $2^3=8$ fonctions $\Gamma^i{}_{jk}$, à définir en chaque point. On appelle \emph{connexion euclidienne} («~connexion plane~» serait peut-être mieux) celle qui est définie, dans la carte identité, par
+\[
+\boxed{\Gamma^i_{(\mathrm{eucl})\,jk}=0}\qquad\forall i,j,k .
+\]
+Cette carte couvre l'ensemble de $\mathbb{R}^2$, ce qui évite d'avoir à faire des raccords entre différentes cartes. La variété considérée est donc
+\[
+(\mathbb{R}^2,\mathcal{O}_{st},\mathcal{A}_\infty,\nabla_{\mathrm{eucl}}),
+\]
+avec la topologie standard, l'atlas $C^\infty$ contenant la carte identité, et cette connexion.
+
+\video{00:36:15}Dans la carte cartésienne, en notant simplement $C$ la carte identité, l'équation des géodésiques s'écrit
+\[
+\boxed{\ddot C^{\,i}_\gamma=0}
+\qquad\text{soit}\qquad
+\begin{cases}\ddot x=0\\ \ddot y=0\end{cases}
+\quad\longrightarrow\quad
+\begin{cases}x=a\lambda+b\\ y=c\lambda+d\end{cases}
+\]
+où $\lambda$ est le paramètre et $a,b,c,d$ des constantes réelles quelconques. On retrouve l'idée que l'accélération est nulle, et l'équation attendue des droites (paramétrées) : on reconnaît ici l'évidence, compte tenu de la structure affine de $\mathbb{R}^2$ que tout le monde a en tête.
+
+\video{00:37:58}Passons maintenant dans la carte des coordonnées polaires. La connexion, qui définit la dérivée covariante dans cette variété, est donnée une fois pour toutes ; on réécrit simplement l'équation des géodésiques dans cette carte, pour $i=1\to r$ et $i=2\to\theta$. Pour $i=1$ :
+\[
+\ddot r+\Gamma^r_{(\mathrm{pol})\,rr}\,\dot r\dot r+\Gamma^r_{(\mathrm{pol})\,r\theta}\,\dot r\dot\theta
++\Gamma^r_{(\mathrm{pol})\,\theta r}\,\dot\theta\dot r+\Gamma^r_{(\mathrm{pol})\,\theta\theta}\,\dot\theta\dot\theta=0 .
+\]
+Cela paraît bien lourd pour décrire une droite dans le plan euclidien, mais c'est ce que dit le formalisme.
+
+\video{00:40:24}Il faut donc connaître les $\Gamma$ dans la carte polaire, alors qu'ils ont été donnés dans la carte cartésienne. La loi générale de changement de carte est
+\[
+\Gamma^i_{(y)\,jk}=\frac{\partial y^i}{\partial x^a}\,\frac{\partial x^b}{\partial y^j}\,\frac{\partial x^c}{\partial y^k}\;\Gamma^a_{(x)\,bc}
++\underbrace{\frac{\partial y^i}{\partial x^l}\,\frac{\partial^2x^l}{\partial y^j\,\partial y^k}}
+\]
+avec ici $y$ = pol (polaire) et $x$ = car (cartésienne). La première partie se transforme comme un tenseur de rang $(1,2)$ : quand l'indice est en haut, c'est la nouvelle carte qui est en haut ; quand il est en bas, elle est en bas. Le second terme n'a rien à voir avec un tenseur. Dans le cas présent, la première partie est nulle, puisque les $\Gamma$ sont nuls dans la carte cartésienne. Un tenseur nul dans une carte est nul dans toutes les cartes ; mais $\Gamma$ n'est pas un tenseur, et si le changement de carte est non linéaire, c'est-à-dire fait intervenir des dérivées secondes non nulles, $\Gamma$ peut être nul dans une carte sans l'être dans les autres.
+
+\video{00:43:09}Calculons les coefficients un par un. On a besoin des dérivées
+\[
+r=\sqrt{x^2+y^2}\ \to\
+\begin{cases}
+\dfrac{\partial r}{\partial x}=\dfrac{x}{\sqrt{x^2+y^2}}=\cos\theta\\[3mm]
+\dfrac{\partial r}{\partial y}=\dfrac{y}{r}=\sin\theta
+\end{cases}
+\qquad
+\begin{aligned}
+\frac{\partial x}{\partial r}&=\cos\theta, & \frac{\partial y}{\partial r}&=\sin\theta,\\
+\frac{\partial x}{\partial\theta}&=-r\sin\theta .
+\end{aligned}
+\]
+Pour le premier coefficient, en sommant sur $l$ (les coordonnées $x$ et $y$),
+\[
+\Gamma^r{}_{rr}=\frac{\partial r}{\partial x}\,\frac{\partial^2x}{\partial r^2}+\frac{\partial r}{\partial y}\,\frac{\partial^2y}{\partial r^2}=0 ,
+\]
+car $\partial x/\partial r=\cos\theta$ et $\partial y/\partial r=\sin\theta$ ne dépendent pas de $r$.
+
+\video{00:45:50}Ensuite,
+\[
+\Gamma^r{}_{r\theta}=\frac{\partial r}{\partial x}\,\frac{\partial^2x}{\partial r\,\partial\theta}+\frac{\partial r}{\partial y}\,\frac{\partial^2y}{\partial r\,\partial\theta}
+=-\cos\theta\sin\theta+\sin\theta\cos\theta=0 ,
+\]
+et $\Gamma^r{}_{\theta r}=0$ également, la dérivée seconde étant symétrique en $r$ et $\theta$.
+
+\video{00:47:21}Le dernier coefficient, lui, n'est pas nul :
+\[
+\Gamma^r{}_{\theta\theta}=\frac{\partial r}{\partial x}\,\frac{\partial^2x}{\partial\theta^2}+\frac{\partial r}{\partial y}\,\frac{\partial^2y}{\partial\theta^2}
+=\cos\theta\times(-r\cos\theta)+\sin\theta\times(-r\sin\theta)=-r .
+\]
+
+\video{00:49:29}On résume en général ces résultats sous forme de matrices, malgré le danger que présente cette écriture : pour chaque valeur de l'indice du haut, on range les quatre nombres correspondant aux combinaisons des indices du bas (première ligne : $rr$, $r\theta$ ; seconde ligne : $\theta r$, $\theta\theta$). Le même calcul pour $\Gamma^\theta$ est laissé à faire :
+\[
+\Gamma^r=\begin{pmatrix}\Gamma^r{}_{rr}&\Gamma^r{}_{r\theta}\\ \Gamma^r{}_{\theta r}&\Gamma^r{}_{\theta\theta}\end{pmatrix}
+=\begin{pmatrix}0&0\\0&-r\end{pmatrix},
+\qquad
+\Gamma^\theta=\begin{pmatrix}\Gamma^\theta{}_{rr}&\Gamma^\theta{}_{r\theta}\\ \Gamma^\theta{}_{\theta r}&\Gamma^\theta{}_{\theta\theta}\end{pmatrix}
+=\begin{pmatrix}0&\frac1r\\[1mm] \frac1r&0\end{pmatrix}.
+\]
+
+\video{00:51:48}En reportant dans l'équation des géodésiques
+\[
+\nabla_{v_\gamma}v_\gamma=0\quad\longrightarrow\quad \ddot x^i+\Gamma^i{}_{jk}\,\dot x^j\dot x^k=0 ,
+\]
+on obtient dans la carte polaire les deux composantes de ce «~vecteur accélération~» (le facteur $2$ vient de la symétrie de $\Gamma^\theta$) :
+\[
+\begin{cases}
+\ddot r-r\,\dot\theta^2=0\\[1mm]
+\ddot\theta+2\,\dfrac1r\,\dot r\,\dot\theta=0
+\end{cases}
+\]
+Toute courbe qui vérifie ces équations est une ligne droite, au sens où la dérivée de sa vitesse est nulle ; toute courbe qui ne les vérifie pas n'est pas une droite.
+
+\video{00:53:38}Vérifions-le sur une droite faisant un angle $\theta_0$. On définit la courbe par ses coordonnées dans la carte polaire :
+\[
+\gamma:\ \mathbb{R}\to M\xrightarrow{\ \mathrm{pol}\ }\mathbb{R}^2,\qquad \lambda\dashrightarrow(\lambda,\theta_0),
+\]
+c'est-à-dire $r(\lambda)=\mathrm{pol}^1\circ\gamma(\lambda)=\lambda$ et $\theta(\lambda)=\mathrm{pol}^2\circ\gamma(\lambda)=\theta_0$.\footnote{NdR : $r=\sqrt{x^2+y^2}$ étant positif, cette écriture ne vaut que pour $\lambda>0$ ; elle ne décrit que la demi-droite issue de l'origine.} Alors $\dot\theta=0$, $\ddot\theta=0$, $\dot r=1$ et $\ddot r=0$ : les deux conditions sont respectées.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \draw[->] (-1.6,.15) -- (3.6,-.35) node[below right] {$x$};
+  \draw[->] (-.05,-1.4) -- (.12,2.9) node[left=2pt] {$y$};
+  \draw[very thick,gray] (-3.2,-1.36) -- (5,2.125);
+  \foreach \t in {0,.9,2.8,3.8} \draw[thick] (\t-.06,.425*\t+.14) -- (\t+.06,.425*\t-.14);
+  \draw[->] (1.75,-.17) to[bend right=15] (1.72,.64);
+  \node at (2.25,.35) {$\theta_0$};
+\end{tikzpicture}
+\caption*{La droite $\theta=\theta_0$, graduée par le paramètre.}
+\end{figure}
+
+\video{00:56:15}Si l'on change le paramétrage, par exemple en prenant $r(\lambda)=\lambda^2$ et $\theta(\lambda)=\theta_0$, c'est-à-dire $\lambda\dashrightarrow(\lambda^2,\theta_0)$, alors
+\[
+\dot r=2\lambda,\qquad \ddot r=2 ,
+\]
+et les autres dérivées ne changent pas. La première équation donnerait $2=0$, ce qui est faux. Bien que ce soit la même ligne, elle n'est pas parcourue à la même vitesse du paramètre : son vecteur vitesse augmente, la dérivée de ce vecteur n'est pas nulle, et ce n'est donc pas une courbe autoparallèlement transportée.
+
+\video{00:57:04}\textbf{Exercice.} Considérons la courbe définie en coordonnées cartésiennes par
+\[
+\begin{cases}y=\lambda\\ x=a\end{cases}
+\quad\longrightarrow\quad
+\begin{aligned}\ddot x&=0\\ \ddot y&=0\end{aligned}
+\]
+C'est évidemment une ligne droite, puisque l'équation des géodésiques dans la carte cartésienne est vérifiée. Écrire cette droite dans la carte polaire,
+\[
+\theta=\arctan\frac{\lambda}{a},\qquad r=\sqrt{a^2+\lambda^2},
+\]
+et montrer que les équations des géodésiques en coordonnées polaires sont effectivement vérifiées.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \draw[->] (-1.6,.12) -- (3.1,-.25) node[below] {$x$};
+  \draw[->] (.03,-1.1) -- (-.06,2.5) node[left] {$y$};
+  \draw[thick] (1.2,2.5) -- (1.32,-2.3);
+  \node[below left] at (0,0) {$0$};
+  \node[below left] at (1.28,-.05) {$a$};
+  \draw[dashed] (0,0) -- (1.235,.95);
+  \fill (1.235,.95) circle (1.4pt);
+  \node[above left] at (.7,.55) {$r$};
+  \draw (.6,-.05) arc (-5:37:.6);
+  \node at (.82,.25) {$\theta$};
+  \node[right] at (1.27,.4) {$\lambda$};
+\end{tikzpicture}
+\caption*{La droite $x=a$, $y=\lambda$.}
+\end{figure}
+
+\video{00:58:47}L'exercice est utile pour manipuler le changement de carte. Cela paraît pédant et très lourd pour une chose évidente par ailleurs, mais cette évidence vient de la notion de droite héritée de la compréhension euclidienne, avec une métrique. Ici il n'y a pas de métrique, uniquement une connexion, définie en décrétant les valeurs des coefficients $\Gamma$ dans une carte donnée ; dans toute autre carte, il faut les calculer. Ces fonctions y ont une autre forme et les équations s'écrivent autrement, mais elles décrivent la même réalité : une géodésique, courbe dont la dérivée de la vitesse est nulle en chaque point.
+
+\video{00:59:54}Pour le transport parallèle, un changement de paramétrage redonne partout le même vecteur, parce que $\mu'$ sort en facteur. C'est différent ici, car on dérive la vitesse elle-même : en changeant le paramétrage, on change ce par rapport à quoi l'on dérive, mais aussi ce que l'on dérive.
+
+\subsection*{c) Reparamétrage}
+
+\video{01:00:53}On passe, comme plus haut, de $\gamma$ à une nouvelle courbe $\tilde\gamma$ :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node[anchor=west] (A) at (0,0) {$\gamma:\ \mathbb{R}\to M,\quad \lambda\mapsto\gamma(\lambda)$};
+  \node[anchor=west] (B) at (0,-1) {$\tilde\gamma:\ \mathbb{R}\to M,\quad \lambda\mapsto\tilde\gamma(\lambda)=\gamma\circ\mu(\lambda),\qquad \mu:\mathbb{R}\to\mathbb{R}$};
+  \draw[->] (A.west) to[bend right=60] (B.west);
+\end{tikzpicture}
+\end{center}
+et l'on a vu que $v_{\tilde\gamma}=\mu'\,v_\gamma$.
+
+\video{01:01:53}Calculons l'accélération de $\tilde\gamma$, c'est-à-dire la dérivée de $v_{\tilde\gamma}$ dans la direction de $v_{\tilde\gamma}$. Le premier $\mu'$ sort par $C^\infty$-linéarité, et l'on applique Leibniz au second :
+\[
+\nabla_{v_{\tilde\gamma}}v_{\tilde\gamma}=\nabla_{\mu'v_\gamma}(\mu'v_\gamma)
+=\bigl[\mu'\,(\nabla_{v_\gamma}\mu')\bigr]v_\gamma+\mu'^2\,\nabla_{v_\gamma}v_\gamma .
+\]
+Si $\gamma$ est APT (autoparallèlement transportée), $\nabla_{v_\gamma}v_\gamma=0$ et le dernier terme disparaît :
+\[
+\boxed{\nabla_{v_{\tilde\gamma}}v_{\tilde\gamma}=\overbrace{\bigl(\mu'\,\nabla_{v_\gamma}\mu'\bigr)}^{\textstyle f}\,v_\gamma}
+\]
+Ce n'est donc plus une géodésique dès lors que $\mu'$ n'est pas constant.
+
+\video{01:03:52}Un \emph{reparamétrage affine} est un reparamétrage pour lequel $\mu'$ est constant :
+\[
+\mu(\lambda)=a\lambda+b,\qquad a,b\ \text{constantes réelles.}
+\]
+Si le paramètre est le temps, cela revient à changer l'unité de temps et le zéro du temps. Dans ce cas $\mu'(\lambda)=a$, et la vitesse appliquée à une fonction constante donne $0$.
+\begin{itemize}
+  \item Reparamétrage affine : OK, une courbe autoparallèlement transportée le reste.
+  \item Sinon : NON ! La condition doit être vraie partout le long de la courbe ; que la dérivée soit nulle à un certain endroit ne suffit pas.
+\end{itemize}
+
+\video{01:05:38}Dans le second cas, la dérivée de la vitesse reste cependant proportionnelle à la vitesse, car $\mu'\,\nabla_{v_\gamma}\mu'$ est un nombre en chaque point, donc une fonction $f$ le long de la courbe. Ainsi, pour la droite $\theta=\theta_0$ parcourue avec $r=\lambda^2$, la vitesse croît, mais sa dérivée est dans la direction de la vitesse.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \draw (-1,.05) -- (2.4,-.12);
+  \draw (0,-.9) -- (0,2.2);
+  \draw (-1.1,-.7) -- (5.8,3.7);
+  \foreach \a/\b in {0/.3,1.75/3.2,4.6/6.4}
+     \draw[->,very thick] (\a,.638*\a) -- (\b,.638*\b);
+  \foreach \t in {0,.7,2.3,5.4} \draw (\t-.1,.638*\t+.16) -- (\t+.1,.638*\t-.16);
+  \draw (1.05,-.05) arc (-3:32.5:1.05);
+  \node at (1.45,.35) {$\theta_0$};
+\end{tikzpicture}
+\caption*{Droite $\theta=\theta_0$ parcourue à vitesse croissante : la dérivée de la vitesse reste dans la direction de la vitesse.}
+\end{figure}
+
+\video{01:06:41}Une courbe dont l'accélération est ainsi proportionnelle à la vitesse peut s'appeler une \emph{courbe autoparallèle} (cette terminologie n'est pas vraiment standardisée). Elle est autoparallèle sans être autoparallèlement transportée : le vecteur vitesse n'est pas son propre transporté parallèle le long de la courbe, puisqu'il faudrait pour cela que sa dérivée soit nulle. Une courbe autoparallèlement transportée, reparamétrée de façon quelconque, reste autoparallèle. Inversement, une courbe autoparallèle peut toujours être reparamétrée de façon à devenir autoparallèlement transportée : il suffit de choisir le bon $\mu'$, solution d'une équation différentielle, pour annuler le terme en facteur de la vitesse.
+
+\video{01:08:14}En relativité générale, et en physique en général, on paramètre les lignes d'univers par le temps propre, ou par n'importe quelle fonction affine du temps propre, c'est-à-dire un autre temps propre, avec un autre instant zéro et une autre unité (des secondes aux minutes, il y a un facteur $60$). Une particule libre, en relativité générale comme en relativité restreinte et comme chez Newton, va tout droit dans l'espace-temps, au sens où elle suit une géodésique lorsqu'elle est paramétrée par son temps propre, à un reparamétrage affine près. Le temps propre sera défini plus précisément par la suite.
+
+\section*{3) Torsion, Courbure : contenu tensoriel de la connexion}
+
+\video{01:10:13}On introduit maintenant le tenseur de torsion et le tenseur de courbure. On parle de «~contenu tensoriel~» plutôt que de «~caractérisation tensorielle~», car cela ne caractérise pas forcément la connexion de manière entière. On considère une variété différentielle munie d'une connexion, $(\mathcal{M},\mathcal{O},\mathcal{A}_\infty,\nabla)$. Cette connexion est définie, dans une carte donnée, par les fonctions coefficients $\Gamma^i_{(x)\,jk}$. S'il faut plusieurs cartes pour couvrir la variété, la loi de transformation rappelée plus haut assure la compatibilité, de sorte que la dérivée covariante est bien définie.
+
+\video{01:12:20}Le point clé est que ces fonctions, bien qu'elles aient un indice en haut et deux en bas, ne sont pas les composantes d'un tenseur de rang $(1,2)$, comme on pourrait naïvement le penser.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node (N) at (2.3,1.5) {$(\mathcal{M},\mathcal{O},\mathcal{A}_\infty,\nabla)$};
+  \node (G) at (0,0) {$\Gamma^i_{(x)\,jk}$};
+  \node (T) at (3.2,0) {tenseur $(1,2)$};
+  \draw[->] (3.15,1.22) to[bend left=25] (G.north east);
+  \draw[->] (G) -- (T);
+  \draw[thick] (T.north west) -- (T.south east) (T.south west) -- (T.north east);
+\end{tikzpicture}
+\end{center}
+
+\noindent Néanmoins, une fois la dérivée covariante définie, on peut toujours définir deux tenseurs, qui sont systématiquement donnés avec elle : le champ de tenseur de torsion et le champ de tenseur de courbure. Leur description fait l'objet de la suite du cours.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:21} à \vlien{00:06:27}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:00:21} à \vlien{00:11:51}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:00:21} à \vlien{00:17:01}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:00:21} à \vlien{00:20:37}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:00:21} à \vlien{00:48:59}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:18:07} à \vlien{00:26:10}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:19:13} à \vlien{00:27:19}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:27:49} à \vlien{00:44:26}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:28:46} à \vlien{00:39:23}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:30:01} à \vlien{00:38:14}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{00:49:35} à \vlien{01:13:19} (fin de séance).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:52:03} à \vlien{01:00:39}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\linewidth,height=.4\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:01:03} à \vlien{01:09:19}.}
+\end{figure}
+
+\end{document}

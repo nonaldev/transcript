@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/WjZMNNmRjcc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/WjZMNNmRjcc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour ces notes
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\setcounter{secnumdepth}{0}
+\newcommand{\cov}[1]{\mathord{\mathop{#1}\limits_{\raisebox{2pt}[2pt][0pt]{$\scriptstyle\leftarrow$}}}} % covecteur : flèche en bas, vers la gauche
+\newcommand{\eps}[1]{\cov{\varepsilon}^{(#1)}}         % i-ème vecteur de la base duale
+\newcommand{\epsp}[1]{\cov{\varepsilon}^{\prime(#1)}}  % idem, base prime
+\newcommand{\e}[1]{\vec{e}_{(#1)}}                     % i-ème vecteur de base
+\newcommand{\ep}[1]{\vec{e}^{\,\prime}_{(#1)}}         % idem, base prime
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pinv}[2]{(P^{-1})^{#1}{}_{#2}}
+
+\title{Relativité Générale (2026)\\[4pt] \large Exercices d'algèbre multilinéaire (vidéo 1)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:06}Cette séance corrige une feuille d'exercices distribuée dans le cadre du cours de relativité générale 2025--2026. Ce sont des exercices d'algèbre multilinéaire très simples, destinés à réhabituer à la manipulation des concepts de base --- \emph{de base}, et aussi \emph{de bases}, au sens des bases d'espaces vectoriels.
+
+\section{Exercice 1 : base duale}
+
+\video{00:00:38}Les notations employées sont un peu lourdes, mais elles permettent de bien fixer de quels objets on parle. Soit $V$ un espace vectoriel sur $\R$, de dimension $n$, et $V^*$ son dual, également de dimension $n$ : c'est l'espace vectoriel des formes linéaires sur $V$, c'est-à-dire des applications linéaires de $V$ dans $\R$. Une base particulière de $V$ est notée
+\[
+\B=\bigl\{\e{1},\dots,\e{n}\bigr\}.
+\]
+La flèche rappelle qu'il s'agit de vecteurs. Les parenthèses autour des indices évitent de les confondre avec des indices désignant les composantes d'un vecteur : $\e{i}$ n'est pas une composante, c'est un vecteur à part entière.
+
+\video{00:02:02}La base duale est notée
+\[
+\B^*=\bigl\{\eps{1},\dots,\eps{n}\bigr\}.
+\]
+Là encore, les parenthèses indiquent que ce ne sont pas des composantes, mais des vecteurs (de $V^*$) à part entière. La flèche est placée en bas et dirigée dans l'autre sens, ce qui rappelle un peu la notation de Dirac pour les vecteurs d'état de l'espace de Hilbert en physique quantique : les kets, et les bras, qui sont les formes linéaires associées. Tout cela est un peu redondant, mais utile lorsqu'on cherche à se réapproprier ces notions avec un peu de rigueur.
+
+\video{00:03:03}La première question demande de rappeler la définition de la base duale. Les formes linéaires $\eps{i}$, aussi appelées covecteurs, sont définies par
+\begin{equation*}
+\forall i,j,\qquad \boxed{\;\eps{i}\bigl(\e{j}\bigr)=\delta^i_j\;}
+\end{equation*}
+c'est-à-dire $1$ si $i=j$, et $0$ sinon.
+
+\video{00:03:43}Il s'agit ensuite de montrer que cette base existe et est unique. L'identité ci-dessus définit entièrement une et une seule forme linéaire pour chaque $i$. En effet, tout vecteur étant combinaison linéaire des vecteurs de base, il suffit, par linéarité, de connaître l'image des vecteurs d'une base pour connaître l'image de n'importe quel vecteur. Un vecteur quelconque $\vec v\in V$ s'écrit forcément $\vec v=v^j\,\e{j}$ pour certains $v^j$, avec la convention d'Einstein (sommation implicite sur les indices répétés en haut et en bas), et donc
+\[
+\eps{i}\bigl(\underbrace{v^j\,\e{j}}_{\vec v}\bigr)=v^i .
+\]
+C'est d'ailleurs une façon d'extraire la $i$-ème composante. Ces formes linéaires sont donc bien définies, de manière unique.
+
+\video{00:05:45}Reste à voir que cette collection de formes linéaires est une base. Il suffit de montrer qu'elle est libre : comme elle compte $n$ éléments et que $V^*$ est de dimension $n$, ce sera alors une base. Soit donc $\{\omega_i\}$ un ensemble de coefficients tel que la forme linéaire $\cov{\omega}\in V^*$ correspondante\footnote{NdR : en haut de la photo \texttt{c000}, l'appartenance est écrite $\vec\omega\in V^*$, avec une flèche de vecteur ; selon la convention de la séance, il faut lire $\cov{\omega}\in V^*$, comme c'est écrit plus bas au tableau.} soit nulle :
+\[
+V^*\ni\ \cov{\omega}=\omega_i\,\eps{i}=\cov{0}\ \in V^* .
+\]
+Que $\cov{\omega}$ soit la forme linéaire nulle signifie qu'appliquée à n'importe quel vecteur, elle donne le nombre réel $0$ :
+\[
+\forall\,\vec u,\qquad \cov{\omega}(\vec u)=0 .
+\]
+
+\video{00:07:58}Donc, en particulier,
+\[
+\forall j,\quad \cov{\omega}\bigl(\e{j}\bigr)=0
+\quad\Longrightarrow\quad
+\omega_i\,\underbrace{\eps{i}\bigl(\e{j}\bigr)}_{\delta^i_j}=0
+\quad\Longrightarrow\quad
+\boxed{\;\omega_j=0\;}
+\]
+et ceci pour tout $j$. Une combinaison linéaire de ces covecteurs n'est donc nulle que si tous ses coefficients sont nuls : c'est la définition d'une famille libre. Cette famille libre de $n$ covecteurs est donc une \fbox{base}.
+
+\video{00:09:43}Elle est unique en raison même de la manière dont elle est définie. Une autre famille vérifiant la même relation serait la même, précisément parce que cette relation détermine entièrement ses éléments : pour définir une forme linéaire, il suffit de déterminer l'image d'une certaine base. La dernière question de l'énoncé, montrer que l'ensemble des $\eps{i}$ ainsi définis forme bien une base, est une simple redondance.
+
+\section{Exercice 2 : composantes et action naturelle}
+
+\video{00:11:36}On dispose d'une base $\B$ et de la base duale associée $\B^*$. Soit une forme linéaire développée sur la base duale,
+\[
+V^*\ni\ \cov{\omega}=\omega_j\,\eps{j}.
+\]
+Il s'agit de montrer que
+\[
+\omega_i=\cov{\omega}\bigl(\e{i}\bigr).
+\]
+C'est exactement ce qui vient d'être fait : en appliquant $\cov{\omega}$ à $\e{i}$, il apparaît un $\delta^j_i$, qui donne bien $\omega_i$. C'est une trivialité, mais à garder en tête : pour obtenir la $i$-ème composante d'une forme linéaire quelconque dans la base duale, on l'applique au $i$-ème vecteur de base.
+
+\video{00:12:48}Inversement, soit un vecteur développé sur la base,
+\[
+V\ni\ \vec v=v^i\,\e{i}.
+\]
+Sa $i$-ème composante s'obtient en lui appliquant le $i$-ème vecteur de la base duale. En changeant le nom de l'indice muet pour éviter un conflit, on a en effet, par linéarité,
+\[
+\eps{i}(\vec v)=\eps{i}\bigl(v^j\,\e{j}\bigr)
+= v^j\,\underbrace{\eps{i}\bigl(\e{j}\bigr)}_{\delta^i_j}=v^i .
+\]
+
+\video{00:14:15}C'est ainsi que l'on extrait les composantes de n'importe quel tenseur, de n'importe quel rang $(r,s)$. Par exemple, pour un tenseur $T$ de rang $(3,3)$, dans une certaine base pour la partie vecteur et dans la base duale pour la partie covecteur :
+\[
+T^{ijk}{}_{lmn}=T\bigl(\eps{i},\eps{j},\eps{k},\e{l},\e{m},\e{n}\bigr).
+\]
+C'est la définition même des composantes. Lorsqu'un tenseur de rang $(r,s)$ est appliqué à $r$ formes linéaires et $s$ vecteurs quelconques, on développe chaque forme linéaire sur la base duale et chaque vecteur sur la base de départ ; par multilinéarité, tous les coefficients sortent, et il reste précisément ces nombres. Il faut avoir bien compris ce principe, toujours le même, car il permet ensuite de faire des calculs très simplement et de passer d'une base à l'autre lorsque c'est nécessaire.
+
+\section{Exercice 3 : changement de base et transformation de la base duale}
+
+\video{00:16:13}Toutes les bases de $V$ se valent, et l'on est libre de choisir celle que l'on veut. On passe ici d'une base $\B$ à une base $\B'$ :
+\[
+\B=\bigl\{\e{i}\bigr\}_{i=1,\dots,n}\ \longrightarrow\ \B'=\bigl\{\ep{j}\bigr\}_{j=1,\dots,n}.
+\]
+Aucune notion de produit scalaire n'intervient, et donc aucune notion de base orthonormée : on prend simplement $n$ vecteurs formant une famille libre, donc une base dans un espace de dimension $n$.
+
+\video{00:17:07}Un préambule rappelle la notion de matrice de passage. Les vecteurs $\ep{1},\dots,\ep{n}$ sont des éléments de $V$, donc des combinaisons linéaires des $\e{i}$. Pour chaque $k$, il y a $n$ coefficients, dont certains peuvent être nuls :
+\[
+\ep{k}=P^l{}_k\,\e{l}.
+\]
+On parle de matrice de passage dès lors que l'on range ces nombres en carré, l'indice du haut désignant la ligne et l'indice du bas la colonne :
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node at (-1.6,0) {$\ep{k}\;=$};
+  \node (P) at (-0.45,0) {\large $P$};
+  \node (l) at (-0.1,0.42) {$l$};
+  \node (k) at (0.0,-0.42) {$k$};
+  \node at (0.85,0) {$\e{l}$};
+  \draw[->] (0.1,0.45) -- (2.1,0.45) node[right] {ligne};
+  \draw[->] (0.2,-0.48) -- (2.1,-0.9) node[right] {colonne};
+  \draw (-0.7,-0.6) -- (-0.7,-0.8) -- (0.2,-0.8) -- (0.2,-0.6);
+  \draw[->] (-0.25,-0.8) -- (-0.25,-1.35);
+  \node at (-0.25,-2.25) {$\begin{bmatrix} P^1{}_1 & P^1{}_2 & \cdots & P^1{}_n\\ & & P^i{}_j & \\ P^n{}_1 & \cdots & & P^n{}_n\end{bmatrix}$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:19:00}Il faut faire attention à cette notion de matrice. Il y a d'une part les matrices en tant qu'objets de l'algèbre des matrices, avec ses règles d'addition, de multiplication, d'inversion. Mais ici, il n'y a a priori que des nombres : $n$ combinaisons linéaires de $n$ nombres chacune, soit $n\times n$ nombres. Les ranger en tableau n'est qu'une convention d'écriture ; tout ce qui compte est la valeur de ces nombres.
+
+\video{00:19:47}Ce rangement n'est pourtant pas idiot, en vertu de ce qu'il est justement demandé de démontrer. Si l'on cherche les coefficients des combinaisons qui font passer, à l'inverse, de la base prime à la base non prime, et si on les range aussi en tableau, alors ce tableau, lu comme une matrice, est la matrice inverse de la première. Cela paraît évident, puisqu'il s'agit de la transformation inverse ; encore faut-il le montrer, car au départ ce ne sont que des nombres. Une fois la démonstration faite, on pourra dire plus simplement que l'on passe d'une base à l'autre par une matrice, et de l'autre à l'une par la matrice inverse.
+
+\video{00:22:00}La convention d'Einstein dispense d'écrire les sommes : les vecteurs de base ayant leurs indices en bas, l'indice sommé apparaît une fois en haut et une fois en bas, tandis que l'indice libre est en bas à gauche comme à droite.
+
+\video{00:22:26}Puisque les $\ep{k}$ forment aussi une base, chaque vecteur de la base de départ en est une certaine combinaison linéaire :
+\[
+\boxed{\;\e{i}=Q^k{}_i\,\ep{k}\;}
+\]
+Pour chaque $i$, il y a $n$ nombres ; certains peuvent être nuls, mais pas tous, sinon ce serait le vecteur nul, qui ne peut pas être un vecteur de base. Ces nombres peuvent se ranger de la même façon, ligne $i$ et colonne $j$ :
+\[
+\begin{matrix} Q^1{}_1 & \cdots & Q^1{}_n\\ & Q^i{}_j & \\ Q^n{}_1 & \cdots & Q^n{}_n\end{matrix}
+\]
+Que ce tableau soit l'inverse du précédent n'est pas acquis : cela dépend de la façon dont on a décidé de ranger les nombres. Il n'y a pas ici d'application linéaire sous-jacente agissant sur des vecteurs, seulement des coefficients qui disent comment un vecteur se développe sur les autres. Il est donc dangereux de raisonner d'emblée en termes de matrices.
+
+\video{00:24:57}Il suffit de remplacer $\ep{k}$ par son expression, en prenant soin de renommer les indices déjà utilisés :
+\[
+\e{i}=Q^k{}_i\,\ep{k}=\underbrace{\sum_k Q^k{}_i\,P^l{}_k}_{\delta^l_i}\;\e{l}.
+\]
+En effet, il n'y a qu'une seule façon de développer un vecteur sur une base donnée, et $\e{i}$ vaut $\e{i}$ : les coefficients sont donc forcément $\delta^l_i$.
+
+\video{00:26:15}Or, si l'on utilise maintenant ces nombres en tant qu'éléments de matrices, la somme sur $k$ est exactement le développement standard d'un produit dans l'algèbre des matrices, ligne $l$, colonne $i$, et $\delta^l_i$ est l'élément correspondant de la matrice identité de rang $n$ :
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node (a) at (0,0) {$\displaystyle \sum_k Q^k{}_i\,P^l{}_k\;\longrightarrow\;[QP]^l{}_i=[PQ]^l{}_i=\bigl[\,I\,\bigr]^l{}_i$};
+  \node (m) at (6.2,0.9) {$\begin{bmatrix}1&&0\\&\ddots&\\0&&1\end{bmatrix}$};
+  \draw (3.2,0.22) -- (m.west);
+\end{tikzpicture}
+\end{center}
+d'où\footnote{NdR : avec la convention adoptée (indice du haut : ligne ; indice du bas : colonne), la somme $\sum_k P^l{}_k\,Q^k{}_i$ est l'élément $[PQ]^l{}_i$, et non $[QP]^l{}_i$. L'égalité $QP=PQ=I$ reste exacte, car pour des matrices carrées $PQ=I$ entraîne $QP=I$.}
+\[
+\boxed{\;PQ=QP=I\;}\qquad\text{et donc}\qquad \boxed{\;Q=P^{-1}\;}
+\]
+
+\video{00:27:35}Une autre façon de voir que ce résultat n'est pas immédiat est de remarquer que $\e{i}=Q^k{}_i\,\ep{k}$ n'est pas une relation matricielle. C'est là que la notation avec les parenthèses est importante. Si l'on avait, avec uniquement des nombres,
+\[
+n_i=Q^k{}_i\,n'_k ,
+\]
+on pourrait dire qu'il s'agit de l'écriture, composante par composante, d'un produit matriciel :
+\[
+\underset{(n,1)}{\begin{bmatrix} n_1\\ \vdots\\ n_n\end{bmatrix}}
+=\underset{(n,n)}{\begin{bmatrix}\ \\[-4pt] \;Q\;\\[-4pt]\ \end{bmatrix}}\;
+\underset{(n,1)}{\begin{bmatrix} n'_1\\ \vdots\\ n'_n\end{bmatrix}}
+\]
+une matrice $(n,n)$ et une matrice $(n,1)$ donnant une matrice $(n,1)$\footnote{NdR : avec la convention adoptée (indice du haut : ligne), la somme de $n_i=Q^k{}_i\,n'_k$ porte sur l'indice de ligne de $Q$ ; pour des colonnes, la matrice qui intervient est donc la transposée de $Q$, et non $Q$.}.
+
+\video{00:29:04}Ce n'est pas du tout la situation ici. Il y a bien $n\times n$ nombres, mais pas $n$ nombres en colonne : il y a $n$ vecteurs, comme si l'on avait un vecteur de vecteurs,
+\[
+\begin{pmatrix}\ep{1}\\ \vdots\\ \ep{n}\end{pmatrix}.
+\]
+Avoir des composantes munies d'un indice est très différent d'avoir des vecteurs qui ont eux-mêmes $n$ composantes : $\ep{k}$ n'est pas la $k$-ème composante, c'est le $k$-ème vecteur tout entier. Algébriquement, les choses se traduisent de la même façon, et il n'est pas surprenant de trouver la matrice inverse ; mais conceptuellement, c'est différent.
+
+\video{00:30:37}La suite de l'exercice demande de déterminer la matrice de passage de l'ancienne base duale $\B^*$ à la nouvelle base duale $\B'^*$. Ces bases duales sont définies par $\eps{i}(\e{j})=\delta^i_j$ et, de même, par $\epsp{j}(\ep{k})=\delta^j_k$. Sachant que l'on passe de $\B$ à $\B'$ par la collection de nombres $P$, la question est de savoir comment on passe d'une base duale à l'autre, par des nombres notés $D$ :
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\B=\bigl\{\e{i}\bigr\}_{i=1,\dots,n} \arrow[r,"P^j{}_i"] \arrow[d] & \B'=\bigl\{\ep{j}\bigr\} \arrow[d]\\
+\B^*=\bigl\{\eps{i}\bigr\} \arrow[r,"D^i{}_j\,=\,\Pinv{i}{j}"'] & \B'^*=\bigl\{\epsp{j}\bigr\}
+\end{tikzcd}
+\]
+L'égalité $D^i{}_j=\Pinv{i}{j}$ portée sur la flèche du bas est le résultat établi ci-dessous\footnote{NdR : avec la relation $\ep{j}=P^i{}_j\,\e{i}$ et $i$ indexant les vecteurs de $\B$, les nombres portés sur la flèche du haut devraient être notés $P^i{}_j$ ; le tableau porte $P^j{}_i$.}.
+
+\video{00:32:15}Chaque nouveau covecteur de base est forcément une certaine combinaison linéaire des anciens :
+\[
+\epsp{i}=D^i{}_j\,\eps{j}.
+\]
+L'indice $j$ est répété en haut et en bas, et l'indice libre $i$ est en haut à gauche comme à droite. Cela transforme une collection de vecteurs en une autre collection de vecteurs, et non des composantes en d'autres composantes, mais formellement, algébriquement, c'est la même chose.
+
+\video{00:33:48}Pour déterminer $D$, on applique ce covecteur à $\e{k}$. D'une part, par définition de la base duale,
+\[
+\boxed{\;\epsp{i}\bigl(\e{k}\bigr)\;}=D^i{}_j\,\underbrace{\eps{j}\bigl(\e{k}\bigr)}_{\delta^j_k}=\boxed{\;D^i{}_k\;}
+\]
+
+\video{00:34:41}D'autre part, on vient de montrer que les $\e{k}$ s'expriment en fonction des $\ep{l}$ par les nombres de la matrice inverse : $\e{k}=\Pinv{l}{k}\,\ep{l}$. Par linéarité, puis par définition de la base duale prime,
+\[
+\epsp{i}\bigl(\e{k}\bigr)=\epsp{i}\bigl(\Pinv{l}{k}\,\ep{l}\bigr)
+=\Pinv{l}{k}\,\underbrace{\epsp{i}\bigl(\ep{l}\bigr)}_{\delta^i_l}
+=\boxed{\;\Pinv{i}{k}\;}
+\]
+
+\video{00:36:26}La même quantité a ainsi été calculée en transformant les covecteurs d'un côté, les vecteurs de l'autre. Par conséquent,
+\[
+D^i{}_j=\Pinv{i}{j},
+\]
+à condition de ranger ces nombres en matrice en respectant la convention (indice du haut en ligne, indice du bas en colonne) et d'appeler $P^{-1}$ la matrice inverse de $P$. Si l'on passe d'une base à une autre par une certaine matrice, on passe de la base duale à l'autre base duale par la matrice inverse : le dual se comporte à l'inverse de l'espace.
+
+\section{Exercice 4 : transformation des composantes par changement de base}
+
+\video{00:38:20}Il peut sembler trivial que, si l'on passe de l'un à l'autre par une matrice, on passe de l'autre à l'un par la matrice inverse. L'expérience montre pourtant qu'il y a souvent là une difficulté en relativité générale et, plus généralement, en géométrie différentielle. L'espace vectoriel considéré y est l'espace tangent à une variété, et le changement de base est associé à deux cartes différentes ($n=4$ dans le cas de l'espace-temps) :
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node (x) at (0,1.5) {$\left\{\dfrac{\partial}{\partial x^i}\right\}_{i=1,\dots,n}$};
+  \node (y) at (0,0) {$\left\{\dfrac{\partial}{\partial y^j}\right\}_{j=1,\dots,n}$};
+  \draw[->] (x.west) to[bend right=55] (y.west);
+\end{tikzpicture}
+\end{center}
+
+\video{00:39:13}Chacun des nouveaux vecteurs s'exprime dans la base des anciens, par une certaine matrice de passage, si l'on veut employer ce terme. Comme cela a été montré dans le cours,
+\[
+\left(\frac{\partial}{\partial y^j}\right)=\underbrace{P^i{}_j}_{\left(\frac{\partial x^i}{\partial y^j}\right)}\left(\frac{\partial}{\partial x^i}\right).
+\]
+
+\video{00:39:54}Dans l'autre sens, c'est la matrice inverse qui intervient, et l'on peut écrire de façon tout aussi vraie
+\[
+\left(\frac{\partial}{\partial x^k}\right)=\left(\frac{\partial y^l}{\partial x^k}\right)\left(\frac{\partial}{\partial y^l}\right).
+\]
+Ici, $\partial/\partial x^k$ est le $k$-ème vecteur, et $\partial/\partial y^l$ le $l$-ème vecteur de la nouvelle base ; ce ne sont pas des composantes, même si l'on n'écrit pas les parenthèses autour des indices, pour ne pas alourdir. En revanche, $\partial y^l/\partial x^k$ est un nombre. En réalité, c'est
+\[
+\partial_k\bigl(\,\overbrace{y^l\circ x^{-1}}^{\R^n\to\R}\,\bigr),
+\]
+la dérivée partielle par rapport à la $k$-ième entrée de la fonction $y^l\circ x^{-1}$, de $\R^n$ dans $\R$.
+
+\video{00:41:31}Rangés en matrice, toujours en ligne et colonne, ces nombres forment la matrice inverse de celle des $\partial x^i/\partial y^j$. Ce n'est pas un par un qu'ils sont inverses l'un de l'autre. Par exemple,
+\[
+\frac{\partial x^1}{\partial y^3}\neq\left(\frac{\partial y^3}{\partial x^1}\right)^{-1},
+\]
+l'inverse étant ici celui d'un nombre, c'est-à-dire $1$ sur ce nombre. C'est la matrice globale des
+$(\partial x^i/\partial y^j)$ qui est, en tant que matrice, la matrice inverse de celle des $\partial x^i/\partial y^j$\footnote{NdR : lapsus à l'oral (\vlien{00:42:07}) ; il faut lire que la matrice des $\partial x^i/\partial y^j$ est l'inverse de celle des $\partial y^j/\partial x^i$.}. On peut ensuite identifier chacun des termes, $i$-ème ligne et $j$-ème colonne.
+
+\video{00:42:55}De la même façon, les vecteurs de la base duale sont les $dx^i$, et l'on passe à des $dy^j$, gradients des nouvelles fonctions coordonnées :
+\[
+dy^i=\frac{\partial y^i}{\partial x^j}\,dx^j ,
+\]
+avec sommation implicite sur $j$. On peut dire que les $\partial y^i/\partial x^j$ forment une matrice, l'inverse de celle des $\partial x^i/\partial y^j$ ; mais chacun d'eux est un nombre, et $dx^j$ n'est pas une composante d'un vecteur, c'est le $j$-ème vecteur. Il est important de comprendre la nature mathématique des objets que l'on manipule.
+
+\video{00:44:13}La première question de l'exercice porte sur les composantes d'un vecteur $\vec v$. Celui-ci se développe dans les deux bases :
+\[
+\vec v=v'^i\,\ep{i}=v^i\,\e{i},
+\]
+et il s'agit d'exprimer les $v'^i$ en fonction des $v^i$. On extrait la $i$-ème composante en appliquant la $i$-ème forme linéaire de la base duale, que l'on transforme ensuite avec la matrice inverse :
+\begin{align*}
+v'^i=\epsp{i}(\vec v)&=\Pinv{i}{k}\,\eps{k}\bigl(v^l\,\e{l}\bigr)\\
+&=\Pinv{i}{k}\,v^l\,\delta^k_l ,
+\end{align*}
+où $\Pinv{i}{k}$ est le nombre situé à la $i$-ème ligne et à la $k$-ème colonne de la matrice inverse. D'où
+\[
+\boxed{\;v'^i=\Pinv{i}{k}\,v^k\;}
+\]
+
+\video{00:47:27}Si l'on passe de la base $\B$ à la base $\B'$ par la matrice $P$, on passe donc des composantes dans $\B$ aux composantes dans $\B'$ par la matrice inverse. Les composantes se transforment à l'inverse des vecteurs de base : c'est pourquoi on les appelle composantes \emph{contravariantes}.
+
+\video{00:48:22}Dans l'autre sens, des composantes primes aux composantes non primes, c'est la matrice inverse de la précédente, donc $P$, qui intervient :
+\[
+\boxed{\;v^i=P^i{}_k\,v^k\;}
+\]
+Pour les composantes, c'est donc de prime à non prime que l'on utilise la même matrice que pour passer des vecteurs non primes aux vecteurs primes\footnote{NdR : il manque un prime au second membre de la formule du tableau ; il faut lire $v^i=P^i{}_k\,v'^k$.}.
+
+\video{00:49:16}Les composantes d'une forme linéaire, c'est-à-dire d'un covecteur, se traitent de la même façon. Le même covecteur se développe dans les deux bases duales :
+\[
+\cov{\omega}=\omega_i\,\eps{i}=\omega'_j\,\epsp{j}.
+\]
+La $j$-ème composante s'extrait en appliquant la forme linéaire au $j$-ème vecteur de base :
+\[
+\omega'_j=\cov{\omega}\bigl(\ep{j}\bigr)=\cov{\omega}\bigl(P^k{}_j\,\e{k}\bigr)=P^k{}_j\,\underbrace{\cov{\omega}\bigl(\e{k}\bigr)}_{\omega_k}
+\qquad\text{d'où}\qquad
+\boxed{\;\omega'_j=P^k{}_j\,\omega_k\;}
+\]
+
+\video{00:51:25}Les composantes d'une forme linéaire, élément de l'espace dual, se transforment donc comme les vecteurs de base eux-mêmes, d'où leur appellation de composantes \emph{covariantes}. La même collection de nombres fait passer des vecteurs non primes aux vecteurs primes et des composantes non primes aux composantes primes. On peut cette fois l'interpréter comme une matrice, puisque les composantes sont des nombres, que l'on peut imaginer rangés en colonne ; mais ce n'est pas nécessaire.
+
+\section{Exercice 5}
+
+\video{00:52:36}On considère maintenant un tenseur de rang $(r,s)$, dont il faut d'abord rappeler la définition. C'est un objet qui prend $r$ covecteurs et $s$ vecteurs et qui donne un nombre, de façon multilinéaire ($r+s$ fois linéaire) :
+\[
+T\,(r,s)\ :\quad \underbrace{V^*\times\cdots\times V^*}_{r}\times\underbrace{V\times\cdots\times V}_{s}\ \xrightarrow{\ \sim\ }\ \R .
+\]
+
+\video{00:53:18}Il faut ensuite montrer comment se transforment les composantes de $T$ sous un changement de base défini par la matrice de passage $P$ (avec les guillemets qui conviennent). L'idée est toujours la multilinéarité : on développe chacun des $r$ covecteurs sur la base des $\eps{i}$, et chacun des $s$ vecteurs sur la base des $\e{j}$. Ici encore, les parenthèses indiquent des vecteurs entiers et non des composantes.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node[anchor=base] at (-0.75,0) {$T\,\Bigl($};
+  \node[anchor=base] (w1) at (0,0) {$\cov{\omega}_{(1)},$};
+  \node[anchor=base] (w2) at (0.95,0) {$\cov{\omega}_{(2)}$};
+  \node[anchor=base] (wd) at (1.85,0) {$,\dots,$};
+  \node[anchor=base] (wr) at (2.75,0) {$\cov{\omega}_{(r)},$};
+  \node[anchor=base] (v1) at (3.8,0) {$\vec v^{\,(1)},$};
+  \node[anchor=base] (vd) at (4.65,0) {$\dots,$};
+  \node[anchor=base] (vs) at (5.5,0) {$\vec v^{\,(s)}$};
+  \node[anchor=base] at (6.15,0) {$\Bigr)$};
+  \node (eps) at (0.1,-1.15) {$\eps{i}$};
+  \node (e) at (4.7,-1.1) {$\e{j}$};
+  \draw[->] (w1) -- (eps);
+  \draw[->] (w2) -- (eps.north east);
+  \draw[->] (wd) -- (eps.30);
+  \draw[->] (wr) -- (eps.east);
+  \draw[->] (v1) -- (e.north west);
+  \draw[->] (vd) -- (e);
+  \draw[->] (vs) -- (e.north east);
+\end{tikzpicture}
+\end{center}
+
+\video{00:54:31}Une fois ces décompositions faites, les $r+s$ combinaisons linéaires sortent par multilinéarité, et il ne reste que des combinaisons linéaires des nombres
+\[
+T\bigl(\eps{i_1},\eps{i_2},\dots,\eps{i_r},\e{j_1},\dots,\e{j_s}\bigr)=T^{i_1i_2\dots i_r}{}_{j_1j_2\dots j_s},
+\]
+qui sont, par définition, les composantes de $T$. On retrouve le fait que, pour caractériser une application linéaire, il suffit de connaître son image sur les vecteurs d'une base quelconque.
+
+\video{00:55:42}Pour un tenseur faisant intervenir à la fois des éléments de $V$ et de $V^*$, on pourrait changer de base pour chacun des vecteurs. Il est cependant infiniment plus simple, conceptuellement plus immédiat, et naturel, de prendre toujours la même base $\B$ pour tous les vecteurs, et toujours la base duale associée à celle-ci pour les covecteurs.
+
+\video{00:56:46}Les composantes dans la base prime s'obtiennent très simplement : c'est le même tenseur, mais appliqué aux vecteurs de base primes,
+\[
+T\bigl(\epsp{i_1},\epsp{i_2},\dots,\epsp{i_r},\ep{j_1},\dots,\ep{j_s}\bigr)=T'^{\,i_1i_2\dots i_r}{}_{j_1\dots j_s}.
+\]
+
+\video{00:57:00}Il suffit alors d'écrire chaque $\epsp{i}$ à l'aide de $P^{-1}$ (c'est la matrice $D$ de l'exercice 3), et chaque $\ep{j}$ à l'aide de $P$ :
+\[
+T\Bigl(\Pinv{i_1}{a_1}\,\eps{a_1},\dots,\Pinv{i_r}{a_r}\,\eps{a_r},\;P^{b_1}{}_{j_1}\,\e{b_1},\dots,P^{b_s}{}_{j_s}\,\e{b_s}\Bigr).
+\]
+À chaque fois, il s'agit de sommes. Les parenthèses sont présentes autour des indices des vecteurs, et absentes autour de ceux des nombres : $P^{b_1}{}_{j_1}$ est simplement le $b_1$-ème nombre de la série de $n$ nombres associée à un $j_1$ donné. Une fois les choses bien en tête, on peut abandonner toutes ces conventions.
+
+\video{00:58:55}Par multilinéarité, on fait sortir tous les $P^{-1}$ et tous les $P$ ; il reste $T$ appliqué aux vecteurs de base, c'est-à-dire ses composantes :
+\[
+\boxed{\;T'^{\,i_1\dots i_r}{}_{j_1\dots j_s}=\Pinv{i_1}{a_1}\,\Pinv{i_2}{a_2}\cdots\Pinv{i_r}{a_r}\;P^{b_1}{}_{j_1}\cdots P^{b_s}{}_{j_s}\;T^{a_1\dots a_r}{}_{b_1\dots b_s}\;}
+\]
+
+\video{01:00:14}Cette relation de transformation a l'air lourde, mais elle n'a rien de compliqué. À toute composante contravariante (en haut) correspond la matrice inverse ; à toute composante covariante (en bas) correspond la matrice de passage, celle qui fait passer des vecteurs non primes aux vecteurs primes. La convention d'Einstein fonctionne encore : chaque indice $a$ ou $b$ répété en haut et en bas est sommé, et il reste $i_1,i_2,\dots,i_r$ en haut et $j_1,\dots,j_s$ en bas, à gauche comme à droite. La suite est reportée à une autre vidéo.
+
+\clearpage
+\section{Annexe : photos du tableau}
+
+\newcommand{\photo}[4]{\begin{figure}[H]\centering
+  \includegraphics[width=#4\linewidth,height=0.4\textheight,keepaspectratio]{figures/#1.jpg}
+  \caption*{Photo \texttt{#1} : tableau de \vlien{#2} à \vlien{#3}.}\end{figure}}
+\photo{c000}{00:01:21}{00:11:00}{0.8}
+\photo{c001}{00:00:12}{00:16:06}{0.8}
+\photo{c002}{00:00:12}{00:27:34}{0.6}
+\photo{c003}{00:00:12}{00:30:16}{0.8}
+\photo{c004}{00:30:46}{00:38:02}{0.8}
+\photo{c005}{00:33:38}{00:42:44}{0.8}
+\photo{c006}{00:44:35}{00:49:05}{0.8}
+\photo{c007}{00:49:32}{00:52:06}{0.8}
+\photo{c008}{00:00:51}{00:58:39}{0.8}
+\photo{c009}{00:52:33}{01:01:18}{0.8}
+
+\end{document}

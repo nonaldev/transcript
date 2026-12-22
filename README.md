@@ -1,0 +1,26 @@
+# Notes de cours — transcriptions des cours d'Étienne Parizot
+
+Ce dépôt rassemble des notes rédigées à partir des vidéos des cours du professeur **Étienne Parizot**.
+
+## Cours
+
+- [Relativité Générale (2026)](Relativite_Generale_2026/) — 19 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlygw515oRvc-vLi1ssrqGkj))
+
+## À lire avant d'utiliser ces notes
+
+- **Le cours est la propriété d'Étienne Parizot.** Son contenu, ses explications et les vidéos restent les siens. Ces notes n'en sont qu'une transcription non officielle, publiée pour aider à le suivre ; elles ne remplacent pas les vidéos.
+- **Des erreurs sont possibles.** Les notes sont établies à partir de photos du tableau et de la transcription automatique de la parole, puis mises en forme avec l'aide d'un modèle d'IA. Des symboles, des indices ou des formules peuvent avoir été mal lus ou mal transcrits. Les passages douteux sont signalés en orange, les illisibles en rouge ; les remarques ajoutées sont notées « NdR ». En cas de doute, **la vidéo fait foi** (chaque passage renvoie à l'instant correspondant de la vidéo).
+- **Les corrections sont les bienvenues** : ouvrez une *issue* en indiquant la séance, la page et, si possible, l'instant de la vidéo, ou proposez directement une modification du fichier LaTeX (*pull request*).
+
+## Organisation
+
+```
+README.md
+<Cours>/
+  README.md          liste des séances
+  pdf/               notes
+  pdf_nuit/          mêmes notes, fond sombre
+  latex/<séance>/    source LaTeX et figures
+```
+
+_Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._

@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/r57Zao__qro?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/r57Zao__qro}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+\newcommand{\carre}{\square}
+\newcommand{\bonhomme}{\mathord{\tikz[baseline=-0.6ex]{\draw (0,0) circle (.15); \fill (-.05,.04) circle (.014) (.05,.04) circle (.014); \draw (-.08,-.04) arc (200:340:.085);}}}
+
+\title{Relativité Générale (2026) -- Séance 2b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chap.~2 : L'espace-temps comme variété différentielle}
+
+\video{00:01:46} On cherche à reconstruire de façon minimale le cadre géométrique de la réalité : il s'agit d'introduire le moins de structures possible, de supposer le moins de choses possible sur la structure géométrique de l'espace-temps, en ne prenant que ce qui semble inévitable compte tenu de ce que l'on constate du monde et des expériences que l'on fait.
+
+Cela ne veut pas dire que ces structures, ou ces contraintes, seront toujours présentes dans la physique. La physique est appelée à évoluer : on sait qu'elle n'est ni complète ni définitive, et qu'il y a des conflits, en particulier entre l'approche de la relativité générale et celle de la physique quantique. Il ne s'agit donc pas d'un dogme établi. Néanmoins, même dans une théorie future où l'espace-temps apparaîtrait comme un effet induit, comme la manifestation effective de quelque chose de sous-jacent et de plus profond, il y a dans la réalité physique des choses qui se manifestent sous la forme d'un espace-temps, avec différents lieux, qui dans l'espace-temps s'appellent des événements. On fait ici la théorie de ces choses telles qu'elles se manifestent, quitte à les faire un jour émerger d'autres choses.
+
+\subsection*{1) Ensemble}
+
+\video{00:03:53} Les événements sont les points de l'espace-temps :
+\[
+\text{événements}\;\longrightarrow\;\text{points de l'espace-temps}.
+\]
+La première requête est donc que l'espace-temps soit un \emph{ensemble de points}. C'est le minimum que l'on puisse avoir.
+
+\video{00:04:21} La théorie des ensembles permet déjà un certain nombre de choses.
+\begin{itemize}
+\item On peut \textbf{distinguer des éléments} : il y a tel élément, puis tel autre.
+\item On peut définir des \textbf{fonctions} d'un ensemble dans un autre :
+\[
+f:\ \mathcal{E}\to\mathcal{F},\qquad e\mapsto f(e).
+\]
+À cette notion sont associées celles d'\emph{injectivité} (deux éléments différents ont des images forcément différentes), de \emph{surjectivité} (tous les éléments de l'ensemble d'arrivée sont atteints) et de \emph{bijectivité} (la fonction est à la fois injective et surjective).
+\item On peut définir des \textbf{sous-ensembles}, en ne prenant que certains des éléments de l'ensemble complet. À cette notion sont associées l'appartenance, l'intersection et l'union :
+\[
+\in,\qquad \cap,\qquad \cup .
+\]
+Par exemple, si $A$ et $B$ sont deux sous-ensembles, $A\cap B$ est l'ensemble de tous les éléments qui sont à la fois dans $A$ et dans $B$.
+\end{itemize}
+On est ainsi capable de distinguer des choses dans la réalité physique. On se représente habituellement différents lieux et différents instants ; on a vu que l'ensemble des événements de la réalité physique pouvait être pensé dans une entité géométrique, l'espace-temps, dont les éléments sont les événements.
+
+\subsection*{2) Topologie}
+
+\video{00:07:14} Au-delà de l'aspect «~ensemble~» de l'espace-temps, il y a la notion de \emph{continuité}. N'importe quelle théorie physique doit en tenir compte, au moins de façon effective, au moins à certaines échelles et dans certains contextes --- qui sont de toute façon tous ceux auxquels on a accès aujourd'hui. On a l'idée qu'il y a des points voisins, que les trajectoires sont continues ; il y a une continuité temporelle, une continuité spatiale et une continuité spatio-temporelle. On a donc besoin d'une notion de continuité au sein de l'ensemble des événements.
+
+C'est là que l'on passe de la notion d'\emph{ensemble} à la notion d'\emph{espace}. Dans un simple ensemble, il n'y a aucun lien entre les éléments : tous les événements se valent, il n'y a aucun sens à dire que l'un est proche d'un autre, et donc aucun sens à parler de continuité.
+
+\video{00:08:52} Au stade de la théorie des ensembles, on a une notion de fonction, mais pas de notion de fonction \emph{continue}. Soit par exemple la fonction suivante entre deux ensembles :
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm,>=stealth,every node/.style={inner sep=3pt}]
+  \node at (-0.75,2.2) {$\Bigl\{$};
+  \node (a) at (0,2.2) {$a$};
+  \node (b) at (1,2.2) {$b$};
+  \node (c) at (2,2.2) {\tikz[baseline=-0.5ex]\draw (-.14,-.14) rectangle (.14,.14);};
+  \node (s) at (3,2.2) {\tikz[baseline=-0.5ex]{\draw (0,0) circle (.17); \fill (-.06,.05) circle (.015) (.06,.05) circle (.015); \draw (-.09,-.04) arc (200:340:.095); \draw (-.16,.17) circle (.07) (.16,.17) circle (.07);}};
+  \node (t) at (4,2.2) {\tikz[baseline=-0.5ex]\draw (-.16,.12)--(.16,.12)--(.05,-.15)--cycle;};
+  \node at (4.75,2.2) {$\Bigr\}$};
+  \foreach \x in {.5,1.5,2.5,3.5} \node at (\x,2.1) {,};
+  \node at (-0.75,0) {$\Bigl\{$};
+  \node (e) at (0,0) {$e$};
+  \node (l) at (1.33,0) {$L$};
+  \node (u) at (2.67,0) {\tikz[baseline=-0.5ex]\draw (-.2,-.14) .. controls (-.15,.3) and (-.05,.25) .. (-.02,0) .. controls (0,-.25) and (.17,-.2) .. (.15,.16);};
+  \node (z) at (4,0) {\tikz[baseline=-0.5ex]\draw (90:.2)--(234:.2)--(18:.2)--(162:.2)--(306:.2)--cycle;};
+  \node at (4.75,0) {$\Bigr\}$};
+  \foreach \x in {.67,2,3.33} \node at (\x,-.1) {,};
+  \draw[->] (a)--(l); \draw[->] (b)--(l); \draw[->] (c)--(u);
+  \draw[->] (s)--(e); \draw[->] (t)--(u);
+\end{tikzpicture}
+\end{center}
+On peut dire qu'elle n'est ni injective ni surjective. Mais demander si elle est continue ne veut, à ce stade, rien dire. Ce n'est pas parce que ces ensembles n'ont qu'un nombre fini d'éléments : on peut parfaitement donner un sens à la continuité d'une telle fonction, à condition d'introduire une structure qui permet de parler de continuité. Cette structure est la \emph{topologie} :
+\[
+\text{continuité}\;\longrightarrow\;\underline{\text{topologie}}\ :\ \text{structure particulière}.
+\]
+
+\video{00:10:48} La topologie, en tant que discipline mathématique, est extraordinairement vaste et profonde. Le mot n'est pas employé ici pour désigner cette discipline, mais une structure particulière dont on peut munir un ensemble donné, ensemble dont les éléments sont les événements dans le cas de l'espace-temps.
+
+\paragraph{Définition.} Une \emph{topologie} sur un ensemble $E$ est un ensemble $\mathcal{O}$ de sous-ensembles, qu'on appelle \underline{\emph{ouverts}}, vérifiant les propriétés suivantes :
+\begin{itemize}
+\item[--] $\varnothing\in\mathcal{O}$ ;
+\item[--] $E\in\mathcal{O}$ ;
+\item[--] $A\in\mathcal{O}$ et $B\in\mathcal{O}\ \Longrightarrow\ A\cap B\in\mathcal{O}$ ;
+\item[--] $\{A_i\}_{i\in I}$ où $A_i\in\mathcal{O}\ \Longrightarrow\ \displaystyle\bigcup_{i\in I}A_i\in\mathcal{O}$.
+\end{itemize}
+
+\video{00:14:43} Autrement dit, parmi tous les sous-ensembles possibles de l'ensemble de départ, on en sélectionne certains, que l'on appelle ouverts. L'ensemble vide, qui est un ensemble sans élément, et l'ensemble complet doivent en faire partie. Si l'on prend deux ouverts quelconques, leur intersection doit encore faire partie des ensembles sélectionnés. Enfin, l'union d'une collection quelconque d'ouverts doit être un ouvert ; $I$ est ici un ensemble d'indexation, qui n'est pas forcément fini, ni même forcément dénombrable.
+
+La \emph{puissance} d'un ensemble $E$ est l'ensemble de tous ses sous-ensembles :
+\[
+\mathcal{P}(E)\ :\ \text{l'ensemble de tous les sous-ensembles de } E .
+\]
+Une topologie s'obtient donc en prenant, parmi les éléments de $\mathcal{P}(E)$, certains sous-ensembles qui vérifient les quatre propriétés ci-dessus. L'intérêt de cette définition est qu'elle permet de définir une notion de continuité.
+
+\paragraph{\texorpdfstring{Exemple de $\mathbb{R}$}{Exemple de R}.}
+
+\video{00:18:10} Pour s'appuyer sur l'intuition, on considère l'ensemble $\mathbb{R}$, représenté par la droite réelle.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+  \node at (-1.6,.35) {$\mathbb{R}$};
+  \draw (-2,0)--(6,0);
+  \foreach \x/\l in {1/a,3/b} {\draw (\x,-.15)--(\x,.15); \node[below] at (\x,-.15) {$\l$};}
+  \foreach \x/\l in {2/c,4/d} {\draw (\x,-.15)--(\x,.15); \node[above] at (\x,.15) {$\l$};}
+  \draw (1,-.07)--(2,-.07);
+  \draw (3,-.07)--(4,-.07);
+\end{tikzpicture}
+\end{center}
+L'intervalle $]a,b[$ est dit \emph{ouvert} :
+\[
+]a,b[\ =\ \{x\in\mathbb{R},\ a<x\ \text{et}\ x<b\}.
+\]
+L'intervalle $[a,b]$ est dit \emph{fermé}, ce qui veut dire que son complémentaire dans l'ensemble considéré, $]{-\infty},a[\ \cup\ ]b,\infty[$, est ouvert. Il y a aussi des sous-ensembles, comme $[a,b[$, qui ne sont ni ouverts ni fermés : $[a,b[$ n'est pas un ouvert, et son complémentaire n'en est pas un non plus.
+
+\video{00:19:53} Les propriétés énoncées plus haut sont vraies pour les ouverts au sens ordinaire. Ainsi, avec les points de la figure,
+\[
+]a,b[\ \cap\ ]c,d[\ =\ ]c,b[
+\]
+est bien un ouvert, et une union d'intervalles ouverts telle que $]a,c[\ \cup\ ]b,d[$ est encore un ouvert. La \emph{topologie standard} de la droite des réels est engendrée par les intervalles ouverts : les intersections d'intervalles ouverts sont encore des intervalles ouverts, et si l'on prend toutes leurs unions, y compris des unions infinies, on a encore un intervalle ouvert.\footnote{NdR : une union d'intervalles ouverts est toujours un \emph{ouvert}, mais pas nécessairement un \emph{intervalle} ouvert, comme le montre l'exemple $]a,c[\ \cup\ ]b,d[$ qui précède. Pour les intersections, il faut se limiter aux intersections finies, comme il est dit juste après.}
+
+\video{00:21:33} Attention : ce n'est pas vrai pour une intersection \emph{infinie}. L'intersection de deux ouverts est un ouvert ; celle de trois ouverts aussi, puisque l'intersection des deux premiers est un ouvert que l'on intersecte avec le troisième ; de proche en proche, on peut faire l'intersection d'un nombre aussi grand que l'on veut d'ouverts. Mais l'intersection d'une infinité d'ouverts peut ne pas être ouverte. Par exemple, pour un point quelconque $a$,
+\[
+A_n=\,\Bigl]a-\frac1n,\,a+\frac1n\Bigr[\,,\qquad \bigcap_{n\in\mathbb{N}}A_n=\{a\},
+\]
+car $a$ est le seul point qui se trouve dans tous ces intervalles ; et le singleton $\{a\}$ n'est pas un ouvert.
+
+\video{00:23:04} En revanche, une union, même infinie, d'ouverts est un ouvert :
+\[
+\bigcup_{n\in\mathbb{N}}\,\Bigl]a-\frac1n,\,b\Bigr[\ =\ ]a,b[
+\]
+car il n'y a aucun point de $]a,b[$ qui ne soit dans l'un de ces intervalles.\footnote{NdR : l'égalité est fausse telle qu'elle est écrite au tableau : ces intervalles sont emboîtés et contiennent tous $a$ ; leur union est le plus grand d'entre eux, $]a-1,b[$ (pour $n\geq1$). L'exemple voulu est $\bigcup_n\,]a+\frac1n,b[\ =\ ]a,b[$. Dans cette formule comme dans la précédente, il faut par ailleurs prendre $n\geq 1$.}
+
+En résumé, une union infinie d'ouverts est ouverte, une intersection finie d'ouverts doit être ouverte, une intersection infinie d'ouverts peut être ouverte mais n'est pas obligée de l'être. L'exemple de $\mathbb{R}$ montre que ces propriétés sont celles de ce qu'on appelle ordinairement les ouverts ; l'idée est de les prendre comme fondatrices de ce qu'on appelle une topologie. Dès lors qu'un ensemble de sous-ensembles les vérifie, on peut appeler ces sous-ensembles des ouverts. Sur $\mathbb{R}$, on a la topologie standard, mais on peut en choisir d'autres.
+
+\paragraph{Exemple d'un ensemble fini.}
+
+\video{00:24:38} Sur un ensemble quelconque, par exemple
+\[
+E=\{1,\,3,\,\carre,\,\bonhomme\},
+\]
+on peut définir une topologie en déclarant ouverts certains sous-ensembles. Il doit y avoir $\varnothing$ et $E$. On peut ensuite déclarer ouverts $\{1\}$ et $\{3,\carre\}$. Si l'on s'arrête là, les axiomes ne sont pas vérifiés : toutes les intersections d'ouverts sont bien ouvertes (par exemple $\{1\}\cap\{3,\carre\}=\varnothing$, d'où la nécessité de l'ensemble vide), mais l'union $\{1\}\cup\{3,\carre\}$ ne fait pas partie de la liste. Il faut donc la rajouter :
+\[
+\mathcal{O}=\bigl\{\varnothing,\ E,\ \{1\},\ \{3,\carre\},\ \{1,3,\carre\}\bigr\}.
+\]
+Toutes les intersections et toutes les unions de ces sous-ensembles sont encore dans $\mathcal{O}$ : on a défini une topologie sur $E$. On ne pourrait pas, par exemple, y ajouter simplement $\{3,\bonhomme\}$, car son intersection avec $\{3,\carre\}$ est $\{3\}$, qui n'est pas dans la liste. La définition est donc contraignante, mais elle laisse aussi beaucoup de liberté.
+
+\video{00:27:55} Il est absolument capital de voir que, sur un ensemble donné, on peut choisir différents types de topologies. En particulier, sur n'importe quel ensemble, on peut toujours mettre les deux topologies extrêmes suivantes.
+\begin{itemize}
+\item La \emph{topologie triviale}, constituée uniquement de l'ensemble vide et de $E$ :
+\[
+\mathcal{O}_{\text{triviale}}=\{\varnothing,\,E\}.
+\]
+Elle vérifie les axiomes, mais ne permet pas d'avoir une notion très fine de la continuité.
+\item La \emph{topologie discrète}, constituée de tous les sous-ensembles :
+\[
+\mathcal{O}_{\text{discrète}}=\mathcal{P}(E).
+\]
+N'importe quelle intersection et n'importe quelle union de sous-ensembles étant un sous-ensemble, les axiomes sont toujours vérifiés.
+\end{itemize}
+De manière générale, on peut définir sur un ensemble quelconque des tas de topologies différentes, et chacune donne une notion différente de la continuité. Cette définition est la bonne : elle capture l'idée de continuité de manière complètement générale et abstraite, et redonne ce que l'on veut dans le cas où l'ensemble est $\mathbb{R}$ ou $\mathbb{R}^n$.
+
+\paragraph{\texorpdfstring{Topologie standard de $\mathbb{R}^n$}{Topologie standard de Rn}.}
+
+\video{00:30:33} Sur $\mathbb{R}^n$, la \emph{topologie standard} est la topologie engendrée par les \emph{boules ouvertes}. La topologie \emph{engendrée} par un certain nombre de sous-ensembles s'obtient en faisant toutes leurs intersections et toutes leurs unions possibles :\footnote{NdR : toutes les intersections \emph{finies}. Avec des intersections infinies de boules ouvertes, on obtiendrait tous les singletons, comme dans l'exemple des $A_n$ ci-dessus.} chaque fois que l'intersection ou l'union d'éléments n'y est pas, on la rajoute, comme dans l'exemple précédent. On peut toujours compléter ainsi, ne serait-ce qu'en prenant tous les sous-ensembles ; la topologie engendrée est la topologie \emph{minimale} qui contient les éléments donnés : on n'ajoute que ce dont il y a besoin, sans rien mettre dont on aurait pu se passer.
+
+\video{00:32:04} La boule ouverte de rayon $r>0$ autour d'un point $(x_1,x_2,\dots,x_n)$ est
+\[
+B_r\,\underbrace{(x_1,x_2,\dots,x_n)}_{\in\,\mathbb{R}^n}=\Bigl\{(y_1,y_2,\dots,y_n)\in\mathbb{R}^n,\ \sum_{i=1}^{n}(x_i-y_i)^2<r^2\Bigr\},\qquad r>0 .
+\]
+On reconnaît dans cette expression la distance euclidienne, mais on n'a pas besoin de considérer que c'est une distance, ni de munir $\mathbb{R}^n$ d'une notion de distance, pour définir les boules ouvertes : la formule ci-dessus suffit.
+
+\video{00:34:04} Évidemment, $\mathbb{R}^n$ est aussi un espace métrique, avec cette distance naturelle. Or un espace métrique est toujours muni d'une structure topologique naturelle associée à sa distance : celle des boules ouvertes, où $r$ correspond à la distance. La notion de distance est donc plus forte que la notion de topologie : une distance donne une topologie associée, mais on peut avoir une topologie sans avoir de distance. Dans l'exemple de l'ensemble fini $E$, dire que deux points sont à une certaine distance l'un de l'autre n'a aucun sens ; on a néanmoins une topologie, et cela suffit pour parler de continuité.
+
+\video{00:35:05} Si l'on dispose d'une distance, on peut définir la continuité en disant que, lorsqu'on se rapproche de plus en plus d'un point, au sens où la distance est de plus en plus petite, l'image par la fonction se rapproche aussi de plus en plus. Toute l'idée est ici de construire une notion de continuité indépendamment d'une notion de distance, tout simplement parce que, dans l'espace-temps, il n'y a pas de notion de distance. Il faut donc capturer la notion sous-jacente minimale qui permet de parler de continuité.
+
+\paragraph{Quelle topologie pour l'espace-temps ?}
+
+\video{00:36:08} On dira simplement que l'espace-temps est un ensemble muni d'\emph{une} topologie. Dans l'exemple $E=\{1,3,\carre,\bonhomme\}$, on peut désigner les éléments, mais ils n'ont pas de signification en eux-mêmes : le $3$ n'a pas de valeur numérique, sa seule signification est d'être un élément de l'ensemble. Dans l'espace-temps, il y a une infinité de points, et la question est de savoir comment les désigner. Se demander de quelle topologie il s'agit présuppose que les points sont connus, et que l'on peut former un ouvert en prenant «~celui-là, celui-là et celui-là~». Or on n'a aucun moyen préalable de dire «~celui-là~» : on ne peut pas, a priori, distinguer un événement d'un autre. On pourra éventuellement les distinguer les uns par rapport aux autres, mais la construction de l'espace à partir d'un référentiel, où un point est désigné par ses distances à l'ensemble des autres points, demande une notion de distance. Dans $\mathbb{R}^n$, les points sont identifiés par des nombres : on utilise pour le point une ontologie fixée par autre chose. Dans l'espace-temps, l'événement est ce qu'il est, mais on ne peut pas le désigner en lui-même.
+
+\video{00:39:09} La topologie permettra de définir une continuité. Le cran d'après sera de passer à la notion de \emph{variété}, variété topologique dans un premier temps, puis différentielle : l'ensemble des points de la variété sera associé à des \emph{cartes}, c'est-à-dire à une possibilité de désigner un point particulier par des coordonnées. Le choix de la manière de le faire sera, lui, arbitraire.
+
+\video{00:39:47} On a l'habitude de considérer que les points sont définis par eux-mêmes. Mais dire «~le point de coordonnées $2,3,5,2$~» ne veut rien dire tant que l'on n'a pas précisé les axes, et s'ils sont cartésiens ou non : il faut choisir un système de coordonnées (cartésiennes, polaires, etc.), et il faut aussi choisir un référentiel. On a ensuite tendance à oublier que c'est un code particulier, à identifier un point avec les nombres que sont ses coordonnées, et à assimiler ce qui se passe dans le monde à ce qui se passe dans la lecture, dans la formalisation du monde. C'est ce qu'il faudra petit à petit déconstruire, en distinguant à chaque moment ce qui est défini en soi et concerne la réalité physique, et ce qui concerne la description de cette réalité dans une certaine carte, c'est-à-dire dans un certain choix de système de coordonnées.
+
+Que ce qui se passe dans le monde ne dépende pas de la manière dont on le regarde est déjà vrai en physique classique. On finit pourtant par l'oublier, parce qu'il y existe des coordonnées qui paraissent spontanément les bonnes, les coordonnées cartésiennes, dans lesquelles on sait calculer la distance. La distance y est une chose physique, intrinsèque, et il y a entre deux points un vecteur, avec une direction et une longueur, qui est une donnée objective de la réalité physique. Ce ne sera plus le cas ici, et l'on sera obligé de réaliser en permanence que ce que l'on écrit est une écriture dans un certain système, alors que les lois de la physique sont exprimées en termes de la chose réelle.
+
+\video{00:44:03} En résumé, on peut définir une topologie sur n'importe quel ensemble et, sur $\mathbb{R}^n$, il y a une topologie naturelle, dite standard, donnée par les boules ouvertes. Dans l'espace à deux dimensions, par exemple, l'intersection de deux boules sans leur bord n'est plus une boule, mais reste un ouvert. En faisant aussi les unions, on retrouve exactement la notion habituelle d'ensemble ouvert et, en prenant le complémentaire, celle d'ensemble fermé.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \begin{scope}\clip (0,0) circle (1.25); \fill[gray!25] (2.05,.3) circle (1.15);\end{scope}
+  \draw[dashed] (0,0) circle (1.25) (2.05,.3) circle (1.15);
+  \foreach \p in {(0,0),(2.05,.3)} \draw \p +(-.08,-.08)--+(.08,.08) \p +(-.08,.08)--+(.08,-.08);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{3) Voisinage}
+
+\video{00:45:41} La notion de voisinage, familière dans $\mathbb{R}^n$, peut être définie de façon complètement générale, sans s'appuyer sur d'autres structures que celles que l'on a déjà introduites.
+
+\paragraph{Définition.} Soient un point $p\in E$ et un sous-ensemble $V\in\mathcal{P}(E)$.
+\begin{center}
+$V$ est \emph{voisinage} de $p$ si $\ \exists\, U\in\mathcal{O},\quad p\in U\ \text{ et }\ U\subset V$.
+\end{center}
+Il est naturel que, pour être un voisinage de $p$, l'ensemble $V$ doive contenir $p$ ; mais il n'est pas nécessaire de l'exiger en plus, puisque si $p\in U$ et $U\subset V$, alors $p\in V$.
+
+\video{00:48:02} Autrement dit, $V$ est un voisinage de $p$ dès lors que l'on peut caser un ouvert entre $p$ et $V$. L'ensemble $V$ lui-même n'est pas obligé d'être ouvert : il peut contenir sa frontière, et même être l'union de plusieurs morceaux.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+  \draw[thick,fill=gray!10] (0,0) .. controls (-.4,1.9) and (1.2,3.1) .. (3.4,3) .. controls (5.6,2.9) and (7,.6) .. (6.7,-.8)
+     .. controls (6.4,-2.1) and (4.2,-2.3) .. (3.7,-1.5) .. controls (3.3,-.8) and (3.6,.1) .. (2.1,.15) .. controls (1.2,.15) and (.1,-.5) .. (0,0);
+  \draw[thick,fill=gray!10] (1.6,-1.5) circle (.28);
+  \draw[dashed,fill=white] (3.4,1.5) circle (.62);
+  \fill (3.4,1.5) circle (.045) node[right] {$p$};
+  \node at (4.35,1.75) {$U$};
+  \node at (5.5,.2) {$V$};
+\end{tikzpicture}
+\end{center}
+En particulier, tout ouvert qui contient $p$ est un voisinage de $p$, puisqu'on peut placer cet ouvert lui-même entre $p$ et lui. Ainsi, dans l'ensemble fini $E$ muni de la topologie ci-dessus, $\{3,\carre\}$ est un voisinage du point $3$.
+
+C'est l'idée intuitive que l'on a visuellement avec la topologie standard, mais elle ne fait appel à aucune notion de distance, à rien d'autre que le choix de sous-ensembles que l'on appelle ouverts.
+
+\subsection*{4) Limite}
+
+\video{00:49:53} Dès que l'on a une notion de voisinage, on a une notion de limite. On considère une suite de points $p_1,p_2,p_3,\dots,p_n,\dots$ qui se rapprochent de plus en plus d'un point $L$. La figure utilise une idée géométrique standard, avec beaucoup plus de notions qu'il n'en faut, puisqu'elle est dessinée sur un espace qui est lui-même métrique.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+  \draw[thick] (0,0) .. controls (-.4,1.9) and (1.2,3.1) .. (3.4,3) .. controls (5.6,2.9) and (7,.6) .. (6.7,-.8)
+     .. controls (6.4,-2.1) and (4.2,-2.3) .. (3.7,-1.5) .. controls (3.3,-.8) and (3.6,.1) .. (2.1,.15) .. controls (1.2,.15) and (.1,-.5) .. (0,0);
+  \foreach \x/\y in {1.8/1.95,2.5/2.0,3.05/1.85,3.36/1.64,3.5/1.48} \draw (\x-.07,\y-.07)--(\x+.07,\y+.07) (\x-.07,\y+.07)--(\x+.07,\y-.07);
+  \node[above] at (1.8,1.98) {$p_1$}; \node[above] at (2.5,2.03) {$p_2$}; \node[above] at (3.1,1.88) {$p_3$};
+  \node[right] at (3.6,1.75) {$p_n$};
+  \draw (3.55,1.4) circle (.2);
+  \fill (3.58,1.36) circle (.045);
+  \node[below] at (3.62,1.2) {$L$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Définition.} On dit que $L$ est \emph{limite} de la suite $\{p_n\}_{n\in\mathbb{N}}$ si
+\[
+\forall\, V \text{ voisinage de } L,\quad \exists N\in\mathbb{N},\quad \forall n\geq N,\quad p_n\in V .
+\]
+
+\video{00:51:13} On ne peut pas dire ici que la distance à $L$ est de plus en plus petite, puisqu'on n'a pas de notion de distance. Mais on a une topologie, donc une notion de voisinage : quel que soit le voisinage de $L$, aussi petit, aussi exclusif soit-il, il y a un moment à partir duquel tous les points de la suite sont dedans, et n'en ressortent plus. L'exiger pour un seul voisinage ne suffirait pas, car l'ensemble complet est toujours un voisinage de $L$.
+
+Toutes ces notions sont l'abstraction minimale de celles que l'on a dans un espace familier, qui possède toutes les structures que l'on aimerait que l'espace-temps ait, mais qu'il n'a pas.
+
+\subsection*{5) Continuité}
+
+\video{00:53:37} On considère un ensemble de départ $A$, un ensemble d'arrivée $B$ et une fonction $f$ qui, à chaque élément de $A$, associe un élément de $B$.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1]
+  \draw[thick,rotate around={-25:(0,0)}] (0,0) ellipse (.95 and 1.6);
+  \draw[thick,rotate around={-25:(5,0)}] (5,0) ellipse (.95 and 1.6);
+  \node at (-1.2,1.1) {$A$}; \node at (6.3,1.2) {$B$};
+  \foreach \n/\x/\y in {a1/.5/1,a2/0/.35,a3/-.35/-.3,a4/-.5/-.95,b1/5.4/.95,b2/5.0/.4,b3/4.7/-.6}
+    {\coordinate (\n) at (\x,\y); \draw (\x-.06,\y-.06)--(\x+.06,\y+.06) (\x-.06,\y+.06)--(\x+.06,\y-.06);}
+  \begin{scope}[->,shorten >=3pt,shorten <=3pt]
+  \draw (a1) to[bend left=14] (b1);
+  \draw (a2) to[bend right=12] (b3);
+  \draw (a3) to[bend left=12] (b2);
+  \draw (a4) to[bend right=10] (b3);
+  \end{scope}
+  \node at (2.4,-1.6) {$f$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Définition.} $f$ est \emph{continue} si
+\[
+\forall\, U\in\mathcal{O}_B,\qquad \text{préim}_f\,U\in\mathcal{O}_A ,
+\]
+où la \emph{préimage} (image réciproque) par $f$ d'un sous-ensemble $S\in\mathcal{P}(B)$ est l'ensemble des antécédents des points de $S$ :
+\[
+\text{préim}_f(S)=\{p\in A,\ f(p)\in S\},\qquad S\in\mathcal{P}(B).
+\]
+
+\video{00:56:49} Ainsi, $f$ est continue si la préimage de tout ouvert est un ouvert. Dans cette définition comme dans les précédentes, le «~si~» est à la fois un «~si~» et un «~seulement si~» : il n'y a pas deux notions dont on montrerait que l'une implique l'autre, on définit la notion comme étant cela.
+
+Cette définition paraît très abstraite, et le rapport entre la préimage d'un ouvert et la continuité n'est pas évident. Le théorème suivant en est déjà, en soi, une justification.
+
+\paragraph{\underline{Théorème}.} Si $f$ est continue et si $\{p_n\}\xrightarrow[n\to\infty]{}L\in A$, alors
+\[
+\{f(p_n)\}\xrightarrow[n\to\infty]{}f(L)\in B .
+\]
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1]
+  \draw[thick,rotate around={-25:(0,0)}] (0,0) ellipse (.95 and 1.6);
+  \draw[thick,rotate around={-25:(5,0)}] (5,0) ellipse (.95 and 1.6);
+  \node at (-1.2,1.1) {$A$}; \node at (6.3,1.2) {$B$};
+  \begin{scope}[red!75!black]
+  \foreach \x/\y in {.35/.75,0/.35,-.3/.05,-.48/-.25,-.55/-.5,5.5/1.0,5.45/.35,4.95/.15,4.65/-.25,4.78/-.5}
+    \draw (\x-.05,\y-.05)--(\x+.05,\y+.05) (\x-.05,\y+.05)--(\x+.05,\y-.05);
+  \draw[densely dotted] (5.5,1.0) to[bend left=30] (5.45,.35) to[bend left=20] (4.95,.15) to[bend right=25] (4.65,-.25) -- (4.78,-.5) -- (4.95,-.75);
+  \draw[densely dotted] (.35,.75)--(0,.35)--(-.3,.05)--(-.48,-.25)--(-.55,-.5)--(-.5,-.8);
+  \fill (-.5,-.8) circle (.05) (4.95,-.75) circle (.05);
+  \draw (4.95,-.75) circle (.13);
+  \node[right] at (.35,.7) {\small $p_1$}; \node[right] at (0,.3) {\small $p_2$}; \node[right] at (-.48,-.25) {\small $p_n$};
+  \node[above right,inner sep=1.5pt] at (-.45,-.82) {\small $L$};
+  \node[above right,inner sep=1pt] at (5.08,-.7) {\small $f(L)$};
+  \draw[->,shorten >=5pt,shorten <=4pt] (-.5,-.8) to[bend right=22] (4.95,-.75);
+  \draw[->,shorten >=4pt,shorten <=14pt] (.35,.75) to[bend left=14] (5.5,1.0);
+  \end{scope}
+  \node at (2.4,-1.85) {$f$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:00:43} On retrouve là la notion de continuité : si l'on s'approche de $L$, au sens des voisinages abstraitement définis par la topologie, alors les images $f(p_1),f(p_2),f(p_3),\dots$ peuvent faire des tas de choses, mais elles finissent sur l'image de $L$. Non seulement la suite des images converge, mais elle converge vers l'image du point.
+
+La démonstration est laissée en exercice ; elle prend trois ou quatre lignes, et c'est en la faisant que l'on voit la puissance de ces définitions. Il suffit de poser ce que veut dire la conclusion : quel que soit le voisinage de $f(L)$, il y a un moment à partir duquel tous les $f(p_n)$ sont dedans. Or, dans un voisinage, on peut toujours glisser un ouvert ; l'image inverse de cet ouvert est un ouvert, et l'on peut ainsi relier la limite dans $A$ et la limite dans $B$.
+
+\video{01:01:54} Ces définitions sont complètement épurées ; il a fallu deux mille ans de mathématiques pour arriver à cette essence. On définit les ouverts avec quatre critères (le vide, l'ensemble total, les intersections et les unions), puis les voisinages à partir des ouverts, et les limites à partir des voisinages. Pour définir la continuité, les ouverts suffisent. Et cette définition, qui a l'air tirée du chapeau, garantit que si une suite converge vers un point, la suite des images converge vers l'image du point. C'est la structure minimale permettant de parler de continuité.
+
+\paragraph{Pourquoi l'image réciproque.}
+
+\video{01:04:40} On pourrait penser que la définition devrait être que l'image d'un ouvert soit un ouvert. Non : la bonne définition est dans l'autre sens, c'est l'image \emph{inverse} d'un ouvert qui doit être un ouvert. On le voit sur un dessin, avec la topologie standard, pour une fonction de $\mathbb{R}$ dans $\mathbb{R}$, $f(x)=y$, qui n'est explicitement pas continue : elle présente un saut. L'ensemble de départ est l'axe des $x$, l'ensemble d'arrivée celui des $y$.
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.88cm,>=stealth]
+  \definecolor{jaune}{rgb}{.85,.62,0}
+  \definecolor{bleuc}{rgb}{0,.45,.85}
+  \definecolor{violetc}{rgb}{.55,.2,.75}
+  \draw[->] (-.4,0)--(13.6,0) node[below] {$x$};
+  \draw[->] (0,-.4)--(0,7.1) node[left] {$y$};
+  % reports de l'intervalle violet
+  \begin{scope}[violetc!60,very thin]
+    \draw (0,1.9)--(12.35,1.9) (0,3.1)--(12.35,3.1);
+    \draw (2.08,0)--(2.08,1.9) (4.2,0)--(4.2,2.4) (10.39,0)--(10.39,3.1) (10.87,0)--(10.87,1.9) (11.77,0)--(11.77,1.9) (12.35,0)--(12.35,3.1);
+  \end{scope}
+  % graphe
+  \draw[thick] plot coordinates {(1.00,0.50) (1.13,0.76) (1.27,1.00) (1.40,1.23) (1.53,1.42) (1.67,1.57) (1.80,1.69) (1.93,1.79) (2.07,1.89) (2.20,1.98) (2.33,2.05) (2.47,2.11) (2.60,2.15) (2.73,2.18) (2.87,2.22) (3.00,2.25) (3.13,2.28) (3.27,2.30) (3.40,2.33) (3.53,2.35) (3.67,2.37) (3.80,2.38) (3.93,2.39) (4.07,2.40) (4.20,2.40)};
+  \draw[thick] plot coordinates {(4.20,3.65) (4.32,3.85) (4.44,4.05) (4.56,4.23) (4.68,4.40) (4.79,4.55) (4.91,4.68) (5.03,4.77) (5.15,4.85) (5.27,4.92) (5.39,4.98) (5.51,5.03) (5.63,5.08) (5.75,5.13) (5.86,5.18) (5.98,5.23) (6.10,5.29) (6.22,5.36) (6.34,5.45) (6.46,5.54) (6.58,5.64) (6.70,5.75) (6.82,5.86) (6.94,5.96) (7.05,6.07) (7.17,6.16) (7.29,6.24) (7.41,6.31) (7.53,6.37) (7.65,6.43) (7.77,6.49) (7.89,6.54) (8.01,6.57) (8.12,6.60) (8.24,6.60) (8.36,6.57) (8.48,6.53) (8.60,6.46) (8.72,6.38) (8.84,6.29) (8.96,6.19) (9.08,6.07) (9.19,5.90) (9.31,5.68) (9.43,5.44) (9.55,5.17) (9.67,4.89) (9.79,4.62) (9.91,4.35) (10.03,4.06) (10.15,3.75) (10.26,3.43) (10.38,3.12) (10.50,2.83) (10.62,2.55) (10.74,2.25) (10.86,1.94) (10.98,1.64) (11.10,1.39) (11.22,1.24) (11.34,1.21) (11.45,1.30) (11.57,1.48) (11.69,1.72) (11.81,1.99) (11.93,2.26) (12.05,2.49) (12.17,2.73) (12.29,2.97) (12.41,3.22) (12.52,3.48) (12.64,3.75) (12.76,4.02) (12.88,4.31) (13.00,4.60)};
+  \fill (4.2,2.4) circle (2pt);
+  \filldraw[fill=white] (4.2,3.65) circle (2pt);
+  \node at (1.45,.75) {$f$};
+  % intervalles sur l'axe des y
+  \foreach \a/\b/\c/\s in {1.9/3.1/violetc/0,3.4/4.5/red/0,5.0/5.8/jaune/0,5.5/6.3/bleuc/-.18}
+    {\draw[very thick,\c] (\s,\a)--(\s,\b);
+     \draw[thick,\c] (\s-.12,\a-.1)--(\s-.12,\a)--(\s+.12,\a)--(\s+.12,\a-.1) (\s-.12,\b+.1)--(\s-.12,\b)--(\s+.12,\b)--(\s+.12,\b+.1);}
+  % préimages sur l'axe des x
+  \foreach \a/\b/\c/\s in {10.39/10.87/violetc/0,11.77/12.35/violetc/0,5.43/6.75/jaune/0,9.25/9.62/jaune/0,6.41/7.40/bleuc/-.35,8.82/9.40/bleuc/-.35}
+    {\draw[very thick,\c] (\a,\s)--(\b,\s);
+     \draw[thick,\c] (\a-.09,\s-.13)--(\a,\s-.13)--(\a,\s+.13)--(\a-.09,\s+.13) (\b+.09,\s-.13)--(\b,\s-.13)--(\b,\s+.13)--(\b+.09,\s+.13);}
+  \draw[very thick,violetc] (2.08,0)--(4.2,0);
+  \draw[thick,violetc] (1.99,-.13)--(2.08,-.13)--(2.08,.13)--(1.99,.13);
+  \fill[violetc] (4.2,0) circle (2.4pt);
+\end{tikzpicture}
+\end{center}
+Chaque point de l'ensemble de départ a une seule image. Au niveau du saut, le point appartient donc à l'une des deux branches (ici celle du bas, point plein), et l'autre branche est ouverte à cet endroit (point vide).
+
+\video{01:06:10} On prend d'abord un intervalle ouvert (en jaune) sur l'axe des $y$, en excluant explicitement ses deux extrémités. Sa préimage est l'ensemble des points dont l'image se trouve dedans ; c'est un ouvert, justement parce que les extrémités ne sont pas prises. Si la fonction repasse ensuite par les mêmes valeurs, il faut ajouter un autre petit intervalle, qui est à nouveau ouvert. Il en va de même pour un autre intervalle ouvert (en bleu) : sa préimage est une union de petits morceaux tous ouverts.
+
+\video{01:08:04} On prend maintenant l'intervalle ouvert violet, qui contient la valeur de $f$ au point du saut. Sa préimage est formée de plusieurs morceaux. Tout va bien à droite, où ce sont des intervalles ouverts. Mais le morceau de gauche contient le point du saut, et il n'y a rien derrière : ce n'est pas un ouvert. Un ouvert est un voisinage de chacun de ses points, alors que ce morceau n'est même pas un voisinage du point du saut : on ne peut pas y glisser un petit ouvert autour de ce point.
+
+\video{01:10:01} Si l'on exclut ce point de la branche du bas, la préimage devient ouverte ; mais il faut alors le mettre sur la branche du haut, sinon un point n'aurait pas d'image et l'on n'aurait plus une fonction. Et c'est dans ce cas l'image réciproque d'un intervalle situé en haut du saut (\douteux{en rouge}) qui contient le point de départ de la branche et n'est pas ouverte. Partout où il n'y a pas de discontinuité, la préimage d'un ouvert est un ouvert ; là où il y a la discontinuité, cela ne marche pas. La bonne notion est donc bien celle-là : la préimage de tout ouvert doit être ouverte.
+
+\paragraph{La continuité dépend des topologies.}
+
+\video{01:11:09} La définition de la continuité d'une fonction entre deux ensembles fait intervenir la topologie $\mathcal{O}_B$ définie sur $B$ et la topologie $\mathcal{O}_A$ définie sur $A$. Chaque ensemble vient avec sa topologie, et il n'y a aucun sens à dire qu'une fonction entre deux ensembles est continue s'il n'y a pas de topologie. La propriété énoncée dans le théorème est une continuité un tout petit peu plus faible, qui s'appelle la continuité par limite ; elle demande elle aussi une notion minimale de proximité, à travers les voisinages. Il faut toujours faire attention à ce mot de proximité, car il n'y a pas de notion de distance derrière.
+
+\video{01:12:31} C'est cela qui définit la structure topologique de l'espace. Par exemple, une sphère, un ellipsoïde et un «~patatoïde~» sont le même espace, que l'on appelle $S^2$, la sphère à deux dimensions.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \begin{scope}[thick,red!70!black]
+    \draw (0,0) circle (1.2);
+    \draw[thin] (-1.2,0) arc (180:360:1.2 and .3);
+    \draw (4,0) ellipse (1.75 and 1.05);
+    \draw[thin] (2.25,0) arc (180:360:1.75 and .25);
+    \draw (7.3,.9) .. controls (7.3,1.6) and (8.1,1.6) .. (8.2,1.0) .. controls (8.4,.2) and (9,.2) .. (9.4,.5)
+       .. controls (9.9,1) and (10.7,.7) .. (10.5,-.1) .. controls (10.2,-1.1) and (9.2,-1.5) .. (8.4,-1.4) .. controls (7,-1.2) and (6.9,-.2) .. (7.3,.9);
+    \draw[thin] (7.12,-.1) .. controls (8,-.5) and (9.6,-.5) .. (10.5,-.05);
+  \end{scope}
+  \draw[thick] (-.75,.25) .. controls (-.4,.6) and (-.1,.65) .. (.1,.45) .. controls (.35,.1) and (.1,-.5) .. (.6,-.6);
+  \foreach \x/\y in {-.55/.41,-.3/.53,-.13/.555,0/.52,.07/.47} \draw (\x,\y-.08)--(\x,\y+.08);
+  \draw[thick] (2.7,.1) .. controls (3.2,.7) and (3.6,.7) .. (4,.2) .. controls (4.4,-.35) and (5,-.35) .. (5.2,.35);
+  \foreach \x/\y in {2.93/.34,3.4/.54,3.95/.26} \draw (\x-.04,\y-.08)--(\x+.04,\y+.08);
+  \draw[thick] (7.8,.9) .. controls (7.2,.2) and (7.6,-.2) .. (8.2,-.05) .. controls (9.2,.1) and (8.2,-.8) .. (8.6,-.95) .. controls (8.8,-1) and (9.1,-.8) .. (9.5,-.6);
+\end{tikzpicture}
+\end{center}
+En tant qu'espaces topologiques, ils sont absolument indistinguables : on peut faire une bijection de l'ensemble des points de l'un vers l'ensemble des points de l'autre qui respecte la continuité.
+
+La topologie utilisée ici est la \emph{topologie induite} : pour une surface plongée dans l'espace à trois dimensions, on déclare ouverts dans la surface tous les ensembles qui sont l'intersection d'un ouvert de l'espace global avec la surface.
+
+\video{01:14:33} On peut déformer la sphère comme on veut, tant qu'on le fait de façon continue : une courbe continue sur l'une est continue sur les autres. La suite de points peut avoir été complètement étirée, la courbe peut faire une espèce de nœud, revenir et repartir ; la suite des images tend toujours vers l'image de la limite. La topologie, en tant qu'ensemble de sous-ensembles que l'on déclare ouverts, capture donc toutes les notions liées à la continuité, au voisinage et aux limites.
+
+\video{01:15:51} Du point de vue de cette seule structure, dire que ces objets sont différents n'a aucun sens. Ils ont l'air différents au tableau parce qu'ils y sont matérialisés, et que le tableau a, lui, une géométrie euclidienne avec une notion de distance. La notion de forme n'existe pas en topologie, tant que l'on n'a pas introduit une structure supplémentaire qui permet d'en parler. Ce sera le cas lorsque l'on mettra une métrique, celle qui permet d'obtenir les équations d'Einstein ; mais une métrique n'est pas nécessaire, il suffit d'une dérivée covariante, ou d'une connexion. La construction se fera ainsi notion par notion.
+
+\video{01:16:48} En conclusion, dire qu'une fonction est continue n'a de sens que si l'on a défini une topologie. Si l'on change de topologie, c'est-à-dire si l'on choisit un autre ensemble de sous-ensembles que l'on appelle ouverts, une fonction continue peut très bien devenir discontinue. On peut en construire très facilement des exemples avec deux ensembles finis comme ceux vus plus haut. De même, dire qu'une suite converge vers un point n'a de sens que si l'on sait ce qu'est un voisinage, au sein duquel tous les points doivent se trouver à partir d'un certain rang, et donc que si l'on a défini des ouverts. Il y a de nombreuses façons de le faire (en nombre fini si l'ensemble n'a qu'un nombre fini d'éléments, puisqu'il n'a alors qu'un nombre fini de sous-ensembles). On a donc besoin d'une topologie pour parler de continuité, et c'est par là que commencera la construction de l'espace-temps.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+Photos dans l'ordre où le contenu a été écrit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo \texttt{c000} : tableau de \vlien{00:04:12} à \vlien{00:12:42}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo \texttt{c001} : tableau de \vlien{00:10:27} à \vlien{00:17:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo \texttt{c003} : tableau de \vlien{00:16:21} à \vlien{00:30:19}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo \texttt{c004} : tableau de \vlien{00:16:21} à \vlien{00:32:46}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo \texttt{c002} : tableau de \vlien{00:19:43} à \vlien{00:24:37}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo \texttt{c005} : tableau de \vlien{00:32:43} à \vlien{00:45:08}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo \texttt{c006} : tableau de \vlien{00:39:11} à \vlien{00:52:45}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo \texttt{c007} : tableau de \vlien{00:46:35} à \vlien{00:58:06}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo \texttt{c008} : tableau de \vlien{00:53:04} à \vlien{01:03:39}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo \texttt{c009} : tableau de \vlien{01:07:31} à \vlien{01:18:40}.}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/mfWooHIcf5s?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/mfWooHIcf5s}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour les schémas et les notations du tableau
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,babel}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}}
+\newcommand{\TpM}{T_pM}
+\newcommand{\TpMs}{T_p^{*}M}
+\newcommand{\grad}{\overrightarrow{\mathrm{grad}}}
+\newcommand{\om}{\underleftarrow{\omega}}
+\newcommand{\dd}[1]{\frac{\partial}{\partial #1}}
+\newcommand{\ddp}[1]{\left(\frac{\partial}{\partial #1}\right)_{\!p}}
+\newcommand{\lin}{\xrightarrow{\ \sim\ }}
+
+\title{Relativité Générale (2026) -- Séance 5b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Motivation}
+
+\video{00:00:20} Une expérience de relativité générale consiste simplement à lancer une balle et à la regarder retomber : la trajectoire de cette balle est une droite dans l'espace-temps, et la dérivée de sa vitesse est nulle partout. Il faut un peu de mathématiques pour donner un sens à cette affirmation, car la balle semble partir dans une direction puis revenir dans l'autre.
+
+\video{00:01:27} Il s'agit en effet de la trajectoire dans l'\emph{espace-temps}. La parabole que l'on voit est une trajectoire dans l'espace, et dans un référentiel particulier ; dans le référentiel en chute libre, c'est effectivement une ligne droite. Dans le référentiel de la balle, si l'on ne parle que de l'espace, la balle ne bouge pas. C'est d'ailleurs encore vrai lorsqu'on déplace la balle à la main, et pourtant il ne s'agit plus alors d'une ligne droite dans l'espace-temps.
+
+\video{00:02:16} On ne pourra jamais dire que la vitesse est constante, parce qu'on ne peut pas comparer des vitesses en des points différents. $\TpM$ et $T_qM$ sont deux espaces vectoriels attachés à deux points différents, et il n'y a pas de moyen de les relier : dire qu'un vecteur de l'un est le même qu'un vecteur de l'autre n'a aucun sens. L'égalité $\vec v=\overrightarrow{\text{cte}}$ n'est donc pas possible. En revanche $\vec a=\vec 0$ a un sens : la dérivée de la vitesse est nulle, ce qui ne veut pas dire que $\vec v$ est constante. Il va donc falloir introduire une notion de dérivée sur un champ de vecteurs, telle que l'accélération soit nulle tout le long de la ligne d'univers d'un corps en chute libre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.82,>={Stealth[length=2mm]},line cap=round]
+  % T_pM, T_qM
+  \node[draw,ellipse,minimum width=1.9cm,minimum height=1.45cm] (TP) at (0,0) {$\TpM$};
+  \node at (1.6,-.3) {,};
+  \node[draw,ellipse,minimum width=1.8cm,minimum height=1.4cm] (TQ) at (3.6,0) {$T_qM$};
+  % v = dr/dt
+  \node[draw,circle,minimum size=1cm] (V) at (-2,-2.9) {$\vec v$};
+  \node[anchor=west] at (-1.4,-2.9) {$=\dfrac{d\vec r}{dt}$};
+  \draw (V) -- (TP);
+  \draw[->] (-2,-4.2) -- (V);
+  % v = cte, a = 0
+  \node at (3.7,-1.9) {$\vec v=\overrightarrow{\text{cte}}\,.$};
+  \node at (3.55,-2.9) {$\vec a=\vec 0$};
+  % sphère
+  \begin{scope}[shift={(1.2,-4.9)}]
+    \draw (0,0) circle (1.25);
+    \draw (-1.22,.28) to[bend right=18] (1.2,.35);
+    \draw (-1.15,-.5) to[bend right=18] (1.13,-.5);
+    \draw (-.45,1.17) to[bend right=14] (-.25,-1.22);
+    \draw (.1,1.25) to[bend left=14] (.45,-1.17);
+    \begin{scope}[shift={(.78,.72)},rotate=-40]
+      \clip (-.38,-.26) rectangle (.38,.26);
+      \fill[white] (-.38,-.26) rectangle (.38,.26);
+      \foreach \k in {-.7,-.6,...,.7} \draw[thin] (\k,-.3) -- (\k+.3,.3);
+    \end{scope}
+    \draw[shift={(.78,.72)},rotate=-40] (-.38,-.26) rectangle (.38,.26);
+    \begin{scope}[shift={(.78,-.72)},rotate=35]
+      \clip (-.38,-.26) rectangle (.38,.26);
+      \fill[white] (-.38,-.26) rectangle (.38,.26);
+      \foreach \k in {-.7,-.6,...,.7} \draw[thin] (\k,-.3) -- (\k+.3,.3);
+    \end{scope}
+    \draw[shift={(.78,-.72)},rotate=35] (-.38,-.26) rectangle (.38,.26);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Chaque $\vec v$ appartient à un espace vectoriel local ; deux plans tangents en deux points différents sont deux espaces différents.}
+\end{figure}
+
+\video{00:03:36} On ne pourra pas non plus définir la dérivée de la vitesse comme la vitesse à l'instant suivant, moins la vitesse à l'instant courant, divisée par l'intervalle de temps que l'on fait tendre vers zéro. Mais on a déjà vu comment obtenir une vitesse sans faire la différence de deux rayons vecteurs : $\vec v=\dfrac{d\vec r}{dt}$ n'est pas possible, et pourtant on a pu définir $\vec v$. Si l'on reprend l'image de l'espace vectoriel tangent vu de l'extérieur, comme un plan tangent plongé dans un espace supérieur, un vecteur en un point et un vecteur en un autre n'appartiennent pas aux mêmes espaces : on ne peut pas en faire la différence.
+
+\video{00:04:47} On va cependant regrouper tous ces plans tangents au sein d'un même objet, le \emph{fibré tangent}, qui sera introduit la semaine prochaine. Il faudra montrer que cet ensemble a une structure de variété différentielle. On pourra alors dire si un champ de vecteurs, c'est-à-dire un vecteur en chaque point de la variété, est lisse ou non ; une fois que l'on a un champ de vecteurs lisse, on pourra en définir une dérivée, et dire si elle est nulle ou pas.
+
+\video{00:06:00} En relativité restreinte, on considère déjà des courbes de l'espace-temps indexées par leur temps propre, mais on dispose de la structure affine, qui permet de comparer les vecteurs vitesse entre tous les points. Ici, il faut d'abord fabriquer une dérivée sur un champ de vecteurs qui ait un sens. Tout ce que l'on construit est nécessaire pour écrire la loi de Newton la plus simple qui soit, «~un corps libre a une accélération nulle~», avant de pouvoir aborder les trous noirs ou l'avance du périhélie de Mercure.
+
+\section*{Fin du chapitre 3 : Esp. vectoriel tangent}
+
+\subsection*{6) Esp. vect. cotangent à $\M$ au point $p$}
+
+\video{00:08:14} La parenthèse sur l'algèbre multilinéaire étant refermée, on passe à l'espace vectoriel cotangent à la variété $\M$ au point $p$, de même que l'espace vectoriel tangent était tangent à la variété $\M$ au point $p$.
+
+\subsubsection*{a) Déf.}
+
+\video{00:08:39} L'espace vectoriel cotangent, noté $\TpMs$, est le dual de $\TpM$ :
+\[
+  \TpMs=(\TpM)^{*}\;:\qquad \TpM\lin\R .
+\]
+C'est l'ensemble des formes linéaires sur l'espace vectoriel tangent, autrement dit des objets qui prennent un vecteur et donnent un nombre, de façon linéaire. Le préfixe «~co~» est toujours celui qui fait passer du vecteur au covecteur. Un covecteur est bien sûr un vecteur de l'espace dual ; mais l'espace vectoriel de base est celui des vitesses, que l'on a construit avec soin : les \emph{vecteurs} sont les éléments de cet espace, et les \emph{covecteurs} les éléments de son dual.
+
+\subsubsection*{b) Exemple : \underline{déf.} : gradient d'1 fonction $\Cinf$ $f$}
+
+\video{00:10:20} Le gradient d'une fonction est habituellement introduit comme un vecteur. Ici, ce sera un covecteur, c'est-à-dire un élément du dual : c'en est le premier exemple, fondateur.
+
+\video{00:11:25} En physique classique, par exemple pour le gradient du potentiel lorsqu'on écrit $\vec E=\grad\,V$\footnotemark{}, le gradient est défini à partir de la variation de la fonction :
+\[
+  df=\grad\, f\cdot d\vec r ,
+\]
+\footnotetext{NdR : avec la convention usuelle, il manque un signe : $\vec E=-\grad\,V$.}%
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node[inner sep=2pt] (L) at (0,0) {$f(\vec r+d\vec r)-f(\vec r)=$};
+  \node[inner sep=2pt,anchor=west] (G) at (L.east) {$\grad\, f$};
+  \node[draw,circle,inner sep=3pt,anchor=west] (P) at ([xshift=2mm]G.east) {$\cdot$};
+  \node[draw,ellipse,inner sep=2pt,anchor=west] (D) at ([xshift=2mm]P.east) {$d\vec r$};
+  \draw ([yshift=-1mm]G.south west) to[bend right=15] ([yshift=-1mm]G.south east);
+  \node (S) at ([xshift=14mm,yshift=-13mm]P.south) {produit scalaire};
+  \draw[->] (P) -- (S);
+  \node (C) at ([yshift=-21mm]G.south) {$\left\{\begin{array}{c}\dfrac{\partial f}{\partial x}\\[3mm]\dfrac{\partial f}{\partial y}\\[3mm]\dfrac{\partial f}{\partial z}\end{array}\right.$};
+  \draw[->] ([yshift=-3mm]G.south) -- (C);
+\end{tikzpicture}
+\end{center}
+
+\video{00:12:04} Cette définition pose ici plusieurs problèmes. D'abord, $d\vec r$ n'a plus de sens sans structure affine, et \emph{a fortiori} additionner $\vec r$ et $d\vec r$, des vecteurs qui n'existent pas, ne veut rien dire. Ensuite, il y a un produit scalaire, et la variété n'en est pas munie pour l'instant.
+
+\video{00:12:43} On peut néanmoins retenir l'idée. Pour une fonction définie sur l'espace, le gradient indique dans quelle direction la fonction augmente le plus : c'est la ligne de plus grande pente. Si l'on se déplace le long d'une courbe de niveau, $d\vec r$ est tangent à cette courbe et le produit scalaire est nul : le gradient est orthogonal à la courbe de niveau en chaque point. Sur la variété, il n'y a ni produit scalaire ni notion d'orthogonalité, mais on garde l'idée de quelque chose qui représente comment la fonction varie, et qui dit comment elle varie lorsqu'on se déplace d'un certain $d\vec r$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95,>={Stealth[length=2mm]}]
+  % grand relief
+  \draw (-2.9,-1) .. controls (-4,-.2) and (-3,2.1) .. (-.3,2.1)
+        .. controls (2,2.1) and (3.5,0) .. (2.9,-.9)
+        .. controls (2.6,-1.5) and (1.2,-1.3) .. (.6,-.95)
+        .. controls (-.2,-.5) and (-.8,-.5) .. (-1.5,-.8)
+        .. controls (-2,-1) and (-2.5,-1.25) .. (-2.9,-1);
+  \draw (-1.9,0) .. controls (-2.7,0) and (-2,1.2) .. (-.4,1.2)
+        .. controls (1,1.2) and (1.6,0) .. (.9,-.05) .. controls (.4,-.1) and (-1.4,0) .. (-1.9,0);
+  \draw (-.6,.55) ellipse (.65 and .2);
+  \draw[very thick] (-.75,.4) -- (-.35,.4);
+  \draw[red,thick,->] (-.55,.58) -- (-.45,-1.05);
+  \draw[red,->] (0,.45) .. controls (.35,.1) and (.05,-.5) .. (.2,-1.1);
+  \draw[red,->] (1.05,.35) .. controls (1.8,-.3) and (2.4,-.5) .. (2.75,-1.55);
+  % petit relief rond
+  \begin{scope}[shift={(-1.6,-3)}]
+    \draw (0,0) circle (.95); \draw[rotate=10] (.02,-.1) ellipse (.48 and .28);
+    \draw[rotate=10] (-.03,-.12) ellipse (.18 and .1);
+  \end{scope}
+  % relief oblique
+  \draw[shift={(2.5,-3.3)},rotate=-48] (0,0) ellipse (1.4 and .75);
+\end{tikzpicture}
+\caption*{Courbes de niveau d'une fonction ; en rouge, la ligne de plus grande pente indiquée par le gradient.}
+\end{figure}
+
+\video{00:15:57} Sur la variété, on n'a plus de $d\vec r$, mais on a toujours des courbes. Une fonction $f$ y a aussi des courbes de niveau, qui ne sont pas forcément fermées, plusieurs points pouvant avoir la même valeur. Dire que $f:\M\to\R$ est $\Cinf$, c'est dire que, lue autour d'un point dans une carte $(\U,x)$, la fonction $f\circ x^{-1}$, de $\R^n$ dans $\R$, est $\Cinf$. Si l'on se promène le long d'une courbe, on voit cette fonction varier : c'est ainsi que l'on a défini la vitesse.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (f) at (-.9,0) {$f:$};
+  \node (M) at (0,0) {$\M$};
+  \node (R) at (3,0) {$\R$};
+  \draw[->] (M) -- node[above] {$f$} (R);
+  \draw[->] (M) -- node[left] {$(\U,x)$} node[right] {$x$} (0,-1.7);
+  \draw[<->] (-.4,-1.8) -- (-.4,-2.9) -- (.6,-2.9);
+  \fill (0,-2.4) circle (.7pt);
+  \draw[->] (.7,-2.3) -- (R);
+  \node[anchor=west] at (2.2,-1.5) {$f\circ x^{-1}$ est $\Cinf$};
+  \node[anchor=west] at (2.2,-2.2) {$\R^n\to\R$};
+  % variété, courbes de niveau, courbe
+  \begin{scope}[shift={(7.4,-.2)},line cap=round]
+    \draw (-.1,-.3) .. controls (.1,1) and (1.6,1.1) .. (3.3,.75)
+       .. controls (3.45,0) and (3.5,-.6) .. (3.2,-1.4)
+       .. controls (2.2,-.7) and (.7,-.6) .. (.5,-1.6) -- cycle;
+    \foreach \x/\y in {.45/.45,1.1/.6,1.85/.55,2.55/.4}
+       \draw (\x-.15,\y) .. controls (\x+.3,\y) and (\x-.15,\y-.6) .. (\x+.12,\y-1);
+    \draw[red,thick] (.2,0) .. controls (1.1,.4) and (1.8,.1) .. (2.75,-.7);
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche, lecture de $f$ dans une carte ; à droite, courbes de niveau de $f$ sur la variété et, en rouge, une courbe le long de laquelle on se promène.}
+\end{figure}
+
+\video{00:17:40} La variation de $f$ dépend de la direction dans laquelle on se déplace. Se déplacer de $d\vec r$, on ne peut pas le faire ; mais se déplacer sur une courbe qui a une certaine vitesse, on sait le faire. On peut donc passer directement à la vitesse :
+\[
+  \frac{df}{dt}=\boxed{\grad\, f\;\cdot\;}\;\underbrace{\frac{d\vec r}{dt}}_{\vec v}
+\]
+La vitesse ne se définit plus comme $\frac{d\vec r}{dt}$, mais on sait la définir. Reste le produit scalaire, que l'on n'a pas sur la variété. Mais si l'on prend en bloc l'ensemble encadré, c'est un objet qui s'applique à une vitesse et qui donne la dérivée de la fonction $f$, donc un nombre : c'est une forme linéaire. On met en quelque sorte le point du produit scalaire dans la définition.
+
+\video{00:19:28} Si l'on définit ordinairement le gradient comme un vecteur, c'est parce qu'il y a un produit scalaire sous-jacent ; et à un produit scalaire est associée une forme linéaire. On n'a pas ici de produit scalaire, mais on a les formes linéaires. Le gradient d'une fonction est ainsi le premier exemple de forme linéaire sur l'espace des vitesses.
+
+\paragraph{Définition du gradient d'une fonction.} Le gradient de $f$ au point $p$ est l'application
+\[
+\begin{array}{rccl}
+  (df)_p: & \TpM & \lin & \R\\[1mm]
+          & X    & \longmapsto & \boxed{(df)_p(X)\equiv X(f)}
+\end{array}
+\]
+
+\video{00:20:46} Cette définition a un sens parce que les vecteurs sont ici des dérivées directionnelles, c'est-à-dire des objets qui prennent une fonction et qui donnent un nombre. Si $X$ est la vitesse de la courbe $\gamma$ au point $\gamma(\lambda_0)$, ce nombre est la dérivée de $f\circ\gamma$ par rapport à $\lambda$, au point $\lambda_0$ :
+\[
+  v_{\gamma,\gamma(\lambda_0)}(f)=(f\circ\gamma)'\Big|_{\lambda_0} .
+\]
+C'est la dérivée au rythme du paramètre quand on se promène sur la courbe.
+
+\video{00:21:50} Pour chaque vitesse qu'on lui donne, le gradient dit à quel rythme la fonction varie quand on adopte cette vitesse. C'est précisément ainsi que l'on a défini les vitesses : comme le taux de variation de n'importe quelle fonction lorsqu'on suit la courbe au rythme de son paramètre. Cette définition capture donc l'idée habituelle du gradient, mais sans faire appel à un produit scalaire ni à un déplacement dans l'espace. On n'utilise pas la variation de la fonction, $df=\grad\, f\cdot d\vec r$, mais son taux de variation : on passe en quelque sorte directement à $\frac{df}{dt}$, en appliquant le gradient à la vitesse. Le symbole $d$ définit ainsi une opération sur $f$, que l'on généralisera plus tard.
+
+\video{00:24:51} Pour que $(df)_p$ soit un élément du dual, encore faut-il que cette application soit linéaire. C'est bien le cas, par définition du gradient et de la combinaison linéaire de vecteurs :
+\begin{align*}
+  (df)_p(X_1+\alpha X_2)&=(X_1+\alpha X_2)(f)=X_1(f)+\alpha X_2(f)\\
+  &=df(X_1)+\alpha\, df(X_2).
+\end{align*}
+
+\video{00:25:53} Il est de bon ton de noter $(df)_p$, pour préciser qu'il s'agit d'un élément du dual de l'espace vectoriel au point $p$ : en chaque point, c'est un espace différent. L'indice $p$ sera parfois omis. Si l'on a une carte $(\U,x)$ autour du point $p$, on a une base particulière de $\TpM$ :
+\[
+  (\U,x)\longrightarrow\ddp{x^i},\qquad\qquad X=\sum_i X^i\ddp{x^i}.
+\]
+
+\video{00:26:47} On s'habitue petit à petit à ne plus écrire les sommes : un indice en haut et le même indice en bas, la sommation est automatique. Il n'y a pas d'ambiguïté sur l'endroit où placer la somme, puisque toutes les applications considérées sont linéaires. En appliquant $df$ à $X$, on obtient alors, par linéarité puis par définition du gradient,
+\[
+  df(X)=df\left(X^i\ddp{x^i}\right)=X^i\,\underbrace{df\left(\ddp{x^i}\right)}
+  =X^i\ddp{x^i}f=\boxed{X^i\,\frac{\partial f}{\partial x^i}}
+\]
+
+\video{00:28:54} On retrouve exactement ce que l'on aurait dans un espace affine avec un produit scalaire bien défini :
+\[
+  v^i\,\frac{\partial f}{\partial x^i}=\vec v\cdot\vec\nabla f .
+\]
+Ce n'est donc pas par hasard que $df$ s'appelle gradient. Mais il est défini au niveau des vitesses, qui sont les seuls vecteurs définis, plutôt qu'au niveau des vecteurs position, qui n'ont pas de sens. Le symbole $\ddp{x^i}$ est bien ici un vecteur : c'est la vitesse de la $i$-ème ligne coordonnée sur la variété, autour du point $p$.
+
+\subsubsection*{c) Base de $\TpMs$ duale de $\ddp{x^i}$}
+
+\video{00:29:52} On arrive à un premier résultat majeur : la base duale de la base des $\ddp{x^i}$ est la base des $(dx^i)_p$,
+\[
+  \boxed{\ \mathcal B=\left\{\ddp{x^i}\right\}\ \longrightarrow\ \mathcal B^{*}=\left\{(dx^i)_p\right\}\ }
+\]
+où $x^i$ est la $i$-ème composante des coordonnées du point considéré dans la carte $(\U,x)$.
+
+\video{00:31:14} Dès lors que l'on se donne une carte $(\U,x)$, on lit $\U$ dans $\R^n$, avec des coordonnées $x^1,x^2,\dots,x^n$ et des lignes coordonnées. Ces lignes de la carte correspondent, par l'image inverse, à des lignes dans la variété. Le long de la ligne $x^1=$ constante, c'est $x^2$ qui varie : son vecteur tangent en $p$ est $\ddp{x^2}$ ; de même, le vecteur tangent à la ligne le long de laquelle $x^1$ varie est $\ddp{x^1}$.
+
+\begin{figure}[H]
+\centering
+\definecolor{ocre}{rgb}{.80,.58,0}
+\begin{tikzpicture}[>={Stealth[length=2mm]},line cap=round]
+  \node at (-1.6,2.1) {$(\U,x)$};
+  % variété
+  \draw (-2.4,.5) .. controls (-1.4,1.8) and (1,1.9) .. (3.1,1.6)
+     .. controls (3.4,.8) and (3.3,-.2) .. (2.8,-.9)
+     .. controls (1,-.3) and (-1.2,-.3) .. (-1.6,-1.7) -- cycle;
+  \draw (-.2,.65) ellipse (1.2 and .68);
+  \begin{scope}
+    \clip (-.2,.65) ellipse (1.2 and .68);
+    \foreach \k in {-1.5,-1.0,-.5,0,.5} \draw[ocre] (\k-.45,-.25) .. controls (\k,.4) .. (\k+.75,1.5);
+    \foreach \k in {-1.2,-.7,-.2,.3,.8} \draw[red!80!black] (\k-.5,1.6) .. controls (\k+.1,.7) .. (\k+.75,-.2);
+  \end{scope}
+  \coordinate (p) at (.16,.63);
+  \fill (p) circle (1.5pt) node[left=1pt,font=\small] {$p$};
+  \draw[ocre,very thick,->] (p) -- ++(.62,.86);
+  \node[ocre,font=\footnotesize,anchor=west] at (1.0,1.2) {$\left(\frac{\partial}{\partial x^1}\right)_{\!p}$};
+  \draw[red!80!black,very thick,->] (p) -- ++(.72,-.85);
+  \node[red!80!black,font=\footnotesize,anchor=west] at (1.0,.15) {$\left(\frac{\partial}{\partial x^2}\right)_{\!p}$};
+  % carte
+  \draw[->] (-.2,-.1) -- node[right,pos=.6] {$x$} (-.2,-2);
+  \begin{scope}[shift={(-.8,-4.2)}]
+    \node at (-.8,1.8) {$\R^n$};
+    \foreach \y in {.4,.8,1.2} \draw[ocre] (-.3,\y) -- (1.8,\y);
+    \foreach \x in {.4,.8,1.2} \draw[red!80!black] (\x,-.3) -- (\x,1.6);
+    \draw[->] (-.3,0) -- (2,0) node[below] {$x^1$};
+    \draw[->] (0,-.3) -- (0,1.8) node[right] {$x^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Lignes coordonnées de la carte et leurs images inverses dans la variété : $x^1$ varie le long des lignes jaunes, $x^2$ le long des lignes rouges.}
+\end{figure}
+
+\video{00:32:44} La notation $dx^i$ désigne bien le gradient d'une fonction. La $i$-ème coordonnée $x^i$ est en effet une fonction définie sur la variété, ou du moins sur l'ouvert qui contient $p$, puisque la carte ne couvre pas forcément toute la variété. On peut donc prendre son gradient au point $p$, et, par la même définition que précédemment, c'est l'objet qui prend un vecteur et qui donne ce vecteur appliqué à la fonction $x^i$ :
+\[
+  dx^i(V)=V(x^i).
+\]
+
+\video{00:33:49} L'affirmation est double : ces gradients des fonctions coordonnées forment une base, et c'est la base duale de la base des $\ddp{x^i}$. Pour le montrer, il suffit d'appliquer le covecteur $(dx^i)_p$ aux vecteurs de base de $\TpM$ :
+\[
+  \forall\, i,j\qquad (dx^i)_p\ddp{x^j}=\left(\dd{x^j}\,x^i\right)_{\!p}=\delta^i_j .
+\]
+La démonstration tient en une ligne. Les gradients des fonctions coordonnées jouent donc un rôle très particulier : ce sont précisément les éléments de la base duale de la base associée à la carte.
+
+\video{00:35:33} Par conséquent, toute forme linéaire sur $\TpM$, c'est-à-dire tout élément de l'espace vectoriel cotangent, se décompose de façon unique :
+\[
+  \forall\,\om\in\TpMs,\quad \exists!\,(\omega_1,\dots,\omega_n)\ \text{tq}\quad
+  \boxed{\ \om=\omega_i\,(dx^i)_p\ }
+\]
+La composante $\omega_i$ s'obtient en appliquant la forme linéaire $\om$ au $i$-ème vecteur de base, ce qui donne bien un nombre :
+\[
+  \omega_i=\om\ddp{x^i}.
+\]
+
+\subsubsection*{d) Changement de base}
+
+\video{00:37:18} On passe de la base associée à la carte $x$ à la base associée à la carte $y$ :
+\[
+  \mathcal B_x=\left\{\ddp{x^i}\right\}\ \longrightarrow\ \mathcal B_y=\left\{\ddp{y^j}\right\},
+\]
+avec $i$ et $j$ allant de $1$ à $n$. Chacun des nouveaux vecteurs de base est combinaison linéaire des anciens, et on a vu en détail, en passant d'une carte à l'autre, quelle est cette combinaison :
+\[
+  \boxed{\ \ddp{y^i}=\sum_j\left(\frac{\partial x^j}{\partial y^i}\right)\ddp{x^j}\ }
+  \qquad\text{avec}\quad \frac{\partial x^j}{\partial y^i}=\partial_i\,(x^j\circ y^{-1}),
+\]
+dérivée par rapport à la $i$-ème variable.
+
+\video{00:39:56} Les vecteurs de la base duale se transforment à l'opposé : ils sont contravariants par rapport à un changement de base de l'espace vectoriel principal. Donc
+\[
+  \boxed{\ (dy^i)_p=\sum_j\left(\frac{\partial y^i}{\partial x^j}\right)(dx^j)_p\ }
+\]
+Cela est vrai dans le cas général, lorsqu'on passe d'un espace à son dual, et donc en particulier ici. Cette formule aurait pu être écrite à partir de l'analyse ordinaire dans $\R^n$ ; on voit ici le sens qu'elle prend en géométrie différentielle.
+
+\video{00:41:27} Quant aux composantes d'un covecteur, elles sont covariantes : elles se transforment par les mêmes combinaisons linéaires que les vecteurs de base de l'espace principal $\TpM$,
+\[
+  \boxed{\ \omega^{(y)}_i=\left(\frac{\partial x^j}{\partial y^i}\right)\omega^{(x)}_j\ }
+\]
+Comme précédemment, les composantes se transforment donc à l'inverse des vecteurs eux-mêmes.
+
+\video{00:42:50} Un moyen mnémotechnique : quand l'indice est en bas, la nouvelle carte est en bas, et donc l'ancienne en haut ; quand l'indice est en haut, la nouvelle carte est en haut, et l'ancienne en bas. On passe à chaque fois de l'un à l'autre par des $\frac{\partial y}{\partial x}$ ou des $\frac{\partial x}{\partial y}$, ces deux matrices étant inverses l'une de l'autre :
+\[
+  \left[\frac{\partial y^i}{\partial x^j}\right]=\left[\frac{\partial x^i}{\partial y^j}\right]^{-1}.
+\]
+
+\video{00:45:39} En particulier, le gradient d'une fonction $f$ est une forme linéaire ; ses composantes dans la base des $(dx^i)_p$ s'obtiennent en appliquant $df$ au $i$-ème vecteur de base, ce qui revient à appliquer ce vecteur à $f$ :
+\[
+\begin{array}{r@{\;}c@{\;}l}
+  \underbrace{df} & = & (df)_i\,(dx^i)_p\\[1mm]
+  & & \ \downarrow\\[1mm]
+  & & \displaystyle df\ddp{x^i}=\left(\dfrac{\partial f}{\partial x^i}\right)_{\!p}\equiv\partial_i\,(f\circ x^{-1})\Big|_{x(p)}
+\end{array}
+\]
+L'écriture $\frac{\partial f}{\partial x^i}$ est une notation abusive : $f$ ne dépend pas en réalité des $x^i$, elle dépend du point, et donc des coordonnées du point à travers la carte. Il faut remonter de la carte à la variété, d'où $f\circ x^{-1}$, que l'on dérive par rapport à la $i$-ème coordonnée : c'est la signification mathématique précise de ce symbole.
+
+\video{00:47:06} On peut donc écrire
+\[
+  \boxed{\ df=\left(\frac{\partial f}{\partial x^i}\right)_{\!p}(dx^i)_p\ }
+\]
+C'est la formule, déjà écrite bien des fois, en particulier en thermodynamique, selon laquelle la différentielle d'une fonction d'état (on parle alors de différentielle plutôt que de gradient) est la somme des dérivées partielles multipliées par la différentielle de chacune des variables. Voilà le sens qu'elle a ici, en considérant que $\ddp{x^i}$ est un vecteur vitesse, celui de la courbe coordonnée.
+
+\video{00:48:27} En résumé, $\TpM$, l'ensemble des vitesses, c'est-à-dire des vecteurs du plan tangent, est un espace vectoriel, donc il a un dual. Ce dual, l'ensemble des formes linéaires sur les vitesses, est en fait l'ensemble des gradients des fonctions ; les $dx^i$ en forment une base particulière, qui est précisément la base duale de la base induite par une carte.
+
+\subsection*{7) Tenseurs de rang $(r,s)$ au point $p$}
+
+\subsubsection*{a) Déf.}
+
+\video{00:49:10} À partir de $\TpM$, on a construit $\TpMs$, et on peut maintenant définir les tenseurs de rang $(r,s)$ :
+\[
+  \TpM\longrightarrow\TpMs\longrightarrow T .
+\]
+Un tenseur $T$ de rang $(r,s)$ au point $p$ prend $r$ covecteurs et $s$ vecteurs, et donne un nombre, de manière multilinéaire, c'est-à-dire linéaire en chaque entrée :
+\[
+\begin{array}{rccl}
+ T: & \overbrace{\TpMs\times\cdots\times\TpMs}^{r\ \text{fois}}\times\overbrace{\TpM\times\cdots\times\TpM}^{s\ \text{fois}} & \lin & \R\\[2mm]
+    & \bigl(\omega^{(1)},\dots,\omega^{(r)},\,v_{(1)},\dots,v_{(s)}\bigr) & \longmapsto & T\bigl(\omega^{(1)},\dots,\omega^{(r)},\,v_{(1)},\dots,v_{(s)}\bigr)
+\end{array}
+\]
+
+\video{00:51:02} Chacun de ces covecteurs et chacun de ces vecteurs peut être écrit dans une base particulière, les vecteurs ayant des composantes contravariantes et les formes linéaires des composantes covariantes :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (a) at (0,0)    {$\omega^{(1)}$};
+  \node at (1.8,0) {$,\ \dots\ ,$};
+  \node (b) at (3.6,0)  {$\omega^{(r)}$};
+  \node at (5.4,0) {$,$};
+  \node (c) at (7.3,0)  {$v_{(1)}$};
+  \node at (9.3,0) {$,\ \dots\ ,$};
+  \node (d) at (11.3,0) {$v_{(s)}$};
+  \node (A) at (0,-1.6)    {$\sum\omega^{(1)}_{i_1}(dx^{i_1})_p$};
+  \node (B) at (3.6,-1.6)  {$\sum\omega^{(r)}_{i_r}\,dx^{i_r}$};
+  \node (C) at (7.3,-1.6)  {$\sum v_{(1)}^{j_1}\ddp{x^{j_1}}$};
+  \node (D) at (11.3,-1.6) {$\sum v_{(s)}^{j_s}\ddp{x^{j_s}}$};
+  \draw[->] (a)--(A); \draw[->] (b)--(B); \draw[->] (c)--(C); \draw[->] (d)--(D);
+\end{tikzpicture}
+\end{center}
+
+\video{00:52:30} Par multilinéarité, l'image du multiplet est alors
+\[
+  =\ \omega^{(1)}_{i_1}\cdots\omega^{(r)}_{i_r}\,v_{(1)}^{j_1}\cdots v_{(s)}^{j_s}\;
+  \underbrace{T_{(x)}\left(dx^{i_1},dx^{i_2},\dots,dx^{i_r},\,\dd{x^{j_1}},\dots,\dd{x^{j_s}}\right)}_{\substack{\text{composante de } T \text{ ds la base } \left(\frac{\partial}{\partial x^i}\right)\to(dx^i)\\[1mm] \text{associée à }(\U,x)\,:\quad T_{(x)}{}^{\,i_1\cdots i_r}_{\,j_1\cdots j_s}}}
+\]
+Les sommes sont implicites sur tous les indices répétés : chaque indice en bas se retrouve en haut, et inversement. Elles étaient à l'intérieur de $T$, elles se retrouvent à l'extérieur, sans ambiguïté puisque $T$ est multilinéaire.
+
+\video{00:54:34} On prend toujours la base duale dans l'espace dual. Ce n'est pas obligé en principe, puisqu'on peut décomposer les formes linéaires sur n'importe quelle base ; mais faire un autre choix compliquerait inutilement les choses, et on ne le fait jamais. On fait un choix de carte, donc de base de $\TpM$, et tout le reste s'ensuit. Si l'on change de carte, la base change, et la base duale change aussi, de la façon vue précédemment.
+
+\video{00:55:20} Les composantes de $T$ dans les bases de $\TpM$ et $\TpMs$ associées à la carte $(\U,x)$ se notent donc avec les indices du haut en haut et les indices du bas en bas, en précisant au besoin qu'il s'agit des composantes dans la base $x$.
+
+\subsubsection*{b) chgt de base}
+
+\video{00:56:00} Les composantes dans la base $y$ sont des combinaisons linéaires des composantes dans la base $x$. Elles se transforment avec les matrices de passage, $\frac{\partial x}{\partial y}$ ou $\frac{\partial y}{\partial x}$ suivant que les indices sont covariants ou contravariants. Il suffit en effet de remplacer dans $T_{(x)}\bigl(dx^{i_1},\dots\bigr)$ chacun des arguments par son expression dans la nouvelle base,
+\[
+  dx^{i_1}=\sum_{a_1}\left(\frac{\partial x^{i_1}}{\partial y^{a_1}}\right)dy^{a_1},
+\]
+avec la dérivée dans l'autre sens pour les vecteurs de base $\dd{x^{j}}$, puis de faire sortir toutes les combinaisons linéaires par multilinéarité\footnotemark{}. On obtient
+\[
+  \boxed{\ T_{(y)}{}^{\,i_1\cdots i_r}_{\,j_1\cdots j_s}
+  =\left(\frac{\partial y^{i_1}}{\partial x^{a_1}}\right)\cdots\left(\frac{\partial y^{i_r}}{\partial x^{a_r}}\right)
+   \left(\frac{\partial x^{b_1}}{\partial y^{j_1}}\right)\cdots\left(\frac{\partial x^{b_s}}{\partial y^{j_s}}\right)
+   T_{(x)}{}^{\,a_1\cdots a_r}_{\,b_1\cdots b_s}\ }
+\]
+\footnotetext{NdR : telle quelle, cette substitution donne $T_{(x)}$ en fonction de $T_{(y)}$ ; la formule encadrée, correcte, s'obtient en échangeant $x$ et $y$.}%
+
+\video{00:57:58} Tous ces objets sont définis au point $p$. On a cependant besoin d'un voisinage de $p$ : la vitesse étant la dérivée d'une fonction, dans la carte, il faut que celle-ci soit définie au moins dans un voisinage pour pouvoir prendre la dérivée.
+
+\video{00:58:27} On retrouve à chaque fois la même règle : pour un indice en haut, la nouvelle base est en haut ; pour un indice en bas, elle est en bas. Cette formule n'est pas à apprendre : il faut comprendre ce qui se passe, et c'est la conséquence directe du changement de base. Les indices du haut sont contravariants, les indices du bas covariants, comme toujours.
+
+\video{01:00:10} La position relative des indices du haut et du bas appelle un commentaire. L'ordre au sein du groupe des covecteurs est important ($i_1$ vient avant $i_2$, etc.), de même que l'ordre au sein du groupe des vecteurs ; mais l'ordre des uns par rapport aux autres ne l'est pas. Le tenseur prend $r$ covecteurs et $s$ vecteurs : le premier covecteur donné va dans la première place de covecteur, le deuxième dans la deuxième, et si entre-temps un vecteur est donné, il va dans la place des vecteurs. On peut donc écrire les indices du haut et du bas les uns au-dessus des autres, ce qui est plus compact, ou les décaler : cela ne change strictement rien.
+
+\video{01:02:14} Il faudra en revanche faire attention lorsqu'on commencera à monter et à baisser les indices en gardant la même lettre : si l'on se retrouve avec un indice de plus en haut, il faut savoir lequel des indices du bas a été monté. La difficulté viendra de l'abus de notation consistant à donner la même lettre à deux objets différents, exactement comme lorsqu'on passe du ket au bra.
+
+\subsubsection*{c) Exemples}
+
+\video{01:04:13} Le gradient $df$ est une forme linéaire : il prend $0$ covecteur et $1$ vecteur, et donne un nombre. Les formes bilinéaires prennent deux vecteurs et donnent leur «~produit scalaire~» entre guillemets ; la métrique sera ainsi un tenseur de rang $(0,2)$.
+\[
+\begin{array}{r@{\ :\quad}ll}
+  df & \text{tenseur} & (0,1)\\[1mm]
+  \text{forme bilin.} & \text{tenseur} & (0,2)
+\end{array}
+\]
+
+\newpage
+\video{01:05:11} On peut aussi voir un vecteur de $\TpM$ comme un tenseur de rang $(1,0)$, parce qu'on a identifié un espace vectoriel à son double dual, $V\simeq V^{**}$ :
+\[
+\left\|\;
+\begin{array}{rccl}
+  V\in\TpM: & \TpMs & \longrightarrow & \R\\[1mm]
+            & \omega & \longmapsto & V(\omega)=\omega(V)
+\end{array}\right.
+\]
+L'application d'un vecteur à une forme linéaire a en effet été définie comme le nombre obtenu en appliquant la forme linéaire au vecteur. Un vecteur est donc aussi une forme linéaire sur l'espace dual : il prend un élément de $\TpMs$ et donne un nombre, ce qui est exactement un tenseur de rang $(1,0)$.
+
+\video{01:07:13} Enfin, et c'est là que les choses deviennent un peu périlleuses si l'on n'y prend pas garde, on peut voir une application linéaire
+\[
+\begin{array}{rccl}
+  \hat A: & V & \longrightarrow & V\\
+          & v & \longrightarrow & \hat A(v)
+\end{array}
+\]
+comme un tenseur de rang $(1,1)$. Il faut se méfier de ce mélange de notions : un tenseur de rang $(1,1)$ est, par définition, un objet qui prend un covecteur et un vecteur et qui donne un nombre, ce qui n'a rien à voir avec une application linéaire, qui prend un vecteur et donne un vecteur.
+
+\video{01:08:28} Mais à partir d'une application linéaire $\hat A$, on peut former un tenseur de rang $(1,1)$. Pour obtenir un nombre à partir de $\omega$, de $v$ et de $\hat A$, on applique la forme linéaire non pas au vecteur de départ, mais au vecteur d'arrivée :
+\[
+\begin{array}{rccl}
+  T_A: & V^{*}\times V & \longrightarrow & \R\\[1mm]
+       & (\omega,v) & \longmapsto & \omega(\hat A v).
+\end{array}
+\]
+En tant que tenseur de plein droit, $T_A$ a des composantes, avec un indice en haut et un indice en bas : $T_A{}^{i}{}_{j}$.
+
+\video{01:10:12} Ces mêmes composantes peuvent aussi être vues comme celles d'une application linéaire, qui donne un vecteur
+\[
+  V'^{\,i}=\sum_j T^{i}{}_{j}\,V^{j}.
+\]
+Un objet avec un indice en haut et un indice en bas peut donc être vu comme un tenseur, qui prend un covecteur et un vecteur, ou comme un objet qui prend un vecteur et en donne un autre, avec les mêmes éléments.
+
+\video{01:10:49} Inversement, à partir d'un tenseur $T$ de rang $(1,1)$, on peut construire une application linéaire $A_T$ :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (T) at (0,0) {$\underset{(1,1)}{T}$};
+  \node (n) at (.7,-1.2) {$(\omega,v)\mapsto \text{nb}$};
+  \node (A) at (3,0) {$A_T\ :$};
+  \node (V) at (4.6,.3) {$V$};
+  \node (W) at (7.2,.3) {$V$};
+  \node[anchor=west] at (7.4,.5) {$\simeq V^{**}$};
+  \node (v) at (4.6,-.5) {$v$};
+  \node (Av) at (7.2,-.5) {$A_T(v)$};
+  \node (Avw) at (7.2,-2) {$A_T(v)$};
+  \node[anchor=west,inner sep=1pt] (r) at (Avw.east) {$(\omega)=T(\omega,v)$};
+  \node[rotate=90] at (7.5,-2.55) {$=$};
+  \node at (7.5,-3.1) {$\omega(A_T\,v)$};
+  \draw[->] (T) -- (A);
+  \draw[->] (V) -- (W);
+  \draw[|->] (v) -- (Av);
+  \draw[->] (Av) -- (Avw);
+\end{tikzpicture}
+\end{center}
+Au vecteur $v$, on associe le vecteur $A_T(v)$ qui, en tant qu'élément du double dual, agit sur une forme linéaire $\omega$ en donnant ce que donnait le tenseur appliqué à $\omega$ et à $v$ ; et un vecteur qui agit sur une forme linéaire, c'est la forme linéaire qui agit sur le vecteur.
+
+\video{01:13:24} Un exercice de la feuille permet de montrer le point clé : on ne perd pas d'information en route. L'application linéaire associée au tenseur lui-même associé à une application linéaire redonne l'application linéaire de départ ; de même, le tenseur associé à l'application linéaire associée à un tenseur redonne le tenseur de départ. C'est moyennant cette manipulation que l'on peut voir une application linéaire comme un tenseur de rang $(1,1)$.
+
+\video{01:14:21} C'est ce qui fait confondre les deux : l'un et l'autre s'expriment avec des éléments ayant un indice en haut et un indice en bas, donc avec des matrices. Dans un cas, on donne un bra et un ket, et on obtient un nombre ; dans l'autre, on donne un ket, et on obtient un autre ket. Les informations sous-jacentes sont les mêmes, mais ce sont des objets différents : prendre un vecteur et un covecteur pour faire un nombre n'est pas la même chose que prendre un vecteur pour faire un vecteur.
+
+\video{01:15:22} La semaine prochaine sera consacrée au chapitre sur les champs de vecteurs et la dérivée covariante, qui permettra de dire que la trajectoire de la balle est une ligne droite.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.39\linewidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:04:12} à \vlien{00:10:30}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.89\linewidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:08:39} à \vlien{00:23:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:12:03} à \vlien{00:17:37}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.28\linewidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:17:17} à \vlien{00:19:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:26:16} à \vlien{00:29:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:27:16} à \vlien{00:34:59}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:30:46} à \vlien{00:41:05}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:30:49} à \vlien{00:55:00}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:37:50} à \vlien{00:46:47}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:51:54} à \vlien{01:09:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:53:18} à \vlien{01:06:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:04:33} à \vlien{01:15:31}.}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/ZupGX2TAyG4?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/ZupGX2TAyG4}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour les schémas et les notations du tableau
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\tikzset{>={Stealth[length=2mm]}}
+\newcommand{\vd}[1]{\overset{\scriptscriptstyle\Rightarrow}{#1}} % vecteur de l'espace-temps (double flèche)
+\newcommand{\preim}{\mathop{\mathrm{preim}}\limits}
+\newcommand{\R}{\mathbb{R}}
+% Variété et espaces tangents en trois points (#1 : éléments ajoutés)
+\newcommand{\schemafibres}[1]{%
+\begin{tikzpicture}[scale=1.05]
+  \draw (0,0) .. controls (1.7,1.6) and (4,1.75) .. (6.4,1.65)
+        .. controls (5.7,.8) and (5.4,0) .. (5.3,-.9)
+        .. controls (3.4,-.7) and (1.7,-1.2) .. (.4,-2.3)
+        .. controls (.05,-1.6) and (-.05,-.8) .. cycle;
+  \node at (5.9,-.6) {$\mathcal{M}^n$};
+  \coordinate (a) at (1.75,0); \coordinate (b) at (2.75,.75); \coordinate (c) at (4.9,.65);
+  \draw[step=.25,green!55!black,shift={(.5,1.75)}] (0,0) grid (1.25,1.25);
+  \draw[step=.25,red!75!black,shift={(2.25,2.3)}] (0,0) grid (1.25,1.25);
+  \draw[step=.25,blue!70!black,shift={(4.75,2.3)}] (0,0) grid (1.5,1);
+  \draw[->,thick] (2.8,2.75) -- (3.3,3.3);
+  \draw[->,thick] (1.1,2.2) -- (1.45,2.65);
+  \draw[->] (1.3,1.75) -- node[left=1pt,fill=white,inner sep=1pt,pos=.55] {$\pi$} (a);
+  \draw[->] (2.85,2.3) -- node[left=1pt,fill=white,inner sep=1pt,pos=.35] {$\pi$} (b);
+  \draw[->] (5.1,2.3) .. controls (4.85,1.7) .. node[right=2pt,pos=.3] {$\pi$} (c);
+  \fill[green!55!black] (a) circle (2pt);
+  \fill[red!75!black] (b) circle (2pt);
+  \fill[blue!70!black] (c) circle (2pt);
+  #1
+\end{tikzpicture}}
+
+\newcommand{\vecteurstangents}{\draw[->] (a) -- +(.3,.4); \draw[->] (c) -- +(.35,.4);}
+\newcommand{\ouvertetcarte}{%
+  \draw[rotate around={35:(2.2,.35)}] (2.2,.35) ellipse [x radius=1.15,y radius=.5];
+  \node at (1.1,-.6) {$\mathcal U$};
+  \draw[->] (2.7,-.05) -- node[left,pos=.6] {$x$} (4.3,-2.2);
+  \draw[->] (4.5,-3.9) -- (4.5,-1.9);
+  \draw[->] (4.4,-3.8) -- (7.2,-3.8);
+  \draw (5.7,-2.8) ellipse [x radius=.75,y radius=.4];
+  \node at (7.2,-2.3) {$\R^n$};}
+
+\title{Relativité Générale (2026) -- Séance 6a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\begin{center}
+\Large\bfseries CHAP 4.\quad Fibré tangent, champs de vecteurs/tenseurs, dérivée covariante
+\end{center}
+
+\video{00:00:30}Ce chapitre introduit plusieurs notions cruciales : le fibré tangent, les champs de vecteurs et de tenseurs, puis la dérivée covariante. Un vecteur peut être vu comme un tenseur, mais les deux cas sont traités séparément : on commence par les champs de vecteurs, introduits à partir du fibré tangent. La dérivée covariante est l'outil clé de la géométrie différentielle telle qu'on l'utilise en relativité générale.
+
+\section*{1) Introduction}
+
+\video{00:01:29}On lance une balle, qui retombe. Sa trajectoire est une \emph{droite} : la loi de Newton dit qu'un corps soumis à aucune force va tout droit dans l'espace-temps, et la gravitation n'est pas une force, ou du moins n'est pas traitée comme telle en relativité générale. L'affirmation est troublante, tant il paraît évident que la trajectoire est courbée, la vitesse étant dirigée d'abord vers le haut, puis vers le bas. Mais cela dépend du référentiel : dans un référentiel en chute libre, la balle a bien une trajectoire rectiligne dans l'espace. Surtout, c'est dans l'espace-temps que les trajectoires sont rectilignes. Pour préciser ce point, on rappelle la loi de Newton (loi d'inertie, sans force) dans les trois cadres : physique newtonienne, relativité restreinte, relativité générale.
+
+\subsection*{Loi de Newton en physique newtonienne}
+
+\video{00:03:09}Dans un \underline{référentiel galiléen}, un corps \underline{soumis à aucune force} a un mouvement rectiligne uniforme :
+\[
+  \vec v=\overrightarrow{\mathrm{cte}},\qquad \vec v=\frac{d\vec r}{dt}.
+\]
+
+\video{00:04:15}Cet énoncé pose plusieurs problèmes.
+
+D'abord, $\vec v$ dépend du référentiel, et surtout l'énoncé fait appel à la notion de référentiel galiléen. Or on ne peut définir un référentiel galiléen que comme un référentiel dans lequel cette loi s'applique, ce qui est un peu circulaire. Ce n'est pas si gênant, car l'énoncé garde un contenu : il existe des référentiels dans lesquels la loi s'applique. Encore faut-il qu'il en existe vraiment.
+
+Le second problème, assez profond, est qu'un corps soumis à aucune force n'existe pas, puisque la gravitation a une portée infinie. On peut certes se placer loin de toutes les masses, la force étant décroissante, mais il reste conceptuellement gênant d'énoncer une loi sur une situation qui n'existe pas et qu'on ne peut donc pas tester.
+
+\video{00:06:38}Enfin, l'existence d'une classe de référentiels privilégiés, les « bons » référentiels, revient en quelque sorte à dire que l'espace est absolu ; c'était la conception de Newton. Pourtant, les points de cet espace sont relatifs : un point bien identifié d'un référentiel devient une trajectoire (rectiligne uniforme) dans un autre référentiel galiléen, et on ne peut désigner un point, suivi au cours du temps, qu'en précisant par rapport à quel référentiel. On a donc besoin d'un espace absolu fait de points qui, eux, sont relatifs. À cela s'ajoutent les objections de Leibniz, pour qui l'espace doit être relationnel : on situe un corps par rapport à d'autres, idée d'ailleurs contenue dans celle de référentiel.
+
+\subsection*{Loi de Newton en relativité restreinte}
+
+\video{00:05:43}Le grand apport de la relativité restreinte est d'identifier l'espace-temps. La loi de Newton y prend une forme extrêmement simple :
+\begin{center}
+\fbox{un corps \underline{soumis à aucune force} va \underline{tout droit} dans l'\underline{espace-temps}.}
+\end{center}
+
+\video{00:08:42}Il existe cette fois un espace-temps absolu, qui est l'ensemble des événements. Un événement n'est pas relatif : il s'est passé quelque chose ici et maintenant. On peut le repérer par différentes coordonnées et lui donner des dates différentes, mais il n'y a aucune ambiguïté sur ce qu'est un événement donné, alors qu'il y en a une sur ce qu'est un point. Les points de l'espace-temps se repèrent par rapport à une origine commune par un rayon vecteur $\vd r$ : on dispose d'une structure d'espace affine, avec un espace vectoriel sous-jacent, et « aller tout droit » a un sens, à savoir que la vitesse reste toujours parallèle à elle-même.
+
+\paragraph{$\to$ Univers bloc.}
+\video{00:10:06}Une trajectoire dans l'espace-temps est une ligne d'univers, c'est-à-dire un ensemble d'événements ; elle peut être droite ou non. Une particule s'identifie à sa ligne d'univers ; un corps, ensemble de particules ayant chacune la sienne, s'identifie à un tube d'univers. Il n'y a pas de temps extérieur : dire que la particule est ici à un certain moment, puis là plus tard, est une lecture temporelle qui n'a pas de sens intrinsèque dans la géométrie de l'espace-temps. C'est l'idée de l'univers bloc.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % ligne d'univers courbe (gauche)
+  \draw (1.3,4) .. controls (.1,3.1) and (1.6,2.8) .. (.9,1.9) .. controls (.2,1.1) and (.6,.6) .. (0,0);
+  % ligne d'univers droite, graduée
+  \draw[thick] (1,.9) -- (3.2,4);
+  \foreach \t in {.03,.09,.17,.21,.25,.45,.55,.62,.75,.9}
+    {\draw ($(1,.9)!\t!(3.2,4)+(-.09,.064)$) -- ($(1,.9)!\t!(3.2,4)+(.09,-.064)$);}
+  % ligne d'univers courbe (droite)
+  \draw (3,4.1) .. controls (2.7,3.2) and (3.3,2.9) .. (3.05,2.2) .. controls (2.1,1.7) and (2.3,1) .. (2.1,.3);
+  % tube d'univers
+  \filldraw[fill=gray!35,draw=gray!80] (4.9,3.9) .. controls (4.1,3.5) and (4.5,3.0) .. (4.7,2.6)
+     .. controls (4.6,2.1) and (3.9,1.9) .. (4.05,1.2) .. controls (4,.8) and (3.7,.6) .. (3.6,0)
+     -- (4.35,-.1) .. controls (4.3,.4) and (4.6,.5) .. (4.5,1.1) .. controls (4.6,1.7) and (5.2,1.8) .. (5.2,2.5)
+     .. controls (5.1,2.9) and (5.2,3.4) .. (5.4,3.7) -- cycle;
+\end{tikzpicture}
+\caption*{Lignes d'univers : deux courbes et une droite, sur laquelle les graduations figurent un paramétrage. À droite, un tube d'univers.}
+\end{figure}
+
+\paragraph{$\to$ Temps propre : (pseudo-)longueur parcourue.}
+\video{00:11:50}On peut néanmoins récupérer la notion de temps dont on fait l'expérience. Il n'y a pas de temps absolu, mais un temps propre, qu'on peut désigner objectivement pour chaque ligne d'univers : c'est la longueur parcourue le long de cette ligne. Il s'agit d'une pseudo-longueur, donnée par la métrique $\eta$ de l'espace de Minkowski. Avec la convention qui met le signe moins sur le temps, l'intervalle au carré est négatif le long d'une ligne d'univers ; pour un petit déplacement $d\vd r$,
+\[
+  d\tau=\sqrt{-\eta(d\vd r,d\vd r)}.
+\]
+
+\video{00:14:06}Le temps propre est une structure supplémentaire : dans l'univers bloc, la loi de Newton s'exprime sans lui. La ligne d'univers peut être décrite par un paramètre $\lambda$ quelconque ; on peut avancer, revenir, s'arrêter, repartir, sans rien changer à la ligne. En notant d'une double flèche les vecteurs de l'espace-temps,
+\[
+  \vd v=\frac{d\vd r}{d\lambda},
+\]
+la trajectoire d'un corps libre est une droite au sens où les vitesses $\vd v(\lambda)$ et $\vd v(\lambda')$ sont parallèles quels que soient $\lambda$ et $\lambda'$. Si l'on accélère le parcours, la dérivée par rapport à $\lambda$ devient plus grande, mais elle reste alignée. C'est un fait objectif, indépendant du paramétrage.
+
+\video{00:15:41}Parmi tous les paramétrages possibles, il en est un particulier : l'abscisse curviligne, c'est-à-dire la longueur parcourue le long de la courbe. Avec ce paramètre, la vitesse d'un corps libre est non seulement parallèle à elle-même, mais constante :
+\[
+  \vd v=\vd{\mathrm{cte}},\qquad \vd v(\lambda')=\vd v(\lambda)\quad\forall\lambda,\lambda'.
+\]
+Le temps propre sort ainsi naturellement. La longueur est une particularité intrinsèque de n'importe quelle ligne d'univers, droite ou courbe, et elle existe parce qu'il y a une métrique : on voit là l'importance de celle-ci.
+
+\subsection*{Loi de Newton en relativité générale}
+
+\video{00:17:52}Cette vision est très satisfaisante, mais le problème du corps « soumis à aucune force » demeure, puisque tout corps est soumis à la gravitation ; sauf si la gravitation n'est pas une force. En relativité générale, la loi est la même, \emph{idem} : un corps soumis à aucune force va tout droit dans l'espace-temps ; simplement, on a retiré la gravitation des forces.
+
+\video{00:18:57}Dans ce cadre, les corps soumis à aucune force, c'est-à-dire soumis seulement à la gravitation, existent effectivement. La force électromagnétique a elle aussi une portée infinie, mais il suffit d'une charge nulle pour ne pas y être soumis. C'est la différence entre la gravitation et toute autre force : la gravitation s'applique à tous les corps, et on peut l'annuler pour tous les corps. Une force électromagnétique peut toujours être annulée par le choix d'un bon référentiel, mais seulement pour les particules qui ont le bon rapport charge sur masse. Pour la gravitation, le rapport correspondant est celui de la masse gravitationnelle à la masse inertielle, qui est le même pour tous : c'est le principe d'équivalence.
+
+\video{00:20:41}La métrique, plus générale a priori, est maintenant notée $g$. L'idée centrale d'Einstein est de traiter la gravitation non comme une force, mais comme un aspect de la géométrie. Ce qu'on y perd, c'est la structure affine de l'espace-temps, donc l'existence du $d\vd r$. Perd-on du même coup le temps propre, qui était la somme des longueurs des petits $d\vd r$ ? Non, car on garde une notion de vitesse, et on va introduire une métrique non plus sur l'espace-temps en tant qu'espace affine, mais sur l'espace tangent, c'est-à-dire l'espace des vitesses, différent en chaque point.
+
+\video{00:22:21}On définira ainsi un champ de métriques : en chaque point, une métrique permettant de faire des produits scalaires. Mais que signifie qu'une métrique change d'un point à l'autre, si elle porte sur des espaces différents ? Il faudra construire une notion de champ de métriques dont on puisse dire qu'il est continu, et même différentiable, pour pouvoir calculer sa dérivée en un point. C'est ce qu'on va introduire dans ce chapitre.
+
+\video{00:23:20}La longueur d'une courbe se définit alors non plus comme l'intégrale de petits éléments de longueur, mais comme celle des $v\,d\lambda$ le long du paramètre. On remplace en quelque sorte $d\vec r$ :
+\[
+  \text{« }d\vec r=\vec v\,\underbrace{dt}_{d\lambda}\text{ »}
+  \qquad\longrightarrow\qquad
+  \sqrt{g(\vd v,\vd v)}\;d\lambda .
+\]
+Un signe moins apparaît sous la racine avec la convention de signature utilisée ici\footnote{NdR : ce signe manque au tableau. Avec la convention adoptée plus haut pour $\eta$, $g(\vd v,\vd v)<0$ le long d'une ligne d'univers, et il faut lire $d\tau=\sqrt{-g(\vd v,\vd v)}\;d\lambda$.}. Le résultat ne dépend pas du paramétrage : si la ligne défile deux fois plus vite, la vitesse est deux fois plus grande, mais la variation de paramètre nécessaire pour parcourir la même portion de courbe est deux fois plus petite. Comme $\vd v$ intervient au carré sous la racine, les deux effets se compensent. Le temps propre reste donc la longueur de la courbe.
+
+\video{00:25:50}Derrière tout cela se trouve la vitesse de la lumière \fbox{$c$}, simple facteur de conversion entre longueurs spatiales et longueurs temporelles. C'est ce qui explique pourquoi la trajectoire de la balle paraît si courbée alors qu'elle ne l'est qu'à peine. On oublie que le temps passe pendant la chute : une seconde correspond à $300\,000$ km. Dans une échelle où le cône de lumière est à 45 degrés, la parabole déployée dans l'espace-temps est extraordinairement étirée. Si elle était réellement aussi courbée qu'elle en a l'air à notre échelle, il faudrait invoquer une courbure gigantesque de l'espace-temps, qu'on devrait sentir.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw (-2.6,-.2) .. controls (-1.7,.5) and (-.9,.7) .. (0,.7) .. controls (1.5,.7) and (2.6,.4) .. (3.9,.35)
+        .. controls (3,-.3) and (2,-.6) .. (1.2,-.85) .. controls (-.3,-.7) and (-1.6,-.5) .. cycle;
+  \draw[->] (0,0) -- (0,4);
+  \draw[->] (-.6,.1) -- (3.2,-.1);
+  \draw (0,.28) .. controls (.65,.2) and (.65,-.2) .. (0,-.2);
+  \draw[dashed] (0,0) -- (3.2,3.2);
+\end{tikzpicture}
+\caption*{La trajectoire de la balle, mise à plat dans le plan horizontal. Le temps est porté par l'axe vertical ; en tirets, le cône de lumière, à 45 degrés.}
+\end{figure}
+
+\video{00:28:15}En résumé, le passage à l'espace-temps est un premier pas décisif : on s'affranchit de la notion de référentiel et on obtient un énoncé intrinsèque de la loi de Newton, « on va tout droit dans l'espace-temps ». Restait l'expression « soumis à aucune force », étrange dans le cas de la gravitation, à laquelle on ne peut pas ne pas être soumis et qui semble d'une nature différente. Le pas décisif de la relativité générale est de dire que ce n'est pas une force. On modifie la géométrie de l'espace-temps, qui n'est plus affine, sans changer aucun des concepts de la relativité restreinte : l'univers est donné d'un bloc, une particule est une ligne d'univers, un corps un tube d'univers, et le temps propre est la longueur le long de la courbe.
+
+\video{00:29:57}La notion de vitesse a déjà été obtenue, au prix de l'introduction de l'espace tangent. La vitesse d'une courbe $\gamma$ est la fonction qui, à une fonction $f$ quelconque définie sur l'espace-temps, attribue sa dérivée au paramètre $\lambda$ auquel on passe au point considéré :
+\[
+  v_{\gamma,\gamma(\lambda)}(f)=(f\circ\gamma)'_{|\lambda}.
+\]
+C'est une dérivée directionnelle : dériver $f$ dans différentes directions donne des valeurs différentes, d'où la notion de direction ; l'intensité de la vitesse correspond au rythme du parcours en fonction du paramètre. Les vitesses en des points différents appartiennent à des espaces différents, puisqu'elles donnent la dérivée de la fonction en des points différents.
+
+\video{00:31:33}L'espace-temps et toutes ses grandeurs sont définis intrinsèquement. On peut, si on le souhaite, mais ce n'est pas une bonne chose à faire, le voir de l'extérieur, plongé avec sa géométrie propre dans un espace plat et affine de dimension supérieure (minkowskien plutôt qu'euclidien). On se représente alors les vitesses en un point comme l'ensemble des flèches tangentes en ce point. On peut les ajouter et les multiplier par des nombres : c'est un espace vectoriel, de même dimension que la variété. D'un point à l'autre, ces espaces sont différents, et on ne peut pas en comparer les éléments.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  % contour de la surface
+  \draw (0,1.2) .. controls (.6,2.9) and (2.4,3.9) .. (4.4,3.8) .. controls (6.4,3.6) and (7.6,2.5) .. (6.9,1.2)
+        .. controls (6.4,.3) and (5.5,1) .. (4.4,1.3) .. controls (3,1.5) and (2,1) .. (1.3,.1)
+        .. controls (.6,-1.1) and (-.3,-.9) .. (0,1.2);
+  % maillage
+  \draw (.75,2.35) .. controls (.35,1) and (.45,.1) .. (.75,-.55);
+  \draw (1.65,3.0) .. controls (1.25,1.8) and (1.35,1) .. (1.6,.48);
+  \draw (2.75,3.5) .. controls (2.5,2.5) and (2.6,1.7) .. (2.85,1.2);
+  \draw (4.0,3.0) .. controls (3.8,2.2) and (3.9,1.7) .. (4.1,1.35);
+  \draw (5.6,3.6) .. controls (6.1,2.6) and (6.4,1.8) .. (6.1,.8);
+  \draw (.55,1.75) .. controls (1.8,1.6) and (2.8,2.4) .. (4.0,3.0) -- (5.0,3.5);
+  \draw (.45,.45) .. controls (1.9,1.1) and (3.4,1.9) .. (5.2,3.0);
+  \draw (4.2,1.5) .. controls (5,1.5) and (5.6,1.8) .. (6.15,2.15) -- (7.2,2.65);
+  % plan tangent rouge
+  \draw[red!75!black,thick] (3.3,3.2) -- (4.75,3.85) -- (5.0,2.95) -- (3.65,2.3) -- cycle;
+  \foreach \a in {20,80,130,200,250,330} \draw[->,red!75!black] (4.1,3.05) -- +(\a:.5);
+  \fill (4.1,3.05) circle (1.5pt);
+  % plan tangent jaune
+  \draw[olive,thick] (5.45,2.35) -- (6.75,2.85) -- (6.95,1.95) -- (5.7,1.5) -- cycle;
+  \foreach \a in {30,120,200,260,345} \draw[->,olive] (6.15,2.15) -- +(\a:.5);
+  \fill (6.15,2.15) circle (1.5pt);
+\end{tikzpicture}
+\caption*{Variété vue de l'extérieur et espaces tangents en deux points.}
+\end{figure}
+
+\video{00:32:49}Pour dire qu'une trajectoire est une droite, on aimerait pouvoir écrire que la vitesse est toujours parallèle à elle-même, comme dans un espace affine :
+\[
+  \vd v(\lambda')=\alpha\,\vd v(\lambda),
+\]
+où $\alpha$ dépend de la façon dont on se déplace sur la ligne et peut être négatif. En choisissant le bon paramètre, on aurait même $\alpha=1$, c'est-à-dire $\vd v(\lambda')=\vd v(\lambda)\ \forall\lambda,\lambda'$. Ces deux égalités n'ont pas de sens ici, et elles sont barrées au tableau : les deux vitesses ne sont pas au même point, n'appartiennent pas au même espace et ne peuvent être ni égales ni même parallèles.
+
+\video{00:34:54}On dira à la place, et c'est ce qui change tout, qu'\emph{en un point} la dérivée de la vitesse est nulle :
+\[
+  d\vd v=\vd 0 .
+\]
+On n'en conclut pas, comme d'habitude, que la vitesse est constante d'un point à l'autre, car les espaces diffèrent. Mais on va donner un sens à la dérivée d'un champ de vecteurs en un point. C'est pour cela qu'on introduit le fibré tangent.
+
+\section*{2) Fibré tangent}
+
+\video{00:36:05}Avant de parler de dérivée en un point, il faut la notion de champ de vecteurs différentiable.
+\begin{center}
+\begin{tabular}{@{}l@{\ }l@{\ }l@{}}
+\textbf{But :} définir un champ de vecteurs & continu & $\longrightarrow$ topologie\\
+ & et différentiable & $\longrightarrow$ structure différentielle
+\end{tabular}
+\end{center}
+Intuitivement, un champ de vecteurs est la donnée d'un certain vecteur en chaque point. Il devrait être continu si, de proche en proche, les vecteurs varient peu : s'il va vers le haut en un point, il ne peut pas aller vers le bas au point voisin. Mais comment le définir, puisqu'on ne peut pas comparer ces vecteurs ? Il faut fabriquer une structure qui permette de parler de continuité, donc une topologie, puis de différentiabilité, donc une structure différentielle.
+
+\video{00:38:31}On sait déjà le faire pour la variété elle-même. Une topologie $\mathcal O$ sur $\mathcal M$ permet de définir autour de chaque point des cartes $(\mathcal U,x)$, $(\mathcal V,y)$, qui emmènent dans $\R^n$. Les fonctions de transition $y\circ x^{-1}$ sont continues par construction. Si l'on se restreint à des cartes dont les fonctions de transition sont $C^\infty$, on obtient une variété lisse, munie d'une structure différentielle. Il y a alors un sens à dire qu'une fonction définie sur la variété est différentiable : lue dans une carte, elle devient une fonction des coordonnées, de $\R^n$ dans $\R$, dont on sait dire si elle est différentiable.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  % variété
+  \draw (0,3.2) .. controls (1,4.6) and (4,4.9) .. (6.2,4.5) .. controls (7.6,4.1) and (7.4,2.9) .. (6.3,1.6)
+        .. controls (5,2.7) and (2.2,3) .. (1.5,1.3) .. controls (.9,2.2) and (.5,2.9) .. (0,3.2);
+  \node at (3.6,5.4) {$(\mathcal M,\mathcal O)$};
+  \draw[->] (3.9,5.1) -- (3.9,4.4);
+  % ouverts
+  \draw (1.9,3.55) ellipse [x radius=.65,y radius=.5];
+  \draw (2.5,3.4) ellipse [x radius=.9,y radius=.36,rotate=-8];
+  \node at (1.75,3.82) {$\mathcal U$};
+  \draw (2.1,3.4) +(-.07,-.07) -- +(.07,.07) +(-.07,.07) -- +(.07,-.07);
+  % courbe avec vitesses et espaces tangents
+  \draw (3.8,3.5) .. controls (4.2,3.95) and (4.8,3.85) .. (5.1,3.4) .. controls (5.4,2.9) and (6,2.7) .. (6.7,2.6);
+  \draw[gray] (4.05,3.45) -- (4.95,3.3) -- (5.1,3.95) -- (4.15,4.1) -- cycle;
+  \draw[->,thick] (4.3,3.82) -- (5,3.78);
+  \draw[gray] (4.75,3.25) -- (5.35,3.55) -- (5.95,2.9) -- (5.35,2.6) -- cycle;
+  \draw[->,thick] (5.1,3.4) -- (5.55,2.82);
+  \foreach \p in {(6.2,3.8),(6.6,3.5)} \draw \p +(-.07,-.07) -- +(.07,.07) \p +(-.07,.07) -- +(.07,-.07);
+  % cartes
+  \draw[->] (1.7,3.15) .. controls (.8,2.4) and (.4,1.6) .. node[left=3pt] {$(\mathcal U,x)$} (.3,.6);
+  \node at (.85,1.15) {$x^{-1}$};
+  \draw[->] (2.8,3.2) -- node[right=3pt,pos=.75] {$(\mathcal V,y)$} (4.3,.5);
+  % R^n gauche
+  \begin{scope}[shift={(-.4,-1.7)}]
+    \draw[->] (-.2,0) -- (1.7,0) node[below] {$x^1$};
+    \draw[->] (0,-.1) -- (0,2);
+    \draw (0,0) -- (-.5,-.45);
+    \node at (-.8,1.7) {$\R^n$};
+  \end{scope}
+  \begin{scope}[shift={(3.9,-1.7)}]
+    \draw[->] (-.2,0) -- (1.7,0) node[below] {$y^1$};
+    \draw[->] (0,-.1) -- (0,2) node[left] {$y^2$};
+    \node at (1.4,1.3) {$\R^n$};
+  \end{scope}
+  \draw[->] (1.5,-.7) -- node[above] {$y\circ x^{-1}$} (3.4,-.7);
+\end{tikzpicture}
+\caption*{Cartes d'une variété et fonction de transition. À droite sur la variété, une courbe et ses vitesses en deux points, dans deux espaces tangents différents.}
+\end{figure}
+
+\video{00:40:59}On va faire la même chose avec les vecteurs. Une courbe a en chaque point une vitesse, et ces vitesses appartiennent à des espaces différents. On définit donc un objet qui rassemble tous les espaces tangents, et on lui donne une topologie, pour pouvoir dire que les vitesses de la courbe forment une trajectoire continue dans cet espace global, puis une structure différentielle, pour pouvoir dire que cette trajectoire est différentiable. Les espaces tangents en des points différents restent distincts et non comparables, mais cela n'empêche pas de définir une structure globale : deux points différents de la variété ne sont pas non plus les mêmes, et l'ensemble des points porte pourtant une topologie et une structure différentielle.
+
+\subsection*{a) Déf. 1 :}
+
+\video{00:42:52}Cette première définition sera raffinée par la suite. Le fibré tangent, noté $TM$, est la réunion de tous les espaces tangents :
+\[
+  \boxed{\,TM\equiv\dot{\bigcup_{p\in M}}\,T_pM\,}
+  \qquad\text{où}\quad
+  T_pM=\bigl\{\,v_{\gamma,\gamma(\lambda)},\ \text{où }\gamma(\lambda)=p\,\bigr\},\quad \gamma:\R\to M .
+\]
+Le point sur le signe $\cup$ rappelle qu'il s'agit d'une union disjointe. Les $T_pM$ sont tous des espaces vectoriels de dimension $n$, donc tous isomorphes à $\R^n$, mais ils sont tous différents : la réunion contient une copie de $\R^n$ par point, et il ne s'agit pas de confondre ces copies. Un vecteur vitesse d'une courbe est toujours un vecteur vitesse en un point particulier.
+
+\subsection*{b) Projection canonique}
+
+\video{00:44:49}La \emph{projection canonique} est l'application qui, à chaque élément de $TM$, associe le point de $M$ auquel il est vecteur tangent. Si l'on met dans un grand chapeau tous les vecteurs en tous les points possibles et qu'on en pioche un au hasard, c'est une certaine vitesse en un certain point : la projection canonique donne ce point.
+
+\begin{figure}[H]
+\centering
+\schemafibres{\vecteurstangents}
+\caption*{À chaque point de $\mathcal M^n$ est associé son espace tangent, qu'on imagine au-dessus de la variété.}
+\end{figure}
+
+\video{00:48:42}Si l'espace tangent était de dimension 1, on pourrait représenter au-dessus de chaque point une droite, dont chaque point figurerait un élément de l'espace tangent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw (0,0) .. controls (1.3,1) and (3.4,.9) .. (5.2,.3) .. controls (5,-.5) and (4.8,-1.1) .. (4.5,-1.6)
+        .. controls (3,-1.1) and (1.6,-1.3) .. (.5,-1.9) .. controls (.3,-1.2) and (.1,-.6) .. cycle;
+  \foreach \x/\y/\h in {1/-.3/1.2,1.7/-.2/1.6,2.5/.3/1.75}{
+    \draw (\x-.3,\y+2.8) -- (\x,\y);
+    \draw[dashed] (\x,\y) -- (\x+.12,\y-1.1);
+    \fill (\x,\y) circle (1.5pt);
+    \draw ($(\x,\y)!\h/2.8!(\x-.3,\y+2.8)+(-.1,0)$) -- +(.2,0);
+  }
+\end{tikzpicture}
+\caption*{Espaces tangents de dimension 1 représentés par des droites ; les traits marquent un élément de chacun d'eux.}
+\end{figure}
+
+\video{00:49:07}Le cas très simple sur lequel peut s'appuyer l'intuition est celui où la variété est un cercle, ou plus exactement une boucle, car dire que c'est un cercle dépend de la façon dont on la plonge. Du point de vue extrinsèque, l'espace tangent en un point est l'ensemble des vecteurs tangents à la courbe : c'est une droite, espace vectoriel de dimension 1. En redressant toutes ces droites verticalement, ce qui n'est qu'un moyen de se les représenter, on fabrique un cylindre : c'est le fibré tangent. La projection canonique fait passer d'un vecteur tangent, point du cylindre, au point de la boucle où il est tangent. Tous les vecteurs tangents en un même point se projettent donc sur ce point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw (0,0) ellipse [x radius=2.3,y radius=.75];
+  % droites tangentes extrinsèques
+  \draw[gray] ($(250:2.3 and .75)+(-2,.1)$) -- ($(250:2.3 and .75)+(2.2,-.11)$);
+  \draw[gray] (2.02,-.95) -- (2.55,.95);
+  \draw[gray] (-2.6,-.9) -- (-1.95,.95);
+  % fibres redressées
+  \foreach \a in {0,40,80,130,180,215,250,310}{
+    \draw ($(\a:2.3 and .75)+(0,-2)$) -- ($(\a:2.3 and .75)+(0,2.2)$);
+    \fill (\a:2.3 and .75) circle (1.4pt);
+  }
+  \draw[->,thick] ($(250:2.3 and .75)+(0,0)$) -- +(1,-.05);
+  \coordinate (v) at ($(310:2.3 and .75)+(0,1.5)$);
+  \fill (v) circle (2pt) ;
+  \node[right,font=\small,fill=white,inner sep=1pt] at ($(v)+(.08,.1)$) {$v$};
+  \draw[->,thick] ($(v)+(-.14,-.05)$) -- node[left] {$\pi$} ($(310:2.3 and .75)+(-.14,.08)$);
+\end{tikzpicture}
+\caption*{Fibré tangent d'une boucle : les droites tangentes, redressées, forment un cylindre.}
+\end{figure}
+
+\video{00:51:15}La projection canonique, toujours notée $\pi$, est donc extrêmement simple :
+\[
+\begin{array}{rccl}
+  \pi:& TM &\longrightarrow& M\\[2pt]
+      & v  &\longmapsto& \pi(v)\equiv p
+\end{array}
+\qquad\text{où}\quad \exists!\,p,\ v\in T_pM .
+\]
+Un tel $p$ existe puisque $v$ appartient à la réunion des $T_pM$, et il est unique puisque tous les espaces tangents sont différents.
+
+\subsection*{c) Champ de vect. (préliminaire)}
+
+\video{00:53:05}Avant cette première définition, qui sera raffinée ensuite, il faut insister sur le fait que les espaces tangents sont tous disjoints\footnote{NdR : dans la formule du tableau, il faut lire $\forall p\neq q$.} :
+\[
+  \forall p,q\qquad T_pM\neq T_qM .
+\]
+Ils sont isomorphes, mais considérés comme des objets différents. Ce n'est pas une question de direction : que deux plans tangents paraissent parallèles quand la variété est vue de l'extérieur n'y change rien. La définition intrinsèque le montre :
+\[
+  X\in T_pM:\qquad \forall f,\quad v_\gamma(f)=(f\circ\gamma)'\bigl|_{\gamma^{-1}(p)} .
+\]
+Un élément de $T_pM$ est la vitesse d'une courbe ; appliqué à $f$, il donne la dérivée de $f\circ\gamma$ au paramètre $\lambda$ tel que $\gamma(\lambda)=p$. Un élément de $T_qM$ donne une dérivée au point $q$. Par chance, les deux peuvent coïncider pour une certaine fonction, mais pas pour toutes : un vecteur au point $p$ n'est pas un vecteur au point $q$.
+
+\video{00:57:28}Dans un espace affine, on peut identifier les espaces tangents : les vitesses y sont les dérivées $d\vd r/dt$, ou $d\vd r/d\lambda$, d'un rayon vecteur, et la structure vectorielle sous-jacente permet de mettre en correspondance un vecteur en $q$ et un vecteur en $p$. Mais, dans le cas général, on n'a pas retiré quelque chose qui serait normalement présent : c'est le cas affine qui possède une structure particulière, permettant d'assimiler des objets essentiellement différents. C'est toujours la différence entre un vecteur entre deux points, qui nécessite cette structure, et un vecteur en un point.
+
+\video{00:59:22}Sans cette structure, il n'y a aucun moyen de dire que tel vecteur en un point est le même que tel vecteur en un autre. Si une sphère est plongée dans l'espace de dimension 3, les plans tangents au pôle Nord et au pôle Sud ont l'air d'être le même ; c'est une coïncidence due à la façon dont on l'a plongée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw (0,0) circle (1.4);
+  \draw (-1.4,1.15) -- (.8,1.15) -- (1.5,1.75) -- (-.7,1.75) -- cycle;
+  \draw[->] (.05,1.4) -- (.8,1.55);
+  \draw (-1.4,-1.7) -- (.8,-1.7) -- (1.5,-1.1) -- (-.7,-1.1) -- cycle;
+  \draw[->] (.05,-1.4) -- (.8,-1.25);
+  \fill (.05,1.4) circle (1.3pt) (.05,-1.4) circle (1.3pt);
+\end{tikzpicture}
+\caption*{Plans tangents aux deux pôles d'une sphère plongée dans l'espace de dimension 3.}
+\end{figure}
+
+\video{01:00:07}Seule la vision intrinsèque est capitale, car il n'y a pas d'espace extérieur. On peut en fabriquer un, mais avec des restrictions. Au niveau topologique ou différentiel, on peut plonger la variété dans un espace de dimension allant jusqu'à $2n-1$\footnote{NdR : le théorème de Whitney garantit un plongement dans $\R^{2n}$. La dimension $2n-1$ ne suffit pas toujours : le cercle ($n=1$) ne se plonge pas dans $\R$.}. Dès lors qu'il y a une métrique, comme en relativité générale, un plongement isométrique peut demander une dimension bien plus grande, \douteux{de l'ordre de $n(n+1)$ ou $n^2$}. Pour certaines propriétés de la métrique, il devient même impossible : un espace-temps avec des singularités, par exemple avec des trous noirs, ne peut pas être plongé dans un espace extérieur\footnote{NdR : l'affirmation est trop forte. Il existe bien des obstructions au plongement isométrique dans un espace de Minkowski, mais, si l'on admet un espace plat ayant plusieurs dimensions de temps, tout espace-temps s'y plonge isométriquement en dimension assez grande (Clarke, Greene). L'extension maximale de la solution de Schwarzschild, singularité exclue, se plonge dans un espace plat de dimension 6 (Fronsdal).}. Il ne faut donc pas se représenter l'espace-temps comme une forme plongée dans un espace plus grand.
+
+\paragraph{Idée : un vecteur en chaque point.}
+\video{01:02:14}Un champ de vecteurs est une application de $M$ dans $TM$ qui, à chaque $p$, associe un vecteur de l'espace tangent en ce point :
+\[
+\begin{array}{rccl}
+  \mathcal X:& M &\longrightarrow& TM\quad\longrightarrow\ \text{structure topologique}\\[2pt]
+             & p &\longmapsto& \mathcal X(p)\in T_pM .
+\end{array}
+\]
+Les vecteurs sont souvent notés $X,Y,Z$, et les champs de vecteurs $\mathcal X,\mathcal Y$, etc.
+
+\video{01:04:06}Comment dire qu'un tel champ est continu, puis différentiable, ce qu'il faut pour pouvoir le dériver ? Une application est continue si l'image inverse de tout ouvert de l'espace d'arrivée est un ouvert de l'espace de départ. Il faut donc une topologie sur l'espace d'arrivée $TM$, et on n'en a pas encore : $TM$ n'est pour l'instant qu'une collection d'ensembles.
+
+\video{01:05:27}Au sein d'un même espace tangent, il y a une topologie naturelle : dans une base donnée, un vecteur est un ensemble de coordonnées réelles, et l'espace est isomorphe à $\R^n$. Passer continûment, ou de façon différentiable, d'un vecteur à un autre signifie faire varier ainsi ses coordonnées ; c'est l'analyse standard. La difficulté est de passer d'un point à un autre, c'est-à-dire d'une \emph{fibre} à une autre. L'image du cylindre suggère la réponse : une fois les droites mises côte à côte, on voit ce qu'est un petit ouvert sur le cylindre, et donc une notion de voisinage entre des fibres qui ne sont pourtant pas le même objet.
+
+\video{01:08:01}Il faut donc donner à $TM$ une structure topologique, puis en faire une variété, et même une variété différentielle. On pourra alors dire, comme sur n'importe quelle variété différentielle, qu'une application est différentiable : il suffit de le vérifier dans une carte, la différentiabilité des changements de carte assurant que le résultat est le même dans une autre. Il y aura ainsi un sens à dire qu'un champ de vecteurs est différentiable.
+
+\video{01:09:46}Cette variété sera de dimension $2n$. C'est en effet une collection d'espaces de dimension $n$, les fibres, situés « au-dessus » des points d'une variété elle-même de dimension $n$. Dans l'exemple de la boucle, la variété est de dimension 1, chaque espace tangent est de dimension 1 et le cylindre est de dimension 2.
+
+\video{01:11:13}La beauté de la chose, ce qui la rend si puissante et si générale, est que cette structure est donnée canoniquement : pour n'importe quelle variété différentielle, il existe sur la collection de ses espaces tangents une structure canonique de variété différentielle, construite en utilisant uniquement la variété de départ. Le fibré tangent, c'est la variété $TM$ avec sa projection et son \douteux{espace de base}.
+
+\subsection*{d) Structure diff.}
+
+\video{01:13:50}On peut faire de $TM$ une variété différentielle de dimension $2n$, \underline{de manière canonique}, à partir de $(\mathcal M,\mathcal O,\mathcal A^\infty)$. Il suffit pour cela de construire des cartes.
+
+\video{01:14:56}Soit une carte $(\mathcal U,x)\in\mathcal A^\infty$, avec $p\in\mathcal U$ ; il y en a au moins une dans l'atlas autour de chaque point. On peut construire la carte
+\[
+  \Bigl(\preim_{\pi}\,\mathcal U,\ \xi_{(x)}\Bigr),\qquad \preim_{\pi}\,\mathcal U\equiv T\mathcal U .
+\]
+La préimage d'un point par $\pi$ est, par définition, son espace tangent. $T\mathcal U$ est donc l'ensemble des espaces tangents en tous les points de $\mathcal U$ : c'est $TM$ restreint aux points de $\mathcal U$.
+
+\begin{figure}[H]
+\centering
+\schemafibres{\vecteurstangents\ouvertetcarte}
+\caption*{Ouvert $\mathcal U$ de $\mathcal M^n$, carte $x$ et espaces tangents au-dessus des points de $\mathcal U$.}
+\end{figure}
+
+\video{01:17:44}La carte $\xi_{(x)}$, construite sur la carte $x$, est l'application
+\[
+\begin{array}{rccl}
+  \boxed{\xi_{(x)}}:& T\mathcal U &\longrightarrow& \xi_{(x)}(T\mathcal U)\subset\R^{2n}\\[4pt]
+  & X &\longmapsto& \bigl(x^1(p),\dots,x^n(p),\,X^1,\dots,X^n\bigr)
+\end{array}
+\]
+avec
+\[
+  \exists!\,p,\ X\in T_pM,\quad p=\pi(X),
+  \qquad\text{où}\quad
+  X=X^1\Bigl(\frac{\partial}{\partial x^1}\Bigr)_{p}+\dots+X^n\Bigl(\frac{\partial}{\partial x^n}\Bigr)_{p}.
+\]
+
+\video{01:20:33}Ces coordonnées sont celles qu'on choisirait tout naturellement. Cartographier un ensemble, c'est pouvoir en désigner chaque élément par des coordonnées. Un élément de $T\mathcal U$ est un certain vecteur en un certain point. Il faut d'abord dire en quel point il est tangent : ce sont les $n$ coordonnées $x^i(p)$, données par la carte $x$. Il faut ensuite dire de quel vecteur de $T_pM$ il s'agit, donc donner ses $n$ composantes dans une base. Or la carte $(\mathcal U,x)$ fournit une base naturelle de l'espace tangent,
+\[
+  \Bigl\{\Bigl(\frac{\partial}{\partial x^i}\Bigr)_{p}\Bigr\}.
+\]
+Avec $2n$ nombres réels, le vecteur est entièrement spécifié ; c'est pourquoi $TM$ est de dimension $2n$.
+
+\video{01:23:47}Il reste à montrer que cette carte convient, c'est-à-dire qu'elle est bijective, continue et d'inverse continue. La bijectivité est évidente. Deux éléments différents de $T\mathcal U$ ou bien ne sont pas au même point, et leurs $n$ premières coordonnées diffèrent, ou bien sont au même point mais sont des vecteurs différents, et leurs composantes diffèrent. Réciproquement, des coordonnées données désignent un vecteur et un seul : les $n$ premières disent à quel espace tangent il appartient, les $n$ suivantes de quel vecteur il s'agit dans cet espace. Il s'agit d'une bijection non sur $\R^{2n}$ tout entier, mais sur le sous-ensemble $\xi_{(x)}(T\mathcal U)$, de même que la carte $x$ n'envoie pas $\mathcal U$ sur tout $\R^n$, mais sur un ouvert.
+
+\video{01:27:24}Est-elle continue ? La question n'a pas encore de sens. $\R^{2n}$ est muni de sa topologie standard, mais $T\mathcal U$ n'a pas de topologie, alors que la continuité demande que la préimage de tout ouvert soit un ouvert. On va donc justement construire la topologie de telle sorte que cette fonction soit continue : c'est ce qu'on appelle la topologie initiale.
+
+\paragraph{Topologie initiale.}
+\video{01:28:30}Soit une famille de fonctions $f_i$, en nombre quelconque, d'un ensemble $A$ dans un espace topologique $(B,\mathcal O_B)$. On peut toujours définir sur $A$ une topologie telle que toutes les $f_i$ soient continues.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[red!75!black]
+  \draw (0,0) ellipse [x radius=.6,y radius=.8];
+  \node at (-.3,1.15) {$A$};
+  \draw (3.3,-.5) circle (.75);
+  \node at (3.5,.75) {$(B,\mathcal O_B)$};
+  \draw[->] (.3,.15) .. controls (1.2,.25) and (2,.1) .. node[above] {$f_i$} (2.85,-.2);
+\end{tikzpicture}
+\caption*{Topologie initiale.}
+\end{figure}
+
+Pour une seule fonction $f$, il suffit de décréter ouvertes toutes les préimages par $f$ des ouverts de $B$. De la même façon, la topologie finale consiste à déclarer ouvertes, dans l'espace d'arrivée, les parties dont l'image inverse est ouverte dans l'espace de départ.
+
+\video{01:30:14}Pour plusieurs fonctions, on déclare ouvertes les préimages de tous les ouverts par toutes ces fonctions. On obtient ainsi une base\footnote{NdR : pour plusieurs fonctions, ces préimages forment en général seulement une prébase ; ce sont leurs intersections finies qui forment une base.}, qu'il faut compléter pour avoir une topologie, puisque les intersections finies et les unions quelconques d'ouverts doivent être ouvertes. On prend donc la topologie la plus fine qui rend ces fonctions continues\footnote{NdR : c'est l'inverse. La topologie initiale est la \emph{moins} fine (la plus grossière) des topologies rendant ces fonctions continues ; la plus fine, la topologie discrète, les rend toujours continues.}.
+
+\video{01:31:14}C'est ce qu'on fait ici. On veut que changer continûment les coordonnées du point et celles du vecteur dans la carte $\xi_{(x)}$ corresponde à un chemin continu dans la collection des espaces tangents. Dire que les cartes fabriquées sur $TM$ sont continues n'a pas de sens tant qu'on n'a pas défini de topologie, mais on choisit justement celle qui les rend continues, la topologie initiale. C'est très naturel, toujours possible, et c'est en ce sens que la structure construite sur $TM$ est canonique.
+
+\video{01:33:19}On pourrait songer à prendre plutôt la topologie initiale de $\pi$, c'est-à-dire à déclarer que les ouverts de $TM$ sont les préimages par $\pi$ des ouverts de $M$ :
+\[
+  \preim_{\pi}(\mathcal U)\in\mathcal O_{TM},\qquad \mathcal U\in\mathcal O_M .
+\]
+Ces ensembles sont bien ouverts, y compris dans la topologie choisie ici. Mais cette topologie serait trop grossière : dès qu'un ouvert contient un point de $TM$, il contiendrait toute la fibre. Dans l'exemple de la boucle, la préimage d'un ouvert est un ensemble de fibres complètes, et un petit morceau du cylindre ne serait pas ouvert. Il faut plus d'ouverts que cela, car on veut pouvoir sélectionner seulement des parties des fibres.
+
+\video{01:35:50}À partir de l'atlas $C^\infty$ de $M$, on obtient ainsi un ensemble de cartes de $TM$ :
+\[
+  \mathcal A^\infty_M=\bigl\{(\mathcal U,x)\bigr\}\ \longrightarrow\ \bigl\{(T\mathcal U,\xi_{(x)})\bigr\}=\mathcal A_{TM}.
+\]
+C'est bien un atlas : tout élément de $TM$ appartient à un certain $T\mathcal U$, et tous les points de $T\mathcal U$ sont cartographiés. Les cartes couvrent donc tout $TM$, qui est ainsi une variété.
+
+\video{01:37:44}Cette variété a déjà sa structure différentielle. Le fait que $\mathcal A^\infty_M$ soit un atlas $C^\infty$, c'est-à-dire à changements de cartes $C^\infty$, implique immédiatement que l'atlas des $(T\mathcal U,\xi_{(x)})$ l'est aussi ; il n'y a même pas besoin d'en arracher des pages. Pour le voir, il faut prendre deux cartes, regarder le changement de carte et constater qu'il est $C^\infty$. La démonstration est reportée après la pause.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/c000.jpg}
+\caption*{Photo \texttt{c000} : tableau de \vlien{00:03:42} à \vlien{00:31:13}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/c001.jpg}
+\caption*{Photo \texttt{c001} : tableau de \vlien{00:35:02} à \vlien{00:47:20}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.7\linewidth]{figures/c002.jpg}
+\caption*{Photo \texttt{c002} : tableau de \vlien{00:43:11} à \vlien{00:52:33}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/c003.jpg}
+\caption*{Photo \texttt{c003} : tableau de \vlien{00:51:33} à \vlien{01:12:28}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.6\linewidth]{figures/c004.jpg}
+\caption*{Photo \texttt{c004} : tableau de \vlien{00:54:54} à \vlien{01:34:17}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/c005.jpg}
+\caption*{Photo \texttt{c005} : tableau de \vlien{01:15:07} à \vlien{01:39:29} (fin de séance).}
+\end{figure}
+
+\end{document}

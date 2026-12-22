@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/EzLTTeEbw0I?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/EzLTTeEbw0I}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+% --- Ajouts au préambule
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\tikzset{>={Stealth[length=2mm]}, trait/.style={line width=0.6pt}, gras/.style={line width=1pt}}
+\colorlet{cbleu}{cyan!65!blue}
+\colorlet{crouge}{red!75!black}
+\colorlet{cjaune}{yellow!72!black}
+\colorlet{cviolet}{violet}
+% Titres numérotés comme au tableau
+\newcommand{\titrechap}[1]{\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
+\newcommand{\titresec}[1]{\phantomsection\addcontentsline{toc}{subsection}{#1}\subsection*{#1}}
+\newcommand{\titressec}[1]{\phantomsection\addcontentsline{toc}{subsubsection}{#1}\subsubsection*{#1}}
+\newcommand{\NdR}[1]{\footnote{NdR~: #1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Ci}{\mathcal{C}^{\infty}}
+\newcommand{\en}[1]{\big|_{#1}}
+
+\title{Relativité Générale (2026) -- Séance 4a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\titrechap{Chap. 3 -- Esp. vect. tangent}
+
+\video{00:00:30}Dans un espace pour lequel on ne suppose pas l'existence d'une structure affine, on ne peut pas parler de vecteur entre deux points. On ne peut donc pas définir la vitesse de la manière ordinaire, comme la dérivée du vecteur position par rapport au temps. Dans une variété, de dimension $4$ pour l'espace-temps mais de dimension $n$ en général, on peut néanmoins définir une direction et une vitesse à laquelle on parcourt un certain chemin.
+
+Tout l'intérêt est de définir cette vitesse de manière intrinsèque, avec une notion de direction et une notion d'intensité. On s'appuie pour cela sur le fait que, lorsqu'on se déplace dans un espace, les fonctions définies sur cet espace varient (sauf, par exemple, une fonction constante). On caractérise ainsi une direction par la manière dont varient les fonctions, et l'intensité du mouvement par le rythme auquel elles changent.
+
+\titresec{3) Vitesse d'un chemin/courbe/«~traj.~»}
+
+\video{00:02:15}En mathématiques, on dit souvent «~chemin~» plutôt que «~courbe~»~: ce dernier mot suggère que l'objet est courbé, alors qu'il n'y a ici ni notion de courbe ni notion de droite. Une courbe (ou un chemin) est une application
+\[
+\gamma:\ \begin{array}[t]{rcl}\R&\longrightarrow&\M\\ \lambda&\longmapsto&\gamma(\lambda)\end{array}
+\]
+c'est-à-dire la donnée, pour chaque valeur du paramètre, du point associé dans la variété. Ici $(\M,\douteux{\ldots})$ est une variété différentielle, donc munie d'une topologie et d'un atlas $\Ci$ (les changements de carte sont $\Ci$), de façon à pouvoir parler de courbe différentiable.
+
+\video{00:03:24}Dire que la courbe est différentiable, c'est dire qu'elle l'est lorsqu'on la lit dans une carte. Autour de $p=\gamma(\lambda)$, on dispose d'une carte $(\mathcal U,x)$, où $\mathcal U$ est un ouvert de $\M$ qui contient $\gamma(\lambda)$. La courbe est différentiable si l'application
+\[
+x\circ\gamma:\ \R\to\R^n
+\]
+est une fonction différentiable au sens ordinaire de l'analyse.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0125cm,y=-0.0125cm]
+  \draw[trait] plot[smooth] coordinates {(50,280)(90,225)(150,190)(230,173)(340,185)};
+  \draw[trait] plot[smooth] coordinates {(340,185)(338,270)(330,325)(310,352)};
+  \draw[trait] plot[smooth] coordinates {(310,352)(230,355)(160,395)(95,467)};
+  \draw[trait] plot[smooth] coordinates {(50,280)(52,370)(78,467)};
+  \draw[gras] plot[smooth] coordinates {(87,285)(125,260)(180,262)(225,288)(257,330)};
+  \draw[trait] (174,254)--(190,270) (174,270)--(190,254);
+  \node[below] at (182,272) {$p$};
+  \node[above] at (115,258) {$\gamma$};
+  \draw[trait,->] (230,300)--(230,510) node[pos=.52,right]{$x$};
+  \draw[trait,->] (280,602)--(280,442);
+  \draw[trait,->] (247,580)--(410,580);
+  \node at (410,470) {$\R^n$};
+\end{tikzpicture}
+\caption*{La courbe passant par $p$ dans la variété, lue dans $\R^n$ par la carte $x$.}
+\end{figure}
+
+\video{00:04:45}On s'intéresse maintenant aux fonctions définies sur la variété. On note $\Ci(M)$ l'ensemble des fonctions lisses, c'est-à-dire $\Ci$, sur la variété~; c'est un espace vectoriel avec l'addition et la multiplication par un scalaire point par point. Il peut être nécessaire de recouvrir la variété par plusieurs cartes qui se chevauchent, mais autour de chaque point il existe une carte qui attribue des coordonnées aux points de la variété. Dire que $f:\M\to\R$ est différentiable, c'est dire que $f\circ x^{-1}$ est différentiable en tant qu'application de $\R^n$ dans $\R$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzcd}[row sep=4.5em,column sep=5em]
+\llap{$\Ci(M):\quad$}\M \arrow[r,"f"] \arrow[d,"x"'] & \R \\
+\R^n \arrow[ur,"f\circ x^{-1}"'] &
+\end{tikzcd}
+\end{figure}
+
+\video{00:05:59}On combine les deux~: à une valeur du paramètre correspond un point, et en ce point une fonction $f$ quelconque a une certaine valeur. En se déplaçant au rythme du paramètre, on voit donc varier la valeur de $f$. Si la courbe et la fonction sont différentiables aux sens précédents, leur combinaison
+\[
+f\circ\gamma:\ \R\longrightarrow\R
+\]
+est également différentiable, au sens tout à fait ordinaire. La vitesse de $\gamma$ au point $\gamma(\lambda)$, c'est-à-dire au point atteint pour la valeur $\lambda$ du paramètre, est précisément la dérivée de cette fonction\NdR{le membre de gauche de la formule du tableau devrait être appliqué à $f$~: $v_{\gamma,\gamma(\lambda)}(f)=(f\circ\gamma)'\en{\lambda}$. C'est bien ainsi que la vitesse est utilisée dans toute la suite.}~:
+\[
+v_{\gamma,\,\underline{\gamma(\lambda)}}=(f\circ\gamma)'\en{\lambda},\qquad \lambda\in\R.
+\]
+La vitesse est donc une application qui, à une fonction, associe un nombre~:
+\[
+v_\gamma:\ \Ci(M)\longrightarrow\R.
+\]
+
+\titresec{4) Esp. vect. tangent en un point \texorpdfstring{$p$}{p}}
+
+\titressec{a) Déf.}
+
+\video{00:07:14}Il reste à construire l'espace vectoriel tangent, qui est simplement l'ensemble de toutes les vitesses en un point~; en chaque point, il y a un espace vectoriel tangent différent. L'espace tangent à la variété $\M$ au point $p$ se note $T_pM$. Par définition, ses éléments sont les vitesses en $p$ de toutes les courbes~:
+\[
+T_pM=\bigl\{\,v_{\gamma,p}\,,\ \text{où $\gamma$ est une courbe $\Ci$ sur $M$}\,\bigr\}.
+\]
+
+\video{00:09:32}On pourrait se contenter de courbes $\mathcal C^1$, puisque la définition de $v$ n'utilise que la dérivée première. Que la courbe soit dérivable davantage de fois n'a aucune importance et donne le même ensemble d'objets~: on prendra donc toujours des courbes lisses. Dans une variété, dès lors qu'on peut mettre une structure différentielle, on peut en fait mettre une structure lisse~; ce n'est pas, à ce stade, une contrainte supplémentaire.
+
+\video{00:10:16}Ce n'est encore qu'un ensemble. Pour en faire un $\R$-espace vectoriel, il faut définir une addition interne et une multiplication par un scalaire. Une vitesse étant une application de $\Ci(M)$ dans $\R$, on définit ces opérations de la façon la plus naturelle~:
+\[
++:\quad (v_1+v_2):\ \begin{array}[t]{rcl}
+\Ci(M)&\longrightarrow&\R\\
+f&\longmapsto&(v_1\underset{\textcolor{crouge}{T_pM}}{+}v_2)(f)\equiv v_1(f)\underset{\textcolor{crouge}{\R}}{+}v_2(f)
+\end{array}
+\]
+\[
+\bullet:\quad \alpha\in\R,\quad (\alpha v):\ \begin{array}[t]{rcl}
+\Ci(M)&\longrightarrow&\R\\
+f&\longmapsto&(\alpha\underset{\textcolor{crouge}{T_pM}}{\cdot}v)(f)=\alpha\underset{\textcolor{crouge}{\R}}{\cdot}v(f)
+\end{array}
+\]
+Ces opérations se font «~point par point~», le point en question étant ici un élément $f$ de $\Ci(M)$.
+
+\video{00:12:54}Il faut faire attention aux symboles, toujours notés de la même façon mais qui n'agissent pas dans le même espace. Dans $v_1+v_2$, il s'agit de l'addition dans $T_pM$, l'espace des vitesses~; dans $v_1(f)+v_2(f)$, de l'addition dans $\R$, puisque la vitesse appliquée à une fonction donne un nombre. De même, il y a une multiplication par un scalaire dans $T_pM$ et une multiplication dans $\R$.
+
+\video{00:14:02}Il reste à démontrer que $T_pM$ est ainsi un espace vectoriel. Il faut d'une part vérifier les axiomes, par exemple
+\[
+\alpha(v_1+v_2)=\alpha v_1+\alpha v_2,\qquad \alpha(\beta v)=(\alpha\beta)v,\qquad\text{etc.}
+\]
+Cette partie est triviale~: on ne fait que des additions et des multiplications point par point, à partir de celles de $\R$, qui est un espace vectoriel. Les axiomes sont donc automatiquement transférés à $T_pM$.
+
+\video{00:15:32}La chose à démontrer est que l'application de $\Ci(M)$ dans $\R$ obtenue par ces opérations est bien à nouveau une vitesse. Une vitesse n'est en effet pas n'importe quelle application de $\Ci(M)$ dans $\R$~: c'est la vitesse d'une certaine courbe. La meilleure façon de le montrer est de trouver une courbe dont l'application obtenue est la vitesse.
+
+\titressec{b) Mult. par 1 scalaire}
+
+\video{00:17:05}Une courbe $\gamma$ a au point $p$ une certaine vitesse~: $\gamma\to v_{\gamma,p}$. On cherche une courbe dont la vitesse, au même point $p$, soit $\alpha$ fois la vitesse de départ~:
+\[
+\exists\,\sigma,\quad v_{\sigma,p}=\alpha\,v_{\gamma,p}\ ?
+\]
+La réponse est oui.
+
+\video{00:18:31}L'intuition est la suivante. On parcourt la courbe au rythme du paramètre~: $\lambda_0$, $\lambda_0+1$, $\lambda_0+2$, $\lambda_0+3$\ldots{} La vitesse est le taux de variation de toutes les fonctions définies sur la variété quand on suit ce rythme. Si l'on avance deux fois plus vite, toutes les fonctions ont l'air de varier deux fois plus vite, et leurs dérivées sont deux fois plus grandes. Se déplacer deux fois plus vite signifie que, lorsqu'on incrémente le paramètre de $1$, on parcourt une distance deux fois plus grande. Mais il n'y a pas de notion de distance~: il faut donc formaliser cette idée proprement.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02cm,y=-0.02cm]
+  \draw[gras] plot[smooth] coordinates {(73,367)(96,335)(133,309)(184,296)(248,318)(308,380)(379,417)(430,428)};
+  \draw[trait] (91,329)--(101,342) (129,300)--(136,318) (183,286)--(184,306) (253,310)--(243,326) (313,374)--(303,387) (381,408)--(377,427);
+  \node[above left] at (94,332) {$\lambda_0$};
+  \node[above left] at (138,301) {$\lambda_0+1$};
+  \node[above right] at (176,287) {$\lambda_0+2$};
+  \node[above right] at (250,312) {$\lambda_0+3$};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:20:05}Le point clé est de reparamétrer la courbe, de façon que la même valeur du paramètre conduise plus loin. On se donne une fonction de reparamétrage $r$, et l'on définit une nouvelle courbe $\sigma$~:
+\[
+r:\ \begin{array}[t]{rcl}\R&\longrightarrow&\R\\ \lambda&\longmapsto&r(\lambda)\end{array}
+\qquad\qquad
+\gamma:\ \begin{array}[t]{rcl}\R&\longrightarrow&\M\\ \lambda&\longmapsto&\gamma(\lambda)\end{array}
+\qquad\qquad
+\sigma:\ \begin{array}[t]{rcl}\R&\longrightarrow&\M\\ \lambda&\longmapsto&\gamma(r(\lambda))\end{array}
+\]
+autrement dit~:
+\begin{center}
+\begin{tikzpicture}
+  \node (s) at (0,0) {$\sigma=\gamma\circ r$};
+  \draw[trait] (-1.2,-0.4) rectangle (1.2,0.4);
+  \draw[trait,->] (0.05,-0.45)--(-0.25,-1.15) node[below,xshift=-5mm] {$\R\to M$};
+  \draw[trait,->] (0.75,-0.45)--(0.95,-1.15) node[below,xshift=4mm] {$\R\to\R$};
+\end{tikzpicture}
+\end{center}
+C'est bien une courbe, simplement reparamétrée par la fonction $r$.
+
+\video{00:24:06}Le point $p$ est potentiellement atteint par chaque courbe à des valeurs différentes du paramètre~: $\lambda_0$ pour $\gamma$, $\lambda_1$ pour $\sigma$. Soit donc
+\[
+\gamma(\lambda_0)=p,\qquad
+\sigma(\lambda_1)=\gamma\circ\underbrace{r(\lambda_1)}_{\lambda_0}=p.
+\]
+Il n'est pas nécessaire d'étudier en toute généralité les paramétrages possibles de $\sigma$, ni de supposer $r$ inversible~: il suffit de trouver une courbe, n'importe laquelle, dont la vitesse en $p$ soit $\alpha$ fois la vitesse de départ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.011cm,y=-0.011cm]
+  \draw[trait] plot[smooth] coordinates {(760,175)(840,100)(930,52)(1080,22)(1250,28)(1422,58)};
+  \draw[trait] (1422,58)--(1352,302);
+  \draw[trait] plot[smooth] coordinates {(1352,302)(1230,265)(1090,252)(960,275)(873,352)};
+  \draw[trait] (873,352)--(775,140);
+  \draw[gras] plot[smooth] coordinates {(918,165)(960,122)(1030,110)(1100,138)(1185,166)(1270,158)(1345,142)};
+  \draw[gras] (1092,146)--(1110,130);
+  \fill (1185,166) circle[radius=2pt] node[above] {$p$};
+  \node[right] at (1440,215) {$p=\gamma(\lambda_0)$};
+  \node[right] at (1440,285) {$p=\sigma(\lambda_1)$};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:25:45}La vitesse de $\sigma$ au point $p$ est, par définition, la dérivée de $f\circ\sigma$ à la valeur du paramètre où l'on se trouve en $p$, c'est-à-dire $\lambda_1$. On dérive ensuite une fonction composée~:
+\[
+v_{\sigma,p}:\ \begin{array}[t]{rcl}
+\Ci(M)&\longrightarrow&\R\\
+f&\longmapsto&
+\begin{aligned}[t]
+v_{\sigma,p}(f)=(f\circ\sigma)'\en{\lambda_1}&=(f\circ\gamma\circ r)'\en{\lambda_1}\\
+&=(f\circ\gamma)'\en{r(\lambda_1)=\lambda_0}\times r'(\lambda_1)\\
+&=v_{\gamma,p}(f)\times r'(\lambda_1).
+\end{aligned}
+\end{array}
+\]
+En effet, $r(\lambda_1)$ est justement le $\lambda_0$ auquel $\gamma$ atteint le point $p$. Donc
+\[
+\forall f,\quad v_{\sigma,p}(f)=r'(\lambda_1)\,v_{\gamma,p}(f)
+\qquad\Rightarrow\qquad
+\boxed{\,v_{\sigma,p}=\underbrace{r'(\lambda_1)}_{\in\,\R}\,v_{\gamma,p}\,}
+\]
+Il suffit alors de choisir un reparamétrage tel que $r'(\lambda_1)$ prenne la valeur voulue, ici $\alpha$~: on a trouvé une courbe dont la vitesse est $\alpha$ fois celle de la première.
+
+\video{00:29:28}Ce calcul ne fait que formaliser l'intuition. La vitesse en un point, c'est le rythme auquel défilent les valeurs de toutes les fonctions définies sur la variété quand on passe en ce point~: la température monte, la densité descend, le champ magnétique change, etc. Pour obtenir un taux de changement $3{,}7$ fois plus grand, il suffit de parcourir la même courbe avec un paramètre qui défile $3{,}7$ fois plus vite, c'est-à-dire avec un reparamétrage tel que la dérivée de $r(\lambda)$ par rapport à $\lambda$, au moment où l'on passe en $p$, soit $3{,}7$. Il s'agit bien d'une vitesse au point $p$~: ailleurs, il y a aussi un taux de changement, mais c'est la vitesse en cet autre point.
+
+\medskip
+\noindent\underline{ex.~: reparamétrage affine}\par\nopagebreak\smallskip
+
+\video{00:32:11}L'exemple le plus simple est le reparamétrage affine
+\[
+r(\lambda)=a\lambda+b.
+\]
+Si l'on imagine que le paramètre est le temps, $b$ correspond à un changement de l'origine des temps, une translation dans la valeur du paramètre. Le coefficient $a$ correspond à un changement d'unité~: par exemple, si l'on compte en heures au lieu de compter en secondes, $a$ vaut $1/3600$\NdR{avec la convention $\sigma=\gamma\circ r$, $\lambda$ est le nouveau paramètre et $r(\lambda)$ l'ancien. Si l'ancien est en secondes et le nouveau en heures, on a $r(\lambda)=3600\,\lambda+b$, donc $a=3600$ (valeur que le professeur énonce d'abord, avant de se reprendre)~; $a=1/3600$ correspond au passage des heures aux secondes.}. Ce reparamétrage très innocent suffit pour obtenir une vitesse $a$ fois plus grande~: chaque fois que $\lambda$ augmente de $1$, $r(\lambda)$ augmente de $a$. On a en effet partout
+\[
+r'(\lambda)=a.
+\]
+
+\video{00:34:36}La courbe reparamétrée est une nouvelle courbe, puisque ce n'est pas le même paramétrage~; elle a en chaque point une vitesse $a$ fois plus grande. Si la dérivée de $r$ dépend du point, la vitesse est multipliée en chaque point par un facteur différent, qui est toujours $r'(\lambda)$.
+
+\titressec{c) Addition}
+
+\video{00:35:50}La somme de deux vitesses est un peu plus délicate, mais beaucoup plus instructive. On se donne deux courbes qui passent par $p$ (sinon elles n'ont pas de vitesse en $p$)~:
+\[
+\gamma_1:\ \R\longrightarrow\M,\qquad \gamma_2:\ \R\longrightarrow\M.
+\]
+La première atteint $p$ au paramètre $\lambda_1$, la deuxième au paramètre $\lambda_2$. On cherche
+\[
+\sigma:\ \R\to\M\quad\text{tq, au point } p,\qquad v_{\sigma,p}=v_{\gamma_1,p}+v_{\gamma_2,p},
+\]
+au sens de l'addition dans $T_pM$~: appliqué à une fonction, le second membre donne la somme de ce que donne chacun des termes. Il peut exister plusieurs courbes $\sigma$, et même une infinité, mais il suffit d'en trouver une.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0093cm,y=-0.0093cm]
+  % variété
+  \draw[trait] plot[smooth] coordinates {(80,370)(150,260)(260,170)(400,95)(560,52)(740,35)(920,45)(1080,80)(1222,120)};
+  \draw[trait] (1222,120)--(1025,525);
+  \draw[trait] plot[smooth] coordinates {(1025,525)(930,475)(800,445)(680,442)(540,468)(400,530)(290,620)(215,730)};
+  \draw[trait] (215,730)--(43,370);
+  % ouverts
+  \draw[trait,gray] (560,292) ellipse [x radius=220,y radius=132];
+  \draw[trait,gray] (675,222) ellipse [x radius=220,y radius=182];
+  \node at (452,120) {$\mathcal U$};
+  \node at (945,115) {$\mathcal V$};
+  % courbes
+  \draw[gras,cbleu] plot[smooth] coordinates {(245,425)(330,405)(440,362)(530,300)(595,245)(660,160)(722,50)};
+  \draw[gras,crouge] plot[smooth] coordinates {(195,328)(290,240)(410,212)(510,220)(595,245)(700,315)(795,380)};
+  \draw[gras,cjaune] plot[smooth] coordinates {(245,352)(400,300)(500,272)(595,245)(760,232)(920,240)(1095,250)};
+  \draw[gras,cviolet] plot[smooth] coordinates {(328,268)(450,268)(595,245)(720,165)(800,100)(862,32)};
+  % vitesses
+  \draw[line width=1.6pt,->,cbleu] (595,245)--(690,108);
+  \draw[line width=1.6pt,->,crouge] (595,245)--(738,325);
+  \draw[line width=1.6pt,->,cjaune] (595,245)--(805,188);
+  \fill (595,245) circle[radius=2pt];
+  \node[below] at (595,300) {$p$};
+  % points courants
+  \draw[cbleu,trait] (412,348)--(420,395);
+  \node[cbleu] at (395,437) {$\gamma_1(\lambda)$};
+  \draw[crouge,trait] (405,190)--(408,240);
+  \node[crouge] at (310,180) {$\gamma_2(\lambda)$};
+  \node[cbleu] at (765,68) {$\gamma_1$};
+  \node[crouge] at (850,428) {$\gamma_2$};
+  % cartes
+  \draw[trait,->] (447,475)--(430,905) node[pos=.5,right]{$x$};
+  \node at (430,970) {$\R^n$};
+  \draw[trait,->] (750,285)--(1260,725) node[pos=.86,above right]{$y$};
+\end{tikzpicture}
+\caption*{Les courbes $\gamma_1$ (bleu) et $\gamma_2$ (rouge) et leurs vitesses en $p$. En jaune et en violet, les courbes construites ci-dessous en passant respectivement par la carte $(\mathcal U,x)$ et par la carte $(\mathcal V,y)$.}
+\end{figure}
+
+\video{00:39:05}Chaque courbe a sa vitesse au point $p$, représentée par un petit vecteur. Cette flèche n'est qu'une représentation, qui indique une direction et une intensité dépendant du paramétrage~: elle stimule l'intuition mais reste une façon de parler, car il n'y a pas de flèches dans la variété. On ne sait donc pas additionner ces flèches, et l'on ne peut pas lire géométriquement sur ce dessin ce que serait une courbe dont la vitesse est la somme des deux vitesses~; cela n'a de sens que mathématiquement, par la définition ci-dessus.
+
+\video{00:40:45}En revanche, on peut regarder comment ce schéma se lit dans une carte. Il existe un ouvert $\mathcal U$ autour de $p$ et une application $x$ de $\mathcal U$ dans $\R^n$, continue, bijective et d'inverse continue\NdR{$x$ est une bijection de $\mathcal U$ sur son image $x(\mathcal U)$, qui est un ouvert de $\R^n$ et non $\R^n$ tout entier en général.}, qui attribue des coordonnées à tous ces points. Les deux courbes se lisent alors dans $\R^n$, où elles se croisent au même point $x(p)$, de coordonnées $x^1(p),x^2(p),\ldots,x^n(p)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0135cm,y=-0.0135cm]
+  \draw[trait,->] (270,1200)--(295,815);
+  \draw[trait,->] (222,1140)--(595,1252);
+  \node at (190,790) {$\R^n$};
+  \node[below left] at (272,1155) {$O$};
+  \draw[gras,crouge] plot[smooth] coordinates {(340,915)(350,1010)(395,1075)(480,1090)(600,1135)(700,1197)};
+  \draw[gras,cbleu] plot[smooth] coordinates {(275,1150)(340,1108)(420,1110)(480,1090)(530,1015)(562,955)(605,850)};
+  \draw[gras,cjaune] plot[smooth] coordinates {(305,1060)(380,1092)(480,1090)(560,1055)(640,980)(725,865)};
+  \draw[line width=1.6pt,->,cbleu] (480,1090)--(553,978);
+  \draw[line width=1.6pt,->,crouge] (480,1090)--(640,1136);
+  \fill[cbleu] (566,945) circle[radius=2.2pt];
+  \fill (480,1090) circle[radius=2pt];
+  \node[below] at (495,1102) {$x(p)$};
+  \node[cbleu] at (475,980) {$\vec v_1$};
+  \node[crouge] at (665,1120) {$\vec v_2$};
+  \node[cbleu,left] at (560,900) {$\overrightarrow{OM_1}(\lambda)$};
+\end{tikzpicture}
+\caption*{Les courbes lues dans la carte $x$, avec leurs vitesses $\vec v_1$ et $\vec v_2$ dans $\R^n$~; en jaune, la courbe obtenue en les additionnant.}
+\end{figure}
+
+\video{00:42:40}Le point clé est que, dans $\R^n$, on sait additionner des courbes en faisant la somme des points, parce qu'on a un repère et un zéro naturel. Dans une variété quelconque, additionner des points, par exemple Paris et Berlin, ne veut rien dire. La représentation dans la carte des points $\gamma_1(\lambda)$ et $\gamma_2(\lambda)$ est donnée par leurs coordonnées, qui sont celles de vecteurs de $\R^n$~:
+\[
+\textcolor{cbleu}{\overrightarrow{OM_1}(\lambda)}\left|\begin{array}{l}
+x^1(\gamma_1(\lambda))\\ x^2(\gamma_1(\lambda))\\ \ \vdots\\ x^n(\gamma_1(\lambda))
+\end{array}\right.
+\qquad\qquad
+\textcolor{crouge}{\overrightarrow{OM_2}(\lambda)}=\left|\begin{array}{l}
+x^1(\gamma_2(\lambda))\\ x^2(\gamma_2(\lambda))\\ \ \vdots\\ x^n(\gamma_2(\lambda))
+\end{array}\right.
+\]
+où $M_1$ et $M_2$ sont les points de $\R^n$ qui représentent dans la carte les points de la variété atteints au paramètre $\lambda$.
+
+\video{00:46:10}On peut alors définir un vecteur vitesse dans la carte, qui est $\R^n$~:
+\[
+\vec v_1=\frac{d\,\overrightarrow{OM_1}}{d\lambda},
+\]
+et de même $\vec v_2$. C'est cette fois une vraie flèche, un vrai vecteur de l'espace affine $\R^n$~: la traduction dans la carte du déplacement dans la variété. Dans une autre carte, ce serait un autre vecteur.
+
+\video{00:47:31}L'idée est donc la suivante~: on projette chaque courbe dans $\R^n$, on les y additionne, et l'on remonte dans la variété la courbe obtenue. Sa vitesse au point $p$ est un bon candidat pour être la somme des deux vitesses, et l'on va voir que c'est le cas.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0115cm,y=-0.0115cm]
+  \draw[trait,->] (673,578)--(686,80);
+  \draw[trait,->] (535,470)--(1105,525);
+  \node[below left] at (668,480) {$O$};
+  \draw[gras] plot[smooth] coordinates {(527,278)(590,295)(630,360)(673,465)(740,555)(880,655)(1070,752)};
+  \draw[gras] plot[smooth] coordinates {(548,592)(590,525)(673,465)(800,448)(920,405)(1030,345)(1105,278)};
+  \draw[gras,crouge] plot[smooth] coordinates {(468,340)(540,400)(673,465)(850,508)(980,580)(1120,630)(1300,678)};
+\end{tikzpicture}
+\caption*{Somme (rouge) de deux courbes de $\R^n$ passant par $0$, en additionnant les points.}
+\end{figure}
+
+\video{00:50:37}Cette procédure dépend manifestement de la carte. Dans une autre carte $(\mathcal V,y)$, qui mène dans un autre $\R^n$ de coordonnées $y^1,y^2,\ldots,y^n$, les deux courbes se projettent autrement. Leur somme, une fois remontée dans la variété (courbe violette), n'a aucune raison d'être la même que la courbe jaune. Mais, et c'est le point clé, cette autre courbe a la même vitesse au point $p$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0125cm,y=-0.0125cm]
+  \draw[trait,->] (52,695)--(72,440) node[above]{$y^2$};
+  \draw[trait,->] (10,680)--(385,690) node[right]{$y^1$};
+  \node at (330,325) {$\R^n$};
+  \draw[gras,cbleu] plot[smooth] coordinates {(105,520)(130,490)(185,482)(250,505)(275,555)(245,615)(190,645)(140,655)};
+  \draw[gras,crouge] plot[smooth] coordinates {(230,325)(252,400)(257,460)(250,505)(205,562)(135,580)};
+  \draw[gras,cviolet] plot[smooth] coordinates {(135,535)(190,515)(250,505)(330,465)(390,400)(443,318)};
+  \fill (250,505) circle[radius=2pt];
+\end{tikzpicture}
+\caption*{Les deux mêmes courbes lues dans la carte $(\mathcal V,y)$~; en violet, leur somme.}
+\end{figure}
+
+\video{00:52:02}On cherche donc une courbe qui réponde à la question, et on la trouve en se servant d'une carte. La courbe dépend de la carte, mais pas sa vitesse au point considéré~: les vitesses de $\gamma_1$ et $\gamma_2$ sont définies indépendamment de toute carte, et leur somme aussi. Ce n'est pas une hypothèse~: on va montrer que la vitesse de la courbe obtenue est effectivement cette somme, en partant d'une carte $x$ sur laquelle on ne précise rien. Ce sera donc vrai quelle que soit la carte.
+
+\video{00:54:33}Pour simplifier, on commence par reparamétrer $\gamma_1$ et $\gamma_2$ de telle sorte qu'elles arrivent au point $p$ à la même valeur du paramètre. Sinon, en additionnant les points de même paramètre dans la carte, il faudrait opérer un décalage. On a vu que la translation du paramètre ne change pas les vitesses~; avec
+\[
+r_1(\lambda)=\lambda+\lambda_1,\qquad r_2(\lambda)=\lambda+\lambda_2,
+\]
+le point $p$ est atteint au paramètre $0$ par chacune des deux courbes, que l'on note encore $\gamma_1$ et $\gamma_2$~:
+\[
+\gamma_1(0)=p,\qquad \gamma_2(0)=p.
+\]
+
+\video{00:56:08}On définit la courbe $\sigma$ par sa lecture dans la carte~:
+\[
+x\circ\sigma(\lambda)=x\circ\gamma_1(\lambda)+x\circ\gamma_2(\lambda)-x(p).
+\]
+Il faut retirer $x(p)$ car, en $\lambda=0$, les deux premiers termes valent chacun $x(p)$, alors que l'on veut que $\sigma$ passe par $p$. On a bien
+\[
+\lambda=0,\qquad x\circ\sigma(0)=x(p),
+\]
+c'est-à-dire que $\sigma$ est en $p$ quand $\lambda$ vaut $0$. On pourrait aussi changer de carte pour que $p$ se projette en $0$, auquel cas il n'y aurait rien à retirer.
+
+\video{00:59:42}Cela définit bien une courbe, parce que la carte $x$ est inversible~:
+\[
+\sigma(\lambda)=x^{-1}\bigl(x\circ\gamma_1(\lambda)+x\circ\gamma_2(\lambda)-x(p)\bigr).
+\]
+Entre parenthèses figurent $n$ coordonnées, auxquelles $x^{-1}$ associe un point de la variété. C'est donc une application de $\R$ dans $\M$\NdR{$x^{-1}$ n'étant définie que sur $x(\mathcal U)$, $\sigma(\lambda)$ n'est en général définie que pour $\lambda$ assez voisin de $0$, ce qui suffit pour calculer la vitesse en $p$.}, et c'est la courbe cherchée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0113cm,y=-0.0113cm]
+  % --- gauche : p quelconque
+  \begin{scope}
+  \draw[trait,->] (230,1275)--(280,920);
+  \draw[trait,->] (125,1220)--(610,1302);
+  \node[below left] at (232,1235) {$O$};
+  \draw[trait,gray,->] (376,1290)--(380,955);
+  \draw[trait,gray,->] (380,1140)--(578,1168);
+  \draw[trait,gray] (235,1235)--(380,1140)--(565,1000);
+  \node at (565,1000) {$*$};
+  \draw[gras,cbleu] plot[smooth] coordinates {(205,1000)(240,1055)(290,1102)(380,1140)(500,1130)(640,1085)};
+  \draw[gras,crouge] plot[smooth] coordinates {(185,1170)(260,1188)(325,1180)(380,1140)(440,1030)(500,890)};
+  \draw[trait,->,cbleu] (235,1235)--(290,1102);
+  \draw[trait,->,crouge] (235,1235)--(325,1180);
+  \draw[trait,->,cjaune] (235,1235)--(398,1018);
+  \fill[cbleu] (290,1102) circle[radius=2pt];
+  \fill[crouge] (325,1180) circle[radius=2pt];
+  \fill[cjaune] (398,1018) circle[radius=2.4pt];
+  \fill (380,1140) circle[radius=2pt];
+  \node[below right] at (382,1150) {$p$};
+  \node[cbleu,left] at (205,1075) {$\overrightarrow{OM_1}$};
+  \draw[cbleu,very thin] (207,1080)--(255,1155);
+  \node[crouge] at (325,1345) {$\overrightarrow{OM_2}$};
+  \draw[crouge,very thin] (312,1310)--(288,1215);
+  \end{scope}
+  % --- droite : p en 0
+  \begin{scope}[xshift=2.4cm]
+  \draw[trait,->] (850,1280)--(826,805);
+  \draw[trait,->] (828,1060)--(1185,1112);
+  \draw[gras,cbleu] plot[smooth] coordinates {(615,875)(720,985)(828,1060)(905,1058)(995,1038)(1090,995)(1150,965)};
+  \draw[gras,crouge] plot[smooth] coordinates {(680,1165)(760,1130)(828,1060)(905,955)(970,820)(985,795)};
+  \draw[gras,cjaune] plot[smooth] coordinates {(490,1050)(560,1068)(690,1066)(828,1060)(970,990)(1100,885)(1215,760)(1275,650)};
+  \draw[trait,cjaune] (828,1060)--(1100,885);
+  \fill[cjaune] (1100,885) circle[radius=2.6pt] node[right=2pt,black] {$\lambda$};
+  \draw[trait,cjaune] (1238,676)--(1268,704) (1238,704)--(1268,676);
+  \node[right=2pt] at (1262,700) {$\lambda'$};
+  \draw[trait,cbleu] (990,1024)--(1000,1052) (1084,981)--(1096,1009);
+  \draw[trait,crouge] (890,948)--(920,962) (955,813)--(985,827);
+  \node[cbleu,below] at (1030,1088) {$M_1(\lambda)$};
+  \node[crouge] at (886,868) {\small$M_2(\lambda)$};
+  \end{scope}
+\end{tikzpicture}
+
+\medskip
+$\textcolor{cbleu}{\overrightarrow{OM_1}(\lambda)}+\textcolor{crouge}{\overrightarrow{OM_2}(\lambda)}$
+\caption*{Somme de deux courbes dans la carte. À gauche~: carte quelconque~; en $\lambda=0$, la somme vaut $2\,x(p)$ (étoile) et doit être ramenée en $p$. À droite~: carte où les deux courbes passent par $0$.}
+\end{figure}
+
+\video{01:03:31}Dans la carte, pour chaque $\lambda$, on fait ainsi la somme des deux vecteurs $\overrightarrow{OM_1}$ et $\overrightarrow{OM_2}$, où $O$ est le point de coordonnées $0$, qui n'est d'ailleurs pas forcément dans la carte. En procédant de même pour un autre $\lambda'$, etc., on obtient la somme des deux courbes. Comme la dérivée d'une somme de vecteurs est la somme de leurs dérivées, la vitesse de la courbe somme est, dans la carte, la somme des deux vitesses~:
+\[
+\textcolor{cjaune}{\overrightarrow{OM}}=\textcolor{cbleu}{\overrightarrow{OM_1}}+\textcolor{crouge}{\overrightarrow{OM_2}},
+\qquad
+\textcolor{cjaune}{\vec v}=\textcolor{cbleu}{\vec v_1}+\textcolor{crouge}{\vec v_2}.
+\]
+
+\video{01:07:36}Il reste à montrer qu'il en va de même dans la variété. Par définition, la vitesse de $\sigma$ en $p$, atteint au paramètre $\lambda=0$, est
+\[
+v_{\sigma,p}(f)=(f\circ\sigma)'\en{\lambda=0}.
+\]
+On introduit l'identité $x^{-1}\circ x$ (on descend dans la carte, puis on remonte)~:
+\[
+v_{\sigma,p}(f)=(f\circ\sigma)'\en{\lambda=0}
+=\bigl(\underbrace{(f\circ x^{-1})}_{\R^n\to\R}\circ\underbrace{(x\circ\sigma)}_{\substack{\R\to\R^n\\ (x^1\circ\sigma,\;x^2\circ\sigma,\,\ldots,\;x^n\circ\sigma)}}\bigr)'\en{\lambda=0}.
+\]
+
+\video{01:08:48}On dérive cette fonction composée à l'aide de la règle de la chaîne (\emph{chain rule}), en évaluant chaque dérivée au bon point~:
+\[
+v_{\sigma,p}(f)=\sum_{i=1}^{n}\partial_i(f\circ x^{-1})\,(x^i\circ\sigma)'\en{\lambda=0}.
+\]
+
+\video{01:11:10}Cette règle servira constamment~; il ne faut pas la connaître par cœur, mais l'avoir vraiment intégrée. Pour une fonction de $n$ variables qui dépendent chacune de $\lambda$, la dérivée par rapport à $\lambda$ est
+\[
+F'\bigl(G^1(\lambda),G^2(\lambda),\ldots,G^n(\lambda)\bigr)
+=\partial_1F\times {G^1}'(\lambda)+\partial_2F\;{G^2}'(\lambda)+\cdots
+\]
+
+\video{01:12:33}Sous une forme plus familière, pour $f(x(t),y(t))$~:
+\[
+\frac{df}{dt}
+=\overset{\textcolor{crouge}{\partial_1f}}{\frac{\partial f}{\partial x}}\,\frac{dx}{dt}
++\overset{\textcolor{cbleu}{\partial_2f}}{\frac{\partial f}{\partial y}}\,\frac{dy}{dt}.
+\]
+Il est nettement préférable de noter $\partial_1f$ la dérivée de $f$ par rapport à sa première variable et $\partial_2f$ la dérivée par rapport à la deuxième, peu importe comment ces variables s'appellent. Écrire $\partial f/\partial y$ suppose que la deuxième variable s'appelle $y$, ce qui n'a rien d'obligatoire.
+
+\video{01:14:10}Ici, la fonction $f\circ x^{-1}$ dépend de $n$ variables, dont la première s'appelle $x^1\circ\sigma(\lambda)$, la deuxième $x^2\circ\sigma(\lambda)$, etc.~:
+\[
+\boxed{\ \frac{d}{d\lambda}\,f\circ x^{-1}\bigl(x^1\circ\sigma(\lambda),\,x^2\circ\sigma(\lambda),\,\ldots,\,x^n\circ\sigma(\lambda)\bigr)\ }
+\]
+Avec l'autre notation, il faudrait écrire
+\[
+\frac{\partial(f\circ x^{-1})}{\partial(x^1\circ\sigma)}
+\]
+pour la dérivée par rapport à la première variable, d'où l'intérêt de $\partial_1$. De plus, les notations $\partial/\partial x$, $\partial/\partial y$ conviennent pour trois ou quatre variables, mais on est très embêté au-delà de $26$ lettres. Dans tous les cas, on dérive la fonction par rapport à sa première variable et l'on multiplie par le taux de variation de celle-ci, puis on ajoute le terme analogue pour la deuxième variable, et ainsi de suite jusqu'à $n$. Au total, il s'agit d'une fonction de $\R$ dans $\R$ (de $\R$ dans $\R^n$, puis de $\R^n$ dans $\R$), que l'on dérive de façon tout à fait ordinaire.
+
+\video{01:19:04}Il suffit maintenant d'utiliser la définition de $\sigma$, composante par composante~:
+\[
+x^i\circ\sigma(\lambda)=x^i\circ\gamma_1(\lambda)+x^i\circ\gamma_2(\lambda)-x^i(p),
+\]
+où le dernier terme est une constante, dont la dérivée est nulle. Donc
+\begin{align*}
+v_{\sigma,p}(f)
+&=\sum_{i=1}^{n}\partial_i(f\circ x^{-1})\,(x^i\circ\gamma_1)'\en{\lambda=0}
++\sum_{i=1}^{n}\partial_i(f\circ x^{-1})\,(x^i\circ\gamma_2)'\en{\lambda=0}+0\\
+&=(f\circ x^{-1}\circ x\circ\gamma_1)'\en{\lambda=0}+(f\circ x^{-1}\circ x\circ\gamma_2)'\en{\lambda=0}\\
+&=(f\circ\gamma_1)'\en{\lambda=0}+(f\circ\gamma_2)'\en{\lambda=0}
+=\boxed{v_{\gamma_1,p}(f)+v_{\gamma_2,p}(f)}
+\end{align*}
+Le passage de la première à la deuxième ligne est la règle de la chaîne lue à l'envers~: chaque somme a exactement la même expression que précédemment, avec $\gamma_1$ ou $\gamma_2$ au lieu de $\sigma$. On utilise ensuite le fait que $x^{-1}\circ x$ est l'identité.
+
+\video{01:22:17}La fonction $f$ étant quelconque, on a montré que
+\[
+\boxed{\,v_{\sigma,p}=v_{\gamma_1,p}+v_{\gamma_2,p}\,}
+\]
+
+\video{01:24:13}On ne peut donc pas sommer des courbes dans la variété, mais on peut le faire dans une carte, c'est-à-dire dans $\R^n$, puis remonter le résultat. La courbe «~somme~» ainsi obtenue dépend de la carte~: il n'y a pas de somme intrinsèque de deux courbes. Ce n'est pas grave, car on ne s'intéresse pas à la courbe mais à sa vitesse au point $p$ et celle-ci est, quelle que soit la carte, la somme des deux vitesses.
+
+\video{01:26:11}Le but était de montrer que $T_pM$, l'ensemble des vitesses, est un espace vectoriel~: c'est fait. Pour la multiplication par un scalaire, il suffit de reparamétrer la courbe avec le taux correspondant à ce scalaire~; pour l'addition, de sommer les courbes dans une carte. On peut évidemment combiner les deux opérations et former $\alpha v_1+\beta v_2$. $T_pM$ est l'espace vectoriel tangent.
+
+\clearpage
+\titrechap{Annexe -- Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo c000~: tableau de \vlien{00:04:03} à \vlien{00:07:51}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo c001~: tableau de \vlien{00:06:27} à \vlien{00:16:36}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo c002~: tableau de \vlien{00:08:33} à \vlien{00:19:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo c003~: tableau de \vlien{00:11:00} à \vlien{00:21:13}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo c004~: tableau de \vlien{00:18:04} à \vlien{00:22:22}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo c005~: tableau de \vlien{00:25:18} à \vlien{00:29:28}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo c006~: tableau de \vlien{00:21:55} à \vlien{00:32:01}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo c007~: tableau de \vlien{00:26:25} à \vlien{00:34:35}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo c008~: tableau de \vlien{00:43:44} à \vlien{00:55:57}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo c009~: tableau de \vlien{00:54:21} à \vlien{01:06:36}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo c010~: tableau de \vlien{00:54:51} à \vlien{01:12:07}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo c011~: tableau de \vlien{01:11:58} à \vlien{01:16:55}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{Photo c012~: tableau de \vlien{00:59:15} à \vlien{01:18:52}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c013.jpg}
+\caption*{Photo c013~: tableau de \vlien{01:13:10} à \vlien{01:22:19}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c014.jpg}
+\caption*{Photo c014~: tableau de \vlien{01:15:28} à \vlien{01:27:38}.}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,632 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/WvaxrGU-yXg?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/WvaxrGU-yXg}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour cette séance
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\tikzset{>={Stealth[length=2mm]},
+  surf/.style={black!75,line width=.5pt},
+  quad/.style={black!45,line width=.35pt},
+  plan/.style={draw=black!80,fill=black!12,fill opacity=.65,text opacity=1},
+  px/.style={x=#1cm,y=-#1cm}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}}
+\newcommand{\Hom}{\operatorname{\mathcal{H}om}}
+\newcommand{\dpp}[2]{\left(\frac{\partial #1}{\partial #2}\right)_{\!p}}
+\newcommand{\cov}[1]{\underleftarrow{#1}}
+
+\title{Relativité Générale (2026) -- Séance 4b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:06}L'espace $T_p\M$ est l'ensemble des vitesses au point $p$ de toutes les courbes $\gamma$ de classe $\Cinf$ :
+\[
+T_p\M=\left\{\,v_{\gamma,p}\,,\ \gamma:\R\to\M,\ \Cinf\right\}.
+\]
+On sait désormais qu'additionner des vitesses donne encore une vitesse, et que l'on peut les multiplier par des scalaires : on a donc un espace vectoriel, dit \emph{tangent}.
+
+\video{00:00:53}Revenons à l'intuition géométrique. Sur une variété, par exemple une espèce d'ellipsoïde, on peut tracer par un point $p$ donné tout un tas de courbes $\Cinf$. Il y a donc au point $p$ une notion de direction, que l'on a associée à un taux de variation des différentes fonctions définies sur la variété. On peut représenter l'ensemble de ces directions dans un plan, le plan tangent. Lorsque la variété, de dimension $n$, est plongée dans un espace $\R^m$ avec $m>n$, les vitesses définies par $(f\circ\gamma)'$, à la valeur du paramètre où l'on atteint $p$, correspondent aux vecteurs au sens de $\R^m$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0052]
+  \draw[surf] plot[smooth cycle,tension=.6] coordinates {(92,800)(140,580)(245,410)(450,270)(700,233)(900,262)(1040,315)(1180,410)(1250,540)(1210,720)(1060,880)(850,1020)(640,1100)(430,1130)(230,1080)(120,960)};
+  \foreach \c in {{(390,365)(290,460)(230,640)(215,820)(245,980)(290,1055)},{(530,320)(510,520)(515,700)(545,870)},{(700,235)(770,320)(830,430)(850,520)},{(950,310)(1050,410)(1140,550)(1200,700)},{(300,425)(420,465)(600,465)(780,415)(1000,300)},{(200,640)(240,690)(380,705)(560,675)(760,610)},{(1100,615)(1248,570)},{(195,935)(240,1000)(330,1015)(440,1000)},{(755,895)(900,850)}}
+    \draw[quad] plot[smooth] coordinates {\c};
+  \filldraw[plan,fill opacity=.35] (265,215) to[bend left=12] (840,90) -- (740,325) -- (230,465) -- cycle;
+  \node at (490,300) {$\times$};
+  \draw[red!80!black] plot[smooth] coordinates {(905,330)(900,480)(890,570)(888,680)(900,870)};
+  \draw[blue!70!black] plot[smooth] coordinates {(660,620)(780,592)(890,570)(1140,485)};
+  \draw[yellow!50!black] plot[smooth] coordinates {(530,610)(600,550)(740,538)(890,570)(1110,600)};
+  \draw[purple!70] plot[smooth] coordinates {(640,715)(780,675)(890,570)(950,400)};
+  \filldraw[plan] (740,520) -- (1015,445) -- (1100,640) -- (800,715) -- cycle;
+  \draw[->,red!80!black] (890,570) -- (898,478);
+  \draw[->,blue!70!black] (890,570) -- (1015,525);
+  \draw[->,yellow!50!black] (890,570) -- (1035,592);
+  \draw[->,purple!70] (890,570) -- (935,478);
+  \fill (890,570) circle[radius=1.3pt];
+  \node at (915,640) {\footnotesize $p$};
+  \filldraw[plan] (425,835) -- (700,795) -- (755,1100) -- (465,1190) -- cycle;
+  \draw[->] (570,975) -- (690,875);
+  \draw[->] (570,975) -- (640,1085);
+  \draw[->,red!80!black] (570,975) -- (490,1090);
+  \draw[->,red!80!black] (570,975) -- (690,1010);
+  \draw[->] (735,1060) -- (820,1230) node[below right] {$\R^n$};
+  \node at (1450,400) {\large $\R^{m>n}$};
+\end{tikzpicture}
+\caption*{Variété plongée dans $\R^m$, $m>n$ : courbes passant par $p$ et plans tangents en différents points.}
+\end{figure}
+
+\video{00:02:39}Peut-on toujours plonger ainsi une variété dans un espace plus vaste ? La réponse est oui, mais pas forcément dans un espace avec juste une dimension de plus : on peut être obligé d'aller jusqu'à deux fois la dimension. Une fois ce plongement fait, il est vraiment possible de voir l'espace vectoriel tangent comme le plan tangent au sens de $\R^m$, avec en chaque point un ensemble de directions, c'est-à-dire de vecteurs \emph{en un point}. Il n'y a évidemment pas de vecteur \emph{entre deux points} sur une surface qui ne correspond pas à un espace affine ; mais en un point, on peut définir des vecteurs, que l'on peut additionner, multiplier par des nombres, etc.
+
+\video{00:04:25}Cette intuition n'est pas mauvaise en soi, mais il est important, surtout quand on travaille avec l'espace-temps, d'avoir une définition intrinsèque de toutes les grandeurs, à commencer par la vitesse. Il n'y a pas besoin d'imaginer l'espace-temps plongé dans un espace plus vaste. Ou bien ce « sur-espace-temps » aurait une réalité physique, et c'est alors de lui qu'il faudrait faire la physique, intrinsèquement ; ou bien il n'en a pas, et on ne doit pas avoir besoin d'en parler. De fait, on n'en a pas besoin : les grandeurs géométriques et physiques introduites en relativité générale sont définies au sein de l'espace-temps, sans faire appel à un quelconque plongement. Cela n'empêche pas, pour se représenter les choses, de dessiner une variété à deux dimensions, courbée, avec des lignes dessus, et de représenter en chaque point les directions par des flèches dans un plan tangent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0115]
+  \draw[surf] plot[smooth cycle,tension=.6] coordinates {(780,468)(715,500)(692,550)(705,595)(745,605)(800,578)(860,562)(920,592)(950,660)(985,730)(1050,768)(1120,770)(1170,735)(1180,680)(1160,620)(1100,562)(1020,522)(930,508)(865,503)(830,482)};
+  \foreach \c in {{(702,515)(770,525)(855,501)},{(698,580)(770,570)(850,545)},{(770,470)(752,540)(760,600)},{(800,472)(782,530)(785,586)},{(838,488)(826,530)(828,570)},{(880,505)(870,540)(877,565)},{(915,508)(912,550)(925,598)},{(935,550)(985,585)(1060,650)(1110,769)},{(925,562)(975,620)(1010,690)(1035,763)},{(1015,521)(990,575)(925,606)},{(1080,555)(1030,650)(958,685)},{(1174,655)(1130,715)(1045,765)},{(930,512)(1020,545)(1110,620)(1168,735)}}
+    \draw[quad] plot[smooth] coordinates {\c};
+  \filldraw[plan] (1065,545) -- (1140,585) -- (1110,655) -- (1040,620) -- cycle;
+  \draw[->] (1068,590) -- (1112,612);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:06:51}Cette image a une autre vertu : bien faire réaliser que chaque espace tangent est un espace différent. Les espaces tangents en deux points distincts n'ont rien à voir. Une vitesse en un point ne peut pas être comparée à une vitesse en un autre point : elles n'appartiennent pas au même plan. Dire qu'un corps garde la même vitesse en se déplaçant ne veut donc rien dire. Cela pose question, car on voudra pouvoir parler de lignes droites, pour lesquelles le vecteur tangent est « toujours le même ».
+
+\video{00:08:01}Peut-on passer d'un espace tangent à un autre ? Ce sont des espaces vectoriels de même dimension $n$ (on le montre plus bas), donc en quelque sorte tous deux $\R^n$ : on peut établir un isomorphisme entre les deux. Mais il n'y a pas d'isomorphisme \emph{canonique} : on peut décider que tel vecteur de l'un est « le même » que tel vecteur de l'autre, mais on pourrait tout aussi bien en choisir un autre. Pour relier d'une certaine façon un espace tangent en un point à un espace tangent en un autre point, on introduira la notion de \emph{connexion} affine, liée à la dérivée covariante ; dans le cas de la relativité générale, les deux produisent la même structure.
+\begin{center}
+\begin{tikzpicture}
+  \node[draw,rounded corners=2pt,inner sep=5pt] (c) at (0,0) {connexion};
+  \draw[black!60] (c) ellipse [x radius=1.5cm,y radius=.62cm];
+\end{tikzpicture}
+\end{center}
+
+\video{00:09:08}Transporter un vecteur parallèlement à lui-même, ce qu'on appelle le \emph{transport parallèle}, ne peut se faire de façon cohérente que le long d'une courbe. Il y a un sens à dire que l'on se déplace le long d'une courbe en gardant le vecteur parallèle : typiquement, on tend le bras dans une direction et l'on se déplace à la surface de la Terre en le gardant parallèle à lui-même. Il faudra pour cela introduire une structure supplémentaire, qui permette de dire que, pendant le déplacement, on ne change pas la direction du vecteur. Cela donne bien une correspondance, mais on ne pourra pas la définir de manière cohérente à l'échelle de toute la variété, comme on le ferait dans un espace affine.
+
+\video{00:10:58}L'exemple bien connu est celui du transport parallèle sur la Terre. On part du pôle nord le long d'un méridien, en pointant toujours vers le sud. Vu dans l'espace 3D où la sphère est inscrite, ce vecteur n'est jamais le même, puisqu'il bascule dans la troisième dimension ; mais vu intrinsèquement, sur la courbe, on garde la même direction. Arrivé à l'équateur, on se déplace le long de celui-ci, toujours sans changer la direction. Puis on remonte vers le pôle nord, toujours sans changer la direction : on s'y retrouve avec un vecteur différent du vecteur de départ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0052]
+  \draw[surf] plot[smooth cycle,tension=.6] coordinates {(650,108)(480,150)(300,300)(195,500)(190,680)(250,830)(370,950)(560,1003)(750,985)(950,870)(1100,700)(1148,520)(1100,330)(960,200)(800,135)};
+  \foreach \c in {{(430,185)(570,245)(750,235)(940,188)},{(290,315)(480,395)(700,425)(900,410)(1085,370)},{(200,480)(430,570)(640,605)(830,612)(1000,600)(1145,560)},{(230,740)(400,835)(600,860)(800,855)(980,820)},{(650,108)(460,180)(340,360)(290,540)(290,720)(330,915)},{(650,108)(560,180)(490,400)(465,600)(480,830)(530,998)},{(650,108)(605,160)(625,380)(640,600)(645,780)(630,1003)},{(650,108)(760,400)(800,600)(805,780)(785,975)},{(650,108)(780,180)(930,410)(990,590)(1000,740)(970,855)}}
+    \draw[quad] plot[smooth] coordinates {\c};
+  \begin{scope}[line width=.9pt]
+  \draw[->,red!80!black] (630,115) -- (612,225);
+  \draw[->,red!80!black] (612,235) -- (627,385);
+  \draw[->,red!80!black] (627,395) -- (639,560);
+  \draw[->,red!80!black] (640,605) -- (645,765);
+  \draw[->] (715,610) -- (720,755);
+  \draw[->] (800,612) -- (805,755);
+  \draw[->] (890,611) -- (898,750);
+  \draw[->,blue!70!black] (990,602) -- (1001,745);
+  \draw[->,blue!70!black] (935,420) -- (985,570);
+  \draw[->,blue!70!black] (830,245) -- (915,380);
+  \draw[->,blue!70!black] (655,108) -- (805,200);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Transport parallèle sur la sphère : méridien (rouge), équateur (noir), retour au pôle (bleu).}
+\end{figure}
+
+\video{00:12:20}Il n'est donc pas possible de dire que tel vecteur en un point est le même que tel vecteur en un autre point : cela dépend du chemin suivi. Il n'y a pas de façon cohérente de lier deux plans tangents en des points différents. Tout ce que l'on pourra faire, c'est transporter un vecteur de façon parallèle le long d'une courbe, au moyen de la structure supplémentaire qu'est la connexion affine, ou la dérivée covariante.
+
+\section*{5) Base de $T_p\M$ associée à une carte particulière}
+
+\video{00:13:07}L'espace $T_p\M$, espace vectoriel tangent (d'où le $T$) au point $p$ à la variété $\M$, a été défini de manière complètement intrinsèque, sans référence à une carte particulière. On va maintenant, au contraire, exploiter une carte. La question est : quelle est la dimension de cet espace vectoriel ? On va montrer que c'est $n$, en identifiant une base. On peut évidemment choisir la base que l'on veut dans un espace vectoriel ; mais si l'on a une carte, il y en a une qui est donnée immédiatement avec elle.
+
+\video{00:14:55}Soit donc une carte $(\U,x)$ autour du point $p$, $p\in\U$. Dans cette carte se trouvent des lignes particulières, les \emph{lignes coordonnées} : ce sont les images par $x^{-1}$ des lignes coordonnées de $\R^n$, le long desquelles une seule des coordonnées varie. En les remontant dans la variété, on obtient un quadrillage de celle-ci.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0098]
+  \draw[surf] plot[smooth] coordinates {(170,400)(240,345)(330,305)(450,287)(590,292)} to[bend left=8] (540,455) plot[smooth] coordinates {(540,455)(450,445)(350,460)(260,505)(217,580)} (217,580) to[bend left=8] (170,400);
+  \begin{scope}[yellow!50!black]
+    \draw (340,385) ellipse[x radius=88,y radius=62];
+    \foreach \c in {{(262,325)(290,385)(302,480)},{(295,318)(325,385)(338,478)},{(348,315)(380,385)(388,465)},{(388,318)(410,375)(415,458)},{(250,350)(340,330)(435,345)},{(240,375)(340,348)(440,355)},{(245,425)(340,408)(455,430)}}
+      \draw plot[smooth] coordinates {\c};
+    \node at (425,312) {\small $\U$};
+  \end{scope}
+  \draw[violet!70,line width=1.6pt] plot[smooth] coordinates {(222,432)(300,392)(380,376)(485,374)};
+  \node at (333,383) {\footnotesize$\times$}; \node at (358,402) {\footnotesize $p$};
+  \draw[->] (292,440) -- node[right,pos=.6] {$x$} (299,700);
+  \foreach \a/\b in {{(160,778)}/{(452,803)},{(170,838)}/{(490,877)},{(155,888)}/{(488,922)},{(145,1022)}/{(530,1050)},{(255,715)}/{(280,1075)},{(360,718)}/{(385,1130)},{(424,712)}/{(452,1125)}}
+    \draw[quad] \a -- \b;
+  \draw[violet!70,line width=1.6pt] (302,725) -- (333,1120);
+  \draw[->,yellow!50!black,line width=.8pt] (240,1005) -- (212,700) node[left,black] {\small $\douteux{x^2}$};
+  \draw[->,yellow!50!black,line width=.8pt] (165,934) -- (475,961) node[below right,black,inner sep=1pt] {\small $x^1$};
+  \draw[->] (235,940) -- (145,1065) node[below,inner sep=2pt] {\small $x^n$};
+  \fill[blue!70!black] (317,905) circle[radius=2pt] node[above right,inner sep=2.5pt] {\footnotesize $p$};
+\end{tikzpicture}
+\caption*{Carte $(\U,x)$ et lignes coordonnées. En violet, une ligne coordonnée passant par $p$, dans la carte et remontée dans la variété.}
+\end{figure}
+
+\video{00:16:27}On définit la $i$-ième courbe coordonnée passant par $p$ :
+\[
+\begin{aligned}
+\xi_{(i)}:\ \R&\longrightarrow\M\\
+\lambda&\longmapsto x^{-1}\bigl(x^1(p),\ldots,x^i(p)+\lambda,\ldots,x^n(p)\bigr).
+\end{aligned}
+\]
+Dans la carte, c'est la ligne pour laquelle toutes les coordonnées sont les mêmes que celles de $p$, sauf la $i$-ième, qui vaut celle de $p$ plus $\lambda$. Par exemple, si $i=2$, les coordonnées $x^1,x^3,\ldots,x^n$ restent les mêmes et $x^2$ varie. L'application $x^{-1}$ remonte cette ligne : $\xi_{(i)}$ est bien un ensemble de points de la variété. L'indice est mis entre parenthèses car ce n'est pas une composante, mais le numéro de la courbe.
+
+\video{00:18:38}Quelle est la vitesse de cette courbe au point $p$ ? Par construction, on passe en $p$ quand $\lambda=0$. Par définition, c'est la vitesse qui, à la fonction $f$, associe le nombre\footnote{NdR : sous cette forme, et dans les formules analogues qui suivent, le prime porte sur toute la fonction composée : il s'agit de $(f\circ\xi_{(i)})'$, et non de $f\circ(\xi_{(i)}')$.}
+\[
+v_{\xi_{(i)},p}(f)=\left.f\circ\xi_{(i)}\,'\,\right|_{\lambda=0}.
+\]
+
+\video{00:20:58}On introduit $x^{-1}\circ x$. C'est toujours le même procédé, qui reviendra de très nombreuses fois : on ne peut pas dériver les choses dans la variété, cela n'a pas de sens ; alors on descend dans une carte, puis on remonte. Pour $f\in\Cinf(\M)$ :
+\[
+v_{\xi_{(i)},p}(f)=\left.(f\circ x^{-1})\circ(x\circ\xi_{(i)})\,'\,\right|_{\lambda=0}.
+\]
+On applique alors la \emph{chain rule} : on dérive la fonction par rapport à chacune de ses entrées (\emph{slots}), et on multiplie par la dérivée de chaque entrée par rapport à $\lambda$. L'indice de sommation est $j$, puisque $i$ désigne déjà la courbe coordonnée :
+\[
+v_{\xi_{(i)},p}(f)=\sum_j\left.\partial_j(f\circ x^{-1})\right|_{x(p)}\ \underbrace{\left.(x^j\circ\xi_{(i)})'\right|_{\lambda=0}}_{\textstyle\delta^j{}_i}.
+\]
+La première dérivée est prise au point $x\circ\xi_{(i)}$ en $\lambda=0$, c'est-à-dire en $x(p)$. Quant à $x^j\circ\xi_{(i)}$, c'est la $j$-ième des coordonnées $\bigl(x^1(p),\ldots,x^i(p)+\lambda,\ldots,x^n(p)\bigr)$ : si $j\neq i$, c'est une constante, de dérivée nulle ; si $j=i$, la dérivée vaut $1$. Tous les termes de la somme sont donc nuls, sauf celui où $j=i$ :
+\[
+v_{\xi_{(i)},p}(f)=\left.\partial_i\underbrace{(f\circ x^{-1})}_{\R^n\to\R}\right|_{x(p)}.
+\]
+
+\video{00:24:31}On introduit alors une \emph{notation} :
+\[
+\boxed{\ \left.\partial_i(f\circ x^{-1})\right|_{x(p)}\equiv\dpp{f}{x^i}\ }
+\]
+
+\video{00:25:11}Cette notation a l'air de désigner la dérivée de la fonction $f$ par rapport à la coordonnée $x^i$, et elle correspond exactement aux dérivées partielles habituelles. En analyse, pour une fonction $f(x,y,z)$, on a par définition
+\[
+\frac{\partial f}{\partial x}=\lim_{dx\to0}\frac{f(x+dx,y,z)-f(x,y,z)}{dx},
+\]
+la dérivée obtenue en ne faisant varier que la première variable, et de même pour $\partial f/\partial y$ et $\partial f/\partial z$. On fait cela tout le temps en physique aussi. Ainsi, pour une température $T(x,y,z)$, en coordonnées cartésiennes, on écrit
+\[
+\overrightarrow{\mathrm{grad}}\,T\equiv\left|\begin{array}{l}
+\dfrac{\partial T}{\partial x}\\[3ex]\dfrac{\partial T}{\partial y}\\[3ex]\dfrac{\partial T}{\partial z}
+\end{array}\right.
+\]
+
+\video{00:27:16}On fait alors comme si la température dépendait des coordonnées. En réalité, si l'on veut être physique et intrinsèque, la température dépend du \emph{point} où l'on se trouve. Ce point a des coordonnées dans un certain système de coordonnées, et il en a d'autres dans un autre : la température ne dépend des coordonnées qu'à travers le point. C'est exactement ce qu'exprime, mais de façon explicite, la formule ci-dessus.
+
+\video{00:28:03}Quand on écrit $\partial f/\partial x^i$, on a l'impression que $f$ dépend de $n$ coordonnées. Mais $f\in\Cinf(\M)$ est une fonction définie sur la variété : c'est une fonction d'un point, et non de $n$ variables. C'est à travers une carte que $f$ dépend effectivement de $n$ variables, les $n$ coordonnées du point dans cette carte particulière. Ce que l'on fait en réalité, sans l'expliciter, c'est dériver par rapport à la $i$-ième entrée la fonction $f\circ x^{-1}$, qui, elle, est une fonction de $\R^n$ dans $\R$ : on remonte implicitement les coordonnées dans la variété par $x^{-1}$. On continuera à utiliser cette notation, parce qu'elle est pratique, mais il faudra toujours se souvenir de quoi il s'agit.
+
+\video{00:29:52}C'est en comprenant cela que l'on voit facilement comment ces objets se transforment quand on change de carte. Pour passer dans une carte $y$, il suffit d'introduire $y^{-1}\circ y$, qui est l'identité :
+\[
+f\circ x^{-1}=(f\circ y^{-1})\circ(y\circ x^{-1}),
+\]
+puis d'appliquer à nouveau la \emph{chain rule}. Il n'est pas interdit de travailler dans une carte particulière, mais il faut à chaque fois s'assurer que ce que l'on fait ne dépend pas de la carte, savoir quelle est la quantité intrinsèque dont on parle, et comment on passe d'une carte à l'autre.
+
+\video{00:31:40}Quel rapport avec la base cherchée ? On a exprimé la vitesse de la courbe coordonnée, appliquée à $f$ :
+\[
+v_{\xi_{(i)},p}(f)=\dpp{f}{x^i}=\dpp{}{x^i}f .
+\]
+La notation permet en quelque sorte d'isoler $f$. Cette égalité étant vraie quelle que soit $f$, la vitesse elle-même s'écrit
+\[
+v_{\xi_{(i)},p}=\dpp{}{x^i}.
+\]
+La vitesse est donc tout simplement un opérateur de dérivation : elle prend une fonction et en fait un nombre, et ce symbole dit exactement de quelle manière ce nombre est produit, compte tenu du choix d'une carte.
+
+\video{00:33:45}Dans une autre carte, la vitesse de la même courbe se noterait de même\footnote{NdR : la seconde égalité du tableau est fausse en général. $(\partial/\partial y^i)_p$ est la vitesse de la $i$-ième courbe coordonnée de la carte $(\V,y)$, et non celle de $\xi_{(i)}$, courbe coordonnée de la carte $(\U,x)$. La vitesse de $\xi_{(i)}$ s'écrit dans la carte $y$ : $\sum_j(\partial y^j/\partial x^i)_p\,(\partial/\partial y^j)_p$, conformément à la formule de changement de base établie à la fin de cette section.} :
+\begin{center}
+\begin{tikzcd}[row sep=small,column sep=small]
+v_{\xi_{(i)},p} \arrow[r,phantom,"="] & \dpp{}{x^i} \arrow[r,phantom,"="] \arrow[d] & \dpp{}{y^i} \arrow[d]\\
+ & (\U,x) \arrow[d,phantom,"\ni" {rotate=-90}] & (\V,y) \arrow[d,phantom,"\ni" {rotate=-90}]\\
+ & p & p
+\end{tikzcd}
+\end{center}
+Dans cette notation, le $x$ ou le $y$ est très important : il dit de quelle carte on parle, la carte $(\U,x)$ ou la carte $(\V,y)$, toutes deux contenant $p$.
+
+\video{00:34:54}On va maintenant voir que la vitesse de n'importe quelle courbe s'écrit comme une combinaison linéaire de ces vitesses particulières que sont les vitesses des courbes coordonnées, et que celles-ci forment une base de l'espace vectoriel tangent. Comme il y a $n$ courbes coordonnées, celui-ci sera de dimension $n$. On prend donc une courbe quelconque $\gamma:\R\to\M$, avec $\gamma(\lambda_0)=p$, et une carte $(\U,x)$ autour de $p$, $p\in\U$ :
+\begin{center}
+\begin{tikzcd}
+\R \arrow[r,"\gamma"] & \M \arrow[d,"x"]\\
+ & \R^n
+\end{tikzcd}
+\end{center}
+
+\video{00:36:47}La vitesse $v_{\gamma,p}$ prend une fonction $f$ et en fait un nombre. On introduit $x^{-1}\circ x$ et on applique la \emph{chain rule} :
+\[
+\begin{aligned}
+v_{\gamma,p}(f)&=\left.(f\circ\gamma)'\right|_{\lambda_0}=\left.(f\circ x^{-1}\circ x\circ\gamma)'\right|_{\lambda_0}\\
+&=\sum_i\underbrace{\left.\partial_i(f\circ x^{-1})\right|_{x(p)=x\circ\gamma(\lambda_0)}}_{\textstyle\dpp{f}{x^i}}\ \left.(x^i\circ\gamma)'\right|_{\lambda_0}.
+\end{aligned}
+\]
+On reconnaît la définition de $(\partial f/\partial x^i)_p$. En sortant $f$ pour l'isoler, il vient
+\[
+v_{\gamma,p}(f)=\sum_i\underbrace{\left.(x^i\circ\gamma)'\right|_{\lambda=\lambda_0}}_{\textstyle\dot\gamma^i_{(x)}}\ \dpp{}{x^i}f .
+\]
+
+\video{00:39:26}Les coefficients $\dot\gamma^i_{(x)}$ sont des nombres. Chacun est la dérivée de la fonction coordonnée $x^i$ quand on se déplace sur la courbe, au rythme du paramètre de celle-ci : en arrivant au point $p$, $x^i$ a un certain taux de variation. L'indice $(x)$ rappelle qu'il s'agit des coordonnées, dans la carte $x$, du point de la courbe. Finalement :
+\[
+\boxed{\ v_{\gamma,p}=\sum_i\dot\gamma^i_{(x)}\dpp{}{x^i}\ }
+\]
+
+\video{00:40:42}Toute vitesse étant la vitesse d'une certaine courbe, on a montré que toute vitesse est une combinaison linéaire des vitesses des courbes coordonnées : la famille des $(\partial/\partial x^i)_p$ est une famille \emph{génératrice} de $T_p\M$. Plus tard, on adoptera la convention d'Einstein et l'on n'écrira plus les sommes lorsqu'un même indice $i$ figure en haut et en bas. Dans $\partial/\partial x^i$, l'indice est bien en bas, puisqu'il est au dénominateur : cet objet est un vecteur de base et, par définition, il est covariant ; on reverra ce que cela signifie.
+
+\video{00:42:54}Il reste à montrer que c'est une famille \emph{libre}. On prend une combinaison linéaire que l'on suppose nulle :
+\[
+\begin{aligned}
+\sum_i\alpha^i\dpp{}{x^i}=0\quad
+&\Rightarrow\quad\forall f,\ \sum_i\alpha^i\dpp{f}{x^i}=0\\
+&\phantom{\Rightarrow}\quad\ \forall f,\ \sum_i\alpha^i\left.\partial_i(f\circ x^{-1})\right|_{x(p)}=0 .
+\end{aligned}
+\]
+En effet, dire que cet objet, qui prend une fonction et en fait un nombre, est nul, c'est dire qu'il donne zéro quelle que soit la fonction.
+
+\video{00:45:15}C'est donc vrai en particulier pour la fonction
+\[
+f:\ p\longmapsto x^k(p),
+\]
+qui en chaque point donne la valeur de la $k$-ième coordonnée dans la carte $x$. La fonction $x^k\circ x^{-1}$ prend les $n$ composantes $(x^1,x^2,\ldots,x^k,\ldots,x^n)$, les remonte vers le point $p$, puis prend la $k$-ième composante de ce point : elle associe $x^k$ à $(x^1,\ldots,x^n)$. Sa dérivée par rapport à la $i$-ième entrée vaut donc $0$ si $i\neq k$ et $1$ si $i=k$ :
+\[
+\partial_i(x^k\circ x^{-1})=\delta^k_i .
+\]
+Il reste $\sum_i\alpha^i\delta^k_i=0$, soit\footnote{NdR : l'indice est écrit en bas au tableau ; il s'agit du coefficient noté $\alpha^k$ dans la combinaison linéaire de départ.}
+\[
+\alpha_k=0 ,
+\]
+et ceci est vrai pour tous les $k$. Tous les coefficients sont nuls : la famille est libre.
+
+\video{00:48:17}Donc
+\[
+\left\{\dpp{}{x^i}\right\}_{i=1\ldots n}\quad\text{est une base de }T_p\M,
+\]
+appelée \emph{base induite par la carte} $(\U,x)$. Chaque carte fournit ainsi une base particulière, formée des dérivées partielles par rapport à la $i$-ième coordonnée, sans oublier ce que signifie cette notation : appliquée à une fonction $f$, elle désigne la dérivée de $f$ vue comme une fonction des coordonnées,
+\[
+\boxed{\ \dpp{f}{x^i}=\left.\partial_i(f\circ x^{-1})\right|_{x(p)}\ }
+\]
+
+\video{00:50:40}Dès lors que l'on parle de coordonnées, on est dans une carte, et l'on peut changer de carte. La vitesse d'une courbe a un certain développement dans la base induite par une carte, dont les coefficients $\dot\gamma^i_{(x)}$ sont les $\left.(x^i\circ\gamma)'\right|_{\lambda}$. De la même façon, la vitesse de la même courbe se développe avec des $\dot\gamma^i_{(y)}$ sur les $\partial/\partial y^i$. Comment passe-t-on de l'un à l'autre ?
+
+\video{00:52:31}On considère un vecteur, souvent noté $X$ majuscule. C'est la vitesse d'une certaine courbe, et même de plein de courbes ; mais maintenant que l'on sait que l'ensemble des vitesses forme un espace vectoriel, on peut oublier d'où il vient et le considérer simplement comme un élément de cet espace. Soit donc $X\in T_p\M$. Puisque les $(\partial/\partial x^i)_p$ forment une base,
+\[
+\exists!\,(X^1,X^2,\ldots,X^n),\qquad X=\sum_iX^i\dpp{}{x^i}.
+\]
+Préciser « au point $p$ » est important dès que l'on considérera des champs de vecteurs : il y a un $\partial/\partial x^i$ en chaque point, et ce ne sont pas les mêmes, puisqu'ils appartiennent à des espaces tangents différents.
+
+\video{00:54:24}Soit dit en passant, puisqu'il y a $n$ vecteurs de base, on vient de montrer que
+\[
+\boxed{\ \dim T_p\M=n=\dim\M\ }
+\]
+Ce résultat est assez naturel quand on prend l'intuition géométrique d'un corps plongé dans un espace externe : si la surface est de dimension 2, le plan tangent est aussi de dimension 2.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0105]
+  \draw[surf] (1220,1050) ellipse[x radius=138,y radius=125];
+  \foreach \c in {{(1135,952)(1200,990)(1290,1010)(1350,1005)},{(1088,1015)(1160,1055)(1280,1095)(1348,1085)},{(1098,1100)(1180,1130)(1318,1140)},{(1190,930)(1170,1010)(1105,1118)},{(1240,928)(1215,1060)(1150,1158)},{(1290,945)(1270,1060)(1200,1172)},{(1330,975)(1318,1080)(1265,1168)}}
+    \draw[quad] plot[smooth] coordinates {\c};
+  \filldraw[plan] (1210,935) -- (1300,965) -- (1292,1040) -- (1205,1012) -- cycle;
+  \foreach \a/\b in {{(1212,955)}/{(1250,950)},{(1209,980)}/{(1297,972)},{(1207,1005)}/{(1296,995)},{(1230,1020)}/{(1294,1017)}}
+    \draw[quad] \a -- \b;
+\end{tikzpicture}
+\end{figure}
+
+\video{00:54:51}Ce sont pourtant deux notions différentes de la dimension : celle de la variété est une dimension topologique, celle de l'espace vectoriel tangent une dimension algébrique. Elles capturent ce que l'on veut dire quand on dit que l'espace est de dimension 3 : on peut repérer chaque point par trois coordonnées, pas une de plus, pas une de moins ; et, en chaque point, on peut se déplacer dans trois directions indépendantes. Que ce soit le même nombre, on vient de le démontrer pour toute variété.
+
+\video{00:56:31}Fermons cette parenthèse. Le vecteur $X$ a un certain développement dans la base induite par la carte $x$, mais aussi dans une autre base. Il est caractérisé par son action sur les fonctions $\Cinf$ : comme n'importe quelle vitesse, il prend une fonction et en fait un nombre, que l'on note en général sans parenthèses :
+\[
+\begin{aligned}
+X:\ \Cinf(\M)&\longrightarrow\R\\
+f&\longmapsto Xf=\sum_iX^i\dpp{}{x^i}f=\sum_iX^i\dpp{f}{x^i}=\sum_iX^i\left.\partial_i(f\circ x^{-1})\right|_{x(p)}.
+\end{aligned}
+\]
+
+\video{00:58:00}Pour voir comment les choses changent quand on descend dans une autre carte $(\V,y)$, on insère $y^{-1}\circ y$ entre $f$ et $x^{-1}$ :
+\[
+Xf=\sum_iX^i\left.\partial_i\bigl(\underbrace{f\circ y^{-1}}_{\R^n\to\R}\circ\underbrace{y\circ x^{-1}}_{\R^n\to\R^n}\bigr)\right|_{x(p)}.
+\]
+La fonction $y\circ x^{-1}$ est une fonction de transition de cartes : on part d'une carte, on remonte dans la variété et on redescend dans l'autre carte. Elle est $\Cinf$ de $\R^n$ dans $\R^n$, par définition de la structure différentielle sur la variété, qui ne garde que des cartes $\Cinf$-compatibles. La fonction $f\circ y^{-1}$ va de $\R^n$ dans $\R$ : on remonte dans la variété, et $f$ attribue un nombre à chaque point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[px=.0078]
+  \draw[surf] plot[smooth] coordinates {(690,220)(800,130)(950,85)(1150,66)(1370,75)} to[bend right=12] (1295,300) plot[smooth] coordinates {(1295,300)(1150,283)(1000,300)(880,350)(795,450)} (795,450) to[bend left=6] (690,220);
+  \draw[yellow!50!black,rotate around={12:(995,175)}] (995,175) ellipse[x radius=112,y radius=64];
+  \draw[blue!70!black,rotate around={8:(1082,165)}] (1082,165) ellipse[x radius=112,y radius=68];
+  \node[yellow!50!black] at (862,135) {$\V$};
+  \node[blue!70!black] at (1215,118) {$\U$};
+  \node at (1030,165) {\footnotesize $\times$};
+  \draw[->] (950,205) -- node[right,pos=.65] {$y$} (785,575);
+  \draw[->] (1130,185) -- node[left,pos=.62] {$x$} (1325,495);
+  \draw[->] (665,787) -- (930,787);
+  \draw[->] (702,800) -- (702,575) node[left] {$\R^n$};
+  \draw[yellow!50!black] (820,690) ellipse[x radius=88,y radius=45];
+  \node at (822,690) {\footnotesize $\times\,p$};
+  \draw[->] (1345,700) -- (1640,700);
+  \draw[->] (1400,715) -- (1400,465);
+  \node at (1580,480) {$\R^n$};
+  \draw[blue!70!black] (1537,612) ellipse[x radius=100,y radius=62];
+  \node at (1537,612) {\footnotesize $\times\,p$};
+  \draw[->] (1340,585) -- node[below] {$y\circ x^{-1}$} (940,660);
+\end{tikzpicture}
+\caption*{Fonction de transition $y\circ x^{-1}$ entre les cartes $(\U,x)$ et $(\V,y)$.}
+\end{figure}
+
+\video{01:00:50}On applique la \emph{chain rule}. On dérive par rapport à la $i$-ième entrée de $y\circ x^{-1}$, c'est-à-dire la $i$-ième coordonnée dans la carte $x$, une fonction qui passe par $n$ entrées intermédiaires, les $y^j$ ; pour chacune d'elles, on multiplie la dérivée intérieure par la dérivée de $f\circ y^{-1}$ par rapport à cette entrée :
+\[
+Xf=\sum_iX^i\sum_j\underbrace{\left.\partial_i(y^j\circ x^{-1})\right|_{x(p)}}_{\textstyle\dpp{y^j}{x^i}}\ \underbrace{\left.\partial_j(f\circ y^{-1})\right|_{y(p)}}_{\textstyle\dpp{f}{y^j}}.
+\]
+
+\video{01:03:49}Sous la seconde accolade, on a réappliqué la signification du symbole de dérivée partielle : c'est la dérivée d'une fonction qui dépend des coordonnées à travers la carte $y$. La première est exactement de la même forme : $y^j$ est après tout une fonction comme une autre, et l'on prend $f=y^j$ dans la définition de $(\partial f/\partial x^i)_p$.
+
+\video{01:05:21}Pourquoi la dérivée de $f\circ y^{-1}$ est-elle prise en $y(p)$ ? Pour des fonctions d'une seule variable, la dérivée de la composée est
+\[
+f\circ g\,'(x)=f'(g(x))\times g'(x).
+\]
+De même, $f\circ y^{-1}$ s'applique à $y\circ x^{-1}(x(p))=y(p)$ : elle agit dans la carte $y$. Tout ceci n'est que la dérivation de fonctions composées ; c'est un peu de gymnastique, où l'on peut se perdre dans les indices, mais il n'y a rien de compliqué si l'on revient à ce que cela signifie. Il faut s'assurer de savoir le refaire soi-même.
+
+\video{01:06:30}En remettant les termes en ordre, on a montré que
+\[
+Xf=\ \boxed{\ \sum_j\ \underbrace{\sum_i\dpp{y^j}{x^i}X^i}_{\textstyle\in\R}\ \dpp{}{y^j}\ }\ f .
+\]
+On peut isoler $f$ : $X$ est tout ce qui est encadré, une somme de nombres réels multipliant des vecteurs, les vitesses des courbes coordonnées de la carte $y$.
+
+\video{01:08:02}On est donc parti du développement de $X$ dans la base induite par la carte $x$, et l'on arrive à une autre expression du même vecteur :
+\[
+X=\sum_jY^j\dpp{}{y^j}\qquad\text{avec}\qquad\boxed{\ Y^j=\sum_i\left(\frac{\partial y^j}{\partial x^i}\right)X^i\ }
+\]
+C'est la formule de changement de coordonnées du vecteur $X$ quand on passe de la base des $(\partial/\partial x^i)_p$ à celle des $(\partial/\partial y^j)_p$.
+
+\video{01:09:25}C'est une transformation linéaire, dont les coefficients sont les dérivées des fonctions $y^j$ par rapport aux $x^i$ : c'est la matrice de changement de carte. Quand on note $\partial y^j/\partial x^i$, on fait comme si $y^j$ dépendait des $x^i$. En fait, $y^j$ est une coordonnée du point, et ce point a des coordonnées dans la carte $x$ : c'est donc indirectement que les coordonnées dans une carte dépendent des coordonnées dans l'autre. Cette dérivée partielle est précisément $\partial_{\douteux{i}}(y^j\circ x^{-1})$.
+
+\video{01:10:38}La transformation des composantes est linéaire même si le passage d'une carte à l'autre ne l'est pas. Il n'y a aucune raison que $y\circ x^{-1}$ soit linéaire ; mais dans le changement de coordonnées du vecteur en un point n'interviennent que les dérivées du changement de carte en ce point, qui sont des nombres. Par exemple, la transformation des coordonnées polaires aux coordonnées cartésiennes n'est pas du tout linéaire (il y a des cosinus, etc.), mais le changement des composantes d'un même vecteur entre coordonnées cartésiennes et coordonnées polaires, cylindriques ou sphériques l'est.
+
+\video{01:11:47}Matriciellement, en considérant les composantes comme des vecteurs colonnes,
+\[
+Y=PX,\qquad Y=\begin{pmatrix}Y^1\\\vdots\\Y^n\end{pmatrix},\qquad P=\left[\frac{\partial y^j}{\partial x^i}\right],
+\]
+où $P$ est la matrice de passage, ou de changement de base. C'est de l'algèbre linéaire. On exige seulement que le changement de carte soit $\Cinf$ ; ici $\mathcal{C}^1$ suffirait, mais on donne de manière générale une structure lisse à la variété. En quelque sorte, la matrice de changement de base est le jacobien : les dérivées partielles de chaque coordonnée par rapport à chacune des autres.
+
+\video{01:13:36}Après le changement des coordonnées, on peut écrire le changement des vecteurs de base eux-mêmes. Pour passer d'une base à l'autre,
+\[
+\dpp{}{x^i}\longrightarrow\dpp{}{y^i},
+\]
+on vient de voir que\footnote{NdR : la somme sur $j$ n'est pas écrite au tableau, alors que la convention d'Einstein n'a pas encore été adoptée. Il faut lire $\sum_j(\partial y^j/\partial x^i)_p\,(\partial/\partial y^j)_p$.}
+\[
+\boxed{\ \dpp{}{x^i}=\dpp{y^j}{x^i}\dpp{}{y^j}\ }
+\]
+
+\video{01:14:40}Cette formule a déjà été écrite maintes fois, sans forcément réaliser ce qu'il y avait derrière, dans le cadre ordinaire de l'analyse réelle des fonctions à plusieurs variables. La nouveauté est qu'on l'a étendue à une situation où ce ne sont pas les objets eux-mêmes qui sont différentiables, mais leur traduction dans des cartes : il n'y a pas de notion native de différentiabilité en dehors des cartes. La formule peut s'écrire à main levée, mais elle se retrouve comme on l'a fait, en remontant d'une carte et en redescendant dans l'autre.
+
+\section*{6) Espace vectoriel cotangent}
+
+\subsection*{a) Rappel : espace vectoriel dual}
+
+\video{01:17:22}On se limite ici aux principaux résultats et aux idées fondamentales ; pour l'annexe d'algèbre multilinéaire, on renvoie aux vidéos du cours de l'an dernier. On considère un espace vectoriel $(V,+,\cdot)$ dont les scalaires sont des réels, pour rester le plus près possible de ce qui concerne la relativité générale. Pour la même raison, $V$ est de dimension finie (l'espace-temps est de dimension 4) ; il y a des subtilités en dimension infinie, dans lesquelles on n'entre pas.
+
+\video{01:19:00}À l'espace vectoriel $V$ est associé son \emph{dual}, noté $V^*$, qui est l'ensemble des homomorphismes de $V$ dans $\R$ :
+\[
+(V,+,\cdot)\ \longrightarrow\ \text{dual}\quad V^*=\Hom(V,\R).
+\]
+Un homomorphisme entre deux espaces vectoriels est une application linéaire, ce que l'on indique par un petit tilde sur la flèche :
+\[
+\begin{aligned}
+f:\ (V_1,+,\cdot)&\overset{\sim}{\longrightarrow}(V_2,+,\cdot)\\
+u&\longmapsto a
+\end{aligned}
+\qquad\qquad f(\alpha u+\beta v)=\alpha f(u)+\beta f(v).
+\]
+« Homomorphisme » est un terme générique, qui dit que l'on garde la même forme ; pour un espace vectoriel, la forme en question, ce sont les combinaisons linéaires, et il n'y a donc pas de différence avec « application linéaire ».
+
+\video{01:20:27}L'ensemble des applications linéaires entre deux espaces vectoriels est lui-même un espace vectoriel, si on le munit de façon triviale de l'addition et de la multiplication par un scalaire : la somme de deux fonctions est la fonction qui donne la somme de ce que donne chacune d'elles, et trois fois une fonction est la fonction qui donne trois fois le vecteur obtenu par la première. On note $\Hom(V_1,V_2)$ cet espace vectoriel ; sa dimension est le produit
+\[
+\dim\Hom(V_1,V_2)=\dim V_1\times\dim V_2 .
+\]
+
+\video{01:21:32}En effet, une application linéaire est caractérisée par l'image des vecteurs d'une base quelconque $(\vec e_1,\vec e_2,\ldots,\vec e_n)$ de $V_1$. Si l'on connaît $f(\vec e_1),f(\vec e_2),\ldots,f(\vec e_n)$, alors on connaît l'image de n'importe quel vecteur, puisque celui-ci se développe sur la base et que, par linéarité,
+\[
+f\Bigl(\sum_i\alpha^i\vec e_i\Bigr)=\sum_i\alpha^if(\vec e_i).
+\]
+Chaque $f(\vec e_i)$ se développe à son tour comme une combinaison linéaire des vecteurs d'une base quelconque de l'espace d'arrivée. Si celui-ci est de dimension $m$, il faut, pour chacun des $n$ vecteurs de base au départ, $m$ nombres, soit $n\times m$ nombres pour caractériser entièrement $f$.
+
+\video{01:24:06}L'espace dual est le cas particulier où l'espace d'arrivée est $\R$, l'espace vectoriel le plus simple. On parle alors de \emph{formes linéaires} : le mot « forme » s'emploie quand on prend un vecteur et que l'on en fait un nombre. Donc
+\[
+V^*\equiv\{\text{formes linéaires}\}.
+\]
+En dimension infinie, il faudrait préciser si les formes sont continues ou non ; en dimension finie, toute application linéaire est continue et il n'y a aucun problème. Le dual a la même dimension que l'espace de départ, puisque $\dim\R=1$.
+
+\subsection*{b) $T_p^*\M$}
+
+\video{01:25:36}L'espace vectoriel cotangent est, par définition, le dual de l'espace vectoriel tangent :
+\[
+(T_p\M)^*\equiv T_p^*\M .
+\]
+
+\video{01:26:37}Ces deux espaces ont la même dimension $n$, qui est, comme on l'a vu, la dimension de la variété. Il existe donc évidemment un isomorphisme entre eux, mais le point clé est que :
+\begin{center}
+il n'y a pas d'isomorphisme \emph{canonique} entre les deux.
+\end{center}
+On peut associer les vecteurs de l'un à ceux de l'autre, mais pourquoi celui-là plutôt qu'un autre ? Il n'y a aucun moyen de le faire de façon naturelle, qui ne soit pas arbitraire.
+
+\subsection*{c) Rappel bis}
+
+\noindent\textbf{Base duale de $V^*$}
+
+\video{01:28:22}Soit l'espace vectoriel $(V,+,\cdot)$, de dimension $n$, avec une base
+\[
+(\vec e_{(1)},\vec e_{(2)},\ldots,\vec e_{(n)}).
+\]
+La notation est volontairement pédante et redondante, mais il est recommandé de l'adopter. Les parenthèses autour du numéro indiquent qu'il ne s'agit pas de la composante de quelque chose, mais d'un vecteur en lui-même : le premier vecteur, le deuxième vecteur, etc., contrairement aux $X^i$ devant les $\partial/\partial x^i$, qui sont des composantes, c'est-à-dire des nombres. La flèche dit également que c'est un vecteur.
+
+\video{01:30:09}À partir de cette base de $V$, on construit la \emph{base duale} de $V^*$ :
+\[
+\bigl(\cov{\varepsilon}^{(1)},\cov{\varepsilon}^{(2)},\ldots,\cov{\varepsilon}^{(n)}\bigr),
+\]
+dont on note les éléments avec une flèche en bas et dans l'autre sens. Chaque vecteur de l'espace dual, que l'on appelle \emph{covecteur}, est une forme linéaire sur $V$. Il y en a $n$, puisqu'on vient de voir que $V^*$ est de dimension $n$. Cette base est définie par :
+\[
+\forall i,j,\qquad\cov{\varepsilon}^{(i)}\bigl(\vec e_{(j)}\bigr)=\delta^i{}_j ,
+\]
+où le membre de gauche est l'image, par la forme linéaire $\cov{\varepsilon}^{(i)}$, du vecteur de base $\vec e_{(j)}$.
+
+\video{01:31:51}Comme c'est une base, toute forme linéaire, notée elle aussi avec la flèche en bas, se développe sur elle :
+\[
+\forall\,\cov{\omega}\in V^*,\quad\exists\,\omega_i,\qquad\cov{\omega}=\sum_i\omega_i\,\cov{\varepsilon}^{(i)}.
+\]
+
+\clearpage
+\section*{Annexe : photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:05:03} à \vlien{00:13:48}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:09:09} à \vlien{00:32:10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:13:45} à \vlien{00:25:04}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:21:37} à \vlien{00:34:50}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:28:53} à \vlien{00:50:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:33:56} à \vlien{00:42:53}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:38:56} à \vlien{00:48:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:49:50} à \vlien{00:57:27}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:57:33} à \vlien{01:07:46}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{01:05:03} à \vlien{01:13:01}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{01:07:07} à \vlien{01:17:10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:14:22} à \vlien{01:22:46}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{01:16:37} à \vlien{01:27:29}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c014.jpg}
+\caption*{Photo c014 : tableau de \vlien{01:22:24} à \vlien{01:32:59} (fin de séance)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/c013.jpg}
+\caption*{Photo c013 : tableau de \vlien{01:25:17} à \vlien{01:31:29}}
+\end{figure}
+
+\end{document}

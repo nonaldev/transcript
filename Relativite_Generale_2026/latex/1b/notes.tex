@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/_Qo4Hwu5Rzo?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/_Qo4Hwu5Rzo}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,shapes.geometric}
+% Quadrivecteurs : double flèche, comme au tableau
+\newcommand{\qv}[1]{\overset{\Rightarrow}{#1}}
+\tikzset{
+  craie/.style={line width=.6pt,line cap=round,line join=round},
+  gras/.style={line width=1.4pt,line cap=round,line join=round},
+  fl/.style={craie,-{Stealth[length=2mm]}},
+  dfl/.style={craie,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}},
+  rose/.style={draw=magenta!70!red,text=magenta!70!red},
+  croix/.pic={\draw[craie] (-.07cm,-.07cm)--(.07cm,.07cm) (-.07cm,.07cm)--(.07cm,-.07cm);}
+}
+
+\title{Relativité Générale (2026) -- Séance 1b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Espace-temps}
+
+\video{00:00:30}Le tableau conservé au début de cette partie rassemble les aspects à discuter, dont la structure affine.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0135cm,y=-.0135cm,font=\small]
+  \node[draw,craie,rounded corners=5pt] at (270,68) {espace-temps};
+  \draw[dfl] (545,70)--(640,70);
+  \node at (905,68) {champ gravitationnel};
+  \node at (275,170) {formalisation math.};
+  \node (vect) at (628,148) {vect.};
+  \node[draw,gras,ellipse,inner sep=2pt] (aff) at (775,152) {affine};
+  \node at (1035,150) {$d\vec v=d\vec v\,'+$};
+  \node (vz) at (1137,152) {$\vec v_0$};
+  \draw[craie] (1115,180)--(1160,122) (1115,122)--(1160,180);
+  \node at (160,250) {courbure};
+  \draw[dfl] (315,268)--(398,268);
+  \node[draw,craie,ellipse,inner sep=2pt] at (505,272) {\underline{énergie}};
+  \node[draw,craie,ellipse,inner sep=4pt] at (690,292) {masse};
+  \node at (630,360) {tenseur én.-impulsion};
+  \node[draw,craie] (ab) at (850,308) {$\overrightarrow{AB}$};
+  \node[anchor=west] at (885,308) {$\cdot\,\overrightarrow{AB}\,\bigr)^{1/2}$};
+  \node[draw,craie,rounded corners=3pt] at (1097,318) {$\vec p=m\vec v$};
+  \draw[fl] (aff)--(ab);
+  \draw[fl] (ab)--(vect);
+  \draw[dfl] (150,280)--(150,362);
+  \node at (90,405) {$\neq$};
+  \node[draw,craie] at (205,405) {géométrie};
+  \node at (260,462) {euclidienne};
+  \node[draw,craie,ellipse,inner sep=1pt,align=center] at (505,450) {tenseur\\métrique};
+  \node at (215,548) {\underline{droites parallèles}};
+  \node[draw,craie,ellipse,inner sep=3pt] at (535,555) {distances ?};
+  \node at (790,535) {$\left\{\begin{array}{@{}l@{}}\text{droite}\\ \text{chemin le + court}\end{array}\right.$};
+  % globe
+  \begin{scope}[shift={(1060,475)}]
+    \draw[craie] (0,0) circle[radius=.95cm];
+    \draw[craie] (0,-.95cm) arc[start angle=-90,end angle=90,x radius=.42cm,y radius=.95cm];
+    \draw[craie] (0,-.95cm) arc[start angle=270,end angle=90,x radius=.42cm,y radius=.95cm];
+    \draw[craie] (0,-.95cm)--(0,.95cm);
+    \draw[craie] (-.95cm,0) arc[start angle=180,end angle=360,x radius=.95cm,y radius=.16cm];
+    \draw[craie] (-.8cm,.5cm) arc[start angle=180,end angle=360,x radius=.8cm,y radius=.13cm];
+    \draw[craie] (-.8cm,-.5cm) arc[start angle=180,end angle=360,x radius=.8cm,y radius=.13cm];
+    \draw[fl] (-.4cm,-.05cm)--(-.4cm,.3cm);
+    \draw[fl] (0,-.05cm)--(0,.3cm);
+    \draw[craie,rotate=25] (.35cm,.2cm) ellipse[x radius=.25cm,y radius=.1cm];
+  \end{scope}
+\end{tikzpicture}
+\end{figure}
+
+\noindent Sur la partie droite du tableau figurent la Relativité Restreinte (réf. gal.) et sa généralisation :
+\[
+  \text{Relativité Restreinte}\;\longrightarrow\;\text{Généralisation},\qquad
+  \text{principe d'équivalence :}\quad \boxed{m_{\text{inert.}}=m_{\text{grav.}}}
+\]
+\[
+  \boxed{m_i\frac{d\vec v}{dt}=\vec f}\qquad
+  m_i\,\vec a=q\,\vec E-m_i\,\vec a_e-m_i\,\vec a_c\qquad
+  \vec E\,\frac{q}{m_i}\qquad \frac{q}{m}\qquad \frac{d\vec r}{dt}
+\]
+où, au tableau, $\vec E$ et $\vec a_e$ sont barrés d'un trait dans la deuxième relation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0075cm,y=-.0075cm,font=\small]
+  \draw[craie] (265,1035) circle[radius=.72cm];
+  \draw[craie] (262,1045)--(415,825) (285,1040)--(425,840);
+  \draw[craie,dotted] (310,920)--(355,855) (345,960)--(390,885);
+  \draw[dfl] (112,922)--(170,972);
+  \draw[fl] (415,1100)--(485,965);
+  \node at (395,1135) {\douteux{$O$}};
+  \node at (500,925) {$M$};
+  \node at (490,1060) {$\vec r$};
+\end{tikzpicture}
+\end{figure}
+
+\noindent Des inscriptions en rose complètent ce tableau : \douteux{$H_{ADM}\approx 0$}, \douteux{$\Sigma\phi\approx 0$}, \douteux{$H\approx 0$}. Avant l'effacement, trois mots sont gardés dans un coin du tableau : \emph{droite}, \emph{chemin le + court}, \emph{affinité}.
+
+\section*{Relativité Restreinte}
+
+\video{00:01:34}La relativité restreinte peut être reconstruite sans la notion d'affinité, qui y est pourtant toujours présente. L'élément incontournable, celui qui change tout, y compris conceptuellement, et que l'on retrouve en relativité générale, est la notion d'\textbf{espace-temps} (esp-tps) : on a affaire à un objet géométrique. Cela ne va pas de soi, car la relativité restreinte peut se traiter de manière purement opérationnelle : quand on change de référentiel galiléen, les grandeurs se transforment selon telle règle plutôt que selon celle de Galilée, et l'on en déduit par exemple que l'intervalle de temps entre deux événements dépend du référentiel. L'enjeu, surtout en vue de la relativité générale, est de comprendre la notion d'espace-temps.
+
+\subsection*{Réf. gal.}
+
+\video{00:03:18}La notion de référentiel galiléen est déjà présente en physique classique, et elle y est mystérieuse. Les référentiels galiléens sont tous en translation uniforme les uns par rapport aux autres : quand on en a un, on les a tous. Mais un référentiel étant donné, qu'est-ce qui dit qu'il est galiléen ou non ?
+
+\video{00:04:23}Un changement de référentiel fait d'abord penser à l'\emph{additivité des vitesses}. Elle ne répond pas à la question, mais le point est important : en relativité restreinte, on n'a pas l'additivité des vitesses, même dans un changement de référentiel galiléen.
+
+\subsection*{Loi d'inertie}
+
+\video{00:05:17}La réponse usuelle passe par la loi d'inertie : si l'on ne fait rien sur un corps, il ne se passe rien. Un corps au repos reste au repos ; pour qu'il se mette à bouger, il faut appliquer une force. Plus généralement, s'il est déjà en mouvement, il ne change pas de vitesse :
+\[
+  \text{si }\vec f=0,\qquad \vec v=\overrightarrow{\text{cte}},
+\]
+la vitesse étant constante en direction et en intensité : le mouvement est rectiligne uniforme.
+
+Tout le monde a l'intuition de cette loi ; même une fourmi sait que, pour faire bouger quelque chose, il faut le pousser ou le tirer. Elle ne peut pourtant pas être vraie dans tous les référentiels : il suffit de se mettre soi-même en mouvement pour qu'un objet auquel on n'a rien fait bouge par rapport à soi.
+
+\video{00:07:48}Si l'on dispose de la loi d'addition des vitesses et si la loi d'inertie s'applique dans un certain référentiel, alors elle s'applique dans tous les référentiels en translation uniforme par rapport à lui. Dans un tel référentiel, la vitesse n'est plus $\vec v$ mais $\vec v$ plus la vitesse du nouveau référentiel par rapport à l'ancien,
+\[
+  \vec v+\vec v_{R'/R}\,,
+\]
+qui est constante\footnote{NdR : si $R'$ désigne le nouveau référentiel et $\vec v$ la vitesse dans l'ancien référentiel $R$, la vitesse dans $R'$ est $\vec v-\vec v_{R'/R}=\vec v+\vec v_{R/R'}$. L'argument (la somme reste constante) n'est pas affecté.} dans les mêmes conditions que $\vec v$ si la translation est uniforme. En relativité restreinte, on n'a pas la loi habituelle d'addition des vitesses ; il reste néanmoins vrai que la loi d'inertie s'applique dans tous les référentiels en translation uniforme par rapport à un référentiel qui est déjà lui-même inertiel.
+
+\video{00:09:10}Un problème général demeure : pourquoi la loi d'inertie s'applique-t-elle dans tel référentiel et non dans tel autre ? On définit un référentiel galiléen comme un référentiel dans lequel la loi d'inertie s'applique, en précisant que cette loi ne s'applique que dans ces référentiels-là. La définition n'est pas vaine, puisque de tels référentiels existent en bonne approximation ; mais il pourrait ne pas y en avoir du tout. Si l'on cherche vraiment à en trouver un, on pense d'abord à la Terre, mais elle tourne sur elle-même ; au référentiel géocentrique, mais la Terre tourne autour du Soleil ; au référentiel héliocentrique, mais la galaxie elle-même est entraînée, etc. En relativité générale, on parle plutôt de \emph{référentiel inertiel}, avec la même idée.
+
+Les référentiels galiléens sont ainsi singularisés par le fait que la loi d'inertie s'y applique, sans qu'il soit dit pourquoi elle ne s'applique pas dans les autres.
+
+\video{00:13:15}En principe, on peut construire un espace à partir de n'importe quel corps solide, en s'appuyant sur la notion de distance : chaque point est défini par ses distances à l'ensemble des points du corps de référence, d'où le nom de \emph{référentiel}. L'espace ainsi défini est rigidement lié au corps, comme s'il en était une extension. Il faut que le corps soit solide : si les distances entre ses propres points varient, on ne peut plus définir rigidement un espace qui lui soit lié. Certains corps définissent alors un espace qui vérifie la loi d'inertie, d'autres non. On ne les reconnaît que par la propriété qu'ils manifestent, sans dire pourquoi ils la manifestent.
+
+\video{00:15:23}La réponse de Newton est qu'il y a un \emph{espace absolu} : un cadre universel, présent quoi que l'on y mette, et qui ne fait pas référence à des corps. Cette réponse casse l'idée d'un espace relationnel, dans lequel une distance est toujours une distance entre deux points ; c'est ce que Leibniz ne peut pas accepter. Newton n'a pourtant pas tort non plus : certains corps sont accélérés, et il faut bien dire par rapport à quoi. Pour Leibniz, au contraire, bouger ne veut rien dire si l'on ne précise pas par rapport à quoi.
+
+\video{00:17:17}L'expérience du seau de Newton est plus délicate encore, puisqu'elle porte sur la rotation. On fait tourner sur lui-même un seau rempli d'eau, au bout d'une corde. Si le seau ne tourne pas, la surface de l'eau est plate ; s'il tourne, elle forme un paraboloïde de révolution, que l'on calcule en fonction de la vitesse de rotation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.011cm,y=-.011cm]
+  \draw[craie] (80,290) .. controls (90,405) and (250,405) .. (265,285);
+\end{tikzpicture}
+\caption*{Surface de l'eau dans le seau en rotation.}
+\end{figure}
+
+\noindent Mais par rapport à quoi tourne-t-il ? Ce n'est pas la pièce qui détermine le bon référentiel : si l'on fait tourner la pièce avec le seau, la surface reste un paraboloïde.
+
+\video{00:19:13}Pour Newton, le seau tourne par rapport à l'espace. La difficulté est que cet espace absolu n'est pas une chose, puisque les choses sont dedans, et qu'il doit néanmoins influencer la physique. Que des objets influencent des objets se comprend. Mais si l'on prend tout ce qui influence une expérience (charges électriques, masses, pression de l'air\ldots) et qu'on le déplace ailleurs, que veut dire «~ailleurs~» ? C'est comme prendre l'univers et le déplacer de \mbox{10 cm} : cela ne veut rien dire. Les influences physiques sont liées à des distances relatives et à des vitesses relatives, non à un espace abstrait.
+
+\subsection*{Mach}
+
+\video{00:21:15}Pour Mach, c'est l'ensemble des masses de l'univers qui détermine quel est le référentiel inertiel. Le seau ne tourne ni par rapport à la pièce ni par rapport au système solaire, mais par rapport à l'ensemble des masses de l'univers. Il y a donc quelque chose dans la structure de l'espace, et ce quelque chose doit être en relation avec ce qui l'influence. La relativité générale rend cela à nouveau naturel, puisque la géométrie de l'espace-temps y est liée à la distribution des masses, plus précisément au tenseur énergie-impulsion.
+
+\subsection*{Référentiel et repère}
+
+\video{00:23:44}La relativité restreinte répond à la question des référentiels, ou du moins en dispense. Elle est certes présentée comme ce qui dit comment passer d'un référentiel à un autre ; mais, une fois que l'on a l'espace-temps, les référentiels ne sont plus des référentiels au sens pré-relativiste : ce sont des repères. Au sens habituel, un référentiel et un repère n'ont rien à voir. Un référentiel est un corps solide, qui permet de définir un espace à partir des distances : même s'il n'y a rien en un point, ce point existe comme possibilité de manifestation de quelque chose à telles distances du corps. Par rapport à un autre corps, le premier peut tourner, et son espace tourne avec lui.
+
+\video{00:26:11}Au sein du référentiel, on peut repérer chaque point par l'ensemble de ses distances à tous les points du corps, mais c'est très redondant : dans un espace à trois dimensions, trois nombres suffisent. On fixe par exemple une origine, trois axes et des projections orthogonales, d'où $x,y,z$ : c'est un \emph{repère}. Au sein d'un même référentiel, on peut choisir un autre repère, par exemple latitude, longitude et altitude.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0085cm,y=-.0085cm,font=\small]
+  % solide
+  \draw[craie] (512,505)--(775,508)--(770,668)--(507,663)--cycle;
+  \draw[craie] (512,505)--(645,425)--(865,425)--(775,508) (865,425)--(855,625)--(770,668);
+  % point à droite
+  \pic at (1078,150) {croix};
+  \draw[craie] (1070,155)--(690,425) (1060,165)--(752,555) (1040,185)--(857,625);
+  % points à gauche
+  \draw[craie] (390,275)--(600,500) (390,275)--(447,465);
+  \draw[craie] (465,235)--(512,325)--(625,268) (512,325)--(485,415) (512,335)--(825,412);
+  % repère
+  \draw[craie] (970,675)--(968,395) (970,675)--(838,778);
+  \draw[fl] (970,675)--(1225,712);
+  \pic at (970,675) {croix};
+  \node at (965,712) {$O$};
+\end{tikzpicture}
+\caption*{Un corps solide, des points repérés par leurs distances au corps, et un repère d'origine $O$.}
+\end{figure}
+
+\video{00:27:18}À deux dimensions, des coordonnées cartésiennes sont pratiques, parce que le théorème de Pythagore donne la distance entre un point $M$ de coordonnées $(x,y)$ et un point $M'$ de coordonnées $(x',y')$ :
+\[
+  \bigl\|\overrightarrow{MM'}\bigr\|=\sqrt{(x'-x)^2+(y'-y)^2}\,.
+\]
+En coordonnées sphériques, la formule serait différente. On peut aussi bien choisir un système de coordonnées formé de lignes courbes : une fois l'origine fixée, deux nombres, 12 et 3 par exemple, désignent un point sans ambiguïté. C'est un code qui marche très bien.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0085cm,y=-.0085cm,font=\small]
+  \draw[craie] (105,347)--(530,350) (128,380)--(590,388) (132,430)--(590,438);
+  \draw[craie] (183,305)--(180,520) (228,300)--(226,522) (250,300)--(238,525) (285,305)--(272,570);
+  \fill (283,347) circle[radius=2pt] (181,430) circle[radius=2pt];
+  \node[anchor=south west] at (320,345) {$M'\left|\begin{smallmatrix}x'\\y'\end{smallmatrix}\right.$};
+  \node[anchor=north east] at (178,445) {$M\left|\begin{smallmatrix}x\\y\end{smallmatrix}\right.$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[x=.006cm,y=-.006cm,font=\small]
+  \draw[craie] plot[smooth] coordinates {(668,330)(760,410)(795,520)(770,690)(735,850)(710,1080)};
+  \draw[craie] plot[smooth] coordinates {(960,328)(1050,410)(1075,530)(1030,760)(960,920)(890,1020)(880,1090)};
+  \draw[craie] plot[smooth] coordinates {(1052,365)(1115,450)(1135,600)(1105,820)(1045,975)};
+  \draw[craie] plot[smooth] coordinates {(1210,455)(1270,540)(1295,680)(1260,880)(1180,1050)(1055,1190)};
+  \draw[craie] plot[smooth] coordinates {(580,530)(680,475)(800,465)(930,505)(1060,590)(1200,630)(1390,655)};
+  \draw[craie] plot[smooth] coordinates {(605,632)(700,592)(810,583)(920,620)(1050,700)(1200,775)(1330,820)};
+  \draw[craie] plot[smooth] coordinates {(525,720)(640,650)(770,622)(900,650)(1040,740)(1190,825)(1340,865)};
+  \draw[craie] plot[smooth] coordinates {(650,715)(800,685)(930,740)(1030,850)(1090,950)};
+  \draw[craie] plot[smooth] coordinates {(525,905)(640,830)(740,800)(850,805)(960,860)(1060,950)(1128,1085)};
+  \pic at (738,805) {croix};
+  \node at (700,850) {$O$};
+\end{tikzpicture}
+\caption*{À gauche, coordonnées cartésiennes ; à droite, un système de coordonnées curvilignes d'origine $O$.}
+\end{figure}
+
+\video{00:28:19}Le monde physique ne dépend pas de la manière dont on le décrit. Les lois de la physique doivent donc s'écrire en termes d'objets \emph{intrinsèques}, au sens où ils ne dépendent pas du système de coordonnées. Dans un certain système d'axes, on peut écrire
+\[
+  \boxed{m\,\frac{dv_x}{dt}=f_x}
+\]
+où $f_x$ est la composante de la force suivant l'axe $x$. Cela ne pourrait pas être une loi fondamentale, faute de quoi il faudrait expliquer comment ces quantités se transforment quand on change de coordonnées, donc savoir de quel objet sous-jacent elles ne sont que la composante suivant tel axe. La loi est
+\[
+  m\,\frac{d\vec v}{dt}=\vec f\,,
+\]
+qui est indépendante du système de coordonnées parce qu'elle est écrite en termes de vecteurs.
+
+\video{00:30:31}La vitesse est $\dfrac{d\vec r}{dt}$, où le vecteur position $\vec r=\overrightarrow{OM}$ dépend du point origine choisi au sein du référentiel. La loi
+\[
+  \boxed{m\,\frac{d^2\vec r}{dt^2}=\vec f}
+\]
+semble donc dépendre de ce choix. Une loi de la physique ne pourrait pas être de la forme «~$m\vec r$ égale quelque chose~» : pourquoi une origine plutôt qu'une autre ? Mais $\vec r$ n'intervient ici que par sa dérivée, qui ne dépend pas de l'origine. Pour une autre origine $O'$,
+\[
+  \overrightarrow{OM}=\overrightarrow{OO'}+\overrightarrow{O'M}\,,
+\]
+et, au sein du même référentiel, $\overrightarrow{OO'}$ est constant : sa dérivée est nulle (au tableau, ce terme est encadré puis barré).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.014cm,y=-.014cm,font=\small]
+  \pic at (548,122) {croix};
+  \draw[fl] (548,122)--(728,42);
+  \node at (546,156) {$O$};
+  \node at (750,38) {$M$};
+  \pic at (395,142) {croix};
+  \node at (424,140) {$O'$};
+\end{tikzpicture}
+\end{figure}
+
+La difficulté, avant la relativité restreinte, était que les lois étaient malgré tout écrites dans un référentiel galiléen, que l'on ne savait définir autrement qu'en disant : «~c'est celui où la loi marche~».
+
+\section*{Quadrivecteur -- 4D}
+
+\video{00:33:46}En relativité restreinte, la clé de tout est la notion de \emph{quadrivecteur} : un vecteur dans un espace à quatre dimensions, muni d'un pseudo-produit scalaire. Les quadrivecteurs sont surmontés d'une double flèche, $\qv r$, pour les distinguer. Les lois de la physique s'écrivent alors à partir d'objets intrinsèques qui ne sont plus les vecteurs d'espace, comme $\overrightarrow{OM}$ entre deux points, mais des vecteurs d'espace-temps entre des \emph{événements}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.009cm,y=-.009cm,font=\small]
+  \pic at (110,200) {croix};
+  \pic at (295,128) {croix};
+  \draw[craie] (110,205) .. controls (180,185) and (240,165) .. (278,135);
+  \node at (140,165) {$O$};
+  \node at (340,100) {$M$};
+\end{tikzpicture}
+\end{figure}
+
+\subsection*{Événement}
+
+\video{00:34:44}Un événement est caractérisé par une position et un instant. Dire que telle chose s'est passée à tel endroit ne veut rien dire si l'on ne précise pas par rapport à quoi, puisqu'on ne peut parler d'un point qu'en référence à un corps. Il faut aussi préciser l'instant : un point fixe dans un référentiel est, vu d'un autre référentiel, toute une trajectoire. En revanche, «~ce point-là, maintenant~» est parfaitement déterminé, et tout le monde est d'accord. Suivant le référentiel, et même suivant le repère choisi au sein d'un référentiel, cet événement sera repéré par des coordonnées différentes, mais il s'agit de la même chose. L'élément fondamental de la réalité physique est donc l'événement, qui n'est pas juste un point, mais un point à un instant donné :
+\[
+  \text{\underline{événement}}\;:\;(x,y,z,t).
+\]
+
+\video{00:37:20}On peut choisir les coordonnées $x,y,z$ telles que la distance entre deux points de l'espace, à un instant donné et dans le référentiel considéré, soit donnée par le théorème de Pythagore. La coordonnée $t$, jusqu'à la relativité, est considérée comme universelle, extérieure, commune à tous : un événement a lieu à un instant, les instants se succèdent, et ce qui est, est ce qui est maintenant. Les lois peuvent alors être écrites en termes de vecteurs d'espace : ceux-ci dépendent du référentiel, mais les lois font intervenir leurs dérivées, qui n'en dépendent pas, et elles sont instantanées.
+
+\video{00:39:08}En relativité restreinte, tout cela est combiné. Pour des raisons d'homogénéité, on écrit généralement
+\[
+  \qv r=\begin{pmatrix}ct\\x\\y\\z\end{pmatrix}
+\]
+et le pseudo-produit scalaire comporte un signe moins\footnote{NdR : dans la formule du tableau ci-dessous, il manque un carré sur $dt$ ; il faut lire $-c^2dt^2+dx^2+dy^2+dz^2$, comme le dit le professeur et comme il l'écrit plus loin.} :
+\[
+  \boxed{-c^2dt+dx^2+dy^2+dz^2}
+\]
+Telle est la convention de signe utilisée ici ; placer le signe moins sur les autres termes ne change absolument rien, et l'on aura rarement besoin de l'expliciter.
+
+\video{00:40:03}Cette structure est révolutionnaire. On avait l'habitude de situer les points de l'espace les uns par rapport aux autres, mais la correspondance entre des événements à deux instants différents n'avait pas de sens géométrique particulier. Elle avait un sens temporel : chez Newton il y a un temps absolu, et donc un intervalle de temps défini comme la différence des deux instants,
+\[
+  \boxed{\Delta t=t_2-t_1}\qquad\text{(\emph{durée}).}
+\]
+\douteux{[Transcription inexploitable de \vlien{00:41:09} à \vlien{00:44:50}.]}
+
+\section*{Continue, différentiable}
+
+\video{00:45:02}Qu'est-ce qui permet de dire qu'un objet vu à un instant est le même que l'objet vu à un autre instant, alors qu'il s'agit de tout autres événements du monde ? L'idée est qu'il y a une certaine continuité dans le temps, ce qui suppose une structure sur le temps. Cette idée, très profonde, appartient déjà à notre intuition du monde : des objets dans l'espace évoluent dans le temps, et cette évolution est toujours
+\[
+  \boxed{\text{continue, différentiable.}}
+\]
+La continuité est une notion mathématique non triviale, sur laquelle il faudra se pencher. L'évolution est de plus différentiable, car les lois de la physique sont écrites comme des équations différentielles, qu'il s'agisse de
+\[
+  m\,\frac{d\vec v}{dt}=\vec f
+\]
+ou des équations de Maxwell, comme $\operatorname{div}\vec E=\rho/\varepsilon_0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0075cm,y=-.0075cm,font=\small]
+  \draw[craie] (365,210) .. controls (650,140) and (850,85) .. (1105,92)
+     --(975,410) .. controls (750,415) and (550,445) .. (308,492)--cycle;
+  \draw[craie,pattern=north east lines,pattern color=black!70] (472,245)--(525,235)--(537,275)--(512,302)--(480,290)--cycle;
+  \draw[craie,pattern=north east lines,pattern color=black!70] (861,196) circle[radius=.32cm];
+  \pic at (880,315) {croix};
+  \node at (925,322) {$M$};
+\end{tikzpicture}
+\caption*{Le monde à un instant donné, avec des corps et un point $M$.}
+\end{figure}
+
+\subsection*{Durée}
+
+\video{00:46:25}Les instants qui se succèdent ne sont pas sans rapport les uns avec les autres. Notre intuition l'a bien capturé, sans la relativité, avec la notion de durée : il y a une notion quantitative dans l'ordre de succession des choses, qui permet de dire qu'un intervalle de temps est deux fois plus grand qu'un autre. On conçoit donc le temps comme une succession d'instants ayant la topologie de la droite réelle, et l'instant devient une coordonnée suivant cet axe.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.009cm,y=-.009cm,font=\small]
+  \draw[craie] (247,590)--(152,1052);
+  \draw[craie] (222,638)--(257,646) (196,758)--(238,766) (170,876)--(212,886) (148,970)--(186,984);
+  \node at (88,955) {$t$};
+\end{tikzpicture}
+\end{figure}
+
+\subsection*{Lignes d'univers}
+
+\video{00:47:54}On représente en général le monde à l'instant $t_1$, puis le monde à l'instant $t_2$, avec un corps que l'on dit être le même parce qu'il y a une continuité temporelle. En réidentifiant ce corps dans le temps, on obtient une sorte de tube d'univers. L'idée exploitée dans les diagrammes d'espace-temps de la relativité est donc déjà présente : on porte le temps sur un axe, $x$ (ou $x$ et $y$, en perspective) sur l'autre, et l'on trace la \emph{ligne d'univers} d'un corps ou d'une particule.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0095cm,y=-.0095cm,font=\small]
+  \draw[fl] (162,790)--(152,505);
+  \node at (188,515) {$t$};
+  \draw[craie] (130,740)--(40,780)--(50,815)--(210,862)--(438,812) (130,740)--(250,735)--(445,760);
+  \draw[fl] (105,782)--(365,815);
+  \node at (390,882) {$x$};
+  \draw[gras] plot[smooth] coordinates {(170,787)(192,730)(185,680)(175,640)(200,610)(230,580)(230,480)(235,380)(252,290)};
+  \draw[craie] (222,494)--(250,494);
+  \node at (262,545) {$t_2$};
+  \node at (236,772) {\douteux{$a_0$}};
+\end{tikzpicture}
+\caption*{Ligne d'univers d'un corps.}
+\end{figure}
+
+\video{00:48:49}Le simple fait de parler de la ligne d'univers d'un corps implique qu'une chose est identifiée, puis réidentifiée au cours du temps : c'est un seul et même objet. L'objet vu à un instant n'est qu'un instantané, un aspect particulier de l'objet global qu'est la ligne d'univers. Or notre intuition est que le passé n'existe plus et que le futur n'existe pas encore. Si vraiment la réalité est instantanée, ce qui existe à un instant n'a rien à voir avec ce qui existe à un autre instant. Cela choque, car on sait bien que c'est la même craie que tout à l'heure ; mais cette continuité n'était pas implémentée dans la physique autrement que par la durée.
+
+\video{00:50:45}Quand on représente ainsi les choses, on peut identifier un point de la réalité à l'instant $t_1$ avec un point de la réalité à l'instant $t_2$, et dire que c'est le même point, alors que ce n'est pas le même événement. En tant qu'événements du monde à quatre dimensions, ce sont deux points différents, qui n'ont jamais coexisté. Dire que ces deux événements distincts ont lieu au même point de l'espace, c'est choisir un référentiel : pour deux référentiels en translation l'un par rapport à l'autre, ce qui est le même point pour l'un ne l'est pas pour l'autre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0082cm,y=-.0082cm,font=\small]
+  % feuillets empilés
+  \draw[craie] (350,832)--(218,915)--(240,930)--(765,1015)--(840,930)--(800,905)--(350,832);
+  \draw[craie] (475,665)--(320,750)--(800,800)--(968,700)--(475,638);
+  \draw[craie] (482,505)--(315,612)--(350,632)--(838,663)--(950,578);
+  \draw[craie] (440,355)--(288,447)--(950,578);
+  \draw[craie] (255,200)--(120,330)--(715,303)--(842,205)--(540,180)--(370,190);
+  \node at (172,930) {$t_1$};
+  \node at (255,730) {$t_2$};
+  \node at (85,290) {\douteux{$t_4$}};
+  % identification verticale
+  \draw[gras] (513,315)--(513,935);
+  \draw[craie] (505,935)--(500,1110);
+  \foreach \p in {(515,930),(508,745),(513,555),(505,402)} \pic at \p {croix};
+  % corps 
+  \draw[craie,pattern=north east lines] (645,943) ellipse[x radius=.42cm,y radius=.22cm];
+  \draw[craie,pattern=north east lines] (780,762) ellipse[x radius=.42cm,y radius=.2cm];
+  \draw[craie] (590,925)--(715,765) (655,915)--(745,790) (697,940)--(830,775);
+  % ligne d'univers suivie
+  \draw[craie] (520,920)--(745,755)--(525,550) .. controls (545,480) and (650,405) .. (790,342);
+  % vitesse constante
+  \draw[craie] (520,920)--(965,325);
+  \foreach \p in {(612,748),(640,750),(660,580),(740,592),(685,410),(905,425),(920,330)} \pic at \p {croix};
+  \draw[craie] (525,555)--(645,562) (530,733)--(740,750) (525,407)--(800,340)--(965,325);
+\end{tikzpicture}
+\caption*{Le monde à des instants successifs. Chaque façon d'identifier des points d'un feuillet à l'autre (trait vertical, ligne brisée, droite oblique) définit un référentiel.}
+\end{figure}
+
+\video{00:52:28}On représente donc l'espace-temps comme une succession d'événements du monde, et l'on décide : «~celui-là est le même que celui-là, qui est le même que celui-là\ldots~». Ce choix fixe un référentiel, et rien n'empêche d'en faire un autre, pourvu qu'il soit un peu continu dans le temps. Suivre un corps, c'est suivre sa ligne d'univers ; vu du référentiel associé à la première identification, ce corps se déplace vers la droite, d'une distance spatiale qui change d'un instant au suivant, revient à une distance nulle, puis repart. Une autre identification correspond à un déplacement à vitesse constante.
+
+\subsection*{Géométrie temporelle}
+
+\video{00:54:52}On travaille donc déjà avec un espace-temps ayant certains aspects géométriques, car il y a une géométrie temporelle : $t$ est une coordonnée euclidienne, dans un espace à une dimension. On peut en effet définir un autre temps, par exemple
+\[
+  \text{\douteux{$\lambda=t^2$}}.
+\]
+Dans cette coordonnée temporelle, la loi d'inertie ne s'applique plus du tout : un déplacement $d\vec r$ rapporté à $d\lambda$ n'est pas du tout le même que rapporté à $dt$. Un temps newtonien est un temps qui permet d'écrire les lois de la physique sous la forme $m\,d\vec v/dt=\vec f$.
+
+\video{00:56:07}La physique ne dépend pas de la façon dont on repère, et l'on peut choisir une coordonnée temporelle qui accélère puis ralentit par rapport au temps absolu de Newton. Mais la distance temporelle a un sens physique à travers la loi de Newton : il existe une possibilité de choisir la coordonnée temporelle de telle sorte que, quantitativement, les choses se passent ainsi. On a donc déjà une notion géométrique sur la dimension temporelle.
+
+\section*{Espace-temps et métrique}
+
+\video{00:57:02}Ce que l'on n'a pas encore, c'est l'espace-temps, c'est-à-dire un lien entre l'écart temporel et l'écart spatial. En physique classique, et même avant toute formalisation, on conçoit le monde comme donné dans l'instant ; les mondes à deux instants différents sont faits d'événements différents, sans rapport entre eux. Ayant représenté le monde à l'instant $t_1$, on pourrait donc représenter le monde à l'instant $t_2$ n'importe comment. Il faudrait seulement qu'il soit plat, puisque notre intuition est que l'espace est euclidien.
+
+\video{00:58:11}Or une feuille de papier ondulée est une surface intrinsèquement plane, contrairement à une \douteux{sphère} : si l'on déforme ainsi un papier quadrillé, cela ne change rien. Elle est courbée vue de l'extérieur, parce que plongée différemment dans un espace de dimension supérieure, mais du point de vue de la surface elle-même rien n'a changé. Une surface sphérique, ce ne serait pas pareil.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0075cm,y=-.0075cm,font=\small]
+  \draw[craie] (130,610)--(140,520) .. controls (170,430) and (290,430) .. (350,520)
+    .. controls (400,610) and (460,720) .. (515,738)
+    .. controls (570,690) and (700,690) .. (765,790)--(795,880)--(750,927);
+  \draw[craie] (140,590) .. controls (260,565) and (325,620) .. (325,740)
+    .. controls (325,830) and (345,905) .. (400,912)
+    .. controls (470,910) and (510,835) .. (580,835)
+    .. controls (660,840) and (680,930) .. (750,927);
+  \draw[craie] (318,285) .. controls (335,400) and (350,460) .. (400,455)
+    .. controls (550,425) and (750,405) .. (900,408)
+    .. controls (1010,330) and (1060,200) .. (1088,75)
+    .. controls (850,80) and (650,120) .. (520,155);
+  \node[fill=white,inner sep=1pt] at (1012,275) {$t_2$};
+\end{tikzpicture}
+\caption*{Le monde à l'instant $t_2$, représenté comme un feuillet déformé ; en bas, une surface ondulée, intrinsèquement plane.}
+\end{figure}
+
+\video{00:58:59}L'espace-temps concrétise le lien entre des espaces vus à des instants différents. La grande nouveauté est que l'on peut définir une \emph{distance d'espace-temps}, ou intervalle :
+\[
+  \boxed{ds^2=-c^2dt^2+dx^2+dy^2+dz^2}
+\]
+Entre deux événements, c'est la distance spatiale au carré moins la distance temporelle au carré. Avant cela, il n'y a pas de lien géométrique entre des événements à deux instants différents : ils n'existent pas en même temps, et l'espace à un instant donné n'est pas situé par rapport à l'espace à un autre instant. Il est cependant situé temporellement : la formule $\Delta t=t_2-t_1$ est déjà une métrique, qui calcule la distance entre deux instants. Avec une seule dimension, on ne s'en rend pas compte.
+
+\video{01:01:08}La relativité donne une structure géométrique à l'ensemble espace et temps. Avant elle, il revenait exactement au même de représenter les instants $t_1,t_2,t_3,t_4$ par des feuillets rapprochés ou par des feuillets plus espacés : les continuités sont les mêmes. En relativité, au contraire, la distance temporelle se compare à la distance spatiale, et le feuillet suivant n'est pas n'importe où plus haut. On peut changer d'échelle, mais il y a une traduction fixe, rigide, entre une durée et une longueur, donnée par la constante de structure de l'espace-temps, $c$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0075cm,y=-.0075cm,font=\small]
+  \draw[craie] (1045,945)--(905,1035) .. controls (1100,1080) and (1250,1115) .. (1410,1100)--(1490,1040)
+     .. controls (1350,950) and (1200,910) .. (1050,915);
+  \node at (880,1075) {$t_1$};
+  \draw[craie] (1062,548)--(918,628) .. controls (950,655) and (1050,660) .. (1385,715);
+  \draw[craie] (950,578)--(1212,425);
+  \node at (922,520) {$t_2$};
+  \draw[craie] (1115,5)--(975,120)--(1000,155)--(1320,160);
+  \node at (935,95) {$t_3$};
+  \draw[dfl] (1050,662)--(1042,925);
+  \pic at (1048,965) {croix};
+  \draw[fl] (1048,965)--(1240,992);
+\end{tikzpicture}
+\caption*{Écart temporel (double flèche) et écart spatial (flèche dans le feuillet $t_1$).}
+\end{figure}
+
+\video{01:02:49}Les unités avaient été définies avant que cette structure géométrique soit découverte : une unité de longueur d'une part, une unité de temps d'autre part (la durée du jour divisée par $24\times3600$), sans aucun lien entre les deux. On ne savait pas que mesurer des longueurs et mesurer des durées relevait d'un seul et même objet. Avec ces unités, la conversion fait intervenir un nombre, qui est exact :
+\[
+  c=299\,792\,458\ \mathrm{m\cdot s^{-1}}.
+\]
+Ce nombre ne tient qu'au choix d'unités particulières, le mètre et la seconde ; c'est pourquoi, en physique, on pose en général $c=1$, plutôt que de mesurer le temps et les longueurs avec des unités sans rapport entre elles.
+
+\subsection*{Transformation de Lorentz et rotation}
+
+\video{01:04:11}Soit une transformation de Lorentz spéciale, dans la direction $x$, avec la vitesse $v$ :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=\gamma(x-vt)\\
+    y'&=y\\
+    z'&=z\\
+    ct'&=\gamma\Bigl(ct-\frac{v}{c}\,x\Bigr)
+  \end{aligned}
+  \right.
+  \qquad\qquad
+  \gamma=\frac{1}{\sqrt{1-v^2/c^2}}
+\]
+Ce que l'on compte comme durée dans un référentiel se mélange avec ce que l'on compte comme espace dans un autre : tout cela est une seule et même chose, et l'on peut faire des \emph{rotations dans l'espace-temps}.
+
+\video{01:05:09}Une rotation est le choix d'un autre système d'axes. Dans l'espace du tableau, sans changer de référentiel, un point $M$ est repéré par $(x,y)$ dans le repère $R$, et par $(x',y')$ dans le repère $R'$ dont les axes sont tournés de $\theta$. C'est évidemment le même point $M$ :
+\[
+  M\left|\begin{matrix}x\\y\end{matrix}\right.=\left|\begin{matrix}x'\\y'\end{matrix}\right.
+  \qquad\qquad
+  \begin{aligned}
+    x'&=\cos\theta\,x+\sin\theta\,y\\
+    y'&=-\sin\theta\,x+\cos\theta\,y
+  \end{aligned}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0105cm,y=-.0105cm,font=\small]
+  \draw[fl] (172,960)--(162,675);
+  \draw[fl] (172,960)--(78,690);
+  \draw[fl] (172,960)--(425,988);
+  \draw[fl] (172,960)--(410,922);
+  \draw[craie] (318,937) to[bend left=15] (318,976);
+  \node at (342,957) {$\theta$};
+  \node at (112,665) {$y$};
+  \node at (55,655) {$y'$};
+  \node at (440,935) {$x'$};
+  \node at (415,1040) {$x$};
+  \pic at (435,715) {croix};
+  \node at (475,712) {$M$};
+\end{tikzpicture}
+\end{figure}
+
+\noindent Les coordonnées se mélangent, et cela ne choque personne : une longueur est une longueur, dans quelque direction qu'elle aille, et l'on peut tracer un cercle pour reporter une même distance autour d'un point.
+
+\video{01:06:44}On peut faire de même dans l'espace-temps. À cause du signe moins, il s'agit d'une \emph{rotation hyperbolique}, avec des cosinus et sinus hyperboliques au lieu des cosinus et sinus dans la matrice de passage. C'est une géométrie spécifique ; mais le point clé est qu'il y a une géométrie, et que l'espace et le temps sont une seule et même chose. On retrouve alors un absolu : l'espace-temps, c'est-à-dire les événements du monde. Un changement de référentiel n'est qu'un changement d'axes, de système de coordonnées, au sein de cet espace-temps absolu.
+
+\section*{Référentiels dans l'espace-temps}
+
+\video{01:08:11}On se place à une dimension d'espace, $x$. Les lignes horizontales du diagramme représentent l'espace à différents instants : $0$, $t_1$, $t_2$, $t_3$. Chaque corps, par sa ligne d'univers, identifie des points au sein de ces espaces, points qui correspondent à des événements différents.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0095cm,y=-.0095cm,font=\small]
+  \draw[craie] (170,403)--(1025,470) (92,495)--(990,612) (75,598)--(955,712) (85,710)--(925,805);
+  \draw[fl] (130,814)--(940,897);
+  \node at (975,940) {$x$};
+  \draw[gras,-{Stealth[length=2.5mm]}] (195,920)--(245,135);
+  \node at (200,110) {$t$};
+  \draw[gras,-{Stealth[length=2.5mm]}] (230,800)--(655,185);
+  \node at (705,185) {$t'$};
+  \node at (172,480) {$t_3$};
+  \node at (160,585) {$t_2$};
+  \node at (165,692) {$t_1$};
+  \node at (160,840) {$0$};
+  \draw[dfl] (125,608)--(130,715);
+  \foreach \p in {(205,616),(200,712),(285,725),(348,628),(415,525),(485,410),(193,820)} \pic at \p {croix};
+  \draw[craie] (398,735) circle[radius=2.5pt];
+  \fill (458,643) circle[radius=1.5pt] (672,762) circle[radius=1.5pt];
+  \draw[craie,fill=black!20] (225,808) rectangle (325,832);
+\end{tikzpicture}
+\caption*{Deux choix de référentiel : points identifiés le long de l'axe $t$, ou le long de l'axe $t'$.}
+\end{figure}
+
+\video{01:09:20}Un choix de référentiel est le choix des points que l'on identifie. On peut dire que les points situés sur l'axe $t$ sont tous le même point de l'espace, bien que ce soient des événements différents, ailleurs dans l'espace-temps ; cela définit un référentiel. On peut aussi bien déclarer que ce sont les points situés sur l'axe $t'$ qui sont le même point de l'espace ; cela définit un autre référentiel, celui du corps qui se déplace ainsi. Dans le référentiel correspondant au choix $t$ et $x$, ce corps se déplace vers la droite à une certaine vitesse ; pour ce corps, ces points étant identifiés, il est au repos.
+
+\video{01:10:59}Un référentiel est donc une identification particulière de points. On ne peut pas identifier n'importe quoi : il faut un corps rigide, puisque c'est lui qui permet de définir des points à partir des distances, et les distances spatiales doivent rester fixes. Si l'une des extrémités d'un corps d'une certaine longueur est identifiée, l'autre l'est aussi. À deux dimensions d'espace, le corps aurait en outre le droit de tourner, ce qui donnerait un référentiel tournant.
+
+\video{01:12:04}La question des référentiels, si présente dans toutes les études de physique, n'est ainsi qu'une façon différente de lire le même espace-temps. Celui-ci est l'ensemble de tous les événements de la réalité physique ; c'est un espace à quatre dimensions, dont chaque point se repère par quatre coordonnées choisies comme on veut, origine comprise, exactement comme on choisit $x,y$ ou $x',y'$ dans l'espace. Cela ne change pas les lois de la physique, qui doivent donc s'écrire en termes d'objets ne faisant pas référence aux coordonnées. C'était déjà le cas avec Newton pour la partie spatiale, d'où les vecteurs, mais l'espace et le temps étaient séparés. Dans l'espace-temps, les lois ne doivent pas non plus faire référence au choix d'un axe pour le temps. L'axe $t$ est en effet l'axe temporel d'un référentiel particulier : se déplacer dans l'espace-temps sans se déplacer dans l'espace de ce référentiel, c'est se déplacer juste dans le temps. Changer de référentiel, c'est changer d'axes.
+
+\subsection*{Référentiel galiléen et loi d'inertie}
+
+\video{01:14:30}C'est là que la relativité restreinte éclaire les problèmes précédents. En trois dimensions, en perspective, un corps que l'on dit être le même d'un instant à l'autre décrit un tube d'univers. S'il ne tourne pas, chacun de ses points a une ligne d'univers qui, dans l'espace-temps, est une ligne droite. Un corps accéléré, qui va de plus en plus vite, ralentit, part dans l'autre sens puis repart, décrit un tube courbé.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0095cm,y=-.0095cm,font=\small]
+  % plans
+  \draw[craie] (415,735)--(235,858)--(845,918)--(880,912)--(1060,765)--(700,730)--(415,735);
+  \draw[craie] (440,470)--(265,597)--(1020,672)--(1160,552)--(385,463);
+  \draw[craie] (395,285)--(283,357)--(1135,415)--(1190,370) (445,245)--(760,240)--(1210,292);
+  % tube accéléré
+  \draw[rose,line width=5pt,opacity=.45,line cap=round] (480,800) .. controls (530,690) and (700,665) .. (835,620)
+     .. controls (890,590) and (895,470) .. (905,375) .. controls (880,310) and (760,270) .. (755,205)
+     .. controls (765,130) and (900,110) .. (1095,30);
+  \draw[craie] plot[smooth] coordinates {(455,800)(530,700)(640,665)(745,620)(800,550)(812,440)(815,340)(850,260)(912,160)};
+  % tube d'univers droit
+  \draw[craie] (430,800)--(850,290) (490,830)--(965,312) (455,800)--(820,395) (470,800)--(890,375);
+  \draw[craie,fill=black!15] (415,802) rectangle (490,835);
+  \draw[craie,fill=black!15] (615,548) rectangle (705,578);
+  \draw[craie,fill=black!15] (858,300) rectangle (965,332);
+  % axe
+  \draw[fl] (342,790)--(580,310);
+  \draw[craie] (342,798)--(540,808)--(645,795) (342,790)--(430,735);
+  \pic at (850,625) {croix};
+  \pic at (880,335) {croix};
+  \pic at (388,345) {croix};
+\end{tikzpicture}
+\caption*{Tube d'univers d'un corps en mouvement rectiligne dans l'espace-temps et, en rose, celui d'un corps accéléré.}
+\end{figure}
+
+\video{01:16:09}Chaque corps définit un référentiel au sens habituel, mais l'espace ainsi construit ne représente rien : la réalité physique, géométrique, est l'espace-temps, et l'on peut le lire comme on veut. Les lois de la physique ne se passent pas dans un référentiel, mais dans l'espace-temps.
+
+\video{01:16:45}On peut maintenant dire ce qui distingue les référentiels dans lesquels la loi d'inertie s'applique : ils ont dans l'espace-temps un mouvement rectiligne. Un \textbf{référentiel galiléen} est un référentiel dont la ligne d'univers de chacun des points est une droite dans l'espace-temps. C'est une réalité objective, car une droite n'est pas la même chose qu'une ligne qui n'en est pas une. Le référentiel galiléen n'est plus défini comme celui où, magiquement, une certaine loi s'applique.
+
+\video{01:17:34}La loi d'inertie en est considérablement simplifiée. En termes newtoniens, elle est longue à énoncer : dans un référentiel galiléen, un corps soumis à aucune force, ou à une résultante des forces nulle, reste au repos s'il était au repos, ou garde un mouvement rectiligne uniforme ; encore faut-il dire ce qu'est un référentiel galiléen. Dans la perspective spatio-temporelle, elle devient :
+\begin{center}
+  un corps soumis à aucune force va tout droit dans l'espace-temps,
+\end{center}
+sans référence à quelque référentiel que ce soit. Car un corps se déplace, qu'on le veuille ou non, dans l'espace-temps, puisque le temps passe. Ce n'est pas là une théorie de ce qu'est le temps ; on s'appuie seulement sur l'existence de cette dimension temporelle.
+
+\video{01:20:38}Il n'y a plus qu'un seul objet, l'espace-temps, et l'on n'a en fait plus besoin de référentiel. Un référentiel dans l'espace-temps est un choix de système de coordonnées ; il sert quand on veut faire un calcul et obtenir un nombre, mais les lois de la physique n'ont pas besoin d'en parler. Elles décrivent ce qui se passe dans l'espace-temps, que l'on projette ensuite sur les axes que l'on veut.
+
+\video{01:21:33}Chaque système de coordonnées dont les axes sont des droites est un référentiel galiléen. Mais, comme pour le repérage des points de l'espace par des lignes courbes, on peut aussi choisir dans le même espace-temps un système de coordonnées curvilignes : les lois de la physique seront toujours valables.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.009cm,y=-.009cm,font=\small]
+  \draw[craie] (150,403)--(400,408) (600,424)--(1025,470) (100,495)--(330,515) (520,540)--(990,612)
+     (75,598)--(262,620) (455,643)--(880,700) (85,710)--(200,718) (400,735)--(925,805);
+  \draw[fl] (350,822)--(940,897);
+  \node at (975,940) {$x$};
+  \draw[gras,-{Stealth[length=2.5mm]}] (195,780)--(245,135);
+  \node at (200,110) {$t$};
+  \draw[craie,black!35,line width=1.5pt] (290,710)--(620,225);
+  \node at (172,480) {$t_3$};
+  \node at (160,585) {$t_2$};
+  \node at (165,692) {$t_1$};
+  \node at (160,830) {$0$};
+  \draw[dfl] (125,608)--(130,715);
+  \draw[craie] plot[smooth] coordinates {(195,920)(210,790)(245,700)(335,625)(325,550)(290,440)(310,360)(390,290)(400,210)(340,145)};
+  \draw[craie] plot[smooth] coordinates {(320,950)(365,850)(375,740)(455,630)(455,560)(437,470)(460,380)(520,300)(525,240)(467,175)};
+  \draw[craie] plot[smooth] coordinates {(517,980)(520,860)(550,780)(610,670)(605,580)(583,470)(605,400)(660,330)(672,260)(615,200)};
+  \draw[craie] plot[smooth] coordinates {(185,790)(270,730)(390,708)(460,735)(540,790)(750,827)};
+  \draw[craie] plot[smooth] coordinates {(320,605)(272,590)(320,535)(440,492)(540,505)(600,555)(660,583)(745,585)};
+  \draw[craie] plot[smooth] coordinates {(310,370)(380,315)(490,293)(560,315)(640,355)(800,368)};
+  \pic at (805,337) {croix};
+\end{tikzpicture}
+\caption*{Coordonnées curvilignes dans l'espace-temps.}
+\end{figure}
+
+\section*{Loi du mouvement et temps propre}
+
+\video{01:22:12}Il faut donc une expression des lois de la physique équivalente à la loi de Newton\footnote{NdR : il manque un carré sur $dt$ (et le facteur $m$ dans la version orale) ; il faut lire $m\,d^2\vec r/dt^2=\vec f$.}, $d^2\vec r/dt=\vec f$, mais qui s'exprime de façon intrinsèque, avec des objets de l'espace-temps, sans référence à un système de coordonnées. La généralisation de cette loi est connue depuis la relativité restreinte :
+\[
+  \boxed{m\,\frac{d^2\qv r}{d\tau^2}=\qv f}
+\]
+C'est $\tau$ et non $t$ qui figure au dénominateur, parce qu'il n'y a pas de temps universel.
+
+\subsection*{Temps propre}
+
+\video{01:23:22}Le diagramme représente l'espace-temps, qui est ce qu'il est, indépendamment des axes choisis. En relativité restreinte, on peut prendre des coordonnées telles que la distance entre deux points voisins s'écrive par la racine de $ds^2$. C'est une pseudo-distance, car $ds^2$ peut être négatif suivant où l'on est dans le cône de lumière.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.0092cm,y=-.0092cm,font=\small]
+  \draw[craie] (150,525)--(740,552)--(1022,600) (85,625)--(500,650)--(990,743) (75,730)--(600,782)--(950,840)
+     (80,842)--(560,872)--(930,935);
+  \draw[fl] (130,942)--(935,1027);
+  \node at (975,1085) {$x$};
+  \draw[gras,-{Stealth[length=2.5mm]}] (185,950)--(240,265);
+  \node at (200,245) {$t$};
+  \node at (168,610) {$t_3$};
+  \node at (155,750) {$t_2$};
+  \node at (168,825) {$t_1$};
+  \node at (155,968) {$0$};
+  \draw[dfl] (120,740)--(124,845);
+  % ligne d'univers
+  \draw[line width=2pt,-{Stealth[length=3mm]}] plot[smooth] coordinates {(190,925)(270,880)(318,810)(325,700)(325,620)(370,530)(450,465)(485,360)(505,250)(560,172)};
+  \node at (290,925) {$d\tau$};
+  \draw[craie] (195,925)--(262,888);
+  % t' et tangente
+  \draw[craie,->] (235,860)--(510,360);
+  \draw[fl] (485,530)--(580,425);
+  % autre ligne d'univers
+  \draw[craie] plot[smooth] coordinates {(300,1050)(365,960)(390,850)(430,790)(490,750)(485,610)(540,540)(610,460)(640,360)};
+  % rose
+  \draw[rose,craie] (455,1020)--(790,480);
+  \pic at (803,465) {croix};
+  \draw[rose,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (655,782)--(655,885);
+  \draw[rose,-{Stealth[length=1.8mm]}] (655,885)--(765,903);
+\end{tikzpicture}
+\caption*{Ligne d'univers d'un corps, parcourue au rythme de son temps propre $\tau$.}
+\end{figure}
+
+\video{01:24:41}Chaque corps a une trajectoire dans l'espace-temps, sa ligne d'univers. Par rapport à lui-même, pris comme référentiel, il ne s'est pas déplacé dans l'espace : il s'est déplacé juste dans le temps. La longueur de ce chemin est donc la durée qui s'est écoulée, de même que, pour le point qui reste en $0$ dans le système d'axes $(t,x)$, il s'écoule un certain intervalle de temps, puis un autre. Par rapport à autre chose, le corps se déplace aussi dans l'espace ; mais, par rapport à lui-même, seul le temps passe. Sa ligne d'univers est parcourue au rythme de son \textbf{temps propre}.
+
+\video{01:26:06}Le temps propre est complètement objectif. Chaque ligne d'univers peut être paramétrée par une coordonnée, comme on l'avait déjà fait avec Newton pour la coordonnée temporelle. On peut changer de coordonnée, mais il en existe une naturelle, au sens où elle fait partie de la nature : la notion de durée a une réalité physique, qui se voit très bien, par exemple, dans un processus radioactif.
+
+\video{01:27:01}Dans les référentiels galiléens, dont on avait l'habitude, la dimension temporelle est une droite dans l'espace-temps, et la différence entre deux événements le long de cette droite est la durée qui s'est écoulée. Ceci est vrai à chaque instant, que la ligne soit courbée ou non, puisqu'une ligne d'univers est toujours continue et différentiable, propriétés dont il faudra expliquer le sens dans une géométrie quelconque. À chaque instant, il y a un petit bout de droite, et le temps s'écoule d'un petit $dt$, qui est alors noté $d\tau$. La longueur d'une ligne d'univers est ainsi le temps qui s'est écoulé le long de la trajectoire.
+
+\video{01:28:04}Cela restera vrai en relativité générale : aucune hypothèse n'a été faite sur la géométrie de l'espace-temps, sinon que la longueur se calcule comme ci-dessus dans ces coordonnées-là. Le pas majeur de la relativité restreinte est qu'il y a un lien géométrique entre distances temporelles et distances spatiales. Le choix d'une direction temporelle et de directions spatiales est complètement arbitraire ; on pourrait même choisir des axes dont aucun n'a de direction temporelle, puisque l'espace vectoriel sous-jacent permet de reconstruire n'importe quel vecteur à partir de n'importe quelle base de vecteurs indépendants. La description du monde en termes de coordonnées est annexe ; ce qui compte, ce sont les lois, écrites en termes d'objets intrinsèques : les vecteurs de l'espace dans l'espace newtonien à trois dimensions, les quadrivecteurs dans l'espace-temps à quatre dimensions.
+
+\video{01:29:35}La loi est la même, et l'on retrouve la loi d'inertie :
+\[
+  \text{si }\qv f=0,\qquad \frac{d^2\qv r}{d\tau^2}=0,
+\]
+ce qui est la définition d'une droite, ici une droite dans l'espace-temps. Parler de droite dans l'espace-temps a un sens ; si la distance temporelle n'était pas liée à la distance spatiale, une droite ne voudrait rien dire, puisqu'on pourrait changer à volonté l'écart entre les instants\footnote{NdR : le professeur revient aussitôt sur cet argument et le retire : si l'on espace d'autant tous les instants, une droite reste une droite.}.
+
+\video{01:30:41}La prochaine séance terminera cette introduction générale, puis commencera à parler de la structure géométrique et à construire l'espace-temps.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:21} à \vlien{00:00:42}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:26:31} à \vlien{00:32:31}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:26:37} à \vlien{00:41:56}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:34:38} à \vlien{00:40:08}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:39:14} à \vlien{00:41:08}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:42:29} à \vlien{00:57:15}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:53:02} à \vlien{01:07:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:57:57} à \vlien{01:03:57}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{01:04:24} à \vlien{01:14:43}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:07:04} à \vlien{01:30:50}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{01:08:19} à \vlien{01:21:43}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{01:08:19} à \vlien{01:22:58}.}
+\end{figure}
+
+
+\end{document}

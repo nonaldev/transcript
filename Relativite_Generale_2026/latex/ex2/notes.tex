@@ -1,0 +1,815 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/sa9H_5nuLtc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/sa9H_5nuLtc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour ces notes
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc,decorations.pathreplacing}
+\newcommand{\cov}[1]{\mathord{\vtop{\offinterlineskip\ialign{\hfil##\hfil\cr$#1$\cr\noalign{\kern1pt}$\scriptscriptstyle\leftarrow$\cr}}}} % covecteur : flèche en dessous
+\newcommand{\vv}[1]{\vec{#1}}                      % vecteur : flèche au-dessus
+\newcommand{\ve}[1]{\vec{e}_{(#1)}}                % vecteur de la base B
+\newcommand{\vep}[1]{\vec{e}\,'_{\!(#1)}}          % vecteur de la base B'
+\newcommand{\vepp}[1]{\vec{e}\,''_{\!(#1)}}        % vecteur de la base B''
+\newcommand{\eps}[1]{\cov{\varepsilon}^{(#1)}}     % covecteur de la base duale
+\newcommand{\epsp}[1]{\cov{\varepsilon}'^{(#1)}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lin}{\xrightarrow{\;\sim\;}}          % application (multi)linéaire
+\newcommand{\Pinv}{P^{-1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{Relativité Générale (2026)\\[2pt] Exercices d'algèbre multilinéaire (vidéo 2)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:00}Cette séance est la deuxième partie de la correction des exercices d'algèbre multilinéaire, dans le cadre du cours de relativité générale. Les cinq premiers exercices ont été traités dans la vidéo précédente ; on reprend au sixième. La feuille d'exercices est destinée à travailler proprement, en sachant toujours de quel objet on parle.
+
+%======================================================================
+\section*{Exercice 6 : applications linéaires et tenseurs de rang $(1,1)$}
+
+\subsection*{Composantes d'un tenseur de rang $(1,1)$}
+
+\video{00:00:30}L'exercice consiste à voir que les applications linéaires d'un espace vectoriel dans un autre peuvent être vues comme des tenseurs de rang $(1,1)$. Or, avec la définition très générale des tenseurs, un tenseur de rang $(1,1)$ est en principe une application multilinéaire, donc ici bilinéaire, qui prend une forme linéaire et un vecteur et en fait un nombre :
+\[
+\boxed{\text{rang }(1,1)}\qquad
+\begin{aligned}
+T :\; V^*\times V &\lin \R\\
+(\cov{\omega},\vv v) &\longmapsto T(\cov{\omega},\vv v)
+\end{aligned}
+\]
+
+\video{00:02:04}On distingue les covecteurs et les vecteurs, qui sont des choses différentes. Les uns et les autres sont les vecteurs d'un espace vectoriel, mais il y a d'un côté l'espace de départ $V$, de l'autre son dual $V^*$. Les vecteurs de l'espace dual sont les covecteurs, notés avec une flèche en dessous. À une base $\B$ de $V$ correspond une base duale $\B^*$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (b)  at (0,0) {$\B=\{\ve{i}\}$};
+  \node (bs) at (0,-1.7) {$\B^*=\{\eps{j}\}$};
+  \draw[->] (b) -- (bs);
+  \node[anchor=west] at (2.4,-0.85) {$\eps{j}(\ve{i})=\delta^{j}_{\;i}$};
+\end{tikzpicture}
+\end{center}
+N'importe quelle forme linéaire se développe sur $\B^*$ et n'importe quel vecteur sur $\B$. Avec la sommation d'Einstein sous-entendue, la bilinéarité donne
+\[
+T\bigl(\omega_i\,\eps{i},\,v^j\,\ve{j}\bigr)
+=\omega_i\,v^j\;\underbrace{T\bigl(\eps{i},\ve{j}\bigr)}_{\textstyle T^i{}_j}
+\]
+Par définition, la composante $T^i{}_j$ s'extrait donc en appliquant le tenseur au $i$-ième covecteur de la base duale et au $j$-ième vecteur de la base de $V$. Elle porte un indice contravariant et un indice covariant, puisque $T$ prend à la fois un covecteur et un vecteur.
+
+\video{00:03:55}Il y a $n^2$ nombres de ce type, $V$ étant de dimension $n$. On peut les ranger sous forme matricielle, l'indice du haut donnant la ligne et celui du bas la colonne, puis voir cette collection de nombres comme la matrice d'une application linéaire, qui ferait passer d'un vecteur colonne à un autre :
+\[
+\begin{pmatrix} b^1\\ \vdots\\ b^n\end{pmatrix}
+=
+\begin{bmatrix}
+T^1{}_1 & T^1{}_2 & \cdots & T^1{}_n\\
+ & T^i{}_j & & \\
+T^n{}_1 & & & T^n{}_n
+\end{bmatrix}
+\begin{pmatrix} a^1\\ \vdots\\ a^n\end{pmatrix}
+\]
+Les composantes d'un tenseur ne sont pourtant ni une matrice ni une application linéaire : c'est une collection de nombres, images des vecteurs de base par le tenseur. Ils caractérisent entièrement ce tenseur, puisqu'il suffit de les connaître pour connaître l'image de n'importe quelle paire formée d'un covecteur et d'un vecteur. Les lire comme une matrice, donc comme une application linéaire, est un choix, mais ce choix est possible.
+
+\video{00:06:57}Cette association se fait sans structure supplémentaire. Ce n'est pas le cas si l'on veut passer canoniquement d'un vecteur à un covecteur qui lui serait associé : il faut alors une autre structure, par exemple un produit scalaire, c'est-à-dire une forme bilinéaire.
+
+\video{00:07:57}Telle qu'elle est présentée, composante par composante, l'association semble toutefois dépendre de la base. Si l'on change de base $\B$, et donc de base $\B^*$, les nombres changent et on obtient une autre matrice. Or une matrice ne représente une application linéaire que relativement à une certaine base. Peut-on alors vraiment, et canoniquement, voir un tenseur de rang $(1,1)$ comme une application linéaire de $V$ dans $V$ ? La réponse est oui, et l'exercice vise à le montrer explicitement. Il s'agit aussi de vérifier qu'on ne perd aucune donnée : si l'on passe du tenseur à l'application linéaire, puis de celle-ci à un tenseur, on doit retrouver le tenseur de départ, et de même en partant d'une application linéaire.
+
+\subsection*{Question préliminaire : un vecteur vu comme un tenseur de rang $(1,0)$}
+
+\video{00:10:03}La définition d'un tenseur de rang $(r,s)$ est la suivante : il prend $r$ copies de $V^*$ et $s$ copies de $V$ et donne un nombre, de façon multilinéaire.
+\[
+\boxed{\text{rang }(r,s)}\qquad
+T :\; \underbrace{V^*\times\cdots\times V^*}_{r}\times\underbrace{V\times\cdots\times V}_{s}\lin\R
+\]
+On demande de montrer qu'un vecteur $\vv v\in V$ quelconque peut être vu comme un tenseur de rang $(1,0)$, en définissant son action sur un covecteur. Un tenseur de rang $(1,0)$ prend un covecteur et donne un nombre réel : c'est une forme linéaire sur $V^*$, donc par définition un élément du dual du dual. Il s'agit ainsi de l'identification
+\[
+(V^*)^*\simeq V .
+\]
+
+\video{00:11:37}Il suffit de définir l'action de $\vv v$, vu comme application de $V^*$ dans $\R$. Faire agir un vecteur sur une forme linéaire n'a a priori aucun sens tant qu'on ne l'a pas défini, mais rien n'empêche de poser
+\[
+\begin{aligned}
+V^* &\lin \R\\
+\cov{\omega} &\longmapsto \boxed{\vv v(\cov{\omega})}=\cov{\omega}(\vv v)
+\end{aligned}
+\]
+Le nombre $\cov{\omega}(\vv v)$ est parfaitement bien défini, puisqu'une forme linéaire est précisément ce qui prend un vecteur et en fait un nombre. L'image de chaque $\cov{\omega}$ est donc connue, et l'application est bien définie.
+
+\video{00:13:18}Reste à vérifier qu'elle est linéaire. Soient $\cov{\omega}_{(1)}$ et $\cov{\omega}_{(2)}$ deux formes linéaires quelconques ; les indices sont entre parenthèses car ce ne sont pas des composantes, mais les numéros de deux covecteurs différents. Soit $\lambda$ un nombre réel. Alors, par définition de l'addition et de la multiplication par un scalaire dans $V^*$,
+\[
+\begin{aligned}
+\vv v\bigl(\cov{\omega}_{(1)}+\lambda\,\cov{\omega}_{(2)}\bigr)
+&=\bigl(\cov{\omega}_{(1)}+\lambda\,\cov{\omega}_{(2)}\bigr)(\vv v)\\
+&=\cov{\omega}_{(1)}(\vv v)+\lambda\cdot\cov{\omega}_{(2)}(\vv v)\\
+&=\vv v(\cov{\omega}_{(1)})+\lambda\,\vv v(\cov{\omega}_{(2)})
+\end{aligned}
+\]
+
+\video{00:15:05}Moyennant cette définition simple et naturelle, qu'on peut toujours poser, un vecteur est donc une forme linéaire sur les formes linéaires. L'identification du dual du dual avec l'espace de départ est complètement canonique : elle est présente dès lors qu'on a un espace vectoriel. Attention cependant, on est ici en dimension finie ; sinon, il y a des difficultés.
+
+\subsection*{D'une application linéaire à un tenseur}
+
+\video{00:16:27}Soit $A$ une application linéaire de $V$ dans lui-même. On demande de montrer qu'on peut lui associer canoniquement un tenseur $T_A$ de rang $(1,1)$, et d'expliciter son action sur le couple $(\cov{\omega},\vv v)$ :
+\[
+A:\;V\lin V
+\qquad\rightsquigarrow\qquad
+\begin{aligned}
+T_A:\;V^*\times V&\lin\R\\
+(\cov{\omega},\vv v)&\longmapsto T_A(\cov{\omega},\vv v)
+\end{aligned}
+\]
+
+\video{00:17:36}Il est facile de faire un réel avec $\cov{\omega}$ et $\vv v$ : il suffit de prendre $\cov{\omega}(\vv v)$. On peut donc toujours définir ainsi un tenseur de rang $(1,1)$ trivial, une espèce de contraction entre les deux objets. Mais il ne contient aucune référence à $A$, et il n'y a aucune chance de retrouver $A$ à partir de lui. On veut au contraire une autre lecture de $A$, non plus en tant qu'application de $V$ dans $V$, mais en tant qu'application de $V^*\times V$ dans $\R$. La façon naturelle de procéder est d'appliquer $\cov{\omega}$ non pas à $\vv v$, mais à $A\vv v$ :
+\[
+T_A(\cov{\omega},\vv v)=\cov{\omega}(\underbrace{A\vv v})\in\R .
+\]
+
+\video{00:19:08}Il n'y a pas d'autre façon de faire\footnote{NdR : l'affirmation est trop forte. D'autres tenseurs de rang $(1,1)$ se construisent canoniquement à partir de $A$, par exemple $\operatorname{tr}(A)\,\cov{\omega}(\vv v)$ ou $\cov{\omega}(A^2\vv v)$. Celui qui est choisi ici est celui dont les composantes sont celles de $A$.}. L'application $A$ ne peut agir que sur des vecteurs, donc on forme $A\vv v$ ; il faut ensuite utiliser $\cov{\omega}$ pour obtenir un réel. On pourrait certes multiplier le résultat par un facteur, par exemple prendre deux fois ce tenseur, ce qui serait encore linéaire, mais on obtiendrait toujours quelque chose comme $\cov{\omega}$ appliqué à $A\vv v$.
+
+\video{00:20:11}Cette définition donne à $T_A$ précisément les composantes de $A$. Choisissons en effet la base $\B=\{\ve{i}\}$ et la base duale $\B^*=\{\eps{j}\}$. Comme toujours, les composantes sont
+\[
+T_A{}^i{}_j=T_A\bigl(\eps{i},\ve{j}\bigr)=\eps{i}\bigl(\underbrace{A\,\ve{j}}\bigr).
+\]
+Le vecteur $\ve{j}$, développé sur sa propre base, n'a que des composantes nulles, sauf la $j$-ième, qui vaut $1$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (e) at (0,0) {$\ve{j}$};
+  \node (c) at (1.9,0) {$\begin{pmatrix}0\\0\\1\\0\\0\end{pmatrix}$};
+  \node at (0.75,0) {$:$};
+  \draw[->] (2.15,0) -- (3.3,0) node[right] {$j$-ième ligne};
+  \node[anchor=west] at (7,0) {$e^{k}_{(j)}=\delta^k_{\;j}$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:22:47}Il faut ici ne pas confondre le vecteur et ses composantes : l'image $A\,\ve{j}$ est la somme de ses composantes multipliées par les vecteurs de base,
+\[
+A\,\ve{j}=A^l{}_k\,\delta^k_{\;j}\,\ve{l}=A^l{}_j\,\ve{l}.
+\]
+En lui appliquant $\eps{i}$, on extrait sa $i$-ième composante :
+\[
+T_A{}^i{}_j=A^l{}_j\;\underbrace{\eps{i}(\ve{l})}_{\textstyle\delta^i_{\;l}}=A^i{}_j,
+\qquad\text{soit}\qquad
+\boxed{T_A{}^i{}_j=A^i{}_j}
+\]
+
+\video{00:25:40}Un tenseur de rang $(1,1)$, application de $V^*\times V$ dans $\R$, n'a rien à voir avec une application linéaire de $V$ dans lui-même : les deux ne partent pas du même ensemble et n'arrivent pas dans le même ensemble. Elles sont néanmoins canoniquement associées. En composantes, l'identification consiste à identifier $n^2$ nombres à $n^2$ autres nombres, qui n'ont pas du tout le même statut. Intrinsèquement, elle associe à chaque $A$ le tenseur $T_A$ ci-dessus. C'est ce que l'on fait en réalité quand on dit que $n^2$ nombres, avec un indice contravariant et un indice covariant, sont tantôt une application linéaire, tantôt un tenseur.
+
+\subsection*{D'un tenseur à une application linéaire}
+
+\video{00:28:35}Inversement, soit $T$ un tenseur de rang $(1,1)$. On demande de montrer qu'il définit canoniquement une application linéaire $A_T$ de $V$ dans $V$, et d'expliciter la correspondance\footnote{NdR : le tableau porte « $(\cov{\omega},\vv v)=T(\cov{\omega},\vv v)$ » ; il faut lire $(\cov{\omega},\vv v)\longmapsto T(\cov{\omega},\vv v)$.} :
+\[
+\begin{aligned}
+A_T:\;V&\lin V\\
+\vv v&\longmapsto \underbrace{A_T(\vv v)}_{\in\,V^{**}}
+\end{aligned}
+\qquad\longleftarrow\qquad
+\begin{aligned}
+T:\;V^*\times V&\lin\R\\
+(\cov{\omega},\vv v)&=T(\cov{\omega},\vv v)
+\end{aligned}
+\]
+
+\video{00:29:51}L'image $A_T(\vv v)$ doit être un vecteur, et on veut la former à l'aide de $T$. On se sert de la question préliminaire : un vecteur peut être vu comme un tenseur de rang $(1,0)$, qui agit sur les formes linéaires, c'est-à-dire comme un élément de $V^{**}$, identifié à $V$. Un vecteur est entièrement caractérisé par la manière dont il agit sur toutes les formes linéaires ou, ce qui est équivalent, par la manière dont toutes les formes linéaires agissent sur lui. On définit donc $A_T(\vv v)$ par
+\[
+\begin{aligned}
+A_T(\vv v)\,(\cov{\omega})=\cov{\omega}\bigl(A_T(\vv v)\bigr)\\
+\equiv T(\cov{\omega},\vv v)
+\end{aligned}
+\]
+L'application linéaire issue de $T$ est celle qui associe à $\vv v$ le vecteur qui, agissant sur $\cov{\omega}$, donne $T(\cov{\omega},\vv v)$. Pour chaque $\vv v$, il existe un vecteur défini ainsi, et il n'y en a qu'un.
+
+\video{00:32:44}Comme précédemment, cette définition revient à identifier les composantes. Cherchons la matrice qui représente $A_T$ dans la base $\B$. Par linéarité,
+\[
+A_T\bigl(v^i\,\ve{i}\bigr)=v^i\,\underbrace{A_T(\ve{i})}_{\textstyle A_T{}^j{}_i\,\ve{j}}
+\]
+Le nombre $A_T{}^j{}_i$ ($j$-ième ligne, $i$-ième colonne) est donc la $j$-ième composante de $A_T(\ve{i})$. On l'obtient en appliquant à ce vecteur la $j$-ième forme linéaire de la base duale, puis en utilisant la définition de $A_T$ :
+\[
+\boxed{A_T{}^j{}_i=\eps{j}\bigl(A_T(\ve{i})\bigr)}
+=T\bigl(\eps{j},\ve{i}\bigr)=T^j{}_i .
+\]
+La situation est exactement symétrique de la précédente. L'application linéaire formée à partir de $T$ a, dans la base $\B$, les mêmes composantes que le tenseur dans la même base et sa base duale. Les composantes du tenseur ne sont pas une matrice, mais on peut les lire comme la représentation matricielle d'une application linéaire, et cette application est $A_T$.
+
+\video{00:37:45}On note souvent cette application au moyen d'un point :
+\[
+A_T(\vv v)=T(\,\cdot\,,\vv v).
+\]
+Le point marque la place d'une donnée attendue : si l'on applique $T(\,\cdot\,,\vv v)$ à un certain $\cov{\omega}$, celui-ci vient prendre la place du point et on obtient $T(\cov{\omega},\vv v)$. C'est donc une autre façon d'écrire l'application $\cov{\omega}\mapsto T(\cov{\omega},\vv v)$.
+
+\subsection*{Aller et retour}
+
+\video{00:39:26}Pour finir de voir que les deux objets contiennent les mêmes données, il faut passer de l'un à l'autre, puis revenir au premier. Partant de $A$, on forme $T_A$, puis l'application linéaire $A_{T_A}$ associée à ce tenseur, et on veut montrer que c'est bien $A$. Partant de $T$, on forme $A_T$, puis $T_{A_T}$, et on veut montrer que c'est bien $T$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth,r/.style={text=red!75!black},g/.style={text=green!40!black},
+   ra/.style={->,red!75!black},ga/.style={->,green!40!black}]
+  % ligne 1
+  \node[r] (A)  at (0,0)   {$A$};
+  \node[r] (TA) at (3,0)   {$T_A$};
+  \node[r] (AA) at (7,0)   {$A_{T_A}=A$};
+  \draw[ra] (A)--(TA); \draw[ra] (TA)--(AA);
+  \node[g] at (0,-0.65)  {$\B\quad A^i{}_j$};
+  \node[g] at (3.2,-0.65)  {$\B^*\times\B\quad T_A{}^i{}_j=A^i{}_j$};
+  \node[g] (f1) at (8.5,-0.75) {$\fbox{$(A_{T_A})^i{}_j$}_{\,\B}=(T_A)^i{}_j=\fbox{$A^i{}_j$}$};
+  % ligne 2
+  \node[r] (T)  at (0,-2.1)   {$T$};
+  \node[r] (AT) at (3,-2.1)   {$A_T$};
+  \node[r] (TT) at (7,-2.1)   {$T_{A_T}=T$};
+  \draw[ra] (T)--(AT); \draw[ra] (AT)--(TT);
+  \node[g] (t)  at (0,-2.8)  {$T^i{}_j$};
+  \node[g] (at) at (3,-2.8)  {$A_T$};
+  \draw[ga] (t)--(at);
+  \node[g] at (0,-3.4) {$\B^*\times\B$};
+  \node[g] at (3.1,-3.4) {$\B\quad (A_T)^i{}_j=T^i{}_j$};
+  \node[g] at (8.5,-3.4) {$(T_{A_T})^i{}_j=(A_T)^i{}_j=T^i{}_j$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:40:51}En raisonnant en composantes, le travail est déjà fait. Dans la base $\B$, $A$ a pour composantes $A^i{}_j$, et $T_A$ a ces mêmes composantes dans $\B^*\times\B$, c'est-à-dire en prenant les éléments de la base duale pour la partie covecteur et ceux de $\B$ pour les vecteurs. Quant à $A_{T_A}$, c'est précisément l'application linéaire qui a dans $\B$ les composantes de $T_A$. Les applications $A_{T_A}$ et $A$ ont donc la même matrice dans la même base : c'est la même application linéaire. On conclut de la même façon que $T_{A_T}=T$.
+
+\video{00:43:20}Il reste intéressant de le voir sans passer par les composantes, ce qui est plus élégant. Les objets abstraits sont en effet les véritables objets mathématiques ; les composantes n'en sont qu'une lecture dans une base particulière, et les nombres ne parlent de l'application que dès lors qu'on a spécifié la base.
+
+\paragraph{Montrons que $A_{T_A}=A$.}
+\video{00:44:27}L'application $A_{T_A}$ est l'application linéaire de $V$ dans $V$ qui, à un vecteur $\vv v$, associe le vecteur $T_A(\,\cdot\,,\vv v)$, vu comme élément de $V^{**}$ :
+\[
+\begin{aligned}
+A_{T_A}:\;V&\lin V\simeq V^{**}\\
+\vv v&\longmapsto T_A(\,\cdot\,,\vv v)
+\end{aligned}
+\qquad\text{avec}\qquad
+\begin{aligned}
+T_A(\,\cdot\,,\vv v):\;V^*&\longrightarrow\R\\
+\cov{\omega}&\longmapsto T_A(\,\cdot\,,\vv v)(\cov{\omega})=T_A(\cov{\omega},\vv v)
+\end{aligned}
+\]
+D'autre part, $T_A$ est le tenseur formé à partir de $A$ :
+\[
+A\longrightarrow\;
+\begin{aligned}
+T_A:\;V^*\times V&\lin\R\\
+(\cov{\omega},\vv v)&\longmapsto\cov{\omega}(A\vv v)
+\end{aligned}
+\]
+
+\video{00:48:13}On veut montrer que le vecteur $T_A(\,\cdot\,,\vv v)$ n'est autre que $A\vv v$. Comme ce sont deux vecteurs, il suffit de voir comment ils agissent sur un $\cov{\omega}$ quelconque :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (l) at (0,0) {$\underbrace{T_A(\,\cdot\,,\vv v)}$};
+  \node (q) at (1.45,0.12) {$\overset{?}{=}$};
+  \node (r) at (2.6,0) {$\underbrace{A\cdot\vv v}$};
+  \node (mq) at (-2.3,0.12) {Montrer que};
+  \node (ld) at (-0.6,-1.6) {$T_A(\cov{\omega},\vv v)$};
+  \node (e) at (1.35,-1.6) {$=$};
+  \node (rd) at (3.1,-1.6) {$\cov{\omega}(A\vv v)$};
+  \draw[->] (l) -- (ld); \draw[->] (r) -- (rd);
+\end{tikzpicture}
+\end{center}
+Le premier, appliqué à $\cov{\omega}$, donne $T_A(\cov{\omega},\vv v)$ ; le second donne $\cov{\omega}(A\vv v)$. Ces deux nombres sont égaux par définition de $T_A$. Donc $A_{T_A}(\vv v)=A\vv v$ quel que soit $\vv v$, et
+\[
+A_{T_A}=A .
+\]
+Aucune composante n'a été écrite et on n'a fait appel à aucune base : seules interviennent les définitions intrinsèques de $T_A$ et de $A_T$.
+
+\paragraph{Montrons que $T_{A_T}=T$.}
+\video{00:50:38}Dans l'autre sens, $T_{A_T}$ est le tenseur formé sur $A_T$, et $A_T$ est l'application linéaire formée à partir de $T$, c'est-à-dire $A_T(\vv v)=T(\,\cdot\,,\vv v)$. En utilisant l'identification de $V$ avec $V^{**}$, on obtient
+\[
+\begin{aligned}
+T_{A_T}:\;V^*\times V&\lin\R\\
+(\cov{\omega},\vv v)&\longmapsto
+\begin{aligned}[t]
+T_{A_T}(\cov{\omega},\vv v)&=\cov{\omega}(\underbrace{A_T\vv v})\\
+&=A_T\vv v\,(\cov{\omega})\\
+&=T(\,\cdot\,,\vv v)\,(\cov{\omega})\\
+&=T(\cov{\omega},\vv v)
+\end{aligned}
+\end{aligned}
+\]
+C'est vrai quels que soient $\cov{\omega}\in V^*$ et $\vv v\in V$ ; par conséquent $T_{A_T}=T$.
+
+\video{00:53:51}En conclusion, les espaces des applications linéaires de $V$ dans $V$ et des tenseurs de rang $(1,1)$ sont canoniquement isomorphes : il existe une association naturelle des unes aux autres, sans faire appel à aucune donnée particulière.
+
+%======================================================================
+\section*{Exercice 7 : application linéaire et changement de base}
+
+\subsection*{L'application, la matrice et ses composantes}
+
+\video{00:54:51}Soit $\hat A$ une application linéaire de $V$ dans $V$, notée ici avec un chapeau, un peu comme en physique quantique, et soient $A^i{}_j$ les composantes de la matrice $A$ qui représente $\hat A$ dans la base $\B$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node at (-4,0) {$\hat A:\;V\lin V$};
+  \draw (-0.8,-0.75) rectangle (0.75,0.75);
+  \node at (-0.25,0) {\large $A$};
+  \node (i) at (0.1,0.32) {$i$};
+  \node (j) at (0.3,-0.32) {$j$};
+  \draw[->] (i) -- (1.25,0.5) node[right] {ligne};
+  \draw[->] (j) -- (1.25,-0.5) node[right] {colonne};
+  \node[anchor=west,align=left] at (3.2,0) {composantes de la matrice $A$\\ qui représente $\hat A$ dans la base $\B$};
+\end{tikzpicture}
+\end{center}
+Il y a là plusieurs choses différentes, auxquelles on donne souvent la même lettre, au point de croire que c'est la même chose. L'application linéaire $\hat A$ prend un vecteur et en fait un autre : ce n'est pas une matrice. La matrice $A\in M_n(\R)$, qui n'est pas forcément inversible, représente $\hat A$ dans une base. Enfin, cette matrice est un tableau de nombres, les composantes $A^i{}_j$.
+
+\video{00:57:19}L'application associe à un vecteur $\vv u$ un autre vecteur, $\hat A(\vv u)$. Une base étant choisie, $\vv u$ est représenté par un vecteur colonne $U$, c'est-à-dire une matrice d'ordre $(n,1)$, et la relation devient un produit de matrices :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (u)  at (0.15,1.6) {$\vv u$};
+  \node at (2.1,1.6) {$\longmapsto\;\hat A(\vv u)=\vv u\,'$};
+  \node (Ut) at (-1.7,0) {$\tilde U$};
+  \node at (-0.85,0) {$=$};
+  \node (Am) at (0,0) {$A$};
+  \node (U) at (1.2,0) {$U$};
+  \draw[dashed,->] (u) -- (U);
+  \node (col) at (3.4,0) {$\begin{pmatrix}u^1\\u^2\\ \vdots\\u^n\end{pmatrix}$};
+  \draw[->] (U) -- (col);
+  \node at (-1.7,-0.6) {$(n,1)$};
+  \node at (0,-0.6) {$(n,n)$};
+  \node at (1.2,-0.6) {$(n,1)$};
+  \draw (-0.45,-0.9) -- (-0.45,-1.05) -- (1.65,-1.05) -- (1.65,-0.9);
+\end{tikzpicture}
+\end{center}
+L'image de $\vv u$ par $\hat A$, d'abord notée $\vv u\,'$, est ici notée avec un tilde, car le prime sert aussi à désigner la nouvelle base.
+
+\video{00:59:00}Soit maintenant $A'$ la matrice de composantes $A'^i{}_j$ qui représente la même application linéaire $\hat A$ dans une autre base $\B'$. La matrice $P$ est celle dont les composantes réalisent
+\[
+\vep{j}=P^i{}_j\,\ve{i}.
+\]
+C'est la définition des coefficients de passage. On peut les appeler « matrice de passage » si l'on veut les concevoir comme les éléments d'une matrice, mais ce sont juste des nombres, qui disent comment les vecteurs de la nouvelle base s'écrivent comme combinaisons linéaires des vecteurs de l'ancienne.
+
+\subsection*{Question 1 : la loi de transformation en termes de matrices}
+
+\video{01:00:41}L'énoncé demande de montrer que, lorsqu'on change de base, les coefficients $A'^i{}_j$ sont ceux de la matrice\footnote{NdR : cette formule, celle de l'énoncé, est fausse avec la convention $\vep{j}=P^i{}_j\,\ve{i}$. La formule correcte est $A'=\Pinv AP$, comme le professeur l'établit et le signale plus loin.}
+\[
+\boxed{A'=P\,A\,\Pinv}
+\]
+Les composantes $u^1,u^2,\dots,u^n$ de $\vv u$ sont contravariantes : elles se transforment avec la matrice inverse, comme on l'a vu au début de cette feuille d'exercices. Il en va de même de celles de l'image :
+\[
+\underbrace{\Pinv\,\tilde U}_{\tilde U\text{ vu dans }\B'}
+\;=\;A\,\underbrace{\Pinv\,U}_{U\text{ vu dans }\B'}
+\]
+En multipliant à gauche par $P$, on obtient $\tilde U=P\,A\,\Pinv\,U$, où l'on croit lire\footnote{NdR : raisonnement erroné. Dans $\Pinv\tilde U=A\,\Pinv U$, les deux vecteurs colonnes sont lus dans $\B'$, si bien que la matrice écrite $A$ est en réalité $A'$, celle de $\hat A$ dans $\B'$. On a donc obtenu $A=P\,A'\,\Pinv$, c'est-à-dire $A'=\Pinv AP$. Le professeur corrige ce point plus loin.} que $A$ s'est transformée en $P\,A\,\Pinv$.
+
+\subsection*{Question 2 : la loi de transformation en composantes}
+
+\video{01:05:18}La relation $\tilde U=AU$ peut se lire dans une base ou dans l'autre. En composantes, cela donne dans la base $\B'$ et dans la base $\B$ respectivement
+\[
+\boxed{\tilde u'^i=A'^i{}_j\,u'^j}
+\qquad\qquad
+\boxed{\tilde u^i=A^i{}_j\,u^j}
+\]
+
+\video{01:07:42}Les composantes contravariantes varient avec la matrice de passage inverse, $u'^j=(\Pinv)^j{}_k\,u^k$, et réciproquement $u^j=P^j{}_k\,u'^k$. On peut donc écrire les deux relations
+\[
+(\Pinv)^i{}_l\,\tilde u^l=A'^i{}_j\,(\Pinv)^j{}_k\,u^k
+\qquad\Big\|\qquad
+P^i{}_l\,\tilde u'^l=A^i{}_j\,P^j{}_k\,u'^k
+\]
+Elles sont vraies toutes les deux, mais c'est partir sur des choses un peu trop compliquées.
+
+\video{01:10:14}Il suffit de se rappeler comment on extrait les composantes d'une application linéaire. Comme $\hat A$ est linéaire, inutile de prendre des combinaisons linéaires de vecteurs : chacun des coefficients s'obtient individuellement, par définition, en appliquant un covecteur de la base duale à l'image d'un vecteur de base. Les vecteurs de base se transforment avec $P$ et ceux de la base duale avec $\Pinv$ :
+\[
+\begin{aligned}
+A'^i{}_j&=\epsp{i}\bigl(A\,\vep{j}\bigr)\\
+&=(\Pinv)^i{}_k\,\eps{k}\bigl(A(P^l{}_j\,\ve{l})\bigr)\\
+&=(\Pinv)^i{}_k\,P^l{}_j\;\underbrace{\eps{k}\bigl(A\,\ve{l}\bigr)}_{\textstyle A^k{}_l}
+\end{aligned}
+\]
+Les coefficients $P^l{}_j$ sortent car $A$ est linéaire et $\eps{k}$ aussi. La dernière accolade est la $k$-ième composante du vecteur $A\,\ve{l}$, donc $A^k{}_l$ par définition.
+
+\video{01:16:12}Les facteurs sont des nombres, avec une somme sur $k$ et une somme sur $l$. Rangés dans l'ordre qui convient, ils forment un produit de matrices :
+\[
+A'^i{}_j=(\Pinv)^i{}_k\,A^k{}_l\,P^l{}_j
+\qquad\text{soit}\qquad
+\boxed{A'=\Pinv A\,P}
+\]
+C'est le contraire de ce qu'affirmait l'énoncé, qui contient donc une erreur. À retenir : les composantes d'un tenseur ou d'une application linéaire s'extraient toujours en appliquant l'objet aux vecteurs de base pour les indices covariants, et aux covecteurs de la base duale pour les indices contravariants.
+
+\subsection*{Retour sur la question 1}
+
+\video{01:19:50}Reprenons l'argument matriciel pour voir où il a déraillé. On avait écrit, en précisant les bases,
+\[
+\underbrace{\tilde U}_{\B}=\overbrace{(P\,A\,\Pinv)}^{\text{dans }\B}\,\underbrace{U}_{\B}
+\qquad\qquad
+\underbrace{\Pinv\,\tilde U}_{\text{dans }\B'}=A\,\underbrace{\Pinv\,U}_{\text{dans }\B'}
+\]
+Dans la seconde égalité, les deux vecteurs colonnes sont lus dans $\B'$. C'est $P\,A\,\Pinv$ qui fait passer de $U$ à $\tilde U$ dans la base $\B$, et non dans la base $\B'$.
+
+\video{01:24:10}Refaisons-le proprement, en distinguant l'opérateur, sa représentation matricielle et sa lecture dans une base. La relation $\tilde U=AU$ est vraie abstraitement, dans n'importe quelle base. Lue dans la base $\B$, elle s'écrit $\tilde U_{\B}=A_{\B}\,U_{\B}$. Les composantes $u^1,u^2,\dots,u^n$ d'un vecteur étant contravariantes, on passe de celles dans $\B$ à celles dans $\B'$ par $\Pinv$, donc de $\B'$ à $\B$ par $P$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (b) at (0,0) {$\B$};
+  \node (bp) at (1.8,0) {$\B'$};
+  \draw[->] (b) -- node[above] {$\Pinv$} (bp);
+  \node at (5,0) {$U_{\B}=P\,U_{\B'}$};
+\end{tikzpicture}
+\end{center}
+On en déduit successivement
+\[
+\begin{aligned}
+\tilde U&=A\,U\\
+\tilde U_{\B}&=A_{\B}\,U_{\B}\\
+P\,\tilde U_{\B'}&=A_{\B}\,P\,U_{\B'}\\
+\tilde U_{\B'}&=\underbrace{\Pinv A_{\B}\,P}_{\textstyle A_{\B'}}\,U_{\B'}
+\end{aligned}
+\]
+ce qui est bien le résultat obtenu avec les composantes.
+
+\subsection*{Comparaison avec un tenseur de rang $(1,1)$}
+
+\video{01:27:26}On demande enfin de montrer que cette loi de transformation est exactement celle attendue pour un tenseur de rang $(1,1)$. On reconnaît effectivement, dans l'expression de $A'^i{}_j$, la matrice inverse $\Pinv$ pour l'indice contravariant et la matrice $P$ pour l'indice covariant. C'est l'illustration de ce qui a été démontré à la fin de la vidéo précédente : $\Pinv$ pour tous les indices en haut, $P$ pour tous les indices en bas.
+
+\video{01:28:18}En relativité générale, ou plus généralement en géométrie différentielle, ces matrices de passage apparaissent lors d'un changement de carte sur des tenseurs quelconques. On a
+\[
+\frac{\partial}{\partial x^i}=\frac{\partial y^j}{\partial x^i}\,\frac{\partial}{\partial y^j},
+\]
+qui exprime les vecteurs de la base des $x$ en fonction de ceux de la base des $y$. Quand on passe des $x$ aux $y$, la matrice de passage est donc
+\[
+P^i{}_j=\frac{\partial x^i}{\partial y^j},
+\qquad\text{et la matrice inverse est}\qquad
+(\Pinv)^i{}_j=\frac{\partial y^i}{\partial x^j}.
+\]
+Toutes ces transformations se font ainsi avec les dérivées partielles des coordonnées d'un système par rapport à celles de l'autre.
+
+%======================================================================
+\section*{Exercice 8 : forme bilinéaire et changement de base}
+
+\subsection*{Composantes et loi de transformation}
+
+\video{01:30:13}On considère cette fois une forme bilinéaire $g$. C'est un tenseur de rang $(0,2)$, puisqu'elle prend zéro covecteur et deux vecteurs. Ses composantes sont, comme pour n'importe quel tenseur, les images des vecteurs de base correspondants :
+\[
+(0,2)\qquad g:\;V\times V\longrightarrow\R
+\qquad\qquad g_{ij}=g\bigl(\ve{i},\ve{j}\bigr)
+\]
+À ces $n^2$ nombres, on peut associer la matrice
+\[
+G\equiv[\,g_{ij}\,].
+\]
+
+\video{01:31:20}Soient $\vv u=u^i\,\ve{i}$ et $\vv v=v^j\,\ve{j}$ deux vecteurs développés sur la base $\B$. Par bilinéarité,
+\[
+g(\vv u,\vv v)=u^i\,v^j\,g\bigl(\ve{i},\ve{j}\bigr)=\boxed{\sum_{i,j}g_{ij}\,u^i\,v^j}
+\]
+
+\video{01:32:09}Les composantes de $g$ dans la base $\B'$ s'obtiennent exactement de la même façon, en utilisant la définition de la matrice de passage puis la bilinéarité :
+\[
+g'_{ij}=g\bigl(\vep{i},\vep{j}\bigr)=g\bigl(P^k{}_i\,\ve{k},\,P^l{}_j\,\ve{l}\bigr),
+\qquad\text{d'où}\qquad
+\boxed{g'_{ij}=P^k{}_i\,P^l{}_j\,g_{kl}}
+\]
+Il y a deux indices covariants, donc deux fois les coefficients de passage de la base $\B$ à la base $\B'$.
+
+\subsection*{Écriture matricielle}
+
+\video{01:33:42}On demande de vérifier que cette loi correspond, pour la matrice $G'=[\,g'_{ij}\,]$, à
+\[
+G'=P^{T}G\,P .
+\]
+On peut réordonner les facteurs ; avec la somme sur $l$, on voit apparaître les composantes $(k,j)$ de la matrice $GP$ :
+\[
+P^k{}_i\;\underbrace{g_{kl}\,P^l{}_j}_{\textstyle (GP)_{kj}}
+\]
+
+\video{01:35:29}Le reste n'est pas si simple à voir, ce qui montre le problème qu'il y a à penser les coefficients d'un tenseur comme les éléments d'une matrice. Avec un tenseur de rang total $2$, de rang $(1,1)$, $(0,2)$ ou $(2,0)$, on a $n^2$ nombres et on a envie d'en faire une matrice. Pour une application linéaire, il est évident que l'indice du haut est la ligne et celui du bas la colonne. Mais ici les deux indices sont en bas : lequel est lequel ? Surtout, $\Pinv$ n'intervient à aucun moment dans ce changement de base. C'est donc de toute façon une loi différente de la loi $\Pinv AP$ des applications linéaires.
+
+\video{01:38:51}Pour écrire $g(\vv u,\vv v)$ avec des matrices, on multiplie d'abord $[g_{ij}]$ par le vecteur colonne des $u^i$, ce qui donne un vecteur colonne. Pour faire intervenir $\vv v$, il faut ensuite mettre ses composantes horizontalement, dans un vecteur ligne. Le produit d'une matrice $(1,n)$, d'une matrice $(n,n)$ et d'une matrice $(n,1)$ est alors bien un nombre réel :
+\[
+\overset{(1,n)}{\bigl[\,v^1\cdots v^n\,\bigr]}
+\begin{pmatrix} g_{1i}\,u^i\\ g_{2i}\,u^i\\ \vdots\\ g_{ni}\,u^i\end{pmatrix},
+\qquad
+\begin{pmatrix} g_{1i}\,u^i\\ g_{2i}\,u^i\\ \vdots\\ g_{ni}\,u^i\end{pmatrix}
+=
+\overset{(n,n)}{\begin{bmatrix} g_{11}&g_{12}&\cdots&g_{1n}\\ &g_{ij}&&\\ g_{n1}&&&g_{nn}\end{bmatrix}}
+\overset{(n,1)}{\begin{pmatrix}u^1\\u^2\\ \vdots\\u^n\end{pmatrix}}
+\]
+Ici $g$ est symétrique, $g_{ij}=g_{ji}$.
+
+\video{01:42:59}On peut donc représenter $g(\vv u,\vv v)$ par $V^{T}GU$, le vecteur ligne étant la transposée du vecteur colonne ; il n'appartient pas au même espace que celui-ci. On refait alors la même manipulation que pour les applications linéaires. C'est une expression abstraite, qui s'écrit de la même manière dans la base $\B$ et dans la base $\B'$, avec la représentation de chaque objet dans la base correspondante :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (g) at (-2.6,0) {$g(\vv u,\vv v)\;=$};
+  \node (v) at (-0.9,0) {$V^{T}_{\B}$};
+  \node (G) at (-0.2,0) {$G_{\B}$};
+  \node (U) at (0.5,0) {$U_{\B}$};
+  \draw[rounded corners=6pt] (-1.4,-0.45) rectangle (1,0.45);
+  \node (PU) at (0.9,1.2) {$P\,U_{\B'}$};
+  \draw[->] (U) -- (PU);
+\end{tikzpicture}
+\end{center}
+Le vecteur colonne fait apparaître $P$ à droite ; le vecteur ligne fait apparaître à gauche la transposée de $P$. On obtient ainsi $P^{T}G\,P$, et non $\Pinv G\,P$.
+
+\subsection*{Origine de la différence}
+
+\video{01:45:02}On demande de comparer cette loi à celle obtenue pour une application linéaire et d'expliquer l'origine de la différence. Dans un cas, il y a un indice contravariant et un indice covariant ; dans l'autre, deux indices covariants. De façon équivalente, il suffit de regarder ce que sont les composantes :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (ma) at (0,0) {$\bigl[\,A^i{}_j\,\bigr]$};
+  \node (a) at (2.3,0) {$A^i{}_j$};
+  \draw[->] (a) -- (ma);
+  \node at (3.1,0) {$\equiv$};
+  \node (ea) at (4,0) {$\eps{i}$};
+  \node at (5.2,0) {$\bigl(A\;\ve{j}\bigr)$};
+  \node at (4,0.85) {$\Pinv$};
+  \node at (5.45,0.85) {$P$};
+  \node (mg) at (0,-1.7) {$\bigl[\,g_{ij}\,\bigr]$};
+  \node at (2.3,-1.7) {$g_{ij}$};
+  \node at (3.1,-1.7) {$=$};
+  \node at (4.6,-1.7) {$g\bigl(\underbrace{\ve{i}},\underbrace{\ve{j}}\bigr)$};
+  \node at (4.35,-2.45) {$P$};
+  \node at (5.2,-2.45) {$P$};
+\end{tikzpicture}
+\end{center}
+Pour $A$, un covecteur $\eps{i}$ apparaît ; pour $g$, il n'y en a pas, mais deux vecteurs de base. Quand on change de base, il y a donc un $\Pinv$ et un $P$ dans le premier cas, et deux fois $P$ dans le second.
+
+\video{01:46:14}Les deux tableaux de $n$ nombres par $n$ nombres se ressemblent, mais n'ont strictement rien à voir, quelle que soit la façon d'appeler les lignes et les colonnes. Les composantes d'un objet ne veulent rien dire tant qu'on ne sait pas comment elles se transforment, ni d'où elles viennent. Certains définissent d'ailleurs les tenseurs par la transformation de leurs composantes, mais on ne comprend pas alors ce qu'est un tenseur. La définition est pourtant simple : un tenseur de rang $(r,s)$ prend $r$ covecteurs et $s$ vecteurs et en fait un nombre, de façon multilinéaire.
+
+\video{01:47:16}Les composantes sont le tenseur appliqué aux vecteurs de la base $\B$ et aux covecteurs de la base duale ; tout le reste n'est que combinaisons linéaires. Elles se transforment avec les coefficients de la relation de passage pour les vecteurs, et avec ceux de la matrice inverse pour les covecteurs. Il ne faut donc pas prendre des carrés de nombres pour des matrices.
+
+%======================================================================
+\section*{Exercice 9 : signature d'une forme bilinéaire}
+
+\subsection*{Diagonalisation}
+
+\video{01:48:24}On demande de montrer ou d'admettre qu'il existe une base dans laquelle la matrice d'une forme bilinéaire symétrique non dégénérée est diagonale, avec uniquement des $+1$ ou des $-1$ sur la diagonale.
+
+\video{01:48:45}Une forme bilinéaire symétrique produit $n^2$ nombres $g_{ij}=g(\ve{i},\ve{j})$, que l'on peut mettre en matrice $[\,g_{ij}\,]$. Cela permet d'écrire les produits scalaires sous la forme $U^{T}GV$ ou $V^{T}GU$, ce qui revient au même par symétrie, mais sans intérêt particulier, puisqu'il suffit d'écrire
+\[
+g(\vv u,\vv v)=g_{ij}\,u^i\,v^j .
+\]
+
+\video{01:49:35}L'algèbre linéaire établit par ailleurs qu'une matrice symétrique peut être diagonalisée. On peut donc trouver de nouveaux vecteurs de base $\vep{i}$ tels que la matrice de $g$ soit diagonale, d'éléments $\gamma_1,\gamma_2,\dots,\gamma_n$. L'objectif est de la ramener, par un nouveau changement de base, à un certain nombre de $-1$ et un certain nombre de $1$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (g) at (0,0) {$g'_{ij}=\begin{bmatrix}\gamma_1&0&0&&0\\0&\gamma_2&&0&\\&&\ddots&&\\&0&&\ddots&0\\0&&&0&\gamma_n\end{bmatrix}$};
+  \foreach \k/\x in {0/-1,1/-1,2/-1,3/1,5/1} \node at (5.5+0.5*\k,1.25-0.5*\k) {$\x$};
+  \node at (7.5,-0.7) {$\ddots$};
+  \draw (5.15,1.55) -- (5,1.55) -- (5,-1.55) -- (5.15,-1.55);
+  \draw (8.25,1.55) -- (8.4,1.55) -- (8.4,-1.55) -- (8.25,-1.55);
+  \draw[->] (g) -- (4.9,0);
+  \draw[decorate,decoration={brace,amplitude=4pt,raise=8pt}] (5.4,1.35) -- node[above right=8pt] {$m$} (6.6,0.15);
+  \draw[decorate,decoration={brace,amplitude=4pt,raise=8pt}] (6.9,-0.15) -- node[above right=8pt] {$n$} (8.1,-1.35);
+  \node at (6.7,1.95) {$(m,n)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Forme non dégénérée}
+
+\video{01:50:48}La forme $g$ est dite dégénérée s'il existe un vecteur non nul dont le produit scalaire avec tous les autres est nul :
+\[
+\exists\,\vv u\neq\vv 0,\ \forall\,\vv v,\quad g(\vv u,\vv v)=0 .
+\]
+La condition $\vv u\neq\vv 0$ est nécessaire, car le produit scalaire avec le vecteur nul est toujours nul. La forme est non dégénérée lorsque seul le vecteur nul a cette propriété. Il n'y a alors aucun zéro sur la diagonale : s'il y en avait un, le vecteur de base correspondant aurait un produit scalaire nul avec n'importe quel vecteur. On a donc
+\[
+\gamma_i\in\R^* .
+\]
+Dans le cas dégénéré, on place les zéros à la fin.
+
+\subsection*{Renormalisation des vecteurs de base et signature}
+
+\video{01:52:45}On s'est placé dans la base des $\vep{i}$, qui diagonalise la matrice. Les composantes s'obtiennent toujours en appliquant $g$ aux vecteurs de base, de sorte que
+\[
+\gamma_i=g\bigl(\vep{i},\vep{i}\bigr),
+\qquad
+\boxed{g\bigl(\vep{i},\vep{j}\bigr)=\gamma_i\,\delta_{ij}}=g'_{ij}.
+\]
+
+\video{01:53:51}Il suffit maintenant de prendre une autre base\footnote{NdR : le tableau porte $\vec e_{i}$ au second membre ; il s'agit des vecteurs de la base qui diagonalise $g$, donc de $\vep{i}$, comme dans le calcul qui suit.} :
+\[
+\vepp{i}=\frac{1}{\sqrt{\abs{\gamma_i}}}\;\vec e_{i}
+\]
+Par définition et par bilinéarité\footnote{NdR : le second facteur devrait être $1/\sqrt{\abs{\gamma_j}}$. Le résultat final reste juste, car $g'_{ij}=0$ pour $i\neq j$.},
+\[
+g''_{ij}=g\bigl(\vepp{i},\vepp{j}\bigr)
+=\frac{1}{\sqrt{\abs{\gamma_i}}}\,\frac{1}{\sqrt{\abs{\gamma_i}}}\;g\bigl(\vep{i},\vep{j}\bigr)
+=\frac{g'_{ij}}{\abs{\gamma_i}} .
+\]
+
+\video{01:55:23}Dans cette base, un élément diagonal vaut $1$ si $\gamma_i$ est positif et $-1$ si $\gamma_i$ est négatif. Comme on peut intervertir l'ordre des vecteurs de base, on place en premier ceux pour lesquels $\gamma_i$ est négatif :
+\[
+g''_{ij}=\begin{bmatrix}-1&&&&&\\&-1&&&&\\&&-1&&&\\&&&1&&\\&&&&1&\\&&&&&1\end{bmatrix}
+\]
+Le couple $(m,n)$, formé du nombre de $-1$ et du nombre de $1$, s'appelle la signature.
+
+\subsection*{Différence avec les valeurs propres d'une application linéaire}
+
+\video{01:56:19}La différence avec une application linéaire est immense. Si la matrice qui représente une application linéaire est symétrique, on peut également la diagonaliser, et on trouve sur la diagonale ses valeurs propres :
+\[
+A=\begin{bmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{bmatrix}
+\qquad
+\begin{aligned}
+A\,\vep{i}&=\lambda_i\,\vep{i}\\
+A\bigl(\alpha\,\vep{i}\bigr)&=\lambda_i\,\bigl(\alpha\,\vep{i}\bigr)
+\end{aligned}
+\]
+Mais aucun changement de base ne permet de changer ces nombres. On peut multiplier un vecteur propre par n'importe quel $\alpha$, il reste associé à la même valeur propre. Il est donc impossible de transformer les valeurs propres en $1$ et en $-1$ : elles sont ce qu'elles sont.
+
+\video{01:57:59}Les $\gamma_i$, eux, ne sont pas des valeurs propres, car la matrice d'une forme bilinéaire n'est pas celle d'une application linéaire. Tout vient encore de la position des indices. Avec deux indices en bas, si l'on multiplie chaque vecteur de base par $2$, le résultat est multiplié par $2^2$. Avec un indice en haut et un indice en bas, on multiplie par $2$ d'un côté et on divise par $2$ de l'autre, si bien que la valeur propre ne change pas :
+\[
+\eps{i}\bigl(A\,\ve{j}\bigr)\;:\quad \Pinv\,P
+\qquad\qquad\qquad
+g\bigl(\lambda\,\ve{i},\lambda\,\ve{j}\bigr)\;:\quad \underline{P\,P}
+\]
+Si l'on veut jouer avec les matrices, on met une transposée pour que cela fonctionne, mais le point clé est que le même facteur intervient deux fois.
+
+\video{01:58:51}La matrice d'une forme bilinéaire symétrique peut donc toujours être diagonalisée, puis ramenée à des nombres de valeur absolue $1$, ou à n'importe quelle autre valeur. Le signe, en revanche, ne peut pas changer : multiplier les deux vecteurs par $\lambda$ multiplie le terme diagonal par $\lambda^2$, donc un terme négatif reste négatif et un terme positif reste positif.
+
+\subsection*{Conclusion}
+
+\video{01:59:38}Le cas du tenseur de rang $(1,1)$ est particulier. Avec une composante covariante et une composante contravariante, on peut le voir comme une application linéaire, car tout se passe de la même façon dans les changements de base. Cela n'est possible pour aucun autre tenseur. En licence, on manipule surtout des applications linéaires, pour lesquelles il n'est pas très grave de croire qu'un carré de nombres est une matrice. Mais en relativité générale, le tenseur métrique a deux indices covariants. Le tenseur énergie-impulsion, lui, se voit souvent soit avec deux indices contravariants, soit avec deux indices covariants. Ce ne sont pas des applications linéaires : un tel tenseur prend deux vecteurs, ou deux covecteurs, et en fait un nombre.
+
+\video{02:01:45}Il faut retenir comment on forme les composantes d'un tenseur, en l'appliquant aux vecteurs de base, et comment elles se transforment. Le nom dit tout : les composantes covariantes se transforment comme les vecteurs de base, les composantes contravariantes à l'inverse. Le mieux est de ne pas penser aux matrices : on a des nombres, on sait comment ils se transforment et comment les manipuler. La fin de la feuille d'exercices est traitée dans la vidéo suivante.
+
+%======================================================================
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.69\linewidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:12} à \vlien{00:09:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.36\linewidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:01:09} à \vlien{00:10:54}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:00:12} à \vlien{00:16:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.77\linewidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:16:49} à \vlien{00:17:49}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.39\linewidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:18:34} à \vlien{00:22:34}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:16:49} à \vlien{00:27:04}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:17:19} à \vlien{00:37:56}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:39:38} à \vlien{00:43:32}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:44:41} à \vlien{00:50:15}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:49:35} à \vlien{00:53:00}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:00:12} à \vlien{01:00:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{00:55:24} à \vlien{01:04:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\linewidth]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{01:05:18} à \vlien{01:15:22}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/c013.jpg}
+\caption*{Photo c013 : tableau de \vlien{00:55:12} à \vlien{01:23:38}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c014.jpg}
+\caption*{Photo c014 : tableau de \vlien{01:21:43} à \vlien{01:26:41}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c015.jpg}
+\caption*{Photo c015 : tableau de \vlien{01:29:41} à \vlien{01:44:33}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{figures/c016.jpg}
+\caption*{Photo c016 : tableau de \vlien{01:32:23} à \vlien{01:47:54}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c017.jpg}
+\caption*{Photo c017 : tableau de \vlien{01:46:00} à \vlien{01:53:30}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c018.jpg}
+\caption*{Photo c018 : tableau de \vlien{01:48:51} à \vlien{01:55:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{figures/c019.jpg}
+\caption*{Photo c019 : tableau de \vlien{01:53:14} à \vlien{01:59:13}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c020.jpg}
+\caption*{Photo c020 : tableau de \vlien{01:45:39} à \vlien{02:02:37}}
+\end{figure}
+
+\end{document}
