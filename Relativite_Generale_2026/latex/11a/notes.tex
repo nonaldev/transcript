@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/qUet8GoK-Xc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/qUet8GoK-Xc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+% --- Schémas
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\tikzset{fl/.style={-{Stealth[length=2mm]}}, vect/.style={thick,-{Stealth[length=2mm]}}}
+% \demicone{position}{rotation}{demi-largeur}{hauteur} ; \cone : les deux nappes
+\newcommand{\demicone}[4]{\begin{scope}[shift={(#1)},rotate=#2]
+  \draw (-#3,#4)--(0,0)--(#3,#4); \draw (0,#4) ellipse [x radius=#3, y radius=0.22*#3];\end{scope}}
+\newcommand{\cone}[4]{\demicone{#1}{#2}{#3}{#4}\begin{scope}[shift={(#1)},rotate=#2]
+  \draw (-#3,-#4)--(0,0)--(#3,-#4); \draw (0,-#4) ellipse [x radius=#3, y radius=0.22*#3];\end{scope}}
+% --- Notations du tableau
+\newcommand{\e}[1]{\vec{e}_{(#1)}}
+\newcommand{\eps}[1]{\underset{\scriptscriptstyle\leftarrow}{\varepsilon}^{(#1)}}
+\newcommand{\vg}{v_\gamma}
+\renewcommand{\thesection}{\arabic{section})}
+
+\title{Relativité Générale (2026) -- Séance 11a\\[1ex]\large Chap. 7 : l'espace-temps de la RG}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:30} Tout ce qui a été fait jusqu'à présent est maintenant réuni pour écrire véritablement la relativité générale.
+
+\section{Structure}
+
+\video{00:01:00} La représentation standard du monde, qui correspond à la physique classique (à laquelle la relativité générale se rattache dans une large part, mais seulement jusqu'à un certain point), consiste à concevoir le monde comme des choses objectives distribuées dans l'espace-temps ; l'intuition dit : distribuées dans l'espace et évoluant dans le temps. La relativité restreinte a déjà fait comprendre qu'il y a un espace-temps. Celui-ci est le cadre dans lequel se déroulent les phénomènes, mais le dire ainsi n'a déjà plus grand sens dès lors que le temps fait partie de la structure elle-même : dire que quelque chose «~se déroule~», c'est seulement lire l'espace-temps dans une certaine direction. Cette direction est arbitraire, mais pas totalement : la métrique, de signature $(1,3)$, spécifie des directions temporelles et des directions spatiales. En chaque point, les directions des vecteurs de pseudo-norme négative sont, dans la convention adoptée, celles du temps.
+
+\video{00:02:43} C'est une lecture particulière du monde, qui fait intervenir quelque chose de très spécifique appelé le temps, dont on n'a pas de compréhension réelle et profonde. On a l'impression d'assister au monde instant après instant ; la mémoire et la conscience donnent une vision instantanée de ce qu'est l'espace-temps. C'est un mystère profond, dont on ne sait pas si on saura un jour l'aborder. Le temps est en général rajouté à la main sur la structure mathématique qui constitue l'espace-temps. La description physique peut très bien s'en passer : on peut écrire les équations de la physique avec un paramètre temps, mais il y a aussi un paramètre espace, et ces équations décrivent la structure générale des champs. En relativité générale, l'un de ces champs est le champ de métrique, c'est-à-dire la définition du cadre lui-même.
+
+\video{00:04:26} Ce cadre a la structure exposée dans les chapitres précédents : une variété munie d'une topologie et d'un atlas $C^\infty$-compatible, qui donne une structure différentielle, puis une métrique et la connexion de Levi-Civita (L.C.) associée, qui donne une dérivée covariante. On y rajoute un champ $T$ qui définit une orientation temporelle.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+  \node (esp) at (1.15,1.75) {espace-};
+  \node[draw,rounded corners=2pt,inner sep=3pt,anchor=west] (tps) at (esp.east) {temps};
+  \draw[fl] (tps.south) |- ++(0.8,-0.35) node[right]{?};
+  \node[anchor=east] at (-2.75,0) {espace-temps 4D :};
+  \node (M) at (-1.5,0) {$\big(\,\mathcal M,\ \mathcal O,\ \mathcal A_\infty,$};
+  \node (g) at (0.15,0) {$g,$};
+  \node (n) at (0.95,0) {$\overset{\text{L.C.}}{\nabla},$};
+  \node (T) at (1.65,0) {$T\,\big)$};
+  \node[align=center] (met) at (5.2,1.5) {métrique\\$(0,2)$};
+  \node[align=left,anchor=west] at (6.6,1.5) {lorentzienne\\signature $(1,3)$};
+  \draw[fl] (g.north) to[out=110,in=180] (1.5,2.55) to[out=0,in=165] (met.west);
+  \node[align=left,anchor=west] (o) at (4.0,-0.55) {orientation temporelle :\\champ de vecteurs nul nulle part,\\de genre temps, $g(T,T)<0$};
+  \draw[fl] (T.south) to[out=-80,in=180] (o.west);
+\end{tikzpicture}
+\end{center}
+
+\video{00:06:17} Donner une orientation temporelle n'est pas nécessaire en relativité générale : les équations ne la font pas intervenir. On la rajoute pour coller un minimum à l'intuition. C'est simplement un champ de vecteurs $T$ de genre temps, au sens où
+\[ g(T,T)<0 \quad\text{partout.} \]
+L'inégalité étant stricte, $T$ ne s'annule nulle part (s'il était nul en un point, $g(T,T)$ y serait nul), et il est toujours dans une direction temporelle.
+
+\video{00:08:49} Un \emph{«~vecteur $V$ de genre temps~»} est, par définition, un vecteur tel que
+\[ g(V,V)<0 . \]
+Il est \emph{orienté vers le futur} si
+\[ g(V,T)<0 . \]
+La première condition définit tous les vecteurs qui sont à l'intérieur du cône de lumière, dans une direction ou dans l'autre ; la seconde dit si le vecteur est orienté vers le futur ou vers le passé.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  % surface M
+  \draw (-2.9,0.3) to[out=50,in=175] (-0.6,1.55) to[out=-5,in=100] (2.3,-0.6) to[out=-80,in=35] (1.4,-2.0);
+  \draw (-2.9,0.3) to[out=-70,in=150] (-1.4,-1.5) to[out=-30,in=170] (1.4,-2.0);
+  \draw (-2.4,-0.2) to[out=10,in=230] (-0.3,1.2);
+  % plan tangent en p
+  \draw[fill=white,fill opacity=.85] (-2.0,0.75)--(0.5,0.45)--(1.0,1.75)--(-1.5,2.05)--cycle;
+  \node[above] at (-1.0,2.0) {$T_p\mathcal M$};
+  \coordinate (p) at (-0.55,1.2);
+  \cone{p}{-80}{0.28}{0.75}
+  \draw[vect,red!75!black] (p)--++(0.95,0.22) node[right=15pt]{$T(p)$};
+  \fill (p) circle (1.2pt) node[below=2pt]{$p$};
+  % plan tangent en q
+  \draw[fill=white,fill opacity=.85] (1.35,0.55)--(2.95,-0.25)--(2.35,-1.75)--(0.75,-0.95)--cycle;
+  \coordinate (q) at (1.75,-0.4);
+  \cone{q}{-140}{0.24}{0.62}
+  \draw[vect,red!75!black] (q)--++(0.62,-0.85) node[below right=3pt]{$T(q)$};
+  \fill (q) circle (1.2pt) node[left=3pt]{$q$};
+  % troisième plan tangent
+  \draw[fill=white,fill opacity=.85] (-2.35,-1.75) rectangle (-1.35,-0.15);
+  \cone{-1.85,-0.95}{8}{0.24}{0.6}
+\end{tikzpicture}
+\end{center}
+
+\video{00:10:25} La métrique définit donc, dans chaque espace tangent $T_p\mathcal M$, un cône : la frontière entre les directions où la pseudo-norme est positive et celles où elle est négative ; sur la frontière elle vaut zéro. Le champ de vecteurs $T$, par sa valeur $T(p)$ au point $p$, $T(q)$ au point $q$, sélectionne en chaque point un demi-cône. Ce champ doit être lisse, au sens d'une section lisse du fibré tangent.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \cone{0,0.1}{12}{0.33}{0.95}   \draw[vect,red!75!black] (0,0.1)--++(0.0,1.15);
+  \cone{1.3,0.75}{0}{0.33}{0.9}  \draw[vect,red!75!black] (1.3,0.75)--++(0.06,1.15);
+  \cone{2.7,0.4}{-25}{0.33}{0.9} \draw[vect,red!75!black] (2.7,0.4)--++(0.65,0.95);
+  \cone{1.4,-1.7}{0}{0.38}{0.95} \draw[vect,red!75!black] (1.4,-1.7)--++(0.2,1.15);
+  \cone{3.3,-1.7}{-50}{0.33}{0.9}\draw[vect,red!75!black] (3.3,-1.7)--++(1.15,0.6);
+  \demicone{4.6,-2.6}{-35}{0.18}{1.2} \draw[vect,red!75!black] (4.6,-2.6)--++(0.85,1.2);
+  \demicone{6.0,-2.6}{-45}{0.55}{0.8} \draw[vect,red!75!black] (6.0,-2.6)--++(0.95,0.8);
+  \demicone{6.2,-0.6}{-65}{0.3}{1.1}  \draw[vect,red!75!black] (6.2,-0.6)--++(1.6,0.6);
+  \demicone{8.6,-0.7}{-90}{1.0}{1.05} \draw[vect,red!75!black] (8.6,-0.7)--++(1.75,0);
+  \node[align=left,anchor=west] (t) at (5.4,1.4) {la métrique définit localement\\un cône de lumière};
+  \draw[fl] (4.2,0.3)--(5.3,1.2);
+\end{tikzpicture}
+\end{center}
+
+\video{00:13:02} Sur un dessin, les cônes sont plus ou moins évasés, mais cela n'a strictement aucun sens : les angles sont précisément définis par la métrique. Le dessin est fait dans une certaine carte ; multiplier une coordonnée par $200$ sans changer les autres ouvre le cône d'un facteur $200$. C'est la métrique qui dit localement comment calculer la norme des vecteurs. On a d'ailleurs déjà vu qu'on peut toujours choisir une carte telle qu'en un point $p$ donné
+\[ g_{\mu\nu}(p)=\begin{bmatrix}-1&&&0\\&1&&\\&&1&\\0&&&1\end{bmatrix}
+\qquad\text{et}\qquad \frac{\partial g_{\mu\nu}}{\partial x^k}=0 . \]
+
+\video{00:15:10} On ne peut pas exiger que les dérivées secondes soient nulles aussi : la courbure, qui se calcule à partir de la métrique et de ses dérivées, serait alors nulle. Si elle l'est, c'est possible ; mais si elle n'est pas nulle en un point, aucun choix de carte ne peut rendre nulle une métrique qui ne l'est pas\footnote{NdR : le professeur dit bien «~une métrique~» ; d'après le contexte, il s'agit de la courbure.}, puisque la métrique est un champ, quelque chose d'objectif : ses composantes changent avec la carte, elle-même non. Ces coordonnées sont les coordonnées normales, celles dans lesquelles les coefficients de la connexion sont nuls, ce qui revient au même.
+
+\video{00:16:01} Le cône de lumière n'est pas un cône délimité dans l'espace-temps, dans la variété : cela n'a pas le moindre sens. Il est défini dans $T_p\mathcal M$, l'espace vectoriel tangent, c'est-à-dire l'espace des vitesses ou des dérivations directionnelles, dont on a vu que tout cela est la même chose. Il y délimite des directions.
+
+\video{00:16:38} Le champ $T$ est donc juste une façon de sélectionner un demi-cône plutôt que l'autre : on décrète que le futur est par là. On a ainsi une notion temporelle qui permet de faire de la physique en demandant, un certain état du monde étant donné, quel est l'état suivant, au moins localement, même si on ne peut pas forcément définir un instant de façon cohérente à l'échelle de l'univers. Strictement parlant, on n'en a pas besoin : on pourrait dire aussi bien que le monde évolue vers le passé, mais «~évoluer~», pour nous, veut dire vers le futur.
+
+\video{00:17:47} Cette orientation peut être reliée à la notion de causalité, elle aussi vide de sens en réalité, spécialement dans une théorie physique déterminée. En relativité, l'univers est donné d'un bloc : c'est la variété espace-temps, la structure globale des événements du monde dans leur déploiement spatio-temporel complet. Dire que ceci est la cause de cela n'a pas de sens ; il y a seulement des équations, qui fixent les contraintes globales sur la valeur des champs dans l'univers. On touche là à un problème conceptuel profond : on aimerait que la physique soit prédictive, et de fait elle l'est ; mais dire que, connaissant quelque chose maintenant, je peux connaître autre chose plus tard, c'est introduire dans l'espace-temps une distinction entre ce qu'on connaît et ce qu'on ne connaît pas encore, mais qu'on serait capable de calculer.
+
+\section{Ligne d'univers}
+
+\video{00:20:31} L'espace-temps est le cadre, le contenant. Il y a aussi un contenu matériel, des particules ou des champs, et des observateurs qui prennent connaissance de certains éléments du monde :
+\begin{center} cadre,\quad contenu matériel,\quad observateurs. \end{center}
+Tout cela est extrêmement difficile à exprimer d'un point de vue physique, car on n'a pas de description physique de ce qu'est une observation : c'est un acte de conscience que d'observer quelque chose, de dire que le vélo qui passe là-bas va vite ou non. En physique en général, et spécifiquement en relativité générale, on essaie de décrire géométriquement ce qu'on peut entendre par ces choses toujours subjectives, liées à une observation.
+
+\video{00:22:19} \textbullet\ \emph{Particule massive.} La ligne d'univers d'une particule massive est une courbe de l'espace-temps
+\[ \gamma:\ \mathbb R\to\mathcal M,\qquad \lambda\mapsto\gamma(\lambda), \]
+telle que
+\[ \boxed{\,g(\vg,\vg)<0\,}\qquad\text{et}\qquad g(\vg,T)<0 . \]
+
+\video{00:23:18} La première condition dit qu'en chaque point de la ligne d'univers, la vitesse est à l'intérieur du cône de lumière. Les cônes de lumière sont dans l'espace vectoriel tangent ; cela tombe bien, la vitesse aussi : c'est même ainsi qu'on définit l'espace vectoriel tangent. L'orientation des cônes sur le dessin dépend de la carte ; le point clé est que la ligne est toujours à l'intérieur des cônes définis localement.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \demicone{0,0}{0}{0.45}{0.7}
+  \demicone{-0.35,1.35}{0}{0.45}{0.7}
+  \demicone{0.45,2.35}{-30}{0.38}{0.7}
+  \demicone{1.0,3.3}{0}{0.45}{0.7}
+  \demicone{0.65,4.45}{0}{0.45}{0.8}
+  \draw[very thick] (0,0) to[out=95,in=-90] (-0.35,1.35) to[out=85,in=215] (0.45,2.35) to[out=35,in=-95] (1.0,3.3) to[out=88,in=-62] (0.65,4.45) to[out=118,in=-70] (0.35,5.4);
+\end{tikzpicture}
+\end{center}
+
+\video{00:24:04} La vitesse dépend du paramétrage, et le problème de l'orientation temporelle apparaît tout de suite : la ligne d'univers est une courbe, et dire qu'elle va «~par là~» plutôt que «~par là~» n'a aucun sens. On peut la lire dans un sens ou dans l'autre, prendre un paramétrage qui monte puis revient en arrière ; c'est le même objet. Rajouter une orientation par-dessus et dire que l'histoire du monde se déroule le long de cette trajectoire est donc très artificiel, mais c'est bien ce dont nous faisons l'expérience nous-mêmes. La seconde condition signifie que la ligne est considérée comme orientée vers le futur, la vitesse n'étant pas dans l'autre demi-cône. Avec la convention de signature adoptée, le signe négatif signifie que $\vg$ et $T$ ont la même orientation.
+
+\video{00:25:12} \textbullet\ \emph{Particule de masse $m=0$.} C'est la même chose, mais avec
+\[ g(\vg,\vg)=0 . \]
+
+\section{Observateur}
+
+\video{00:26:08} La question délicate, qui oblige à introduire une orientation temporelle pour recoller à l'intuition, est celle de l'observateur. Un \emph{observateur} est une ligne d'univers «~orientée vers le futur~», munie en chaque point $p$ d'une base de $T_p\mathcal M$. La ligne d'univers vérifie, comme celle d'une particule massive,
+\begin{align*}
+ g(\vg,\vg)<0 &\ \longrightarrow\ \vg \text{ dans le cône de lumière (structure de l'espace vectoriel tangent)},\\
+ g(\vg,T)<0 &\ \longrightarrow\ \text{orienté vers le futur.}
+\end{align*}
+
+\video{00:27:27} Jusque-là, il n'y a aucune différence avec une particule massive ; ce qui s'ajoute est la base particulière de $T_p\mathcal M$,
+\[ \boxed{\,\big(\e0,\ \e1,\ \e2,\ \e3\big)\,}\qquad\text{telle que}\qquad g_{ij}=g(\e i,\e j)=\eta_{ij},
+\qquad \eta=\begin{bmatrix}-1&&&0\\&1&&\\&&1&\\0&&&1\end{bmatrix}. \]
+La métrique dont il s'agit est toujours $g$ ; mais en chaque point on peut choisir une base, et même beaucoup de bases, qui vérifient cela.
+
+\video{00:29:35} La ligne d'univers toute seule ne fait pas un observateur. Il peut y avoir plusieurs observateurs au même point, qui ne verront pas la même chose de la réalité physique parce qu'ils ne la lisent pas dans le même référentiel, c'est-à-dire avec la même base au point considéré. Une même ligne d'univers peut être parcourue par quelqu'un qui avance simplement dans le temps, ou par quelqu'un qui tourne sur lui-même. Quelqu'un n'est certes pas un point mais un objet étendu, un tube d'univers qui tourne sur lui-même ; mais en un point, cela correspond à une base de vecteurs spatiaux qui tourne à mesure qu'on avance dans le temps. À chaque choix de base locale correspond un observateur différent.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x/\y/\a in {0/0/20,0.25/1.6/65,0.45/3.1/125}{
+    \draw (\x-1.05,\y+0.12)--(\x-0.35,\y+0.42)--(\x+1.1,\y-0.02)--(\x+0.3,\y-0.42)--cycle;
+    \draw[vect] (\x,\y)--({\x+0.55*cos(\a)},{\y+0.3*sin(\a)});
+    \draw[vect] (\x,\y)--({\x+0.55*cos(\a-90)},{\y+0.3*sin(\a-90)});}
+  \draw (-0.1,-0.75)--(0,0)--(0.25,1.6)--(0.45,3.1)--(0.5,4.3);
+\end{tikzpicture}
+\end{center}
+
+\video{00:32:13} Toutes les bases possibles se déduisent l'une de l'autre par une transformation de Lorentz, dont la définition est qu'elle laisse $\eta_{\mu\nu}$ invariant. Un tel choix de base
+\[ \Longrightarrow\ \text{définit un référentiel inertiel local} \]
+(on peut dire galiléen, mais inertiel est préférable). «~Local~» s'entend au sens où la ligne d'univers peut très bien être accélérée.
+
+\video{00:33:57} Deux lignes d'univers peuvent aussi se croiser : au point de croisement, les deux observateurs n'ont pas le même choix de base et ne voient pas le monde de la même façon. Un objet que l'un tient dans sa main est immobile par rapport à lui ; pour lui la vitesse de cet objet est nulle, pour l'autre elle ne l'est pas. On peut donc être au même point sans être dans le même référentiel.
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \demicone{0,0}{0}{0.45}{0.7}
+  \demicone{-0.35,1.35}{0}{0.45}{0.7}
+  \demicone{0.45,2.35}{-30}{0.38}{0.7}
+  \demicone{1.0,3.3}{0}{0.45}{0.7}
+  \demicone{0.65,4.45}{0}{0.45}{0.8}
+  \draw[thick] (0,0) to[out=95,in=-90] (-0.35,1.35) to[out=85,in=215] (0.45,2.35) to[out=35,in=-95] (1.0,3.3) to[out=88,in=-62] (0.65,4.45) to[out=118,in=-70] (0.35,5.4);
+  \draw[thick,double,double distance=1.2pt] (1.7,0.15) to[out=95,in=-45] (0.45,2.35) to[out=130,in=-40] (-1.9,4.8);
+\end{tikzpicture}
+\end{center}
+
+\video{00:34:37} Un changement de référentiel n'est pas juste un changement de carte. Deux observateurs peuvent se mettre d'accord sur une carte donnée, c'est-à-dire choisir les mêmes coordonnées pour décrire les points de l'espace-temps ; ils ne seront pas dans le même référentiel s'ils n'ont pas choisi la même base. C'est ce qui permet de donner un sens objectif à la notion de référentiel, toujours locale : un observateur n'est pas juste une ligne d'univers, mais une ligne d'univers munie en chaque point d'une base.
+
+\video{00:36:32} La condition $g_{ij}=\eta_{ij}$ donne en particulier $g(\e0,\e0)=-1$ : le premier vecteur est choisi temporel, les autres spatiaux. L'idée est de restituer ce qu'on entend intuitivement par référentiel, et de façon locale ; on a en effet vu dès le premier cours que, dans un référentiel tournant, les points éloignés vont plus vite que la lumière, ce qui ne veut pas dire grand-chose. L'exigence supplémentaire est que le premier vecteur de base n'est pas laissé au choix, c'est la vitesse de la ligne d'univers :
+\[ g(\e0,\e0)=-1\quad\text{avec}\quad \underline{\e0=\vg}
+\quad\Longrightarrow\quad\text{impose le paramétrage}\quad g(\vg,\vg)=-1, \]
+c'est-à-dire que le paramètre est le \emph{temps propre}. Un observateur est donc une ligne d'univers paramétrée de telle sorte que sa vitesse soit de pseudo-norme $-1$.
+
+\video{00:39:37} Chaque observateur lit l'espace-temps avec une direction temporelle différente. En relativité restreinte, une structure affine permet de dire qu'un vecteur ici est le même qu'un vecteur là-bas, donc de définir une direction globale du temps ; changer de référentiel galiléen, c'est changer d'orientation du temps dans l'espace-temps de Minkowski. En relativité générale, il n'y a que des directions locales, et ce qu'on appelle localement direction temporelle est la direction dans laquelle on se déplace le long de sa ligne d'univers : chacun, par rapport à soi-même, ne se déplace que dans le temps. La vitesse définit la direction du temps.
+
+\video{00:40:56} Prendre $\e0$ ainsi, c'est donc choisir la direction temporelle qui correspond à l'observateur dont on parle ; les autres vecteurs, qui lui sont orthogonaux, définissent l'espace. Ce qu'on appelle temps et espace dépend de l'observateur, ce qui était déjà vrai en relativité restreinte. Deux observateurs qui sont au même point et n'ont pas le même vecteur vitesse n'ont pas la même direction temporelle ; la façon de caractériser qu'ils sont différents est de dire que la base qui leur est associée n'est pas la même.
+
+\video{00:43:18} Quant à la valeur $-1$, on pourrait mettre n'importe quel nombre réel strictement négatif : cela revient à renormaliser la vitesse. Un changement de paramétrage donne en effet
+\[ v_{\gamma\circ\mu}=\mu'\,\vg , \]
+ce qui modifie la vitesse mais pas sa direction. La direction du temps peut changer plus tard, mais dire cela ne signifie pas grand-chose, puisqu'on ne peut pas comparer une vitesse ici et une vitesse là. Ce qu'on peut dire, c'est que la dérivée est nulle à ce moment-là, donc qu'on ne subit pas d'accélération.
+
+\video{00:44:57} Le temps propre est, par définition, le paramétrage qui donne à la vitesse la norme $1$. La longueur d'une portion de courbe $\gamma$ de $a$ à $b$ est
+\[ \boxed{\,L[\gamma]=\int_a^b\sqrt{-g(\vg,\vg)}\;d\lambda\,} \]
+(avec la métrique riemannienne, où $g$ était toujours positive, il n'y avait pas le signe moins). Elle est indépendante du paramétrage : si on change de paramètre, la racine est multipliée par $\mu'$ et $d\lambda$ est divisé par $\mu'$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0) to[out=90,in=-125] (0.65,1.35) to[out=60,in=-92] (1.1,2.7) to[out=92,in=-100] (1.1,4.2);
+  \foreach \x/\y/\r in {0.62/1.3/-35,1.0/2.1/-15,1.1/2.7/0,1.09/3.2/0,1.07/3.6/0,1.08/4.0/0}
+    \draw[rotate around={\r:(\x,\y)}] (\x-0.12,\y)--(\x+0.12,\y);
+  \draw[vect] (0.62,1.3)--(0.95,2.0);
+\end{tikzpicture}
+\end{center}
+
+\video{00:46:40} Avec un paramétrage tel que la racine vaut $1$, le paramètre varie d'exactement la longueur de la courbe. Le temps propre est donc le défilement du paramètre correspondant à la longueur de la courbe : si on part de $0$ en un certain point et qu'on attribue à chaque point, comme paramètre, la longueur parcourue, on obtient exactement cela. La distance parcourue le long de la courbe est objective et ne dépend pas du paramètre.
+
+\video{00:48:26} Le reste de la base est purement spatial, c'est-à-dire orthogonal à la direction du temps ; on définit l'espace comme cet orthogonal. Ce qu'on appelle «~espace~» est donc différent pour deux observateurs différents, puisque ce qu'ils appellent «~temps~» l'est. On peut toujours choisir une base telle que $g_{ij}=\eta_{ij}$, il suffit de changer de base ; mais dire qu'un observateur est associé à une telle base permet de caractériser un référentiel spécifique, et une transformation de Lorentz est ce qu'on appelle changer de référentiel.
+
+\video{00:50:06} Le problème est que c'est local. Parler de référentiel n'est pertinent qu'au sein de l'espace vectoriel tangent : il n'y a pas de référentiel dans l'espace-temps, mais un choix de repère local, un choix de directions dans l'espace vectoriel tangent. Ces directions ne peuvent pas être étendues ailleurs. L'espace-temps n'étant pas un espace affine, dire qu'une direction là-bas est la même qu'ici nécessite de l'emmener par transport parallèle, et un autre chemin ne donnera pas la même direction.
+
+\video{00:51:39} N'importe qui peut prendre la base qu'il veut pour repérer les vecteurs. Mais chaque observateur est associé à un choix particulier. Pour le premier vecteur, c'est clair : des observateurs au même point dont les lignes d'univers n'ont pas la même vitesse sont différents, au sens où ils ne sont pas d'accord sur la direction du temps. Si l'un «~est dans un référentiel tournant~» et l'autre non, il faut encore exprimer ce que cela veut dire. Ce n'est pas une question de coordonnées d'espace, qui relèvent de la lecture des événements dans une carte, et l'on peut très bien se mettre d'accord sur la même carte. Ce qui change, c'est la façon dont on nomme les directions, donc la base. Les seuls objets physiques fondamentaux sont les valeurs des champs (tensoriels, scalaires, etc.) en un point donné.
+
+\video{00:54:33} Dire que, dans un référentiel tournant, des objets vont plus vite que la lumière, c'est prendre une direction d'espace et l'emmener avec soi : le mur là-bas se déplacerait alors dans mon référentiel, et il suffirait de tourner sur soi-même pour que Jupiter aille d'un seul coup plus vite que la lumière. En réalité, cela ne veut rien dire. Il y a l'espace-temps, qu'on peut lire dans la carte qu'on veut ; la notion de référentiel est remplacée par quelque chose de local, le choix de directions dans l'espace vectoriel tangent au point où l'on est.
+
+\video{00:55:51} Étendre cette direction ailleurs, dire que le point là-bas est dans telle direction, c'est faire encore comme si, entre le point $O$ où se trouve l'observateur et un objet $A$, il y avait un vecteur $\overrightarrow{OA}$ correspondant à une certaine direction. Cela ne veut rien dire : les directions sont définies par la métrique, objet local, dans l'espace vectoriel tangent. Le mot «~direction~» est associé au mot «~vecteur~», et il n'y a pas de vecteur d'espace.
+\begin{center}
+\begin{tikzpicture}
+  \draw[fl] (2.2,0) node[right]{$O$} -- (0.05,0.1);
+  \draw (2.13,-0.07)--(2.27,0.07) (2.13,0.07)--(2.27,-0.07);
+  \draw (-0.07,0.03)--(0.07,0.17) (-0.07,0.17)--(0.07,0.03);
+  \node[above] at (0,0.15) {$A$};
+  \node[draw,rounded corners=5pt,inner sep=6pt] at (2.0,1.2) {$\overrightarrow{OA}$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:57:13} Dans un espace vectoriel on peut certes écrire une translation, $\vec v\mapsto\vec v+\vec v_0$, mais ce n'est pas de cela qu'il s'agit. Deux observateurs proches n'ont pas les mêmes espaces vectoriels tangents ; il n'y a pas de référentiel au sens où l'on considérerait un point éloigné «~dans mon référentiel~». La seule façon de distinguer quelqu'un qui tourne de quelqu'un qui ne tourne pas est un choix de base, fait en chaque point.
+
+\video{00:58:35} Ce choix ne peut pas changer de façon discontinue ou non différentiable d'un point au point infinitésimalement voisin : chacun des $\e i$ définit un champ de vecteurs, et tout cela doit être lisse. Un observateur est ainsi une ligne d'univers avec, en chaque point, une base de vecteurs qui, considérée globalement sur l'ensemble de la ligne, forme un champ, restriction à la ligne d'univers d'un champ lisse.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  % ligne d'univers de l'observateur
+  \draw[thick] (-0.35,-2.3) to[out=15,in=-80] (0.25,-1.2) to[out=100,in=-88] (0,0) to[out=92,in=-115] (1.0,2.9);
+  \draw (-1.5,-0.3)--(0.3,1.0)--(2.3,0.35)--(-0.1,-1.15)--cycle;
+  \draw[vect] (0,0)--(-0.22,1.15) node[left]{$\e0$};
+  \draw[vect] (0,0)--(0.7,-0.14) node[right,inner sep=1pt]{$\e1$};
+  \draw[vect] (0,0)--(0.5,0.35) node[right,inner sep=1pt]{$\e2$};
+  \fill (0,0) circle (1.4pt) node[left=2pt]{$p$};
+  % autre ligne
+  \draw[thick] (3.1,-3.0) to[out=70,in=-92] (4.0,0) to[out=95,in=-65] (3.4,2.0);
+  \fill (4.0,0) circle (1.8pt);
+  % deux chemins
+  \draw[dashed] (0,0) to[out=55,in=175] (2.2,1.15) to[out=-5,in=140] (4.0,0);
+  \draw[dashed] (0,0) to[out=-65,in=185] (2.0,-1.3) to[out=5,in=-130] (4.0,0);
+  \draw[vect] (4.0,0)--(3.75,0.95);
+  \draw[vect] (4.0,0)--(4.45,0.9);
+\end{tikzpicture}
+\end{center}
+
+\video{01:00:59} L'idée habituelle de référentiel serait de mettre ailleurs, au point d'une autre ligne d'univers par exemple, la même direction temporelle et donc la même direction spatiale, et d'appeler référentiel tout ce qui est l'espace. C'est impossible : si on transporte parallèlement $\e0$, direction objective puisque c'est la vitesse, on obtient un certain vecteur par un chemin et un autre vecteur par un autre chemin. C'est le principe de la courbure. L'orthogonal de $\e0$ n'est pas une découpe spatiale faite dans l'espace-temps, mais une découpe faite dans l'espace vectoriel tangent $T_p\mathcal M$.
+
+\video{01:03:13} La connexion $\nabla$, de Levi-Civita associée à la métrique, sert quant à elle par exemple à définir la courbure, et à calculer l'accélération de la ligne d'univers, c'est-à-dire la façon dont varie la vitesse quand on se déplace le long de la courbe. Lorsqu'elle est nulle,
+\[ \nabla_{\vg}\vg=0 , \]
+la ligne d'univers est une géodésique.
+
+\video{01:05:09} Les seuls vecteurs sont ceux de l'espace vectoriel tangent $T_p\mathcal M$ : ils sont définis en un point, ce sont les vitesses des courbes (plusieurs courbes peuvent avoir la même vitesse, d'où l'abstraction de la notion de vecteur). Il n'y a pas de vecteur entre deux points, ce n'est pas défini. Le transport parallèle permet de dire qu'un champ de vecteurs est de dérivée nulle dans une certaine direction, mais il dépend du chemin suivi. S'il n'en dépendait pas, on aurait un espace affine, et on pourrait dire que c'est le même vecteur ; c'est ce qu'on a toujours fait jusqu'à la relativité générale, et précisément on ne peut plus le faire. C'est pour cela que la structure mathématique déployée est importante : elle est la seule façon de comprendre ce qui se passe.
+
+\video{01:06:30} Dire «~voilà comment le monde a l'air d'être dans mon référentiel~» signifie donc : rapporté à ma base. En un point donné, chacun choisit la base qu'il veut ; ce qui définit un référentiel est la manière dont cette base évolue le long de la trajectoire.
+
+\video{01:07:22} Le cadre complet est le formalisme des tétrades. Les champs $\e0,\e1,\e2,\e3$ sont quatre sections lisses du fibré tangent, mais il faut en plus qu'ils vérifient $g_{ij}=\eta_{ij}$. Pour caractériser complètement la structure, il faudrait introduire le fibré des repères, dont une telle base est une section : au lieu d'associer à chaque point un espace vectoriel, on y considère un choix de matrice, dans $GL_n(\mathbb R)$, qui fait passer d'une base à une autre. C'est un fibré principal. Il n'est pas nécessaire d'aller aussi loin ici, mais l'idée sous-jacente est importante : un observateur est caractérisé par la manière dont un choix de base évolue le long de sa trajectoire.
+
+\video{01:10:15} Une fois $\e0$ fixé par la vitesse, on pourrait choisir en un point trois autres vecteurs vérifiant la même condition : la transformation de Lorentz se réduit alors à une rotation. Mais, le champ devant être lisse, on ne peut pas choisir n'importe quelle rotation au point d'à côté. C'est la cohérence du choix de base le long de la ligne d'univers qui définit l'observateur, et des choix différents définissent un autre observateur.
+
+\video{01:11:54} Pour l'observateur, $\e1$ est censé être toujours la même direction : c'est la direction $x$, $\e2$ la direction $y$, $\e3$ la direction $z$. Prendre un certain référentiel, c'est choisir des directions qui sont fixes pour soi. Un autre observateur, le long de la même ligne d'univers, peut appeler «~direction $x$~» une autre succession de vecteurs. Ce ne sont pas les directions d'objets vus quelque part là-bas, mais des directions dans l'espace tangent. Ce choix n'est pas objectif, puisque l'observateur a le choix ; la direction temporelle, au contraire, est la direction dans laquelle il avance.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.3,-0.55)--(-0.6,0.15)--(1.1,0.2)--(0.6,-0.55)--cycle;
+  \draw[vect] (0,-0.2)--(-0.6,-0.12);
+  \draw[vect] (0,-0.2)--(0.5,-0.3);
+  \draw[thick] (0,-0.2) to[out=70,in=-85] (0.1,0.9) to[out=95,in=-90] (-0.2,2.1) to[out=85,in=215] (0.5,2.95) to[out=35,in=-95] (1.0,3.8) to[out=88,in=-62] (0.6,5.1);
+  \foreach \x/\y in {0.1/0.9,-0.05/1.5,-0.2/2.1}{\draw[fl] (\x,\y)--++(-0.4,0.05); \draw[fl] (\x,\y)--++(0.5,0.08);}
+  \demicone{0.1,0.35}{0}{0.4}{0.6}\demicone{-0.2,2.1}{0}{0.4}{0.65}
+  \demicone{1.0,3.8}{0}{0.4}{0.65}\demicone{0.78,4.6}{0}{0.4}{0.7}
+  \draw[thick] (1.7,0) to[out=100,in=-55] (0.5,2.95) to[out=130,in=-75] (-0.9,4.9);
+\end{tikzpicture}
+\end{center}
+
+\video{01:14:55} On peut toutefois, $\e1$ et $\e2$ étant définis en un point, faire leur transport parallèle le long de la ligne d'univers, qui ne dépend que de cette ligne. Il donne un seul $\e1$ et un seul $\e2$ : ceux de l'observateur qui, objectivement, ne tourne pas. C'est une façon de caractériser un référentiel non tournant, et il y a un sens objectif à dire que le vecteur en $\lambda'$ est le transporté parallèle du vecteur $\e1$ en $\lambda$ le long de la ligne d'univers.
+
+\video{01:17:32} Ces vecteurs restent spatiaux, puisque la connexion est celle de Levi-Civita et que le transport parallèle ne change pas les produits scalaires : si $g_{ij}=\eta_{ij}$ en un point, ce sera vrai tout le temps le long de la courbe\footnote{NdR : le transport parallèle préserve bien $g_{ij}=\eta_{ij}$, mais il ne préserve la condition $\e0=\vg$ que si $\nabla_{\vg}\vg=0$. Sur une ligne d'univers accélérée, les vecteurs transportés restent orthogonaux au transporté de $\e0$, non à $\vg$ ; il faut alors remplacer le transport parallèle par le transport de Fermi--Walker.}.
+
+\video{01:18:33} Il faut donc se méfier du mot référentiel. Plusieurs observateurs peuvent suivre une même géodésique. Un objet lancé suit une ligne droite dans l'espace-temps ; lancé en tournant sur lui-même, il en suit aussi une, par son centre de masse. Un point de l'objet situé hors du centre de masse ne suit pas une géodésique ; mais on peut associer au centre de masse un référentiel tournant, référentiel de l'espace tangent, pour lequel la direction $x$ est toujours la même de son point de vue.
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,0)--(0.12,1.8);
+  \foreach \t in {0,0.27,0.5,0.8,1} \fill (0.12*\t,1.8*\t) circle (1pt);
+\end{tikzpicture}
+\end{center}
+
+% Le numéro n'est pas lisible sur la photo c008
+\renewcommand{\thesection}{\douteux{\arabic{section})}}
+\section{Le monde vu par un observateur}
+
+\video{01:21:27} L'observateur est une ligne d'univers et une tétrade $(\e0,\e1,\e2,\e3)$, c'est-à-dire quatre champs de vecteurs, ou une section du fibré des repères. À chaque observateur est associée, là où il est, une certaine lecture des grandeurs physiques. Les grandeurs physiques locales ont ainsi
+\begin{itemize}
+ \item[--] une partie objective ;
+ \item[--] une partie vue par l'observateur, «~subjective~» entre guillemets, car elle est objectivement subjective.
+\end{itemize}
+Ces grandeurs sont scalaires, vectorielles ou tensorielles.
+
+\video{01:23:45} Soit une particule dont la ligne d'univers croise celle de l'observateur. Il y a là deux grandeurs vectorielles objectives, la vitesse $v_{\text{obs}}$ de l'observateur et la vitesse $v_{\text{part}}$ de la particule. Quelle est la vitesse de la particule du point de vue de l'observateur, sa vitesse relative ? Pour un observateur suivant une autre ligne d'univers, elle sera différente.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (-0.8,-2.2) to[out=95,in=-120] (0,0) to[out=60,in=-88] (0.2,1.7) node[right]{obs};
+  \draw[thick] (0.5,-1.9) to[out=85,in=-50] (0,0) to[out=130,in=-60] (-0.95,1.6) node[left]{part};
+  \draw[vect] (0,0)--(0.42,0.95) node[right]{$v_{\text{obs}}$};
+  \draw[vect] (0,0)--(-0.85,0.85) node[below left,inner sep=1pt]{$v_{\text{part}}$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:25:46} La particule n'est que sa ligne d'univers : ce qui est objectif dans la trajectoire est la vitesse, dès lors qu'on a choisi un paramétrage. L'observateur, lui, a un paramétrage naturel, le temps propre, dont on n'a pas besoin pour la particule ; et sa vitesse ne suffit pas à le caractériser, il a aussi sa base. À cette base est associée la base duale
+\[ \big(\eps0,\ \eps1,\ \eps2,\ \eps3\big) . \]
+
+\video{01:27:43} Ces formes ne sont pas les gradients des coordonnées : tout cela est complètement indépendant d'un choix de carte. Il n'y a que des grandeurs objectives, des vecteurs de l'espace vectoriel tangent de l'observateur au point où il se trouve. Une confusion possible est de croire qu'une carte est un référentiel. Non : une carte est un choix de coordonnées, et deux observateurs qui ont des vitesses différentes peuvent utiliser la même.
+
+\pagebreak
+\video{01:29:15} La vitesse de la particule du point de vue de l'observateur est alors\footnote{NdR : l'indice $i$ parcourt ici les directions spatiales, $i=1,2,3$. Le vecteur obtenu est la partie spatiale de $v_{\text{part}}$ ; il dépend du paramétrage choisi pour la particule. Pour obtenir la vitesse relative au sens usuel (distance spatiale par unité de temps de l'observateur), il faut le diviser par $\eps0(v_{\text{part}})$, égal au facteur de Lorentz $1/\sqrt{1-v^2}$ (avec $c=1$) si la particule est paramétrée par son temps propre.}
+\[ \sum_i \eps i(v_{\text{part}})\;\e i . \]
+
+\video{01:29:39} C'est un vecteur spatial : la vitesse d'un objet est sa vitesse dans l'espace, c'est-à-dire dans ce que l'observateur appelle l'espace, l'orthogonal de $\e0$. «~Spatial~» ne s'entend pas entre deux points d'espace, mais comme orthogonal à ce que j'appelle le temps. Tout vecteur spatial est une combinaison linéaire des vecteurs de base qui me caractérisent en tant qu'observateur, et le vecteur $\eps i$ de la base duale, appliqué à un vecteur, en extrait la $i$-ième composante. La vitesse relative est subjective, puisqu'elle dépend de l'observateur et de ce qu'il appelle l'espace ; mais, l'observateur étant spécifié, sa base et sa base duale le sont aussi, et elle devient objective, relativement à lui.
+
+\video{01:31:47} L'exemple précédent est celui d'une grandeur vectorielle. Pour une grandeur scalaire comme la masse, la masse de la particule pour l'observateur est la masse de la particule. Pour une grandeur tensorielle, on peut prendre l'exemple des champs $\vec E$ et $\vec B$ que voit un observateur. Objectivement, il n'y a pas de champ $\vec E$ ni de champ $\vec B$, mais un champ électromagnétique, le tenseur de Faraday $F$, de rang $(0,2)$, qui dans une carte donnée a des composantes $F_{\mu\nu}$. C'est lui la grandeur objective qui caractérise le champ électromagnétique en chaque point de l'espace-temps.
+
+\video{01:32:50} Les champs électrique et magnétique vus par l'observateur sont les composantes de ce tenseur antisymétrique dans sa base\footnote{NdR : avec la signature $(-,+,+,+)$ du cours et les conventions usuelles, cette matrice est celle des composantes contravariantes $F^{\mu\nu}$, utilisées plus bas dans la force. Pour $F_{\mu\nu}=F(\e\mu,\e\nu)$, il faut changer le signe des $E_i$ (première ligne et première colonne) : $F_{0i}=-E_i$, $F_{i0}=E_i$.} :
+\[ F_{\mu\nu}=F(\e\mu,\e\nu)=\begin{bmatrix}0&E_1&E_2&E_3\\-E_1&0&B_3&-B_2\\-E_2&-B_3&0&B_1\\-E_3&B_2&-B_1&0\end{bmatrix}. \]
+
+\video{01:34:08} \textbullet\ \emph{Force.} La force de Lorentz sur une particule est
+\[ q\,F^{\mu\nu}\,u_\nu ,\qquad u_\nu\ \longrightarrow\ \text{composantes de la vitesse}, \]
+ce qui donne $q\vec E+q\vec v\wedge\vec B$\footnote{NdR : les composantes spatiales de $q\,F^{\mu\nu}u_\nu$ donnent exactement $q\vec E+q\vec v\wedge\vec B$ multiplié par le facteur de Lorentz $1/\sqrt{1-v^2}$ (avec $c=1$), si $u$ est la quadrivitesse ; les deux expressions coïncident à faible vitesse.}.
+
+\video{01:35:12} Les grandeurs physiques objectives sont donc forcément tensorielles, au sens général : elles sont définies intrinsèquement, indépendamment d'une lecture particulière dans une carte. Les équations fondamentales de la physique sont par conséquent des équations tensorielles.
+
+\video{01:35:59} Plutôt que de dire qu'un changement de référentiel change la valeur des champs $\vec E$ et $\vec B$, il faut parler de changement d'observateur. Même en un même point, la réalité physique telle qu'elle se présente à un observateur dépend de lui, c'est-à-dire de sa ligne d'univers et de sa base $(\e0,\e1,\e2,\e3)$. La réalité physique est caractérisée par les grandeurs tensorielles, et ce n'est qu'à partir de ces grandeurs objectives qu'on peut tirer la façon dont un observateur décrit le monde. C'est pourquoi il fallait d'abord introduire ce qu'est un observateur : une ligne d'univers associée à une tétrade. Le reste, c'est le monde.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/c000.jpg}
+\caption*{c000 : tableau de \vlien{00:03:49} à \vlien{00:20:10}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{figures/c001.jpg}
+\caption*{c001 : tableau de \vlien{00:00:21} à \vlien{00:27:22}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/c002.jpg}
+\caption*{c002 : tableau de \vlien{00:22:19} à \vlien{00:36:11}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/c003.jpg}
+\caption*{c003 : tableau de \vlien{00:00:21} à \vlien{00:41:56}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{figures/c004.jpg}
+\caption*{c004 : tableau de \vlien{00:42:08} à \vlien{01:00:12}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{figures/c005.jpg}
+\caption*{c005 : tableau de \vlien{00:42:11} à \vlien{01:17:10}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/c006.jpg}
+\caption*{c006 : tableau de \vlien{00:45:02} à \vlien{01:20:34}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{figures/c007.jpg}
+\caption*{c007 : tableau de \vlien{00:42:11} à \vlien{01:31:29}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/c008.jpg}
+\caption*{c008 : tableau de \vlien{00:59:03} à \vlien{01:37:47}}
+\end{figure}
+
+\end{document}

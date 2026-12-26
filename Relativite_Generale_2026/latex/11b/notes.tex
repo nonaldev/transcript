@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/fHb_C2N0AWc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/fHb_C2N0AWc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,shapes.geometric}
+
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\vg}{v_\gamma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cov}[1]{\underset{\leftarrow}{\varepsilon}{}^{(#1)}}
+
+\title{Relativité Générale (2026) -- Séance 11b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{4) Le monde vu par l'observateur}
+
+\video{00:00:49}%
+Un observateur est la donnée d'une ligne d'univers et d'une base le long de celle-ci :
+\[
+\text{Obs} = \text{ligne d'univers et } \bigl(\vec e_{(0)},\vec e_{(1)},\vec e_{(2)},\vec e_{(3)}\bigr),
+\qquad
+\bigl(\cov{0},\cov{1},\cov{2},\cov{3}\bigr).
+\]
+Les grandeurs physiques locales sont
+\begin{itemize}
+\item scalaires : $m$ ;
+\item vectorielles : $\vec E,\vec B$ ;
+\item tensorielles : $F$, de type $(0,2)$, $\to F_{\mu\nu}$.
+\end{itemize}
+Chacune a un aspect objectif, et un aspect \emph{lu par l'observateur}. Pour le tenseur de Faraday, la lecture par l'observateur est
+\[
+F_{\mu\nu}=F\bigl(\vec e_{(\mu)},\vec e_{(\nu)}\bigr)=
+\begin{bmatrix}
+0 & E_1 & E_2 & E_3\\
+-E_1 & 0 & B_3 & -B_2\\
+-E_2 & -B_3 & 0 & B_1\\
+-E_3 & B_2 & -B_1 & 0
+\end{bmatrix}.\qquad\footnote{NdR : avec la signature $(-,+,+,+)$ utilisée dans la séance et $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ (définition donnée plus loin), on a $F_{0i}=-E_i$ et $F_{12}=B_3$. La matrice du tableau est celle des composantes contravariantes $F^{\mu\nu}$.}
+\]
+La force s'écrit $q\,F^{\mu\nu}u_\nu$, où $u_\nu$ est une composante de la vitesse.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+  % ligne d'univers et point
+  \draw (-4.6,2.4) .. controls (-4.6,1.0) and (-4.3,0.7) .. (-3.7,0) .. controls (-3.3,-0.5) and (-3.3,-1.2) .. (-3.4,-2);
+  \fill (-3.7,0) circle (2.2pt);
+  % particule et observateur
+  \draw (-1.4,2.4) node[left]{part} -- (0,0) .. controls (0.6,-0.6) and (0.8,-1.2) .. (0.7,-2.2);
+  \draw (0.35,2.4) node[right]{obs} .. controls (0.4,1.2) and (0.3,0.7) .. (0,0) .. controls (-0.4,-0.9) and (-1.1,-1) .. (-1.0,-2.4);
+  \draw[->,very thick] (0,0) -- (-0.78,0.95);
+  \draw[->,very thick] (0,0) -- (0.5,1.0);
+  \node[left] at (-0.75,0.6) {$v_{\text{part}}$};
+  \node[right] at (0.55,0.85) {$v_{\text{obs}}$};
+  \node at (-0.15,-2.7) {$m\,\vg$};
+\end{tikzpicture}
+\end{center}
+
+La vitesse de la particule du point de vue de l'observateur est
+\[
+\sum_i \cov{i}(v_{\text{part}})\;\vec e_{(i)} .
+\]
+\douteux{Aux facteurs de Lorentz près}, ce n'est rien d'autre que la lecture spatiale de la vitesse, c'est-à-dire sa lecture dans ce que l'observateur appelle l'espace. La vitesse de la particule a aussi une composante dans la direction du temps ; elle peut être écrite dans n'importe quelle base, donc dans la base particulière de l'observateur. Ce que l'on appelle ordinairement vitesse en est la composante spatiale\footnote{NdR : la somme ci-dessus vaut $\gamma\,\vec v$ ; la vitesse ordinaire $\vec v$ s'obtient en la divisant par $\cov{0}(v_{\text{part}})=\gamma$.}, celle qui redonne
+\[
+\boxed{\;\vec v=\frac{\dd\vec r}{\dd t}\;}
+\]
+dans le cas où parler de vecteur d'espace a un sens. Le sous-espace vectoriel spatial de $T_p\M$ dépend de l'observateur : cette vitesse est très objective, mais elle dépend de l'observateur.
+
+Le formalisme de la relativité générale vaut donc pour la relativité restreinte. Celle-ci en est le cas particulier où l'espace est minkowskien, c'est-à-dire où la métrique est sans courbure.
+
+\video{00:02:34}%
+Le quadrivecteur impulsion se traite exactement de la même façon : c'est $m\,\vg$, comme en relativité restreinte. Sa composante temporelle est l'énergie et sa composante spatiale la quantité de mouvement $(p_1,p_2,p_3)$. L'énergie de la particule du point de vue de l'observateur est ainsi $\cov{0}(m\,\vg)$.
+
+Le produit scalaire de $v_{\text{part}}$ et de $v_{\text{obs}}$, pris avec la métrique $g$ là où les deux lignes d'univers se croisent, est précisément le facteur de Lorentz ; en remplaçant la vitesse par le quadrivecteur énergie-impulsion, on obtient l'énergie de la particule :
+\[
+\boxed{\;
+\begin{aligned}
+\gamma &= g(v_{\text{part}},v_{\text{obs}})\\
+\gamma m &= g(m\,\vg,v_{\text{obs}})
+\end{aligned}\;}\qquad\footnote{NdR : avec la signature $(-,+,+,+)$ utilisée dans la séance, ces deux produits scalaires sont négatifs ; il faut lire $\gamma=-g(v_{\text{part}},v_{\text{obs}})$ et $\gamma m=-g(m\,\vg,v_{\text{obs}})$.}
+\]
+soit $\gamma mc^2$ si l'on rétablit les $c$. Le facteur de Lorentz est complètement objectif. Comme la métrique est symétrique, celui de la particule par rapport à l'observateur est le même que celui de l'observateur par rapport à la particule ; il en va de même pour deux observateurs. La particule a sa ligne d'univers et sa vitesse indépendamment de quoi que ce soit ; l'énergie dépend de l'observateur, mais elle s'extrait à partir de grandeurs objectives.
+
+\video{00:05:18}%
+Parler de la vitesse d'une particule située ailleurs n'a pas le moindre sens du point de vue d'un observateur. Cette vitesse appartient à l'espace vectoriel tangent de cet ailleurs, et l'on ne peut pas exprimer un vecteur de cet espace comme combinaison linéaire des vecteurs de base d'un autre espace vectoriel. La vitesse quadridimensionnelle, objective, existe bien sûr ; mais, du point de vue de l'observateur, on ne peut parler de la vitesse d'un objet que là où il est lui-même. De même, exprimer le champ électrique qui règne ailleurs avec des composantes spatiales dans ce qu'on appellerait «~son référentiel~», et qui est en fait sa base, n'a pas le moindre sens.
+
+Il y a donc, d'une part, les grandeurs objectives, qui définissent le contenu de la réalité physique ($F$, et non $F_{\mu\nu}$ qui en est la composante dans une base ; la vitesse de la particule ; etc.) et, d'autre part, un observateur, défini par sa ligne d'univers et sa tétrade, c'est-à-dire un choix de base cohérent le long de cette ligne. Pour extraire les grandeurs physiques relatives à l'observateur, il faut connaître les deux.
+
+\section*{5) Dynamique : principe d'action stationnaire}
+
+\video{00:08:27}%
+Il s'agit maintenant de savoir quelles lois de la physique expriment la dynamique.
+
+\video{00:09:02}%
+Une précision d'abord, à propos d'une particule accélérée. L'idée qu'il n'y aurait que des référentiels inertiels en relativité restreinte est fausse, et très dangereuse : on peut très bien y traiter la trajectoire d'une particule qui subit une force. Au point où les lignes d'univers se croisent, les vecteurs vitesse de l'observateur et de la particule appartiennent au même espace vectoriel tangent ; ils ont objectivement un produit scalaire, qui vaut $\gamma$. Une ligne d'univers accélérée est une ligne qui n'est pas une géodésique, c'est-à-dire telle que l'accélération $\nabla_{\vg}\vg$ n'est pas nulle, et cela se traite très bien dans un espace où la métrique est celle de Minkowski.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+  \draw (-0.7,1.9) .. controls (-0.5,0.8) and (-0.4,0.5) .. (0,0) .. controls (0.35,-0.5) and (0.4,-1) .. (0.2,-1.5);
+  \draw (1.2,1.7) .. controls (1.0,0.7) and (0.6,0.4) .. (0,0) .. controls (-0.7,-0.5) and (-1.0,-1.1) .. (-1.0,-2);
+  \draw[->,very thick] (0,0) -- (-0.45,0.7) node[left]{$v_{\text{part}}$};
+  \draw[->,very thick] (0,0) -- (0.75,0.42) node[right]{$v_{\text{obs}}$};
+  \begin{scope}[xshift=5.2cm]
+    \draw (0.9,1.9) .. controls (0.8,0) and (-0.5,0.2) .. (-0.6,-0.9) .. controls (-0.65,-1.4) and (-0.5,-1.7) .. (-0.4,-2);
+    \node[left] at (0.6,1.4) {$\underbrace{\nabla_{\vg}\,\vg}\neq 0$};
+  \end{scope}
+  \node at (8.7,-0.4) {$\begin{bmatrix}-1&&&\\&1&&\\&&1&\\&&&1\end{bmatrix}$};
+\end{tikzpicture}
+\end{center}
+
+Si la métrique a cette forme dans un choix de base, elle la garde dans toute base qui s'en déduit par une transformation de Lorentz.
+
+\video{00:11:04}%
+Il y a la dynamique des champs, c'est-à-dire des objets physiques \emph{dans} l'espace-temps (et aussi celle des particules), et il y a la dynamique \emph{de} l'espace-temps lui-même. La beauté conceptuelle de la relativité générale est, d'abord, qu'il y a une dynamique de l'espace-temps et, ensuite, que celle-ci s'exprime au fond de la même façon que la dynamique dans l'espace-temps, via un principe de moindre action, ou plus exactement d'action stationnaire. Il existe une action, somme d'un lagrangien, et la dynamique est donnée par
+\[
+S=\int\mathcal L\,,\qquad \delta S=0 .
+\]
+C'est aussi la meilleure façon d'obtenir les équations d'Einstein. Einstein n'a pas procédé ainsi ; c'est Hilbert qui l'a fait, quasiment en même temps.
+
+\subsection*{Mécanique classique}
+
+\video{00:12:38}%
+En mécanique classique ordinaire,
+\[
+S=\int_{t_1}^{t_2}L(q,\dot q)\,\dd t,\qquad L\to T-V,
+\]
+énergie cinétique moins énergie potentielle. Le calcul variationnel donne les équations d'Euler--Lagrange :
+\[
+\delta S=0\;\longrightarrow\;\text{Euler--Lagrange}:\qquad
+\frac{\dd}{\dd t}\frac{\partial\mathcal L}{\partial\dot q}-\frac{\partial\mathcal L}{\partial q}=0
+\]
+pour chacun des $q$. Cela redonne $m\,\dd v/\dd t=F$, avec $F$ égale à moins le gradient de $V$.
+
+\video{00:14:46}%
+Ici, le temps est spécifié à part : le monde à l'instant $t_1$, puis à l'instant $t_2$. Pour passer à une description spatio-temporelle, il faut une densité de lagrangien, et il faut intégrer non plus sur le temps, mais sur la variété. L'intégration sur une variété n'a pas encore été vue ; elle comporte une petite subtilité, qu'il est absolument important d'identifier et qui sera traitée plus bas.
+
+\subsection*{Particule libre}
+
+\video{00:15:41}%
+Pour une particule libre, paramétrée par son temps propre, l'action est extrêmement simple :
+\[
+S=-mc^2\int\dd\tau=-mc\int_{\lambda_1}^{\lambda_2}\sqrt{-g(\vg,\vg)}\;\dd\lambda=-mc\,L[\gamma].
+\]
+Le signe moins sous la racine tient à la convention de signature. Le résultat ne dépend pas du paramètre : c'est la longueur $L[\gamma]$ de la courbe. L'action stationnaire équivaut donc à la longueur stationnaire, et le calcul déjà fait, avec une métrique $g$ quelconque, donne
+\[
+\delta S=0\iff\delta L=0\;\longrightarrow\;\ddot x^i+\Gamma^i_{jk}\,\dot x^j\dot x^k=0\;\longrightarrow\;\text{géodésique}.
+\]
+
+\video{00:18:13}%
+Dans l'espace de Minkowski, ou même dans l'espace à trois dimensions avec le temps absolu comme paramètre extérieur, on obtient une droite dans l'espace-temps, c'est-à-dire un mouvement rectiligne uniforme. En relativité générale, la loi ne change pas, parce que l'action est la même : la dynamique d'une particule libre est de suivre une géodésique. Cela découle du principe ; ce n'est pas un décret, sinon celui que l'action s'écrit ainsi. L'intérêt est de pouvoir unifier l'ensemble des dynamiques, pour une particule libre comme pour un champ.
+
+\video{00:19:24}%
+Pour deux particules, l'une suivant la courbe $\gamma_1$, l'autre la courbe $\gamma_2$, l'action est la somme des actions :
+\[
+S_{\text{tot}}=S_1[\gamma_1]+S_2[\gamma_2]
+\]
+\[
+\delta S_{\text{tot}}=0\;\Rightarrow\;\delta S_1+\delta S_2=0\qquad\forall\,\delta\gamma_1\ \text{et}\ \forall\,\delta\gamma_2 .
+\]
+Les variations étant indépendantes, $\delta S_1=0$ d'une part et $\delta S_2=0$ d'autre part : on retrouve la dynamique propre de chaque particule. L'avantage du principe est là : s'il y a plusieurs ingrédients dans la réalité physique, l'action est la somme des actions des objets individuels, et l'action stationnaire donne la dynamique de chacun.
+
+\video{00:20:34}%
+Quant aux facteurs $c$ : l'action a la dimension de $\hbar$, soit une énergie fois un temps, ou une longueur fois une quantité de mouvement, d'où le facteur $mc$ devant $L[\gamma]$. La relation $g(v,v)=-1$ suppose $c=1$ ; avec les dimensions physiques, ce serait $-c^2$. Il est plus simple de prendre $c=1$ partout.
+
+\video{00:22:26}%
+S'il y a une interaction, un autre terme s'ajoute, qui dépend des deux courbes :
+\[
+S_{\text{tot}}=S_1[\gamma_1]+S_2[\gamma_2]+\boxed{S_{\text{int}}[\gamma_1,\gamma_2]} .
+\]
+Quand on varie $\gamma_1$, l'équation obtenue comporte alors un terme en plus, qui décrit l'interaction entre les particules. Le formalisme permet ainsi de traiter plusieurs objets qui coexistent, chacun avec ses propres variables dynamiques. Pour une particule, la seule variable dynamique est sa ligne d'univers.
+
+\video{00:23:51}%
+Pour un champ, par exemple le champ électromagnétique, l'action est intégrée sur l'espace-temps, à quatre dimensions ; elle est écrite pour l'instant de façon informelle :
+\[
+S_{EM}=\int\frac14\,F_{\mu\nu}F^{\mu\nu}\;\dd^4x .\qquad\footnote{NdR : le signe usuel est $S_{EM}=-\int\frac14F_{\mu\nu}F^{\mu\nu}$. Il est sans effet sur les équations de Maxwell sans source, mais il compte dès que l'on ajoute $S_{\text{part}}=-m\int\dd\tau$ et $S_{\text{int}}$. La même remarque vaut pour les autres occurrences de $S_{EM}$.}
+\]
+Dans le cas de deux particules, le terme $S_{\text{int}}[\gamma_1,\gamma_2]$ ne saurait être écrit explicitement. Deux particules qui ne se croisent pas n'interagissent pas ; il pourrait éventuellement y avoir un terme à l'endroit où elles se croisent.
+
+\begin{center}
+\begin{tikzpicture}[thick]
+  \draw (-0.6,1.1) .. controls (-0.3,0.5) .. (0,0) .. controls (0.25,-0.4) .. (0.35,-0.85);
+  \draw (0.8,0.9) .. controls (0.45,0.75) and (0.2,0.35) .. (0,0) .. controls (-0.25,-0.4) .. (-0.45,-1.05);
+  \fill (0,0) circle (2.2pt);
+  \draw (1.45,1.9) .. controls (1.6,1.2) .. (1.95,0.35);
+  \draw[dashed] (1.98,0.1) -- (2.02,-0.5);
+\end{tikzpicture}
+\end{center}
+
+En fait, une particule génère un champ, et l'autre interagit avec ce champ : on a besoin d'une théorie des champs.
+
+\video{00:26:20}%
+L'action de la particule libre est exprimée le long de la trajectoire : l'intégrale porte sur une ligne. Pour une description globale dans l'espace-temps, il faut faire intervenir un champ défini partout, ce qui se fait sans difficulté au moyen d'un delta de Dirac, nul partout sauf là où se trouve la particule :
+\[
+-mc\,L[\gamma]\;\longrightarrow\;
+\boxed{\;S=\int\dd^4x\,(-m)\int\dd\lambda\,\sqrt{-g(\vg,\vg)}\;\frac{\delta^{(4)}\bigl(x-x_\gamma(\lambda)\bigr)}{\sqrt{-g}}\;}\qquad\footnote{NdR : le facteur $1/\sqrt{-g}$ suppose l'élément de volume $\sqrt{-g}\,\dd^4x$ introduit plus bas ; avec $\dd^4x$ seul, comme au tableau, il ne devrait pas figurer.}
+\]
+où $g$, sous la racine du dénominateur, est le déterminant de la matrice $g_{ij}$. L'écriture particulière importe peu : ce qui compte est que le passage d'un formalisme de ligne d'univers à un formalisme de champ est toujours possible. D'ailleurs, dans la réalité physique, il n'y a rien de ponctuel ; il n'y a que des champs.
+
+\video{00:29:28}%
+L'action électromagnétique dépend de $A$, champ de covecteurs, de composantes $A_\mu$ dans une certaine base :
+\[
+S_{EM}[A]=\int\frac14\,F_{\mu\nu}F^{\mu\nu},\qquad A\to\text{champ de covecteurs } A_\mu\,\dd x^\mu,
+\]
+\[
+F_{\mu\nu}=\frac{\partial}{\partial x^\mu}A_\nu-\frac{\partial}{\partial x^\nu}A_\mu .
+\]
+En faisant varier $A_\mu$, on obtient la dynamique du champ électromagnétique :
+\[
+\delta S_{EM}=0\quad\forall\,\delta A_\mu\;\longrightarrow\;\text{équations de Maxwell}.
+\]
+
+\subsection*{Particule libre interagissant avec un champ extérieur}
+
+\video{00:31:14}%
+La particule est caractérisée par sa vitesse $\vg^\mu$, qui est un vecteur, et le lagrangien doit être un scalaire. Le plus simple est donc de prendre une forme linéaire, un covecteur $A_\mu$, et de la faire agir sur la vitesse, avec une constante de couplage $q$ :
+\[
+\boxed{\;L_{\text{int}}[x_\gamma;A]=q\,A_\mu\,\vg^\mu\;}
+\]
+Ce terme dépend de la courbe $\gamma$, c'est-à-dire des $x_\gamma$, avec $A$ comme spectateur. C'est une interaction postulée, parce que c'est la plus simple possible. Si $q$ vaut $0$, il n'y a pas de couplage.
+
+\video{00:33:05}%
+On écrit alors $\delta S=0$ $\forall\,\delta x_\gamma^\mu$. Au lieu de l'équation de la géodésique, on obtient la même équation avec un second membre non nul, qui est la force. La variation, directe ou par les équations d'Euler--Lagrange, donne la force de Lorentz. L'équation a d'abord été écrite
+\[
+\bigl(\nabla_{\vg}\vg\bigr)^\nu=q\,F^{\mu\nu}v_\mu ,
+\]
+les indices étant montés avec la métrique sous-jacente, puis, avec la masse,
+\[
+m\,\bigl(\nabla_{\vg}\vg\bigr)=q\,F_{\mu\nu}\,v^\mu ,
+\qquad\text{soit, sans composantes,}\qquad q\,F(v,\,\cdot\,).\qquad\footnote{NdR : avec $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$, $S_{\text{part}}=-m\int\dd\tau$ et $L_{\text{int}}=q\,A_\mu\vg^\mu$, la variation donne $m(\nabla_{\vg}\vg)^\nu=q\,F^{\nu\mu}v_\mu$. L'ordre des indices du tableau conduit au signe opposé ; l'expression $q\,F^{\mu\nu}u_\nu$ écrite en début de séance est la bonne.}
+\]
+La force de Lorentz s'écrit ainsi à partir de grandeurs objectives, le tenseur de Faraday et la vitesse de la particule, et vaut à l'endroit où se trouve la particule. La composante $\nu$ s'obtient en appliquant $F$ à la vitesse et à $e_\nu$, ou à $\partial/\partial x^\nu$ dans une base de coordonnées ; \douteux{pour que les deux membres soient de même nature, l'accélération, qui est un vecteur, est à remplacer par son image par $g$}. C'est la dynamique d'une particule couplée de la façon minimale à un champ extérieur.
+
+\pagebreak
+\video{00:36:11}%
+Dans la description électromagnétique complète, le champ $A$, traité jusqu'ici comme un champ extérieur qui vaut ce qu'il vaut, a lui-même sa propre dynamique. L'action totale est
+\[
+S=S_{EM}[A]+S_{\text{part}}[\gamma]+S_{\text{int}}[\gamma,A^\mu].
+\]
+\begin{itemize}
+\item En variant $S_{\text{part}}$ seule par rapport à $\gamma$, on obtient la géodésique : la particule est libre, elle va tout droit.
+\item En variant $S_{\text{part}}+S_{\text{int}}$ par rapport à $\gamma$, on obtient l'accélération égale non plus à $0$, mais à la force.
+\item En variant par rapport à $A$, on obtient les équations de Maxwell sans terme source s'il n'y a pas de particule chargée ; avec le terme d'interaction, les équations de Maxwell avec terme source, $\operatorname{div}\vec E=\rho/\varepsilon_0$, $\operatorname{rot}\vec B=\mu_0\vec J$, etc.\footnote{NdR : la seconde équation est énoncée sans le courant de déplacement ; en général, $\operatorname{rot}\vec B=\mu_0\vec J+\mu_0\varepsilon_0\,\partial\vec E/\partial t$.}
+\end{itemize}
+
+\video{00:40:04}%
+La masse $m$ provient de l'action de la particule :
+\[
+S_{\text{part}}=-m\int\dd\tau\,,\qquad m\,\nabla_{\vg}\vg=0 .
+\]
+Pour une particule seule, $m$ est indifférente : l'action avec ou sans ce facteur donne le même $\delta S=0$. Dès que l'on couple la particule à autre chose, il faut dire quel est le poids relatif de l'action de la particule et de l'action d'interaction, et ce $m$ apparaît : c'est $m$ fois l'accélération qui vaut la force. De même, $q$ relie deux objets différents, le champ extérieur et la vitesse ; sa valeur dépend des unités choisies pour l'un et pour l'autre.
+
+\video{00:44:12}%
+Dans ce formalisme, la métrique est cachée. On ne l'y remarque pas d'habitude, parce qu'elle est évidente : c'est la métrique euclidienne ou la métrique minkowskienne. L'application d'un covecteur à un vecteur ne demande pas de produit scalaire, mais l'action électromagnétique contient $\frac14F_{\mu\nu}F^{\mu\nu}$, et il faut la métrique pour monter les indices :
+\[
+F^{\mu\nu}=g^{\mu\sigma}g^{\nu\rho}F_{\sigma\rho}.
+\]
+
+\video{00:45:46}%
+Dans l'action totale, la métrique est jusqu'ici spectatrice. L'action dépend du champ $A_\mu$, des trajectoires $\gamma_1,\gamma_2,\dots$ des particules, éventuellement d'autres champs, comme un champ scalaire $\phi$ ; tout cela sous le regard d'une certaine métrique, celle de l'espace dans lequel on travaille, supposée immuable :
+\[
+S_{\text{tot}}\bigl[\underbrace{A_\mu,\gamma_1,\gamma_2,\dots,\phi}_{\text{var. dyn.}}\;;\;g\bigr]\;\longrightarrow\;\delta S_{\text{tot}}=0
+\]
+en faisant varier les variables dynamiques $\delta A_\mu,\ \delta x_{\gamma_1},\ \delta x_{\gamma_2},\ \delta\phi$ (sous le regard de la métrique). Quelles que soient ces variations, l'intégrale est stationnaire ; il en sort des équations pour chacun des champs, couplées s'il y a des interactions. C'est le formalisme de la physique en général.
+
+\subsection*{En R.G. : $g$ est une variable dynamique !}
+
+\video{00:48:21}%
+En relativité générale, $g$ devient elle-même une variable dynamique : le point-virgule devient une virgule. On ne travaille plus sous le regard de la métrique, on fait varier toutes les variables dynamiques \emph{et} $\delta g$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (S) at (0,0) {$S_{\text{tot}}\bigl[\underbrace{A_\mu,\gamma_1,\gamma_2,\dots,\phi}_{\text{var. dyn.}}\,,\;g\,\bigr]\;\longrightarrow\;\delta S_{\text{tot}}=0$};
+  \node[draw,ellipse,inner sep=2pt] (E) at (0.72,-1.1) {$S_{\text{esp-tps}}$};
+  \draw[->] (0.72,-0.12) -- (E);
+\end{tikzpicture}
+\end{center}
+La question devient : quelle est l'action de la métrique ? De même qu'il y a une action électromagnétique ou une action de la particule libre, il faut une action qui porte sur $g$, l'action d'espace-temps $S_{\text{esp-tps}}$. C'est Hilbert qui a donné la réponse.
+
+\pagebreak
+\video{00:50:14}%
+«~Dynamique~» signifie ici qu'il y a une action, donc des équations d'Euler--Lagrange, qui concernent la métrique :
+\[
+\delta S_{\text{tot}}=0\;\Rightarrow\;g(p),
+\]
+c'est-à-dire une équation aux dérivées partielles qui porte sur $g$ et permet d'aboutir à $g$ en chaque point. Dire que la métrique évolue dans le temps n'a pas de sens, puisque l'univers-bloc est donné. La dynamique est un déploiement sur l'ensemble de la variété : la manière dont $g$ se distribue dans l'espace-temps est contrainte par ces équations. Le champ $g$ est fixé par les lois de la physique, il n'est pas donné de l'extérieur : si l'on change la distribution de la matière dans l'espace-temps, $g$ est différent. La métrique est un ingrédient de la réalité physique au même titre que les autres, un champ comme un autre, qui répond à ses propres équations de champ ; et celles-ci dérivent du même principe de moindre action, pourvu que l'on identifie la bonne action.
+
+\video{00:53:31}%
+Les équations d'Einstein, écrites à la séance précédente, sont
+\[
+R_{\mu\nu}-\frac12\,R\,g_{\mu\nu}=8\pi G\,T_{\mu\nu}.
+\]
+Einstein avait d'abord écrit $R_{\mu\nu}$ seul au premier membre, ce qui pose un problème : $T_{\mu\nu}$ est de divergence nulle, et pas $R_{\mu\nu}$. Il a donc fallu tâtonner. Cette forme peut s'intuiter par des arguments physiques, en reliant les effets gravitationnels à la courbure de l'espace-temps. La version newtonienne donnait
+\[
+R_{00}=4\pi G\,\rho\,,\qquad \rho\to T_{00},
+\]
+$\rho$ étant vue comme la partie temporelle d'un tenseur énergie-impulsion. La densité de masse n'est en effet pas un scalaire de l'espace-temps : l'énergie est $\gamma mc^2$ et non $mc^2$, et la densité subit en plus la contraction des longueurs, d'où un objet du deuxième ordre.
+
+\video{00:55:26}%
+Ou bien on peut s'appeler Hilbert et proposer directement une action pour l'espace-temps, ou pour la géométrie, dite action d'Einstein--Hilbert. Elle est l'intégrale sur la variété du scalaire de Ricci :
+\[
+\boxed{\;S_{\substack{\text{esp-tps}\\ \text{géom}}}=S_{E\text{-}H}=\int \dd^4x\,\sqrt{-g}\;R\;}
+\]
+Autrement dit, le lagrangien de l'espace-temps, qui doit être un scalaire, est
+\[
+\mathcal L_{E\text{-}H}=R\;\to\;\text{scalaire de Ricci},\qquad R=g^{\mu\nu}R_{\mu\nu},\qquad R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}.
+\]
+
+\video{00:57:48}%
+Il manque ici des facteurs, car l'action totale est
+\[
+S_{\text{tot}}=S_{\text{esp-tps}}+S_{\text{matière}}[\,\underbrace{\text{champs}}_{\substack{\text{var. dyn.}\\ \text{matière}}},\,g\,],
+\]
+et l'interaction entre la géométrie et les champs de matière dépend du rapport entre les deux termes. C'est la même situation que pour la particule couplée au champ $A$ :
+\[
+S_{\text{tot}}=\alpha\,S_{\text{part}}+\beta\,S_{\text{int}} .
+\]
+Sans interaction, le facteur est indifférent, car $\delta(\alpha S)=0$ équivaut à $\delta S=0$ ; avec une interaction, le rapport des facteurs fixe l'intensité du couplage.
+
+\video{00:59:17}%
+Il n'y a pas besoin d'ajouter un terme d'interaction entre la matière et l'espace-temps : $S_{\text{matière}}$ dépend des variables dynamiques de la matière sous le regard de la métrique, et le couplage est déjà là. La métrique a toujours été présente dans la dynamique de la matière, mais elle était considérée comme un champ extérieur fixé, celui de Minkowski. Dès qu'on la laisse libre, les champs sont couplés de facto à l'espace-temps. C'est ce que l'on appelle le \emph{couplage minimal}. On pourrait rajouter des interactions explicites entre la courbure et les champs ; en relativité générale, il n'y en a pas besoin.
+
+\video{01:02:41}%
+Avant d'entrer dans le calcul, il faut lui donner un sens. En chaque point de la variété, il y a tous les champs de la physique, dont la métrique $g$, d'où l'on tire
+\begin{center}
+\begin{tikzcd}[column sep=small,row sep=small]
+g \arrow[dr] & & & \\
+& \text{Riem} \arrow[dr] & & \\
+& & \text{Ricci} \arrow[dr] & \\
+& & & R
+\end{tikzcd}
+\end{center}
+Une constante serait un lagrangien plus simple encore ; le scalaire de Ricci est la chose la plus simple qui soit liée à la courbure. On verra dans quelle mesure c'est la seule possibilité, moyennant certaines requêtes. L'action géométrique s'écrit donc
+\[
+\boxed{\;S_{\substack{\text{esp-tps}\\ \text{géom}}}=S_{E\text{-}H}=\int_{\U}R\;}
+\]
+et la question est : comment intègre-t-on une fonction, $R$ ou une autre, sur un morceau $\U$ de la variété ?
+
+\video{01:05:04}%
+Quand la variété est $\mathbb R^n$, on écrit d'habitude
+\[
+\int_{\U}f=\int_{\U}f(x^1,x^2,\dots,x^n)\;\dd^nx .
+\]
+On découpe l'espace en petits cubes, ou hypercubes ; à chacun on associe la valeur de la fonction, on fait la somme et on fait tendre la taille du cube vers zéro.
+\begin{center}
+\begin{tikzpicture}[thick,scale=0.8]
+  \draw (0,0) rectangle (0.8,0.8);
+  \draw (0,0.8) -- (0.3,1.1) -- (1.1,1.1) -- (0.8,0.8);
+  \draw (1.1,1.1) -- (1.1,0.3) -- (0.8,0);
+  \fill (0.4,0.4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+Sur une variété, ce petit volume $\dd x^1\,\dd x^2\cdots$ n'existe pas : a priori, on ne sait pas définir l'intégrale.
+
+\video{01:07:00}%
+Première idée : passer par une carte, comme pour la dérivation. On intègre alors sur l'image $x(\U)$ du domaine dans la carte $x$ :
+\[
+\int_{\U}f=\int_{x(\U)}\underbrace{(f\circ x^{-1})}_{\mathbb R^n\to\mathbb R}\;\dd^nx ,\qquad f:M\to\mathbb R .
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+  % variété
+  \draw (-3.0,2.5) .. controls (-2.2,4.0) and (-0.4,4.7) .. (2.2,4.6) .. controls (2.35,4.4) and (2.1,3.6) .. (1.9,2.9) .. controls (0.2,2.7) and (-1.9,2.6) .. (-2.4,1.2) -- cycle;
+  \node at (-2.7,3.7) {$M$};
+  \draw[rotate around={12:(-0.7,3.25)},pattern=north east lines] (-0.7,3.25) ellipse (1.1 and 0.5);
+  \node at (-0.2,4.05) {$\U$};
+  \fill[white] (-0.62,3.22) circle (0.13); \fill (-0.62,3.22) circle (1.8pt);
+  % flèches des cartes
+  \draw[->] (-0.85,2.95) -- (-2.3,-0.2) node[pos=0.72,left=5pt]{$x$};
+  \draw[->] (-0.45,3.0) -- (1.8,-0.2) node[midway,right=5pt]{$y$};
+  % carte x
+  \begin{scope}[shift={(-4,-2.6)}]
+    \draw[->] (-0.3,0) -- (2.7,0) node[below]{$x^1$};
+    \draw[->] (0,-0.3) -- (0,2.2) node[left]{$x^2$};
+    \draw[pattern=north east lines] (0.3,0.9) .. controls (0.9,1.6) and (2.0,1.9) .. (2.1,1.2) .. controls (2.1,0.6) and (0.9,0.3) .. (0.3,0.9);
+    \draw[fill=white] (1.45,1.0) rectangle (1.75,1.3); \fill (1.6,1.15) circle (1.3pt);
+    \draw (0.8,0.7) -- (0.4,-0.7) node[below]{$x(\U)$};
+  \end{scope}
+  % carte y
+  \begin{scope}[shift={(1.2,-2.6)}]
+    \draw[->] (-0.3,0) -- (3.0,0) node[below]{$y^1$};
+    \draw[->] (0,-0.3) -- (0,2.2) node[left]{$y^2$};
+    \draw[rotate around={-15:(1.35,1.0)},pattern=north east lines] (1.35,1.0) ellipse (1.1 and 0.5);
+    \draw[fill=white] (1.1,0.95) -- (1.45,1.2) -- (1.75,1.02) -- (1.4,0.8) -- cycle; \fill (1.42,1.0) circle (1.3pt);
+    \node at (2.4,1.65) {$y(\U)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{01:08:34}%
+Le problème est que la valeur de la fonction au point considéré est alors multipliée par le volume élémentaire $\dd x^1\,\dd x^2\cdots\dd x^n$, qui dépend de la carte. On veut un résultat objectif : si l'intégrale écrite dans une autre carte $y$ était la même, la définition serait bonne, même s'il faut une carte pour l'énoncer. Or
+\[
+\int_{x(\U)}(f\circ x^{-1})\;\dd^nx\;\neq\;\int_{y(\U)}(f\circ y^{-1})\;\dd^ny .
+\]
+
+\video{01:09:45}%
+Il s'agit en effet d'un simple changement de variable, $x\to y$ :
+\[
+\int_{x(\U)}(f\circ x^{-1})\,\dd^nx
+=\int_{x(\U)}\bigl(\underbrace{f\circ y^{-1}}\circ\underbrace{y\circ x^{-1}}\bigr)\,\dd^nx
+=\int_{y(\U)}f\circ y^{-1}\;\det\!\left[\frac{\partial y^i}{\partial x^j}\right]\dd^ny .\qquad\footnote{NdR : le jacobien est inversé (et sa valeur absolue omise). La formule correcte est $\int_{y(\U)}(f\circ y^{-1})\,\bigl|\det[\partial x^i/\partial y^j]\bigr|\,\dd^ny$, c'est-à-dire une division par $\bigl|\det[\partial y^i/\partial x^j]\bigr|$, conformément à l'exemple $y^i=2x^i$ et au facteur $1/\det[\,]$ écrit ensuite au tableau.}
+\]
+L'analyse dans $\mathbb R^n$ fait donc apparaître un terme supplémentaire, le jacobien, déterminant de la matrice $\partial y^i/\partial x^j$. Il dit très exactement comment le petit volume $\dd^nx$ autour d'un point est déformé dans la carte $y$ : au petit volume $\dd x^1\cdots\dd x^n$ ne correspond pas $\dd y^1\cdots\dd y^n$, mais $\dd y^1\cdots\dd y^n$ fois le jacobien.
+
+\video{01:11:58}%
+Selon la carte, la valeur de la fonction en un même point est ainsi multipliée par un volume artificiel différent. Il faut donc définir sur la variété ce qu'on appelle une \emph{forme volume}, c'est-à-dire un élément de volume indépendant de la carte. Sans développer ce formalisme, le résultat est facile à comprendre : dans une carte, l'élément de volume se lit $\dd^4x$ fois un facteur qui se transforme de façon exactement opposée. Ce facteur est $\sqrt{-g}$ :
+\[
+\int f\,\sqrt{-g}\;\dd^4x ,\qquad\qquad
+\int R\;\equiv\int R\;\boxed{\sqrt{-g}\;\dd^4x}\,,\qquad g=\det\bigl[g^{(x)}_{ij}\bigr].
+\]
+
+\video{01:13:46}%
+La notation $g$ entre malheureusement en conflit avec celle de la métrique ; ce conflit est conventionnel. Il s'agit ici du déterminant de la matrice des composantes de la métrique dans la carte $x$, objet qui n'a pas de statut mathématique immédiat. Le signe moins vient de ce que ce déterminant est négatif : dans des coordonnées normales, la diagonale est $-1,1,1,1$, et un changement de base peut changer les valeurs, mais pas les signes. Avec l'autre convention, $+,-,-,-$, le déterminant serait aussi négatif.
+
+\video{01:16:13}%
+Pour comprendre l'intervention du jacobien dans le changement de variable, on peut penser à $y^i=2x^i$ : on a $\dd y^i=2\,\dd x^i$ ; il intervient un facteur $2^n$, par lequel il faut diviser, et qui est le déterminant de la matrice de passage entre les $x$ et les $y$.
+
+\video{01:17:50}%
+Il reste à voir pourquoi l'expression ne dépend plus de la carte. La métrique étant un tenseur de rang $(0,2)$,
+\[
+\boxed{\;g^{(y)}_{ij}=\frac{\partial x^a}{\partial y^i}\,\frac{\partial x^b}{\partial y^j}\;g^{(x)}_{ab}\;}
+\]
+et, le déterminant d'un produit de matrices étant le produit des déterminants,
+\[
+\det\bigl[g^{(y)}_{ij}\bigr]=\Bigl(\det\frac{\partial x}{\partial y}\Bigr)^{2}\det\bigl(g^{(x)}_{ab}\bigr).
+\]
+Il faudrait faire tout cela proprement avec les indices ; seule l'idée est donnée ici. Dans le changement de carte, $\dd^4x$ apporte un facteur $1/\det[\,]$, et $\sqrt{-g}$ un facteur $\sqrt{\det[\,]^2}$ :
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (I) at (0,0) {$\displaystyle\int R$};
+  \node[draw,rounded corners,inner sep=4pt] (g) at (1.25,0) {$\sqrt{-g}$};
+  \node[draw,rounded corners,inner sep=4pt] (d) at (2.55,0) {$\dd^4x$};
+  \node (a) at (5.4,0) {$\dfrac{1}{\det[\,]}$};
+  \node (b) at (4.7,-1.7) {$\sqrt{\det[\,]^2}$};
+  \node (c) at (0.4,-1.7) {$g=\det\bigl[g^{(x)}_{ij}\bigr]$};
+  \draw[->] (d) -- (a);
+  \draw[->] (g) -- (b);
+  \draw[->] (g) -- (c);
+\end{tikzpicture}
+\end{center}
+
+\video{01:19:44}%
+Au total,
+\[
+S\;\longrightarrow\;S\times\frac{\sqrt{\det^2}}{\det}=\operatorname{sign}(\det)\times1 .
+\]
+Les deux facteurs se compensent, et l'intégrale est bien définie, à condition que le déterminant soit positif : s'il est négatif, le rapport vaut $-1$, alors que l'on veut $1$.
+
+\subsection*{Seuls changements de cartes autorisés}
+
+\video{01:22:05}%
+Les seuls changements de cartes autorisés, $x\to y$, c'est-à-dire $y\circ x^{-1}$, sont donc ceux tels que
+\[
+\det\left[\frac{\partial y^i}{\partial x^j}\right]>0 .
+\]
+La matrice inverse a pour déterminant l'inverse : si l'un est positif, l'autre l'est aussi. Jusqu'à présent, on demandait seulement aux changements de cartes d'être $C^\infty$ ; ils doivent maintenant être $C^\infty$ et de déterminant positif.
+
+\video{01:23:43}%
+Il faut donc arracher des cartes de l'atlas $C^\infty$ : une carte étant choisie, on retire toutes celles qui s'en déduisent par un changement de carte à déterminant négatif. On obtient un \emph{atlas orienté}, noté avec la flèche dans la définition de l'espace-temps donnée au début du cours :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[draw,rounded corners,inner sep=7pt] (T) at (0,0) {$\bigl(\,\M,\ \mathcal O,\ \mathcal A^{\uparrow}_{\infty},\ g,\ {}^{LC}\nabla,\ T\,\bigr)$};
+  \node (o) at (-0.62,-1.35) {atlas orienté};
+  \draw[->] (-0.62,-0.28) -- (o);
+\end{tikzpicture}
+\end{center}
+
+\video{01:24:47}%
+Autrement dit, pour intégrer sur la variété, il faut rajouter à l'espace-temps une structure, une \emph{orientation}, et il faut pour cela que l'espace-temps soit \emph{orientable}. Une variété est orientable s'il existe un atlas orienté, c'est-à-dire un atlas dont le passage d'une carte à l'autre est toujours direct : on passe d'un trièdre direct à un autre, jamais à la main gauche. Certaines variétés ne le sont pas, comme la bande de Möbius et la bouteille de Klein. L'espace-temps doit l'être, sinon on ne sait même pas intégrer des fonctions, et a fortiori on ne peut pas écrire un principe de moindre action.\footnote{NdR : l'orientation est nécessaire pour intégrer des formes de degré maximal. Pour des fonctions, le changement de variable fait intervenir la valeur absolue du jacobien : $\sqrt{-g}\,\dd^4x$ est alors invariant quel que soit le signe du déterminant, et l'intégrale est définie même sur une variété non orientable.}
+
+\video{01:25:44}%
+C'est la dernière restriction à faire, et l'on a là la structure complète de l'espace-temps : une métrique $g$ lorentzienne, la connexion de Levi-Civita, une fonction temporelle et un atlas orienté, qui permet de définir une intégration. Celle-ci se définit bien en passant dans une carte, mais il faut y inclure $\sqrt{-g}$ pour compenser la variation de l'élément de volume naïf : $\dd^4x$ est l'élément de volume dans la carte, qui n'est pas un invariant ; $\sqrt{-g}\,\dd^4x$ est le vrai élément de volume sur la variété.
+
+\clearpage
+\section*{Annexe : photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.41\linewidth]{figures/c000.jpg}
+\caption*{\texttt{c000} : tableau de \vlien{00:00:21} à \vlien{00:02:57}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c001.jpg}
+\caption*{\texttt{c001} : tableau de \vlien{00:00:27} à \vlien{00:07:21}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c002.jpg}
+\caption*{\texttt{c002} : tableau de \vlien{00:09:09} à \vlien{00:11:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c003.jpg}
+\caption*{\texttt{c003} : tableau de \vlien{00:13:48} à \vlien{00:18:34}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c004.jpg}
+\caption*{\texttt{c004} : tableau de \vlien{00:15:36} à \vlien{00:27:16}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c005.jpg}
+\caption*{\texttt{c005} : tableau de \vlien{00:15:36} à \vlien{00:31:04}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c006.jpg}
+\caption*{\texttt{c006} : tableau de \vlien{00:24:16} à \vlien{00:38:20}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c007.jpg}
+\caption*{\texttt{c007} : tableau de \vlien{00:30:19} à \vlien{00:42:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.51\linewidth]{figures/c008.jpg}
+\caption*{\texttt{c008} : tableau de \vlien{00:42:23} à \vlien{00:53:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c009.jpg}
+\caption*{\texttt{c009} : tableau de \vlien{00:48:38} à \vlien{00:55:18}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/c010.jpg}
+\caption*{\texttt{c010} : tableau de \vlien{00:40:17} à \vlien{00:57:45}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c011.jpg}
+\caption*{\texttt{c011} : tableau de \vlien{00:56:09} à \vlien{01:01:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{figures/c012.jpg}
+\caption*{\texttt{c012} : tableau de \vlien{00:45:38} à \vlien{01:02:27}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{figures/c013.jpg}
+\caption*{\texttt{c013} : tableau de \vlien{00:58:39} à \vlien{01:06:52}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c014.jpg}
+\caption*{\texttt{c014} : tableau de \vlien{00:43:57} à \vlien{01:09:13}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.79\linewidth]{figures/c015.jpg}
+\caption*{\texttt{c015} : tableau de \vlien{00:56:24} à \vlien{01:12:34}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\linewidth]{figures/c016.jpg}
+\caption*{\texttt{c016} : tableau de \vlien{01:05:03} à \vlien{01:16:58}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.40\linewidth]{figures/c017.jpg}
+\caption*{\texttt{c017} : tableau de \vlien{01:10:07} à \vlien{01:21:19}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth]{figures/c018.jpg}
+\caption*{\texttt{c018} : tableau de \vlien{00:53:54} à \vlien{01:26:32} (fin de séance)}
+\end{figure}
+
+\end{document}

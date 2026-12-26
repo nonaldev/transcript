@@ -1,0 +1,665 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/x4nDMqYXxTM?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/x4nDMqYXxTM}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,decorations.markings,shapes.geometric,shapes.misc}
+% Termes barrés ou entourés au tableau
+\newcommand{\barre}[1]{\tikz[baseline=(n.base)]\node[strike out,draw,inner sep=1.5pt] (n) {$\displaystyle #1$};}
+\newcommand{\entoure}[1]{\tikz[baseline=(n.base)]\node[ellipse,draw,inner sep=0.5pt] (n) {$\displaystyle #1$};}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dron}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\LC}[1]{\overset{\scriptscriptstyle\mathrm{L.C.}}{\nabla}_{\!#1}}
+\DeclareMathOperator{\Bra}{Bra}
+\DeclareMathOperator{\Ket}{Ket}
+
+\title{Relativité Générale (2026) -- Séance 10a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Géodésique $(\M,\Ocal,\A_\infty,\nabla)$}
+
+\video{00:00:30} La notion de géodésique a été obtenue dans une variété différentielle munie d'une connexion, $(\M,\Ocal,\A_\infty,\nabla)$ : la dérivée covariante de la vitesse dans la direction de la vitesse est nulle,
+\[
+  \nabla_{v} v = 0 .
+\]
+Dans une carte $(U,x)$, cette équation se traduit par l'équation géodésique
+\[
+  \longrightarrow\quad \ddot x^i_\gamma(\lambda) + \Gamma^i_{(x)\,jk}\,\dot x^j \dot x^k = 0 ,
+\]
+où les $x^i_\gamma$ sont les coordonnées du point de la courbe au paramètre $\lambda$, où les points désignent les dérivées par rapport à $\lambda$, et où les $\Gamma^i_{(x)\,jk}$ sont les coefficients de la connexion dans la carte $x$.
+
+\video{00:01:46} Cette connexion a par ailleurs un contenu tensoriel, même si ses coefficients ne sont pas ceux d'un tenseur. On peut former un tenseur \textbf{torsion}, dont les coefficients dans une carte sont
+\[
+  \boxed{\Gamma^i_{jk} - \Gamma^i_{kj}}
+\]
+(une connexion sans torsion est donc simplement symétrique dans les deux indices du bas), et un tenseur \textbf{courbure de Riemann}, de rang $(1,3)$, appliqué à un champ de covecteurs et à trois champs de vecteurs :
+\[
+  \mathcal{R}(\omega,Z,X,Y) = \omega\bigl(\nabla_X\nabla_Y Z - \nabla_Y\nabla_X Z - \nabla_{[X,Y]} Z\bigr) .
+\]
+
+\video{00:04:09} On peut identifier l'opérateur qui agit ici sur le champ de vecteurs $Z$ :
+\[
+  \boxed{R(X,Y)}\,Z = \boxed{\bigl[\nabla_X\nabla_Y - \nabla_Y\nabla_X - \nabla_{[X,Y]}\bigr]}\,Z .
+\]
+Deux des entrées du tenseur sont prises pour dire dans quelles directions on dérive ; il reste un tenseur de rang $(1,1)$, qui prend un champ de vecteurs et donne un nouveau champ de vecteurs. On retrouve la courbure en appliquant le covecteur $\omega$ à ce nouveau champ de vecteurs. Interprétation géométrique : si l'on effectue un transport parallèle le long d'un petit parallélogramme de courbes coordonnées, on obtient en général un autre vecteur, et $R(X,Y)$ dit comment ce vecteur change.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.5,
+  fl/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Straight Barb[length=2mm]}}}}]
+  \draw[fl] (0,0) -- node[below=4pt] {$x^i$} (1,0);
+  \draw[fl] (1,0) -- node[right=4pt] {$x^j$} (1,1.2);
+  \draw[fl] (1,1.2) -- (0,1.45);
+  \draw[fl] (0,1.45) -- (0,0);
+\end{tikzpicture}
+\caption*{Petit circuit le long de lignes de coordonnées $x^i$, $x^j$.}
+\end{figure}
+
+\video{00:05:54} Dans une carte, les composantes de ce tenseur (trois indices covariants et un indice contravariant) s'obtiennent à partir des coefficients de la connexion et sont de la forme
+\[
+  \mathcal{R}^i_{\ jkl} = \partial\Gamma - \partial\Gamma + \Gamma\Gamma - \Gamma\Gamma .
+\]
+C'est un tenseur qui caractérise la connexion. D'un point de vue algébrique, si l'on se place dans une base coordonnée,
+\[
+  X = \dron{}{x^i},\qquad Y = \dron{}{x^j},
+\]
+le crochet de Lie de $X$ et $Y$ est nul : la courbure caractérise la non-commutativité de la dérivée seconde covariante.
+
+\section*{Chap.~6 : Métrique $\to$ 2\textsuperscript{e} version géodésique}
+
+\video{00:07:25} L'idée est d'arriver à une deuxième version de la notion de géodésique. On ne dispose plus d'une dérivée covariante : on travaille dans une variété différentielle simplement munie d'un champ de métriques,
+\[
+  (\M,\Ocal,\A_\infty,g),\qquad g \text{ : tenseur de rang } (0,2),\ \text{symétrique},\ \text{non dégénéré}.
+\]
+Le tenseur $g$ prend deux champs de vecteurs et donne une fonction $C^\infty$, avec $g(X,Y)=g(Y,X)$. La non-dégénérescence implique un isomorphisme canonique, en chaque point entre vecteurs et covecteurs, ou globalement entre champs de vecteurs et champs de covecteurs :
+\[
+  T_pM \longrightarrow T_p^*M ,\qquad \Gamma(TM) \longrightarrow \Gamma(T^*M) .
+\]
+
+\video{00:09:21} Les applications correspondantes sont notées
+\[
+  \Bra(X)\in\Gamma(T^*M),\qquad \Ket(\omega)\in\Gamma(TM),
+\]
+où $X$ est un champ de vecteurs et $\omega$ un champ de covecteurs. La métrique qui donne cet isomorphisme permet de monter ou baisser les indices. Dans une carte :
+\begin{align*}
+  X = X^i\dron{}{x^i} \ &\longrightarrow\ \Bra(X) = X_i\,\dd x^i, & X_i &= g_{ij}X^j, \qquad g_{ij}=g\Bigl(\dron{}{x^i},\dron{}{x^j}\Bigr),\\
+  \omega = \omega_i\,\dd x^i \ &\longrightarrow\ \Ket(\omega) = \omega^i\dron{}{x^i}, & \omega^i &= g^{ij}\omega_j .
+\end{align*}
+On garde la même lettre pour le vecteur et le covecteur associé, ce qui pose parfois des problèmes mais n'est en général pas gênant. Les $g^{ij}$, avec les indices en haut, sont les éléments de la matrice inverse :
+\[
+  g^{ij} \longrightarrow \bigl[g^{-1}\bigr]^{ij} .
+\]
+Ainsi $g_{ij}$ permet de baisser les indices et $g^{ij}$ de les monter ; ces deux matrices sont inverses l'une de l'autre.
+
+\section*{2) Longueur d'une courbe}
+
+\video{00:12:12} On définit maintenant la notion de longueur, afin d'obtenir la deuxième version de la géodésique : une courbe de longueur stationnaire. Soit une courbe
+\[
+  \gamma : [a,b]\longrightarrow M ,\qquad \lambda \longmapsto \gamma(\lambda) .
+\]
+Une courbe vient avec son paramétrage. Un reparamétrage consiste à faire une nouvelle courbe
+\[
+  \tilde\gamma = \gamma\circ\mu ,\qquad \mu : \R\to\R ,
+\]
+où $\mu$ est $C^\infty$ pour que la courbe le reste. On a vu que la vitesse de la nouvelle courbe est
+\[
+  \underline{\underline{\,v_{\tilde\gamma} = \mu'\,v_\gamma\,}} ,
+\]
+prise au point considéré.
+
+\subsection*{a) Déf.}
+
+\video{00:14:22} Habituellement, la longueur d'une courbe est une somme de petits déplacements élémentaires, de longueur infinitésimale $\dd l$. On dit souvent, à tort, qu'une métrique donne un élément de longueur sur la variété. Il n'y a pas de longueur entre deux points, parce qu'il n'y a pas de vecteur déplacement dont la métrique donnerait la norme :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node (g) {$g\bigl(\overrightarrow{\dd r},\overrightarrow{\dd r}\bigr) = \bigl\|\overrightarrow{\dd r}\bigr\|^2$};
+  \draw (-0.9,0.8) -- (0.7,-0.9);
+  \draw (-1.1,-0.7) -- (1.0,0.7);
+  \node at (5,0) {$\displaystyle L = \int_A^B$};
+  \node (dl) at (6.1,0) {$\dd l$};
+  \node (vdl) at (6.5,-1.3) {$v\,\dd\lambda$};
+  \draw[->] (dl) -- (vdl);
+\end{tikzpicture}
+\end{figure}
+
+\noindent La métrique ne donne donc pas une taille à des vecteurs d'espace, qui n'existent pas, mais elle donne une norme (même si ce n'est qu'une pseudo-norme dans le cas lorentzien) aux \emph{vitesses}, qui existent. La vitesse est un vecteur en un point, et la métrique permet de faire des produits scalaires de vecteurs en un point. On remplace alors $\dd l$ par $v\,\dd\lambda$, où $A$ et $B$ sont les points atteints aux paramètres $a$ et $b$ :
+\[
+  \boxed{L = \int_a^b \sqrt{g(v_\gamma,v_\gamma)}\ \dd\lambda}
+  \qquad\qquad g \text{ : Riemannienne } (+,+,+,+) .
+\]
+Si l'on imagine que le paramètre est le temps, on a simplement écrit $L=\int v\,\dd t$ au lieu de $\int \dd l$.
+
+\video{00:17:02} On suppose ici la métrique riemannienne, c'est-à-dire de signature $(+,+,+,+)$, pour que la quantité sous la racine soit toujours positive. La métrique euclidienne classique est riemannienne, avec une courbure nulle ; une métrique riemannienne quelconque est plus générale. Dans l'espace-temps, $g(v_\gamma,v_\gamma)$ est négatif dans la direction du temps (à moins de prendre l'autre convention), et il faut alors mettre un signe moins sous la racine ; certains vecteurs, dits de genre lumière, ont une longueur nulle. On ne peut pas calculer ainsi la longueur d'une courbe qui changerait de genre : on se restreint à des portions de courbes entièrement de genre temps, ou entièrement de genre espace ; le long d'une courbe de genre lumière, la longueur est nulle. L'équation de la géodésique à laquelle on aboutira s'applique cependant aussi à des courbes nulles de l'espace-temps, pour un bon choix de paramétrage.
+
+\subsection*{b) Invariance par reparamétrage monotone}
+
+\video{00:18:44} Il serait embarrassant que la longueur de la courbe dépende de la manière dont on la paramètre. Soit un reparamétrage\footnote{NdR : pour que $\tilde\gamma=\gamma\circ\mu$ ait un sens avec $\gamma:[a,b]\to M$, il faut $\mu:[a',b']\to[a,b]$ ; les deux intervalles sont intervertis au tableau.}
+\[
+  \gamma \longrightarrow \tilde\gamma = \gamma\circ\mu
+  \qquad\text{avec}\qquad \mu : [a,b]\longrightarrow[a',b'],\quad \mu' \text{ de signe constant}.
+\]
+Par exemple, de $[0,1]$ dans $[0,1]$, on parcourt la courbe plus vite, puis un peu moins vite, puis à nouveau plus vite :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.4]
+  \draw[->] (-0.12,0) -- (1.55,0) node[below] {$\lambda$};
+  \draw[->] (0,-0.12) -- (0,1.5) node[above] {$\mu(\lambda)$};
+  \draw (1,0.06) -- (1,-0.06) node[below] {$1$};
+  \draw (0.07,1) -- (-0.07,1) node[left] {$1$};
+  \node[below left] at (0,0) {$0$};
+  \draw[->] plot[smooth,tension=0.7] coordinates {(0,0) (0.08,0.25) (0.2,0.36) (0.42,0.42) (0.52,0.55) (0.57,0.68) (0.7,0.75) (0.75,0.82) (0.98,0.9)};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:20:53} Le paramètre peut avancer le long de la courbe, ralentir, réaccélérer, et même s'arrêter complètement avant de repartir : quel que soit le paramétrage, pourvu que la courbe soit $C^\infty$, la longueur est définie. Un autre paramètre avance à un autre rythme, mais il doit le faire sans retour en arrière : c'est ce que signifie \emph{monotone}. Sinon, on compterait deux fois la même portion de courbe.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick,postaction={decorate},decoration={markings,
+     mark=at position 0.09 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.12 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.17 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.20 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.22 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.28 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.31 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.45 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.51 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.58 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.65 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.73 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.75 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.83 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.92 with {\draw (0,-0.12)--(0,0.12);},
+     mark=at position 0.955 with {\draw (0,-0.09)--(0,0.09);},
+     mark=at position 0.97 with {\draw (0,-0.09)--(0,0.09);},
+     mark=at position 0.985 with {\draw (0,-0.09)--(0,0.09);},
+     mark=at position 0.998 with {\draw (0,-0.09)--(0,0.09);}}]
+     (0,0) .. controls (0.9,1.3) and (2.4,1.5) .. (5.6,0);
+\end{tikzpicture}
+\caption*{Courbe parcourue à un rythme de paramètre variable.}
+\end{figure}
+
+\video{00:22:12} On a alors
+\[
+  L[\tilde\gamma] = L[\gamma] .
+\]
+La démonstration propre est laissée en exercice, mais l'idée est la suivante. En passant à $\tilde\gamma$, on multiplie la vitesse par $\mu'$ ; comme $g$ est bilinéaire, $g(v,v)$ est multiplié par $\mu'^2$, et la racine par $\mu'$.\footnote{NdR : $\sqrt{\mu'^2}=|\mu'|$. L'argument vaut tel quel pour $\mu'>0$ ; pour $\mu'<0$, le signe est compensé par l'échange des bornes de l'intégrale.} Mais on passe aussi de $\dd\lambda$ à $\dd\mu$,
+\[
+  \dd\lambda \longrightarrow \dd\mu = \frac{\dd\mu}{\dd\lambda}\,\dd\lambda ,
+\]
+c'est-à-dire que $\dd\lambda$ vaut $\dd\mu$ divisé par $\mu'$, et les deux facteurs se compensent.
+
+\subsection*{c) Ex.}
+
+\video{00:25:52} On considère la sphère ronde de rayon $R$, dont la métrique en coordonnées $(\theta,\varphi)$ est
+\[
+  g_{ij} = \begin{bmatrix} R^2 & 0\\ 0 & R^2\sin^2\theta\end{bmatrix} .
+\]
+
+\video{00:26:35} Dans un cadre mathématique, la notion de dimension (mètres, mètres par seconde…) n'a pas de pertinence particulière ; en physique, si. La métrique a ici la dimension d'une longueur au carré. En effet, comme
+\[
+  v_\gamma(f) = \frac{\dd}{\dd\lambda}(f\circ\gamma) ,
+\]
+les vitesses ne sont pas des mètres par seconde mais des « par seconde » si le paramètre est le temps : elles ont l'inverse de la dimension du paramètre. Alors $g(v_\gamma,v_\gamma)$ est en mètres carrés par seconde carrée, sa racine en mètres par seconde, et, multipliée par des secondes, elle donne bien des mètres.
+
+\video{00:28:11} On choisit pour courbe un certain parallèle, à l'angle $\theta_0$. La carte ne couvre pas toute la sphère (il y a toujours un problème aux pôles), mais on se place dans une région où elle n'est pas dégénérée et qui contient ce parallèle. Comme la longueur ne dépend pas du paramétrage, on avance simplement linéairement en $\varphi$ :
+\[
+  x\circ\gamma(\lambda) = \bigl(\theta(\lambda),\varphi(\lambda)\bigr) = (\theta_0,\lambda),\qquad \lambda\in[0,2\pi] .
+\]
+On décrit ainsi un tour complet.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.9]
+  \draw (0,0) circle (1);
+  % parallèles (vus de dessus)
+  \foreach \z/\r in {0.78/0.60,0/0.97,-0.5/0.84}
+    \draw[gray] ({-\r},{0.95*\z}) arc[start angle=180,end angle=360,x radius=\r,y radius={0.26*\r}];
+  \draw[gray] (-0.60,0.741) arc[start angle=180,end angle=0,x radius=0.60,y radius=0.13];
+  % méridiens
+  \foreach \a in {-0.72,-0.38,0.38,0.72}
+    \draw[gray] (0,0.97) .. controls (\a,0.75) and ({1.25*\a},-0.5) .. (0,-1);
+  \draw[gray,dashed] (0.87,0.42) arc[start angle=0,end angle=180,x radius=0.87,y radius=0.2];
+  % parallèle choisi
+  \draw[very thick,orange!85!black] (-0.87,0.42) arc[start angle=180,end angle=360,x radius=0.87,y radius=0.22];
+  % axe, rayon, angle
+  \draw (0,-1) -- (0,1.0);
+  \draw (0,-0.05) -- (0.87,0.42);
+  \draw[orange!85!black] (0,0.42) -- node[above=-1pt,pos=0.55] {\scriptsize\douteux{?}} (0.87,0.42);
+  \draw (0,0.25) arc[start angle=90,end angle=28,radius=0.3];
+  \node at (0.18,0.33) {\scriptsize$\theta$};
+  \node[right] at (1.1,-0.1) {$R$};
+  \node[right] at (1.1,0.35) {$(\theta,\varphi)$};
+  \node[draw] (L) at (-2.2,1.0) {$L=2\pi R\sin\theta$};
+  \draw[->] (-0.75,0.31) .. controls (-0.9,0.9) and (-1.1,1.0) .. (L.east);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:30:19} La vitesse, dans la base associée à cette carte, est
+\[
+  v_\gamma = \dot\theta\,\dron{}{\theta} + \dot\varphi\,\dron{}{\varphi} = \dron{}{\varphi} ,
+\]
+puisque $\theta$ est constant, donc $\dot\theta=0$, et que $\dot\varphi=1$. Par conséquent $g(v_\gamma,v_\gamma)=g_{\varphi\varphi}$ et
+\[
+  L = \int_0^{2\pi}\sqrt{g_{\varphi\varphi}}\ \dd\lambda = \int_0^{2\pi} R\sin\theta\ \dd\lambda ,
+  \qquad \boxed{L = 2\pi R\sin\theta}
+\]
+où $R\sin\theta$ est le rayon du parallèle lorsqu'on voit la sphère en trois dimensions.
+
+\section*{3) Géodésique, version 2}
+
+\subsection*{a) Déf.}
+
+\video{00:32:47} Une géodésique sur une variété munie d'un champ de métriques $(\M,\Ocal,\A,g)$ est une \textbf{courbe de longueur stationnaire} :
+\[
+  \delta L[\gamma] = 0 .
+\]
+Ici $\delta$ désigne la variation induite par une variation de $\gamma$ ; elle doit être nulle au premier ordre. La longueur
+\[
+  L[\gamma] = \int_a^b\sqrt{g(v_\gamma,v_\gamma)}\ \dd\lambda
+\]
+est une \emph{fonctionnelle} : elle ne dépend pas d'un paramètre mais de la courbe elle-même, c'est-à-dire de la fonction $\gamma$.
+
+\subsection*{b) Équation dans une carte}
+
+\video{00:35:43} La géodésique version 1 est une courbe autoparallèlement transportée : sa vitesse est transportée parallèlement à elle-même le long de la courbe. Cette définition dit ce qu'est l'objet, mais elle ne devient utile que lorsqu'on la traduit dans une carte :
+\[
+  \nabla_{v_\gamma}v_\gamma = 0 \quad\longrightarrow\quad \boxed{\ddot x^i_\gamma + \Gamma^i_{jk}\,\dot x^j\dot x^k = 0} .
+\]
+De la même façon, il faut traduire $\delta L[\gamma]=0$ par une équation dans une carte.
+
+\video{00:37:32} On envisage toutes les petites variations de la courbe. Le point $p=\gamma(\lambda)$ a dans la carte les coordonnées $x^1_\gamma(\lambda), x^2_\gamma(\lambda),\dots,x^n_\gamma(\lambda)$, avec $x^i_\gamma = x^i\circ\gamma$ ; on s'autorise de petits déplacements $\delta x^i_\gamma$ de ces coordonnées.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[->] (-0.2,0) -- (1.9,0) node[right] {$x^1_\gamma(\lambda)$};
+  \draw[->] (0,-0.2) -- (0,1.9) node[above] {$x^2_\gamma(\lambda)$};
+  \draw plot[smooth] coordinates {(0.25,0.6) (0.6,0.8) (0.95,0.6) (1.25,0.75)};
+  \fill (0.25,0.6) circle (1pt);
+  \coordinate (P) at (5,1);
+  \fill (P) circle (1.5pt) node[below right] {$p=\gamma(\lambda)$};
+  \draw plot[smooth] coordinates {(5,1) (5.9,1.45) (6.8,1.35) (7.1,2.1) (7.7,2.7)};
+  \fill (7.7,2.7) circle (1.5pt);
+  \draw[->] (4.85,1.05) .. controls (4.2,1.3) and (3.5,1.1) .. (3.1,0.35);
+  \node[draw,inner sep=5pt] (d) at (9.4,2.4) {$\delta x^i_\gamma$};
+  \draw (d) ellipse (0.85 and 0.55);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:38:54} On peut soit faire directement ce calcul variationnel, soit reconnaître le principe variationnel rencontré en physique, le principe de moindre action :
+\[
+  \delta L = 0 ,\qquad S = \int \mathcal{L}(x^i,\dot x^i)\,\dd t ,\qquad
+  \delta S = 0 \ \longrightarrow\ \frac{\dd}{\dd t}\dron{\mathcal{L}}{\dot x^i} - \dron{\mathcal{L}}{x^i} = 0 ,
+\]
+et écrire les équations d'Euler--Lagrange. Il est probablement un peu plus rapide de faire le calcul directement.
+
+\video{00:40:25} Avec
+\[
+  v_\gamma = \dot x^i_\gamma\,\dron{}{x^i} ,
+\]
+la longueur s'écrit
+\[
+  L[\gamma] = \int_a^b\sqrt{g(v_\gamma,v_\gamma)}\ \dd\lambda
+            = \int_a^b\sqrt{g_{ij}\bigl(x\circ\gamma(\lambda)\bigr)\,\dot x^i_\gamma\,\dot x^j_\gamma}\ \dd\lambda ,
+\]
+où $g_{ij}$ dépend du point où l'on se trouve. La variation $\delta$ se comporte comme une dérivée ; la règle de Leibniz donne
+\[
+  \delta L \longrightarrow \int \frac{1}{2\sqrt{g_{ij}\dot x^i\dot x^j}}
+  \Bigl[\delta g_{ij}\,\dot x^i\dot x^j + \underbrace{g_{ij}\,(\delta\dot x^i)\,\dot x^j + g_{ij}\,\dot x^i\,\delta\dot x^j}_{\text{deux fois le même terme}}\Bigr]\dd\lambda ,
+\]
+les deux derniers termes étant égaux par symétrie de $g_{ij}$, puisque l'on somme sur $i$ et sur $j$.
+
+\video{00:44:01} Dans le premier terme, $g$ dépend des coordonnées de la courbe, qui subissent un petit déplacement :
+\[
+  \delta g_{ij} = \dron{g_{ij}}{x^k}\,\delta x^k .
+\]
+Dans le second, la dérivée d'une différence est la différence des dérivées :
+\[
+  \delta\dot x^i = \delta\,\frac{\dd x^i}{\dd\lambda} = \frac{\dd\,\delta x^i}{\dd\lambda} .
+\]
+
+\video{00:46:27} On choisit alors un paramètre tel que la vitesse soit égale à $1$,
+\[
+  g_{ij}\,\dot x^i_\gamma\,\dot x^j_\gamma = 1 ,
+\]
+ce qui est toujours possible, puisque la longueur de la courbe ne dépend pas du paramétrage. La racine vaut $1$, le facteur $2$ se simplifie dans le second terme, et il reste
+\[
+  \int\Bigl[\frac12\,\dron{g_{ij}}{x^k}\,\delta x^k\,\dot x^i\dot x^j + g_{ij}\,\dot x^j\,\frac{\dd\,\delta x^i}{\dd\lambda}\Bigr]\dd\lambda = 0 .
+\]
+
+\video{00:48:53} Comme pour établir les équations d'Euler--Lagrange, on intègre le second terme par parties :
+\[
+  \int_a^b u\,\dd v = \barre{\bigl[uv\bigr]_a^b} - \int_a^b v\,\dd u ,\qquad u\,\dd v \longrightarrow -v\,\dd u .
+\]
+Le terme de bord est nul parce que l'on fixe les deux extrémités, comme on cherche une action stationnaire entre deux instants que l'on ne change pas. Ici
+\[
+  u = g_{ij}\,\dot x^j ,\qquad \dd v = \dd\,\delta x^i ,
+\]
+donc $v=\delta x^i$, et la condition de longueur stationnaire devient
+\[
+  \delta L = 0 = \int\Bigl[\Bigl(\frac12\,\dron{g_{ij}}{x^k}\,\dot x^i\dot x^j\Bigr)\delta x^k
+  - \delta x^i\,\frac{\dd\bigl(g_{ij}\,\dot x^j\bigr)}{\dd\lambda}\Bigr]\dd\lambda .
+\]
+
+\video{00:53:52} La dérivée du produit se calcule encore par la règle de Leibniz, avec
+\[
+  \frac{\dd g_{ij}(x_\gamma(\lambda))}{\dd\lambda} = \dron{g_{ij}}{x^l}\times\frac{\dd x^l}{\dd\lambda} ,\qquad
+  \frac{\dd}{\dd\lambda}\dot x^j = \ddot x^j ,
+\]
+d'où
+\[
+  \frac{\dd\bigl(g_{ij}\,\dot x^j\bigr)}{\dd\lambda} = \dron{g_{ij}}{x^l}\,\dot x^l\dot x^j + g_{ij}\,\ddot x^j .
+\]
+
+\video{00:57:10} Pour mettre $\delta x^k$ en facteur, on renomme l'indice muet $i\to k$ dans ce second terme :
+\[
+  \delta L = \int\Bigl[\frac12\,\dron{g_{ij}}{x^k}\,\dot x^i\dot x^j - \dron{g_{kj}}{x^l}\,\dot x^l\dot x^j - g_{kj}\,\ddot x^j\Bigr]\,\delta x^k\ \dd\lambda .
+\]
+
+\video{00:59:38} Cette quantité doit être nulle pour n'importe quel changement de la courbe, donc $\forall\,\delta x^k$. Qu'une somme sur $k$ soit nulle n'implique pas en général que chacun de ses termes le soit ; mais ici elle doit l'être quel que soit $\delta x^k$. En prenant $\delta x^1\neq0$ et tous les autres $\delta x^k$ nuls, on voit que le facteur de $\delta x^1$ est nul, et de même pour les autres. Avec le changement d'indice muet $l\to i$, on obtient
+\[
+  \Rightarrow\quad g_{kj}\,\ddot x^j = \frac12\,\dron{g_{ij}}{x^k}\,\dot x^i\dot x^j - \dron{g_{kj}}{x^i}\,\dot x^i\dot x^j .
+\]
+
+\video{01:05:46} Pour des raisons purement esthétiques, afin d'obtenir une forme plus symétrique, on écrit le dernier terme comme la moitié de lui-même plus l'autre moitié ($1=\frac12+\frac12$), en échangeant dans la seconde les indices muets $i\leftrightarrow j$ :
+\[
+  \dron{g_{kj}}{x^i}\,\dot x^i\dot x^j = \frac12\,\dron{g_{kj}}{x^i}\,\dot x^i\dot x^j + \frac12\,\dron{g_{ki}}{x^j}\,\dot x^j\dot x^i .
+\]
+On peut alors mettre $\dot x^i\dot x^j$ en facteur :
+\[
+  g_{kj}\,\ddot x^j = \frac12\Bigl(\dron{g_{ij}}{x^k} - \dron{g_{kj}}{x^i} - \dron{g_{ki}}{x^j}\Bigr)\dot x^i\dot x^j
+  \qquad\Bigm\|\ \times\,(g^{-1})^{kl} .
+\]
+
+\video{01:09:31} Pour isoler la dérivée seconde, on multiplie par la matrice inverse, ce qui élimine l'indice $k$ :
+\[
+  \underbrace{(g^{-1})^{kl}\,g_{kj}}_{\delta^l_j}\,\ddot x^j = \ddot x^l ,
+\]
+donc
+\[
+  \ddot x^l - \frac12\,(g^{-1})^{kl}\Bigl(\dron{g_{ij}}{x^k} - \dron{g_{kj}}{x^i} - \dron{g_{ki}}{x^j}\Bigr)\dot x^i\dot x^j = 0 ,
+\]
+soit, en notant $g^{kl}$ les éléments de la matrice inverse,
+\[
+  \boxed{\ddot x^l_\gamma + \underbrace{\boxed{\frac12\,g^{kl}\Bigl(\dron{g_{kj}}{x^i} + \dron{g_{ki}}{x^j} - \dron{g_{ij}}{x^k}\Bigr)}}_{\textstyle\Gamma^l_{(x)\,ij}}\,\dot x^i_\gamma\,\dot x^j_\gamma = 0}
+\]
+
+\video{01:13:34} Si l'on appelle $\Gamma^l_{(x)\,ij}$ tout le facteur encadré, on reconnaît l'équation de la géodésique version 1, c'est-à-dire l'équation d'une courbe autoparallèlement transportée dans une variété dont la connexion a pour coefficients cette expression. Au départ, il n'y a pas de connexion dans la variété, seulement une métrique. On écrit la longueur, on cherche les courbes de longueur stationnaire, et l'on constate qu'elles obéissent à l'équation d'autotransport parallèle pour une connexion très particulière. On peut donc unifier les deux concepts de géodésique, aller tout droit et prendre le chemin le plus court, à condition de choisir précisément cette connexion.
+
+\section*{4) Connexion de Levi-Civita}
+
+\subsection*{a) Déf.}
+
+\video{01:16:27} Si la variété est munie d'une métrique non dégénérée (il le faut, puisque l'on a besoin de la matrice inverse),
+\[
+  (\M,\Ocal,\A_\infty,g) \ \longrightarrow\ \exists!\ \text{connexion affine, appelée \textbf{connexion de Levi-Civita}, telle que}
+\]
+\[
+  \boxed{\LC{v_\gamma} v_\gamma = 0} \quad\Longleftrightarrow\quad \boxed{\delta L[\gamma] = 0}
+\]
+\[
+  \text{« aller tout droit »}\quad\Longleftrightarrow\quad\text{« aller au plus court »}
+\]
+Une métrique est donc plus puissante qu'une dérivée covariante, puisque l'on peut tirer une dérivée covariante de la métrique. On pourrait très bien munir d'une autre connexion une variété qui a déjà une métrique ; mais il existe une unique connexion\footnote{NdR : l'unicité n'est vraie que si l'on impose aussi une torsion nulle (condition ajoutée au point~c). L'équation géodésique ne fait intervenir que la partie symétrique de $\Gamma^i_{jk}$ en $j,k$ : ajouter à la connexion une partie antisymétrique (torsion) ne change pas les géodésiques. Par ailleurs, l'équivalence s'entend pour un paramétrage à vitesse constante, comme celui choisi au point 3)~b), car $\delta L[\gamma]=0$ est invariant par reparamétrage alors que $\nabla_{v_\gamma}v_\gamma=0$ ne l'est pas.} telle que les deux définitions intuitives de la géodésique, aller tout droit et aller au plus court,\footnote{NdR : « au plus court » est à prendre au sens de « longueur stationnaire » ; une courbe de longueur stationnaire n'est pas nécessairement de longueur minimale.} coïncident, et elle est complètement déterminée par la métrique :
+\[
+  \boxed{\Gamma^i_{(x)\,jk} = \frac12\,g^{ia}_{(x)}\Bigl(\dron{g_{aj}}{x^k} + \dron{g_{ak}}{x^j} - \dron{g_{jk}}{x^a}\Bigr)}
+\]
+
+\video{01:20:41} Ces coefficients de la connexion sont exprimés dans la carte $x$, à partir de ceux de la métrique dans la même carte. Si l'on change de carte,
+\[
+  g^{(y)}_{ij} = \dron{x^a}{y^i}\,\dron{x^b}{y^j}\,g^{(x)}_{ab} ,
+\]
+et l'on peut vérifier, par un calcul long et fastidieux mais facile, que l'expression obtenue correspond bien à la transformation des coefficients d'une connexion, avec les termes tensoriels et les dérivées secondes. On sait d'avance que cela fonctionne : l'équation a été obtenue à partir de définitions abstraites, qui ne dépendent pas de la carte, et la carte $x$ du calcul n'a jamais été précisée.
+
+\subsection*{b) Compatibilité avec la métrique}
+
+\video{01:22:40} La connexion de Levi-Civita est compatible avec la métrique : la dérivée covariante de la métrique est nulle dans n'importe quelle direction.
+\[
+  \underline{\text{Th.}}\qquad \LC{X}\, g = 0 \quad \forall X .
+\]
+
+\video{01:25:00} On peut aussi le voir dans l'autre sens : si l'on cherche une connexion compatible avec la métrique, et que l'on exige qu'elle soit sans torsion, on trouve la connexion de Levi-Civita. C'est presque une réciproque ; il faut ajouter « sans torsion ».
+
+\medskip
+\noindent\textbf{NB :} La connexion de Levi-Civita est sans torsion.
+\medskip
+
+\noindent Il suffit en effet de regarder si $\Gamma^i_{jk}$ est égal à $\Gamma^i_{kj}$ : lorsqu'on échange $j$ et $k$, le terme en $\partial g_{jk}$ ne change pas, puisque $g$ est symétrique, et les deux autres termes s'échangent.
+
+\video{01:26:53} Pour montrer le théorème, il suffit de montrer que
+\[
+  \nabla_{\frac{\partial}{\partial x^k}}\, g = 0 ,\quad \forall k ,
+\]
+car $\nabla_X = X^k\,\nabla_{\frac{\partial}{\partial x^k}}$ par $C^\infty$-linéarité. La dérivée covariante d'un tenseur de rang~2 dans une direction donnée est un tenseur de rang~2, dont il faut montrer que chaque composante est nulle. Avec l'expression de la dérivée covariante d'un tenseur deux fois covariant, on veut donc
+\[
+  \boxed{\Bigl(\nabla_{\frac{\partial}{\partial x^k}}\,g\Bigr)_{ij} = \dron{g_{ij}}{x^k} - \Gamma^a_{ik}\,g_{aj} - \Gamma^b_{jk}\,g_{ib} = 0} .
+\]
+L'ordre des indices importe peu ici, puisque la connexion est sans torsion et que $g$ est symétrique.
+
+\video{01:29:26} Il faut donc montrer que
+\[
+  \underbrace{\Gamma^a_{ik}\,g_{aj}}_{\partial g+\partial g-\partial g} {}+ \Gamma^a_{jk}\,g_{ia} = \dron{g_{ij}}{x^k} .
+\]
+Le calcul, sans difficulté, est laissé au lecteur : on remplace $\Gamma^a_{ik}$ par son expression avec les bons indices ; le facteur $g^{-1}$ multiplié par $g_{aj}$ fait sortir un delta, et il reste une somme de dérivées de $g$, certaines avec un signe plus et une avec un signe moins. Le second terme s'obtient en échangeant $i$ et $j$. Les termes s'éliminent et il reste $\partial g_{ij}/\partial x^k$.
+
+\video{01:31:12} La formule de la dérivée covariante utilisée ci-dessus est celle que l'on a vue pour un tenseur de rang $(r,s)$ : un terme $+\Gamma$ pour chaque indice en haut, un terme $-\Gamma$ pour chaque indice en bas. Pour un champ de vecteurs, la règle de Leibniz donne
+\[
+  \nabla_{\frac{\partial}{\partial x^i}}\Bigl(X^j\dron{}{x^j}\Bigr)
+  = \dron{X^k}{x^i}\,\dron{}{x^k}
+  + X^j\,\underbrace{\Bigl(\nabla_{\frac{\partial}{\partial x^i}}\dron{}{x^j}\Bigr)}_{\textstyle\Gamma^k_{ji}\,\dron{}{x^k}} ,
+\]
+de sorte que la $k$-ième composante de la dérivée est la dérivée partielle de la $k$-ième composante, plus le terme en $\Gamma$. Pour une forme linéaire, la règle de Leibniz donne la même chose avec un signe moins.
+
+\subsection*{c) Unicité}
+
+\video{01:33:25} On peut ainsi définir la connexion de Levi-Civita d'une autre façon : la connexion de Levi-Civita est l'unique connexion affine \underline{SANS TORSION} telle que
+\[
+  \boxed{\nabla g = 0}\qquad (\forall X,\ \nabla_X g = 0) .
+\]
+
+\video{01:34:54} Pour le montrer, on écrit que $\nabla g=0$, donc que les composantes de $\nabla_{\frac{\partial}{\partial x^k}}g$ sont nulles, et l'on fait des permutations circulaires des indices $i,j,k$, ce qui n'est qu'un renommage. On obtient trois expressions de la même chose :
+\begin{align*}
+  &\dron{g_{ki}}{x^j} - \barre{\Gamma^a_{kj}\,g_{ai}} - \entoure{\Gamma^b_{ij}\,g_{kb}} = 0 \tag{1}\\
+  &\dron{g_{jk}}{x^i} - \entoure{\Gamma^a_{ji}\,g_{ak}} - \Gamma^b_{ki}\,g_{jb} = 0 \tag{2}\\
+  &\dron{g_{ij}}{x^k} - \Gamma^a_{ik}\,g_{aj} - \barre{\Gamma^b_{jk}\,g_{ib}} = 0 \tag{3}
+\end{align*}
+
+\video{01:38:03} On forme alors la combinaison
+\[
+  (1) - (2) - (3) .
+\]
+Si la connexion est sans torsion, $\Gamma^a_{ji}=\Gamma^a_{ij}$ ; comme $g$ est symétrique, les deux termes entourés sont égaux (au nom près de l'indice muet) et s'éliminent. De même, les deux termes barrés sont égaux et s'éliminent. Il reste $-2$ fois le terme $\Gamma^a_{ik}\,g_{aj}$ ;\footnote{NdR : le signe est $+2$. La combinaison $(1)-(2)-(3)$ donne $\frac{\partial g_{ki}}{\partial x^j}-\frac{\partial g_{jk}}{\partial x^i}-\frac{\partial g_{ij}}{\partial x^k}+2\,\Gamma^a_{ik}\,g_{aj}=0$, soit $\Gamma^a_{ik}\,g_{aj}=\frac12\bigl(\frac{\partial g_{jk}}{\partial x^i}+\frac{\partial g_{ij}}{\partial x^k}-\frac{\partial g_{ki}}{\partial x^j}\bigr)$, en accord avec l'expression encadrée au point~a).} ce terme est donc égal à la moitié d'une combinaison des trois dérivées de $g$, et en multipliant par la matrice inverse de $g$ on retrouve l'expression de la connexion de Levi-Civita :
+\[
+  \Gamma^i_{jk} = \frac12\,g^{ia}\Bigl(\dron{g}{x} + \dron{g}{x} - \dron{g}{x}\Bigr) .
+\]
+
+\video{01:41:14} La condition $\nabla g=0$ et l'absence de torsion caractérisent donc entièrement $\Gamma$. On peut ainsi caractériser la connexion de Levi-Civita de deux façons : c'est celle pour laquelle aller tout droit et aller au plus court est la même chose ; ou bien c'est l'unique connexion sans torsion qui est compatible avec la métrique, au sens où $\nabla g=0$.
+
+\clearpage
+\appendix
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{c000 : tableau de \vlien{00:02:18} à \vlien{00:12:30}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{c001 : tableau de \vlien{00:15:13} à \vlien{00:25:28}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{c002 : tableau de \vlien{00:18:10} à \vlien{00:31:58}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{c003 : tableau de \vlien{00:25:34} à \vlien{00:35:44}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{c005 : tableau de \vlien{00:35:41} à \vlien{00:48:14}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{c004 : tableau de \vlien{00:39:17} à \vlien{00:40:17}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{c006 : tableau de \vlien{00:44:05} à \vlien{00:56:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{c007 : tableau de \vlien{00:52:48} à \vlien{01:05:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{c008 : tableau de \vlien{00:54:00} à \vlien{01:11:34}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{c009 : tableau de \vlien{00:58:42} à \vlien{01:16:07}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{c010 : tableau de \vlien{01:11:49} à \vlien{01:19:10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{c011 : tableau de \vlien{01:13:28} à \vlien{01:22:10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{c012 : tableau de \vlien{01:13:43} à \vlien{01:29:08}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c014.jpg}
+\caption*{c014 : tableau de \vlien{01:29:56} à \vlien{01:34:44}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c013.jpg}
+\caption*{c013 : tableau de \vlien{01:30:08} à \vlien{01:32:59}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c016.jpg}
+\caption*{c016 : tableau de \vlien{01:32:20} à \vlien{01:42:00} (fin de séance)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/c015.jpg}
+\caption*{c015 : tableau de \vlien{01:32:29} à \vlien{01:36:14}}
+\end{figure}
+
+\end{document}

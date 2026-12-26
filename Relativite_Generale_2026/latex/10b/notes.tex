@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/SFWK9dI1XK8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/SFWK9dI1XK8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,calc}
+\newcommand{\dpart}[1]{\frac{\partial}{\partial x^{#1}}}
+\newcommand{\nab}[1]{\nabla_{\!\dpart{#1}}}
+\DeclareMathOperator{\Bra}{Bra}
+\DeclareMathOperator{\Ket}{Ket}
+\DeclareMathOperator{\dive}{div}
+
+\title{Relativité Générale (2026) -- Séance 10b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{4) Connexion de L--C.}
+
+\video{00:00:00} On ne revient pas sur les deux caractérisations de la connexion de Levi-Civita : c'est l'unique connexion sans torsion telle que $\nabla g=0$.
+
+\subsection*{d) Conséquence}
+
+\video{00:00:30} La condition $\nabla g=0$ porte un nom. On peut voir $\nabla g$ comme un tenseur de rang un de plus que $g$ : il prend un vecteur en plus. Dire qu'il est nul, c'est dire que
+\[
+\forall X\qquad \boxed{\;\nabla_X\, g=0\;}
+\]
+C'est la \emph{compatibilité connexion/métrique}.
+
+\video{00:01:12} Une autre façon d'exprimer cette propriété très importante est la suivante : un transport parallèle ne change pas le produit scalaire entre deux vecteurs. On part d'un point avec deux vecteurs $V$ et $W$, que l'on transporte parallèlement à eux-mêmes le long d'une courbe quelconque $\gamma$ ; on obtient à l'arrivée $V'$ et $W'$. Le produit scalaire, au sens de l'application de la forme bilinéaire symétrique non dégénérée $g$, est le même au départ et à l'arrivée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  % partie gauche
+  \node (A) at (0,0) {$g(V,W)$};
+  \node[anchor=base west] (B) at (-0.72,-2.7) {$g(V',W')=g(V,W)$};
+  \draw[->] (-0.12,-0.3) -- (-0.12,-2.25);
+  \draw[->] (0.38,-0.3) -- (0.38,-2.25);
+  \node[right] at (0.5,-1.25) {transport $/\!/$};
+  % partie droite
+  \begin{scope}[shift={(4.6,0.9)}]
+    \coordinate (P) at (1.85,-3.6);
+    \coordinate (Q) at (5.7,-2.45);
+    \draw[thick] (P) .. controls (2.3,-2.5) and (2.9,-2.2) .. (3.7,-2.6)
+                 .. controls (4.4,-2.95) and (5.1,-3.15) .. (Q);
+    \fill (P) circle (1.8pt) (Q) circle (1.8pt);
+    \draw[->,thick] (P) -- (1.6,-2.4) node[left] {$V$};
+    \draw[->,thick] (P) -- (2.85,-4.15) node[below] {$W$};
+    \draw[->,thick] (Q) -- (6.0,-1.2) node[above] {$V'$};
+    \draw[->,thick] (Q) -- (6.95,-2.8) node[right] {$W'$};
+    \foreach \x/\y/\u/\v in {2.05/-3.2/0/0.8, 2.42/-2.75/0.04/0.8, 2.95/-2.45/0.16/0.8, 3.7/-2.6/0.3/0.7, 4.35/-2.88/0.2/0.8}
+      \draw[gray] (\x,\y) -- ++(\u,\v);
+    \foreach \x/\y/\u/\v in {2.05/-3.2/0.65/-0.3, 2.42/-2.75/0.65/-0.32, 2.95/-2.45/0.8/-0.4, 4.0/-2.74/0.75/-0.36, 4.6/-2.95/0.75/-0.3}
+      \draw[gray] (\x,\y) -- ++(\u,\v);
+    \node at (3.42,-2.1) {$\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\end{figure}
+
+Selon la formulation intuitive, faire un transport parallèle, c'est ne pas changer de vecteur. Prise au pied de la lettre, cette phrase n'a pas de sens, puisque le vecteur d'arrivée n'appartient pas au même espace que le vecteur de départ. Mais le transport parallèle dit bien que la variation du vecteur pendant le transport est nulle. Si, le long de la courbe, $V'$ est \og le même \fg{} que $V$ et $W'$ \og le même \fg{} que $W$, on aimerait que leur produit scalaire soit aussi le même : c'est ce que garantit la compatibilité.
+
+\video{00:04:13} L'autre conséquence, très importante et très utilisée, est que la dérivée covariante commute avec les deux applications $\Bra$ et $\Ket$. Dès lors qu'on a une métrique symétrique non dégénérée, on a en effet un isomorphisme entre $\Gamma(TM)$ et $\Gamma(T^*M)$, c'est-à-dire entre champs de vecteurs et champs de covecteurs.
+\[
+\nabla g=0\;\Longrightarrow\;\boxed{\;\nabla\ \text{commute avec}\ \Bra\ \text{et}\ \Ket\;}
+\]
+Si $X$ est un champ de vecteurs, $\Bra(X)$ est un champ de covecteurs. La dérivée covariante $\nabla_YX$ est un nouveau champ de vecteurs, dont on peut prendre le $\Bra$ ; le $\Bra$ de la dérivée covariante est la dérivée covariante du $\Bra$. C'est $g$ qui fournit l'application $\Bra$ :
+\[
+\begin{tikzcd}[row sep=small, column sep=large]
+|[draw,circle,inner sep=2pt]| g \arrow[r] & \Gamma(TM) \arrow[r,"\Bra"] & \Gamma(T^*M)\\
+& X \arrow[r] & \Bra(X)=\Bra(X)_i\,dx^i\\
+& \nabla_YX \arrow[r] & \Bra(\nabla_YX)=\nabla_Y\bigl(\Bra(X)\bigr)
+\end{tikzcd}
+\]
+
+\video{00:06:15} Pour voir ce résultat comme conséquence de la compatibilité, il suffit de se rappeler que le $\Bra$ associé à un vecteur est la forme linéaire qui réalise le produit scalaire avec ce vecteur :
+\[
+\Bra(X)=g(X,\,\cdot\,).
+\]
+On obtient alors la dérivée covariante d'un tenseur appliqué à un vecteur, à laquelle s'applique la règle de Leibniz, vue dans les axiomes de la dérivée covariante :
+\begin{align*}
+\nabla_Y\bigl(\Bra(X)\bigr)&=\nabla_Y\,g(X,\,\cdot\,)\\
+&=(\nabla_Y g)(X,\,\cdot\,)+g\bigl(\nabla_Y(X),\,\cdot\,\bigr)\\
+&=g\bigl(\nabla_Y(X),\,\cdot\,\bigr)\\
+&=\Bra\bigl(\nabla_Y(X)\bigr).
+\end{align*}
+Le premier terme disparaît parce que la dérivée covariante de $g$ est nulle dans n'importe quelle direction. Le second est bien un champ de covecteurs : il prend un vecteur et donne la fonction qui, en chaque point, vaut le produit scalaire avec $\nabla_Y(X)$ en ce point. On a donc
+\[
+\boxed{\;\nabla_Y\bigl(\Bra(X)\bigr)=\Bra\bigl(\nabla_Y(X)\bigr)\;}
+\]
+Le $\Ket$ étant l'application inverse, on a de même, pour un champ de covecteurs $\omega$,
+\[
+\nabla_X\bigl[\Ket(\omega)\bigr]=\Ket(\nabla_X\,\omega).
+\]
+
+\video{00:09:53} Cette propriété n'est pas souvent exprimée de cette façon : on regarde plutôt les composantes. Celles du $\Bra$ de $X$, et inversement celles du $\Ket$ associé à un champ de covecteurs $\omega$, s'écrivent
+\[
+\boxed{\;
+\begin{aligned}
+X_i&=g_{ij}\,X^j\\
+\omega^i&=g^{ij}\,\omega_j
+\end{aligned}\;}
+\]
+Les matrices $g_{ij}$ et $g^{ij}$ (cette dernière étant $g$ inverse) servent à baisser et à monter les indices. On dit donc souvent que la dérivée covariante commute avec la montée et la descente d'indices : baisser l'indice puis dériver, ou dériver puis baisser l'indice, donne le même résultat. Formellement, c'est la commutation ci-dessus.
+
+\video{00:11:03} Écrite avec les indices, la commutation conduit très vite à des difficultés. On écrit par exemple la dérivée dans la direction $\dpart{k}$ de $X_i=g_{ij}X^j$ et on applique Leibniz : le premier terme est nul par compatibilité, il reste le second, et l'on dit que \og ça a commuté \fg. Mais l'expression $\nab{k}X_i$, que l'on trouve partout, est extraordinairement ambiguë. Telle quelle, on y voit une fonction, la $i$-ème composante de $X$, et donc la dérivée covariante d'une fonction, qui vaut par définition $\frac{\partial X_i}{\partial x^k}$. Or ce n'est pas ce que l'on veut dire : il s'agit de la $i$-ème composante de la dérivée covariante de $X$, soit
+\[
+\boxed{\Bigl(\nab{k}X\Bigr)_i}=\nab{k}\bigl(g_{ij}\,X^j\,dx^i\bigr)
+\quad\longrightarrow\quad
+\frac{\partial X_i}{\partial x^k}-\Gamma^l_{ik}\,X_l .
+\]
+Dans un cas on n'a que le terme $\frac{\partial X_i}{\partial x^k}$, dans l'autre on a l'expression tout entière. La dérivée covariante d'un champ de vecteurs, avec les parenthèses, est un champ de vecteurs, qui a des composantes ; la dérivée covariante d'une fonction est une fonction. Cette confusion conduit à des erreurs récurrentes et à des formules tout simplement fausses : c'est pour les éviter qu'il faut préciser à chaque fois de quels objets on parle.
+
+\video{00:16:06} L'isomorphisme canonique entre vecteurs et covecteurs existe parce qu'on a une application bilinéaire symétrique non dégénérée. On passe son temps à considérer des objets avec un indice en haut, puis à baisser cet indice ; mais ce n'est plus le même objet : les $X^i$ sont les composantes d'un vecteur, les $X_i$ celles d'une forme linéaire. Elles sont reliées par l'isomorphisme canonique que donne la métrique. Il faut pour cela que la métrique soit inversible, c'est-à-dire non dégénérée ; sinon on ne peut pas repasser du $\Bra$ au $\Ket$ ou du $\Ket$ au $\Bra$.
+
+\video{00:18:41} Pour lever l'ambiguïté, il faut donc écrire les parenthèses. Dans la plupart des livres, elles sont sous-entendues, ce qui est dangereux, car on a parfois réellement besoin de dériver une fonction de façon covariante. C'est le cas quand on définit les $\Gamma$ en développant par Leibniz
+\[
+\nab{i}\Bigl(X^j\,\dpart{j}\Bigr).
+\]
+Le premier terme contient $\nab{i}(X^j)=\dfrac{\partial X^j}{\partial x^i}$, qui est bien la dérivée de la fonction $X^j$ : c'est la dérivée de la $j$-ème composante, et non la $j$-ème composante $\bigl(\nab{i}X\bigr)^j$ de la dérivée, ce qui n'a rien à voir.\footnote{NdR : au tableau (photo c001), l'expression avec parenthèses $\bigl(\nab{i}X\bigr)^j$ est suivie de $=\frac{\partial X^j}{\partial x^i}$. Prise à la lettre, cette égalité est fausse (il manque le terme en $\Gamma$) ; elle ne vaut que pour la dérivée de la fonction $X^j$, comme l'indiquent les paroles.}
+
+\video{00:20:51} De même, l'objet $X_i=g_{ij}X^j$ n'est défini à partir du champ de vecteurs $X$ que s'il y a une métrique. Un champ de vecteurs a des composantes contravariantes ; écrire le même champ de vecteurs avec des composantes covariantes n'a aucun sens. Il s'agit d'un autre objet, le champ de covecteurs associé par l'isomorphisme canonique $\Bra$, dont $X_i=g_{ij}X^j$ est la traduction en coordonnées.
+
+\video{00:22:47} Même avec les parenthèses, il reste une difficulté dans $\bigl(\nab{k}X\bigr)_i$ : $X$ y désigne-t-il le champ de vecteurs ou le champ de covecteurs ? Si l'expression a une composante en bas, c'est un covecteur ; or la dérivée covariante d'un objet n'est un covecteur que si cet objet en est un. On ne parle donc pas ici de $X$ vecteur, mais de $X$ covecteur, alors que la lettre est la même. C'est ce que précise la notation $X^\flat$ :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node (E) at (0,0) {$\displaystyle\Bigl(\nab{k}X^{\flat}\Bigr)_i$};
+  \node (F) at (2.0,0) {$\displaystyle =\ \frac{\partial X_i}{\partial x^k}$};
+  \node (N) at (-0.3,-1.7) {$\notin\Gamma(TM)$};
+  \node (O) at (-0.1,-2.35) {$\Gamma(T^*M)$};
+  \draw[->] (0.32,-0.15) -- (-0.1,-1.42);
+\end{tikzpicture}
+\end{center}
+L'égalité avec $\frac{\partial X_i}{\partial x^k}$ correspond à la lecture naïve de $\nab{k}X_i$ comme dérivée d'une fonction.\footnote{NdR : sous la forme finale qu'elle a au tableau (photo c002), avec les parenthèses et le $\flat$, l'égalité est fausse : $\bigl(\nab{k}X^\flat\bigr)_i=\frac{\partial X_i}{\partial x^k}-\Gamma^l_{ik}X_l$, comme écrit plus haut.}
+
+\video{00:23:41} On utilise la même lettre pour le bra et le ket, comme pour $|\psi\rangle$ et $\langle\psi|$ en physique quantique, parce que des signes autour indiquent duquel on parle. Avec les composantes, c'est la place de l'indice qui le dit : $X^i$ pour le vecteur, $X_i$ pour le covecteur. Mais dans $\bigl(\nab{k}X\bigr)_i$, l'indice est à l'extérieur, et il faut comprendre que l'on dérive $X$ en tant que covecteur associé au champ de vecteurs de départ, c'est-à-dire $\Bra(X)$, avant de prendre la $i$-ème composante. C'est l'intérêt des applications $\Bra$ et $\Ket$, que certains appellent bémol et dièse. Les noms bra et ket sont plus explicites pour qui a fait de la physique quantique : le bra est la forme linéaire, le ket est le vecteur.
+
+\video{00:25:47} Pour travailler avec les composantes, il faut donc écrire explicitement le champ de covecteurs, avec les $dx^i$, puis en prendre la composante voulue. Mieux vaut travailler abstraitement avec les objets, qui sont bien définis : le $\Bra$ d'un champ de vecteurs est un champ de covecteurs, et si l'on veut des composantes, on spécifie une base et on écrit $\Bra(X)=\Bra(X)_i\,dx^i$. De même, on lit toujours dans les livres \og le vecteur $X^i$ \fg. Or $X^i$ est un nombre, ou quatre nombres si $i$ prend quatre valeurs ; le vecteur, c'est
+\[
+X^i\,\dpart{i}.
+\]
+Ce problème d'ambiguïté sur les objets manipulés revient à chaque calcul ; il oblige à écrire les choses proprement.
+
+\section*{5) Tenseurs associés à la courbure}
+
+\subsection*{a) Courbure de Riemann--Christoffel}
+
+\video{00:28:55} Il y a plusieurs noms pour cet objet ; on l'appelle parfois courbure de Riemann--Christoffel, et on le distingue ici par ce nom de la courbure de Riemann. Celle-ci est le tenseur de rang $(1,3)$ rappelé précédemment :
+\[
+R(\omega,Z,X,Y)=\omega\bigl(\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\bigr).
+\]
+Il a pour composantes, avec un indice en haut et trois en bas,
+\[
+R^a{}_{bij}=R\Bigl(dx^a,\dpart{b},\dpart{i},\dpart{j}\Bigr)=\partial\Gamma-\partial\Gamma+\Gamma\Gamma-\Gamma\Gamma ,
+\]
+avec les indices qui conviennent, calculés explicitement la fois précédente.
+
+\video{00:30:40} On se place maintenant dans une variété munie d'une métrique, et donc de la connexion de Levi-Civita associée. Celle-ci n'est pas une donnée supplémentaire : c'est la métrique qui la donne.
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node at (0,0) {$\bigl(\mathcal M,\ \mathcal O,\ \mathcal A,\ g,\ \ {}^{LC}\nabla\,\bigr)$};
+  \draw[->] (0.55,-0.25) to[bend right=50] (1.2,-0.22);
+  \node at (1.4,-0.75) {$\Big\Downarrow$};
+  \node at (1.42,-1.4) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+Christoffel est aussi le nom que l'on donne aux fonctions $\Gamma$. On parle souvent de symboles de Christoffel de façon générique, mais ce nom est normalement réservé au cas d'une connexion de Levi-Civita. Ce sera toujours le cas dorénavant : si l'on a une métrique, il n'y a pas à chercher une connexion ailleurs. La métrique est une donnée plus forte que la connexion.
+
+\video{00:32:17} Avec la métrique, on peut baisser les indices et transformer le tenseur de Riemann en un nouveau tenseur, celui de Riemann--Christoffel (R--C), dont toutes les composantes sont en bas :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node (R) at (0,0) {Riemann};
+  \node[right] at (1.1,0) {rang $(1,3)$};
+  \node (C) at (0,-1.5) {\underline{R--C}};
+  \node[right] at (1.1,-1.5) {rang $(0,4)$};
+  \draw[->] (R.south west) to[bend right=25] (C.north west);
+\end{tikzpicture}
+\end{center}
+\[
+\boxed{R_{abij}}=g_{al}\,R^l{}_{bij}\qquad\text{et}\qquad R^a{}_{bij}=(g^{-1})^{al}\,R_{lbij}.
+\]
+On baisse l'indice par la métrique, et on le remonte par la métrique inverse. Il y a donc une correspondance biunivoque entre les deux tenseurs, un isomorphisme donné par la métrique, exactement comme au rang $1$ entre les bras et les kets. Comme pour les bras et les kets aussi, on leur donne la même lettre : si l'on écrit seulement $R$, on ne sait pas duquel on parle. Ce nouvel objet découle directement du premier ; il ne contient ni information ni structure supplémentaire.
+
+\subsection*{b) Symétries}
+
+\video{00:34:49} Les symétries de la courbure dans les indices sont les suivantes. La première est évidente. Si l'on échange les deux derniers vecteurs, le commutateur devient l'opposé de lui-même, et le terme en $[X,Y]$ aussi : $R(X,Y)=-R(Y,X)$. Donc $R(\omega,Z,X,Y)=-R(\omega,Z,Y,X)$ et, les composantes n'en étant qu'un cas particulier,
+\[
+\bullet\quad R_{abij}=-R_{abji}.
+\]
+C'était déjà vrai avec l'indice $a$ en haut.
+
+\video{00:36:12} On peut se demander pourquoi préférer ce tenseur au précédent. Au fond, c'est le même objet, avec le même contenu géométrique : la non-commutation des dérivées secondes. La métrique permet de changer un tenseur en un tenseur de rang différent, de même somme des rangs, et certaines propriétés sont plus faciles à écrire avec $R_{abij}$.
+
+\video{00:37:10} La deuxième propriété est l'antisymétrie sur les deux premiers indices :
+\[
+\bullet\quad R_{abij}=-R_{baij}\qquad\qquad\boxed{\nabla g=0}
+\]
+Sa démonstration, un peu plus fastidieuse, n'est pas faite ici ; elle utilise la compatibilité de la métrique et de la dérivée covariante, $\nabla g=0$. Cette propriété n'a pas vraiment de sens sur le tenseur de Riemann proprement dit, vu la façon dont il est défini.
+
+\video{00:38:14} Il y a en fait deux paires d'indices : $ij$, celle des dérivées qui commutent ou ne commutent pas, et $ab$, celle de l'opérateur qui s'applique à $Z$ pour donner un autre vecteur, c'est-à-dire la partie tenseur de rang $(1,1)$. Si l'on intervertit ces deux paires, rien ne change :
+\[
+\bullet\quad R_{abij}=R_{ijab}.
+\]
+
+\video{00:38:56} Vient enfin la première identité de Bianchi. On garde l'indice $a$ et on effectue des permutations circulaires sur les autres :
+\[
+\bullet\quad\text{1\textsuperscript{ère} identité de Bianchi :}\quad R_{abij}+R_{aijb}+R_{ajbi}=0.
+\]
+Elle s'obtient à partir de l'identité de Jacobi des opérateurs, déjà rencontrée avec les commutateurs $\bigl[\hat A,[\hat B,\hat C]\bigr]$ en physique quantique :
+\[
+\bigl[\nabla_X,[\nabla_Y,\nabla_Z]\bigr]+\bigl[\nabla_Y,[\nabla_Z,\nabla_X]\bigr]+\bigl[\nabla_Z,[\nabla_X,\nabla_Y]\bigr]=0 ,
+\]
+en y reportant l'expression de $R(X,Y)$ en fonction du commutateur.\footnote{NdR : l'identité de Jacobi pour les opérateurs $\nabla_X,\nabla_Y,\nabla_Z$ conduit en fait à la \emph{seconde} identité de Bianchi, qui porte sur les dérivées covariantes de la courbure. La première identité, algébrique, provient de la torsion nulle et de l'identité de Jacobi pour les crochets de champs de vecteurs, $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$.} L'identité de Jacobi est une relation de structure, purement algébrique, vraie pour n'importe quels opérateurs : il suffit de développer les commutateurs, et tous les termes s'en vont.
+
+\video{00:42:13} Le point clé est que, du fait de ces symétries, les composantes du tenseur ne sont pas toutes indépendantes.
+\[
+\rightarrow\ \text{nb de composantes indép}^{\text{dtes}}:\quad \frac{n^2(n^2-1)}{12}\ \xrightarrow{\;n=4\;}\ 20 .
+\]
+A priori, quatre indices prenant chacun quatre valeurs donnent $4^4=256$ valeurs ; les symétries n'en laissent que $20$ indépendantes. Neuf d'entre elles sont associées au tenseur de Ricci.\footnote{NdR : en dimension $4$, le tenseur de Ricci de la connexion de Levi-Civita est symétrique et a $10$ composantes indépendantes ; $9$ est le nombre de composantes de sa partie sans trace.}
+
+\subsection*{c) Tenseur de Ricci}
+
+\video{00:44:02} Le tenseur de Ricci est un tenseur de rang $(0,2)$, comme la métrique. On peut le définir par ses composantes, en contractant le premier indice du tenseur de Riemann avec le troisième :
+\[
+\boxed{R_{ij}=R^k{}_{ikj}}
+\]
+Il y a une somme sur $k$ : c'est une trace, comme la somme des coefficients diagonaux d'une matrice. La trace sur les deux premiers indices est nulle\footnote{NdR : cette trace est nulle pour la connexion de Levi-Civita, grâce à $R_{abij}=-R_{baij}$, mais pas pour une connexion quelconque.} ; celle du premier avec le dernier donne, par antisymétrie, l'opposé de celle-ci. Il n'y a donc qu'une seule trace qui ait du contenu, et on choisit celle-là ; l'autre choix aurait seulement donné l'opposé.
+
+\video{00:45:29} Ce tenseur est \emph{défini même sans métrique}. Il suffit d'avoir une dérivée covariante, sans laquelle il n'y aurait pas de tenseur de courbure. $R_{abij}$, au contraire, n'est pas défini sans métrique, puisqu'il en faut une pour baisser l'indice.
+
+\subsection*{d) Courbure scalaire de Ricci}
+
+\video{00:46:08} Ricci s'appelait de son nom complet Ricci-Curbastro, ce qui ne s'invente pas pour qui fait de l'astrophysique en espace courbe. Après son tenseur, voici sa courbure scalaire, qui en est la trace :
+\[
+R=R^i{}_i=g^{ij}\,R_{ji}.
+\]
+On ne peut pas prendre directement la trace de $R_{ij}$, qui est de rang $(0,2)$ et n'est pas une vraie matrice. Il faut d'abord monter un indice avec la métrique :
+\[
+R^i{}_j=g^{ia}\,R_{aj}.
+\]
+On a alors un tenseur de rang $(1,1)$, qui peut être vu comme une application linéaire, dont on prend la trace en faisant $j=i$ et en sommant sur $i$. L'ordre des indices n'importe pas ici, puisque $g$ et son inverse sont symétriques.
+
+\video{00:49:00} Contrairement au tenseur de Ricci, la courbure scalaire \emph{nécessite la métrique} : il n'y a pas de scalaire de Ricci dans une variété simplement munie d'une connexion.
+
+\subsection*{e) Tenseur d'Einstein}
+
+\video{00:49:36} Le tenseur d'Einstein est formé à partir des précédents. C'est aussi un tenseur de rang $(0,2)$, dont on peut monter un ou deux indices puisqu'on dispose d'une métrique :
+\[
+\boxed{\;G_{\mu\nu}=R_{\mu\nu}-\frac12\,R\,g_{\mu\nu}\;}
+\ \overset{\substack{\text{Relat. G}\\ \downarrow}}{=}\ \frac{8\pi G}{c^4}\,T_{\mu\nu}
+\]
+La seconde égalité, ce sont les équations de la relativité générale. Pour l'instant, rien ne permet de l'affirmer ; on sait seulement que le tenseur $G_{\mu\nu}$ peut être formé dans toute variété différentielle munie d'une métrique, et seulement dans ce cas, puisque la métrique intervient à la fois dans $R$ et dans $g_{\mu\nu}$.
+
+\video{00:52:15} La logique d'ensemble est la suivante. On part d'une variété topologique avec une structure différentielle. Un champ de métrique y fournit une connexion compatible avec la métrique, celle de Levi-Civita : le transport parallèle de deux vecteurs ne change pas leur produit scalaire, et l'isomorphisme canonique entre bras et kets commute avec la dérivée covariante. Comme toute connexion, elle a un contenu tensoriel. La torsion est ici nulle par construction : demander que les deux façons de parler de géodésique (\og je vais tout droit \fg{} et \og je suis le chemin le plus court \fg) soient équivalentes impose une connexion sans torsion. L'autre contenu tensoriel est la courbure de Riemann, dont on tire, grâce à la métrique, la courbure de Riemann--Christoffel, puis le tenseur de Ricci, le scalaire de Ricci et enfin le tenseur d'Einstein.
+
+\video{00:54:12} Il y a moins d'information dans le tenseur de Ricci que dans le tenseur de courbure complet : plusieurs courbures de Riemann ont la même courbure de Ricci. De même, le tenseur d'Einstein contient moins d'information que le tenseur de courbure. Les équations d'Einstein ne contraignent donc pas tous les éléments de la courbure.
+
+\video{00:55:12} Par ailleurs, la courbure est de la forme
+\[
+\frac{\partial\Gamma}{\partial x}+\Gamma\Gamma ,\qquad\text{avec}\qquad \Gamma=\frac12\,g^{\cdot\cdot}\Bigl(\frac{\partial g}{\partial x}\cdots\Bigr).
+\]
+Les $\Gamma$ contiennent des dérivées premières de la métrique ; la courbure contient donc ses dérivées secondes. Autrement dit, les équations d'Einstein sont des équations aux dérivées partielles du deuxième ordre dans la métrique, avec des termes non linéaires, donc très compliquées. Elles contraignent la métrique à partir du tenseur énergie-impulsion, c'est-à-dire à partir de la matière. Telle est la structure de la relativité générale.
+
+\video{00:56:51} Il restera à voir d'où vient ce lien : pourquoi Einstein a pensé pouvoir traiter la gravitation, engendrée par la matière, comme un effet de courbure, et comment on trouve précisément cette équation. L'idée de base est que la matière influe sur la géométrie. Il n'y a pas de force de gravitation au sens ordinaire : les corps en chute libre vont tout droit, ils suivent des géodésiques dans un espace-temps courbe.
+
+\video{00:57:50} On pourrait songer à écrire directement
+\[
+R_{\mu\nu}=\frac{8\pi G}{c^4}\,T_{\mu\nu},
+\]
+et c'est d'ailleurs l'équation qu'Einstein a écrite avant de trouver la bonne. La source de la gravitation, la matière, est décrite par un tenseur de rang $2$ ; or il y a dans la géométrie un tenseur de rang $2$ donné directement, sans même avoir besoin d'une métrique. À l'ordre zéro, cela semble convenir.
+
+\video{00:58:41} Le problème apparaît quand on prend la dérivée covariante. On a
+\[
+\nabla_\mu T^{\mu\nu}=0 ,\qquad\text{mais}\qquad \nabla_\mu R^{\mu\nu}\neq0 .
+\]
+La première relation exprime la conservation locale de l'énergie : c'est l'analogue, pour ce tenseur de rang $2$, de l'équation $\dive\vec{\jmath}+\frac{\partial\rho}{\partial t}=0$ qui traduit la conservation de la matière ou de la charge électrique. La solution ne peut donc pas être celle-là, et au tableau l'égalité est finalement barrée :
+\[
+R_{\mu\nu}\neq\frac{8\pi G}{c^4}\,T_{\mu\nu}.
+\]
+En tâtonnant, on peut trouver que la bonne expression est celle du tenseur d'Einstein. Hilbert, lui, y est arrivé un peu avant Einstein par un principe variationnel, en écrivant ce que serait l'action de l'espace-temps ; ce point sera expliqué à la séance suivante.
+
+\section*{6) Remarque : gravitation newtonienne \normalfont\fbox{Newton--Cartan}}
+
+\video{01:00:24} Tout le cadre conceptuel est maintenant posé pour faire de la relativité générale. Mais on peut déjà lire la gravitation newtonienne comme un effet de courbure de l'espace-temps : c'est ce qu'on appelle parfois la théorie de Newton--Cartan, du nom de Cartan, qui y a en partie travaillé.
+
+\video{01:01:43} La gravitation newtonienne s'écrit
+\[
+m\vec a=\vec f_{\text{grav}}=m\vec g ,
+\]
+où $\vec g$ est le champ de gravitation, et non la métrique : aucune métrique n'intervient ici, il n'y a donc pas d'ambiguïté. Le principe d'équivalence fait que les $m$ se simplifient :
+\[
+\vec a=\vec g .
+\]
+S'il y a des forces d'inertie, on peut les inclure dans $\vec g$, et la loi reste la même. C'est l'expression en termes de vecteurs, sans coordonnées. Dans une carte $x$, par exemple en coordonnées cartésiennes dans un référentiel galiléen, les trajectoires gravitationnelles s'écrivent
+\[
+\boxed{\;\ddot x^{\,i}=g^i\;}\qquad i=1,2,3,\qquad\qquad \dot{}\;\equiv\frac{d}{dt},
+\]
+où les $g^i$ sont les composantes du vecteur $\vec g$ dans la base associée aux coordonnées.
+
+\video{01:03:39} On effectue maintenant une petite transformation :
+\begin{align*}
+\ddot x^{\,i}-g^i&=0\\
+\ddot x^{\,i}-g^i\times1\times1&=0 \qquad\text{avec}\qquad 1=\frac{dt}{dt}.
+\end{align*}
+On change alors de perspective. Au lieu d'un espace à trois dimensions avec un temps extérieur, on considère l'espace-temps, l'espace-temps newtonien, avec un temps absolu sans aucun lien géométrique avec l'espace. On appelle simplement coordonnée $0$ le temps :
+\[
+x^0=t,\quad x^1=x,\quad x^2=y,\quad x^3=z ,
+\]
+et l'équation des trajectoires devient, dans cette carte,
+\[
+\ddot x^{\,i}-g^i\,\dot x^0\,\dot x^0=0 .
+\]
+
+\video{01:06:33} Ceci est l'équation géodésique
+\[
+\ddot x^{\,i}+\Gamma^i_{jk}\,\dot x^j\,\dot x^k=0
+\]
+d'un espace-temps dont la connexion est donnée par
+\[
+\Gamma^i_{jk}=0\quad\forall i,j,k\qquad\text{SAUF}\qquad \Gamma^i_{00}=-g^i(x).
+\]
+Une connexion peut en effet être n'importe quoi : on a un choix gigantesque, celui de $64$ fonctions qui dépendent du point.
+
+\video{01:08:14} Autrement dit, les trajectoires gravitationnelles newtoniennes sont les géodésiques d'un espace-temps courbe. La connexion ci-dessus est une connexion en bonne et due forme, même si ce n'est pas une connexion métrique, c'est-à-dire la connexion de Levi-Civita d'une métrique. On peut donc voir la gravitation newtonienne comme la manifestation d'une courbure de l'espace-temps, avec la plupart des $\Gamma$ identiquement nuls partout.
+
+\video{01:09:26} Dès qu'on a une connexion, on a sa courbure, et on peut calculer le tenseur de Riemann associé. Presque tous les $\Gamma$ étant nuls, il ne reste que les dérivées de $\Gamma^i_{00}$ par rapport aux coordonnées spatiales. Toutes les composantes sont nulles sauf\footnote{NdR : par antisymétrie sur les deux derniers indices, les composantes $R^i{}_{00j}=+\frac{\partial g^i}{\partial x^j}$ sont elles aussi non nulles.}
+\[
+R^i{}_{0j0}=-\frac{\partial g^i}{\partial x^j}.
+\]
+On ne pourrait rien faire qui nécessite une métrique, puisqu'il n'y en a pas ; mais le tenseur de Ricci n'en a pas besoin. Sa seule composante non nulle est $R_{00}$, trace du tenseur de Riemann :
+\[
+R_{00}=R^i{}_{0i0}=-\frac{\partial g^i}{\partial x^i}=-\dive\vec g ,
+\]
+avec une somme sur $i$ : $\ \dfrac{\partial g_x}{\partial x}+\dfrac{\partial g_y}{\partial y}+\dfrac{\partial g_z}{\partial z}\ $ est la divergence du champ gravitationnel.
+
+\video{01:12:55} Or, d'après Newton, $\vec g$ dérive d'un potentiel gravitationnel $\phi$ qui obéit à l'équation de Poisson, ou de Laplace :
+\[
+\vec g=-\vec\nabla\phi ,\qquad\qquad \boxed{\Delta\phi=4\pi G\rho}
+\]
+où $\rho$ est la densité de masse. C'est exactement comme l'équation de Poisson en électromagnétisme, où $\Delta V$, avec $V$ le potentiel électrostatique, vaut $\frac{1}{4\pi\varepsilon_0}$ fois la densité de charge électrique.\footnote{NdR : l'équation de Poisson de l'électrostatique est $\Delta V=-\rho_{\text{él}}/\varepsilon_0$. Le facteur $\frac1{4\pi\varepsilon_0}$ est celui de la loi de Coulomb ; c'est lui qui correspond à $-G$.} Donc $-\dive\vec g=\Delta\phi$, et
+\[
+\boxed{\;R_{00}=4\pi G\rho\;}
+\]
+
+\video{01:14:01} Voilà la gravitation newtonienne écrite de manière un peu inhabituelle, mais imparable. On peut la revisiter en disant qu'il n'y a pas de force gravitationnelle, mais seulement un espace-temps courbe, dont la courbure est donnée par la distribution de masse, avec cette connexion.
+
+\video{01:14:57} C'est déjà la structure de l'équation d'Einstein. Einstein a commencé par écrire
+\[
+R_{\mu\nu}=4\pi G\,T_{\mu\nu},
+\]
+dont l'équation de Newton est juste la composante temporelle. Le facteur est ici $4$ et non $8$ comme écrit plus haut : c'est quand on retire le terme $\frac12R\,g_{\mu\nu}$ que le $8$ devient $4$.\footnote{NdR : la correction n'est valable que pour l'équation provisoire $R_{\mu\nu}\propto T_{\mu\nu}$, dont le facteur est fixé par $R_{00}=4\pi G\rho$ (avec $c=1$). L'équation d'Einstein complète garde le facteur $8\pi G/c^4$ ; elle équivaut à $R_{\mu\nu}=\frac{8\pi G}{c^4}\bigl(T_{\mu\nu}-\frac12T\,g_{\mu\nu}\bigr)$, et c'est le terme en $T$ qui donne le facteur effectif $4\pi G$ dans $R_{00}$.}
+
+\video{01:15:46} Qu'est-ce qui fait dire que $R_{00}=4\pi G\rho$ ne peut pas être l'équation définitive de la gravitation ? C'est que $\rho$ n'est pas invariant par changement de référentiel de Lorentz : une fois connue la relativité restreinte, on sait qu'une densité de masse n'est pas un scalaire. Soit un référentiel $R_0$ dans lequel on a des masses au repos, distribuées avec une certaine densité, c'est-à-dire une certaine masse dans un certain volume :
+\[
+\rho=\frac{dm}{d\tau},\qquad d\tau=dx\,dy\,dz .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  % distribution de masse
+  \draw (0,0) circle (0.95);
+  \draw (-0.8,-0.45) -- (0.15,0.75);
+  \draw (-0.65,-0.65) -- (0.4,0.45);
+  \draw (-0.25,-0.8) -- (0.85,0.2);
+  \foreach \x/\y in {-0.7/0.1,-0.35/0.45,0.05/0.1,0.4/0.7,0.7/-0.2,0.3/-0.5,-0.1/-0.4,-0.6/-0.25,-1.1/0.6,1.2/0.7,-0.5/-1.4,0.95/-1.35,0.1/1.2}
+    \fill (\x,\y) circle (0.8pt);
+  \node at (0.2,-1.4) {$\rho$};
+  % volume elementaire
+  \begin{scope}[shift={(4.2,-0.6)}]
+    \draw (0,0) rectangle (1,1);
+    \draw (0,1) -- (0.45,1.4) -- (1.45,1.4) -- (1,1);
+    \draw (1.45,1.4) -- (1.45,0.4) -- (1,0);
+    \node (T) at (2.05,0.5) {$d\tau$};
+    \node (U) at (4.6,-0.8) {$d\tau'=\dfrac{dx}{\gamma}\,dy\,dz$};
+    \draw[->] (T.south) to[bend right=25] (U.west);
+  \end{scope}
+\end{tikzpicture}
+\end{figure}
+
+\video{01:16:57} Si l'on passe à un référentiel $R$ quelconque, deux choses se produisent.
+\begin{itemize}
+\item L'énergie de chaque particule passe de $mc^2$ à $E=\gamma mc^2$ ; $\gamma$ vaut $1$ dans le référentiel où la particule ne bouge pas.
+\item Les longueurs se contractent. Pour un changement de référentiel dans la direction $x$, $y$ et $z$ ne changent pas, et le volume élémentaire devient $d\tau'=\frac{dx}{\gamma}\,dy\,dz$. Il est $\gamma$ fois plus petit, donc la densité de particules est $\gamma$ fois plus grande.
+\end{itemize}
+Au total :
+\[
+\boxed{\;\begin{array}{ccc}\text{réf. }R_0 & & \text{réf. }R\text{ qcq}\\[2pt] \rho & \longrightarrow & \gamma^2\rho\end{array}\;}
+\]
+
+\video{01:18:55} C'est très intéressant : non seulement $\rho$ n'est pas un scalaire, puisqu'il dépend du référentiel, mais ce n'est pas non plus la composante d'un quadrivecteur. Une composante de quadrivecteur serait multipliée par un seul $\gamma$ ; ici il y a un $\gamma^2$, donc une double transformation de Lorentz. Par conséquent, $\rho$ est une composante doublement temporelle d'un tenseur de rang $2$. Quand on passe de la carte $x$ à la carte $y$, un tel tenseur se transforme en effet avec deux fois la matrice de passage, chacune apportant un facteur $\gamma$ :
+\[
+T^{(x)}_{ab}\ \longrightarrow\ T^{(y)}_{ab}=\underset{\substack{\\ \textstyle\gamma}}{P^i{}_a}\ \ \underset{\substack{\\ \textstyle\gamma}}{P^j{}_b}\ \ T^{(x)}_{ij}.
+\]
+
+\video{01:20:35} Or on a justement un tenseur de rang $2$, $R_{\mu\nu}$. Il est donc très naturel de voir l'équation de Newton comme la composante $\mu=\nu=0$ de l'équation $R_{\mu\nu}=4\pi G\,T_{\mu\nu}$, $\rho$ étant précisément la composante $00$, la densité d'énergie, du tenseur énergie-impulsion.
+
+\video{01:21:07} Le raisonnement d'Einstein est donc le suivant. À cause du principe d'équivalence, on peut traiter toutes les interactions gravitationnelles par de la géométrie, et c'est la masse qui génère la courbure rendant compte de la gravitation. Mais la masse est en réalité de l'énergie, première composante d'un quadrivecteur, et la densité de masse qui intervient dans la loi de Newton est une composante d'un tenseur de rang $2$. Les équations qui disent comment l'énergie influence la géométrie doivent donc être des équations entre tenseurs de rang $2$. Et un tenseur de rang $2$ qui représente la courbure, c'est justement $R_{\mu\nu}$.
+
+\video{01:22:57} Reste le problème déjà signalé : $T_{\mu\nu}$ vérifie l'équation de conservation, mais pas $R_{\mu\nu}$, dont la dérivée covariante n'est pas nulle. Cette équation ne peut donc pas être le dernier mot. Einstein a finalement ajouté le terme manquant\footnote{NdR : dans cette dernière équation, le terme $-\frac12Rg_{\mu\nu}$ a été ajouté au tableau sans corriger le facteur. Avec ce terme, le second membre correct est $\frac{8\pi G}{c^4}T_{\mu\nu}$, comme écrit au e).} :
+\[
+R_{\mu\nu}-\frac12\,R\,g_{\mu\nu}=4\pi G\,T_{\mu\nu}.
+\]
+Jusqu'ici, il n'y avait pas besoin de métrique ; là, il en faut une, sans laquelle on n'a ni $R$ ni $g_{\mu\nu}$. Et si l'on cherche un tenseur de rang $2$ dont la dérivée covariante soit nulle, en restant au deuxième ordre dans les dérivées, il n'y a en fait pas le choix. Ce point sera repris à la séance suivante.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:01:00} à \vlien{00:06:27}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:04:45} à \vlien{00:21:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:08:36} à \vlien{00:27:10}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:26:22} à \vlien{00:34:02}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:29:16} à \vlien{00:38:53}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:29:16} à \vlien{00:43:44}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:35:20} à \vlien{00:51:03}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:42:50} à \vlien{00:49:26}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:50:39} à \vlien{01:00:24}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{01:03:54} à \vlien{01:14:31}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{01:07:31} à \vlien{01:19:22}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:10:34} à \vlien{01:23:56}.}
+\end{figure}
+
+\end{document}

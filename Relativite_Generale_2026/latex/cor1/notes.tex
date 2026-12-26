@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/XsAChY1rguc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/XsAChY1rguc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\dpar}[2]{\frac{\partial #1}{\partial #2}}
+
+\title{Relativité Générale (2026)\\ Correction du Partiel (vidéo 1)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:08}Ces notes suivent la correction du partiel de relativité générale associé au cours de l'année 2026. L'énoncé comporte plusieurs parties. La première est faite de questions de cours, corrigées rapidement ; la deuxième porte sur le fibré cotangent. La correction s'interrompt à la fin de cette deuxième partie, la suite étant reportée à une autre vidéo.
+
+\section*{Première partie : questions de cours}
+
+\subsection*{Première question : variété différentielle lisse}
+
+\video{00:00:27}On demande la définition d'une variété différentielle lisse. Certaines copies mentionnent que la variété doit être de Hausdorff ; cette propriété n'avait pas été explicitement donnée dans le cours, et ne pas l'avoir rappelée n'est pas très important.
+
+\video{00:00:54}Les points clés sont les suivants. On a un espace topologique $M,\mathcal{O}$, et autour de chaque point $p\in M$ il y a une carte $(\U,x)$, où $\U$ est un ouvert de la topologie en question et où
+\[
+x:\ \U\longrightarrow \operatorname{Im}_x(\U)\subset\R^n
+\]
+si la variété est de dimension $n$. L'application $x$ doit être continue, et d'inverse continue, pour la topologie standard sur $\R^n$ et la topologie qui est sur $M$ : il faut donc avoir une topologie avant même de pouvoir parler de continuité.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw (0.45,1.75) .. controls (0.1,1.7) and (-0.15,0.6) .. (0,0.1)
+        .. controls (0.15,-0.25) and (0.25,0.65) .. (0.75,0.7)
+        .. controls (1.4,0.75) and (1.9,0.45) .. (2.55,0.3)
+        .. controls (2.9,0.25) and (3.7,1.4) .. (3.65,1.75)
+        .. controls (3.6,2.3) and (1.2,2.4) .. (0.35,1.7);
+  \node at (2.0,1.95) {$M$};
+  \draw (1.3,1.2) ellipse (0.48 and 0.25);
+  \begin{scope}
+    \clip (1.3,1.2) ellipse (0.48 and 0.25);
+    \foreach \x in {0.9,1.6} \draw (\x,0.9) -- (\x+0.2,1.5);
+  \end{scope}
+  \node at (1.33,1.2) {$\times$};
+  \node[right] at (1.72,1.33) {$\U$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:02:10}On obtient ainsi une variété topologique : les changements de cartes y sont forcément continus, puisque la composition de deux fonctions continues est continue. On a une structure différentielle si l'on restreint l'atlas de sorte que l'ensemble de toutes les cartes ait la propriété de $\Cinf$-compatibilité. Cela signifie que, pour deux cartes distinctes $(\U,x)$ et $(\V,y)$, avec $y:\V\longrightarrow\R^n$, les applications
+\[
+x\circ y^{-1}\quad\text{et}\quad y\circ x^{-1}\quad\text{sont } \Cinf
+\]
+pour les points appartenant à $\U\cap\V$. Si les deux ouverts ne se recouvrent pas, il y a compatibilité entre les cartes, au sens où il n'y a pas d'incompatibilité.
+
+\subsection*{Deuxième question : l'espace vectoriel tangent $T_pM$}
+
+\video{00:03:36}On demande la définition de l'espace vectoriel tangent $T_pM$, en précisant d'abord ce qu'est la vitesse d'une courbe lisse. Une courbe est une application de $\R$, ou d'un intervalle de $\R$, dans la variété :
+\[
+\begin{aligned}
+\gamma:\ \R &\overset{\gamma}{\longrightarrow} M\\
+\lambda &\longmapsto \gamma(\lambda)
+\end{aligned}
+\]
+Elle est lisse si, regardée dans une carte (en se restreignant à l'ouvert qui définit cette carte), l'application $x\circ\gamma$, de $\R$ dans $\R^n$, est $\Cinf$.\footnote{NdR : sur la photo, le but de la flèche $x$ se lit $\R$, sans exposant ; il s'agit de $\R^n$, comme le professeur le dit.}
+
+\begin{center}
+\begin{tikzcd}[column sep=large]
+\R \arrow[r,"\gamma"] \arrow[dr,"x\circ\gamma"'] & M \arrow[d,"x"]\\
+ & \R^n
+\end{tikzcd}
+\qquad $x\circ\gamma$ est $\Cinf$
+\end{center}
+
+\video{00:04:30}La vitesse de la courbe lisse $\gamma$ est un objet qui prend une fonction $f\in\Cinf(M)$ et qui en fait un nombre. Au point $p=\gamma(\lambda)\in M$ atteint par la courbe au paramètre $\lambda$, elle est définie par
+\[
+V_{\gamma,\gamma(\lambda)}(f)\;=\;\left.\frac{d}{d\lambda}\, f\circ\gamma\,\right|_{\lambda}.
+\]
+Comme $\gamma$ va de $\R$ dans la variété et $f$ de la variété dans $\R$, la composée $f\circ\gamma$ est une fonction de $\R\to\R$. Elle est $\Cinf$, donc a fortiori dérivable, et l'on en prend la dérivée au point $\lambda$.
+
+\video{00:06:19}L'espace $T_pM$ est l'ensemble des vitesses au point $p$ de toutes les courbes lisses passant par $p$ que l'on peut définir sur la variété. On demande ensuite comment se définissent l'addition de deux vecteurs et la multiplication par un scalaire. Il n'était pas demandé de trouver une courbe dont la vitesse est la somme de deux vitesses choisies au point $p$, mais seulement de dire comment cette somme agit. L'addition est l'application
+\[
+\begin{aligned}
+\boxed{+}:\ T_pM\times T_pM&\longrightarrow T_pM\\
+(X,Y)&\longmapsto +(X,Y)\equiv X+Y
+\end{aligned}
+\]
+où le nouveau vecteur $X+Y$ agit comme agissent les vecteurs, en prenant une fonction et en faisant un nombre :
+\[
+\begin{aligned}
+X+Y:\ \Cinf(M)&\longrightarrow\R\\
+f&\longmapsto (X+Y)(f)=X(f)+Y(f).
+\end{aligned}
+\]
+
+\video{00:08:28}De même, pour $\alpha\in\R$, la multiplication par un scalaire est définie par
+\[
+\begin{aligned}
+\alpha X:\ \Cinf(M)&\longrightarrow\R\\
+f&\longmapsto (\underset{\substack{\downarrow\\ T_pM}}{\alpha\cdot X})(f)=\underset{\substack{\downarrow\\ \R}}{\alpha\cdot X(f)}.
+\end{aligned}
+\]
+À gauche, il s'agit de la multiplication par un scalaire dans $T_pM$ ; à droite, de la multiplication dans $\R$, puisque $\alpha$ et $X(f)$ sont des réels. Le résultat est évident, mais il requiert une définition, car ce n'est pas la même opération : on définit la multiplication dans $T_pM$ comme ce qui réalise la multiplication dans $\R$ une fois appliquée à une fonction $f$.
+
+\pagebreak
+
+\video{00:09:47}La base naturelle de $T_pM$ associée au choix d'une carte est
+\[
+\left\{\dpar{}{x^i}\right\}_{i=1,\dots,n}.
+\]
+Reste à définir exactement ce que l'on entend par là. Pour chaque $i$, $\dpar{}{x^i}$ appartient à $T_pM$ : c'est une application qui prend une fonction lisse et en fait un nombre,
+\[
+\begin{aligned}
+\dpar{}{x^i}:\ \Cinf(M)&\longrightarrow\R\\
+f&\longmapsto \left(\dpar{f}{x^i}\right)_{p}\equiv\ \partial_i\big(\underbrace{f\circ x^{-1}}_{\R\,\leftarrow\, M\,\leftarrow\,\R^n}\big).
+\end{aligned}
+\]
+
+\video{00:10:55}Par définition, ce nombre est donc la dérivée par rapport à la $i$-ème variable (le $i$-ème «~slot~») de la fonction $f\circ x^{-1}$. La carte $(\U,x)$ emmène de $M$ dans $\R^n$, où l'on a les coordonnées $x^1,x^2,\dots,x^n$ ; $x^{-1}$ va de $\R^n$ dans la variété, et $f$ de la variété dans $\R$. L'ensemble est une fonction de $n$ variables à image dans $\R$, dont la dérivée par rapport à la $i$-ème variable est parfaitement définie. L'écriture $\dpar{f}{x^i}$ n'en est que la notation abrégée.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.05]
+  \draw (0.35,1.7) .. controls (-0.0,2.6) and (0.0,3.3) .. (0.05,3.5)
+        .. controls (0.3,4.6) and (2.6,4.3) .. (2.9,3.4)
+        .. controls (2.95,3.1) and (2.8,2.9) .. (2.8,2.6);
+  \draw (0.35,1.7) .. controls (0.5,2.2) and (0.65,2.45) .. (0.95,2.7);
+  \node at (0.95,3.85) {$M$};
+  \draw[rotate around={12:(1.0,3.2)}] (1.0,3.2) ellipse (0.72 and 0.32);
+  \node[right] at (1.7,3.55) {$\U$};
+  \node at (1.15,3.2) {$\times$};
+  \draw[->] (1.15,3.15) -- node[right] {$x$} (1.1,0.95);
+  \node at (-0.6,1.0) {$\R^n$};
+  \draw[->] (0.3,-0.75) -- (0.3,0.6) node[above] {$x^2$};
+  \draw[->] (0.05,-0.55) -- (1.7,-0.55) node[right] {$x^1$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Gradient d'une fonction}
+
+\video{00:12:25}Soit une fonction $f\in\Cinf(M)$ et un point $p\in M$. On demande la définition du gradient de $f$ au point $p$, noté $(df)_p$, et de montrer qu'il appartient à $T_p^*M=(T_pM)^*$. Cette dernière notation désigne simplement le dual de l'espace vectoriel $T_pM$. Par définition,
+\[
+\begin{aligned}
+(df)_p:\ T_pM&\overset{\sim}{\longrightarrow}\R\\
+X&\longmapsto (df)_p(X)\equiv X(f).
+\end{aligned}
+\]
+En effet, $X$ est un élément de $T_pM$ et agit donc sur les fonctions, en prenant la dérivée de $f\circ\gamma$, où $\gamma$ est l'une des courbes dont $X$ est la vitesse. Toutes les courbes dont $X$ est la vitesse donnent la même dérivée de $f\circ\gamma$ au point considéré.
+
+\video{00:14:26}Le dual est l'ensemble des formes linéaires sur $T_pM$. L'application $(df)_p$ va du bon ensemble dans le bon ensemble ; il faut encore montrer qu'elle est linéaire. Pour $X_1,X_2\in T_pM$ et $\alpha\in\R$,
+\[
+\begin{aligned}
+(df)_p(X_1+\alpha X_2)&=(X_1\underset{\substack{\downarrow\\ T_pM}}{+}\alpha\underset{\substack{\downarrow\\ T_pM}}{\cdot}X_2)(f)\\
+&=X_1(f)\mathbin{\underset{\R}{+}}\alpha\mathbin{\underset{\R}{\cdot}}X_2(f)\\
+&=df(X_1)+\alpha\, df(X_2).
+\end{aligned}
+\]
+La deuxième égalité est la définition des opérations rappelées plus haut : le $+$ et la multiplication par un scalaire de $T_pM$ se traduisent, une fois appliqués à $f$, par le $+$ et la multiplication de $\R$. L'image d'une combinaison linéaire est la combinaison linéaire des images, ce qui montre que $(df)_p$ est linéaire.
+
+\video{00:16:49}Le résultat est trivial, mais il est bon de faire ces manipulations et de comprendre dans quel espace agissent les opérations. On note toujours «~$+$~», mais il y a autant de $+$ que d'espaces dans lesquels un $+$ est défini.
+
+\subsection*{Tenseurs de rang $(r,s)$}
+
+\video{00:17:20}On demande la définition d'un tenseur de rang $(r,s)$ sur un espace vectoriel $V$, muni de ses opérations $+$ et $\cdot$. C'est une application multilinéaire
+\[
+\underbrace{V^*\times\dots\times V^*}_{r\text{ fois}}\times\underbrace{V\times\dots\times V}_{s\text{ fois}}\longrightarrow\R,
+\]
+où $r$ ou $s$ peuvent être égaux à $0$.
+
+\video{00:18:21}On demande ensuite un exemple de tenseur de rang $(0,2)$ apparaissant naturellement en physique classique ou en géométrie. L'exemple donné dans les premières copies est celui d'un produit scalaire ou d'une métrique,
+\[
+\begin{aligned}
+g:\ V\times V&\longrightarrow\R\\
+(X,Y)&\longmapsto g(X,Y),
+\end{aligned}
+\]
+qui est bilinéaire. Une métrique en relativité générale est de plus symétrique et non dégénérée. Un produit scalaire est en général défini positif, ce qui n'est pas le cas en relativité restreinte ou générale.
+
+\video{00:19:20}D'autres tenseurs apparaissent naturellement en physique : le tenseur énergie-impulsion, le tenseur d'inertie, avec les moments d'inertie sur la diagonale si l'on se place dans les axes propres du système, ou encore le tenseur électromagnétique $F_{\mu\nu}$. Il n'y a pas eu besoin d'attendre la relativité pour faire émerger les tenseurs : toute application multilinéaire définie à partir de l'espace vectoriel en est un.
+
+\subsection*{Champs de vecteurs lisses et structure de $\Gamma(TM)$}
+
+\video{00:20:36}On demande la définition d'un champ de vecteurs lisse sur $M$. On rappelle d'abord le fibré tangent, union disjointe des $T_pM$ pour tous les points de la variété :
+\[
+TM=\dot{\bigcup_{p\in M}}\,T_pM .
+\]
+On a vu en détail dans le cours que $TM$ est muni spontanément d'une structure différentielle dès lors que $M$ est une variété différentielle. Un champ de vecteurs est alors une section lisse de $TM$, c'est-à-dire une application lisse
+\[
+\begin{aligned}
+\sigma:\ M&\longrightarrow TM\\
+p&\longmapsto\sigma(p)\in\underline{\underline{T_pM}} .
+\end{aligned}
+\]
+Le point clé est que $\sigma(p)$ n'appartient pas seulement à $TM$, donc à l'un des espaces tangents, mais spécifiquement à l'espace tangent de ce point $p$.
+
+\video{00:22:12}La façon synthétique de le dire est
+\[
+\pi\circ\sigma=\mathrm{id}_M,
+\]
+où $\pi$ est la surjection canonique, qui à un point quelconque de $TM$ associe le $p$ auquel il appartient. On l'appelle aussi projection canonique, parce que dans certains formalismes les points de $TM$ sont les couples formés du point et de son vecteur : $\pi$ est alors la projection sur le premier «~slot~». Ce n'est pas ce qui a été adopté dans le cours, où $TM$ est simplement l'union des $T_pM$ : un élément de $TM$ est un vecteur en un certain point $p$, et $\pi$ lui associe ce point.
+
+\video{00:22:52}Le seul cas que l'on sait représenter assez facilement de façon intuitive est celui où $M$ est de dimension $1$. L'espace tangent est alors aussi de dimension $1$, et l'on représente un cylindre dont chaque fibre est l'espace tangent en un point. L'application $\pi$ ramène n'importe quel point d'une fibre sur le point de $M$ correspondant.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \foreach \a in {60,95,130} \draw[dashed] ({2*cos(\a)},{0.55*sin(\a)-1.3}) -- ({2*cos(\a)},{0.55*sin(\a)+1.3});
+  \foreach \a in {0,180,215,250,290,322} \draw ({2*cos(\a)},{0.55*sin(\a)-1.3}) -- ({2*cos(\a)},{0.55*sin(\a)+1.3});
+  \draw[green!50!black,thick] (0,0) ellipse (2 and 0.55);
+  \fill[green!50!black] (2,0) circle (2.2pt);
+  \fill[green!50!black] ({2*cos(322)},{0.55*sin(322)}) circle (2.2pt);
+  \node[green!50!black,right] at (2.1,0) {\douteux{$M$}};
+\end{tikzpicture}
+
+{\small \douteux{La photo ne montre que la partie droite de ce dessin ; la partie gauche est complétée d'après les paroles.}}
+\end{center}
+
+\video{00:25:17}Un champ de vecteurs associe donc à chaque point $p$ un certain vecteur de la fibre en ce point-là, et non un vecteur attaché à un autre point. Il faut de plus que cette application soit lisse, c'est-à-dire $\Cinf$ : il n'y a pas de discontinuité dans l'attribution des vecteurs en fonction du point. Pour pouvoir dire qu'une application est lisse, il faut une structure différentielle sur l'ensemble dont on parle ; celle de $TM$ est obtenue de manière canonique à partir de celle de $M$, ce que rappelle la deuxième partie.
+
+\video{00:26:56}On demande ensuite d'expliquer pourquoi l'ensemble $\Gamma(TM)$ des sections lisses de $TM$, c'est-à-dire des champs de vecteurs, est un $\Cinf(M)$-module, et en quoi cette structure est plus riche que celle d'un simple $\R$-espace vectoriel.
+
+\video{00:27:45}On peut d'abord faire de $\Gamma(TM)$ un $\R$-espace vectoriel, à condition de définir une addition et une multiplication par un scalaire réel. Sur le cylindre, une section lisse est une «~tranche de saucisson~» : en chaque point, elle donne un certain vecteur sur la fibre associée. Multiplier le champ $X$ par $2$, par exemple, revient à multiplier par $2$ chacun de ces vecteurs, ce qui donne une nouvelle section, donc un nouveau champ de vecteurs.
+
+\video{00:29:27}L'addition de deux champs de vecteurs est définie par
+\[
+\begin{aligned}
+X+Y:\ M&\longrightarrow TM\\
+p&\longmapsto X(p)+Y(p),
+\end{aligned}
+\]
+où le $+$ de droite est celui de $T_pM$. La multiplication par un scalaire prend un réel $\alpha$ et un champ de vecteurs $X$, et fabrique le champ $\cdot(\alpha,X)$, noté $\alpha\cdot X$ ou $\alpha X$ :
+\[
+\begin{aligned}
+\alpha\cdot X:\ M&\longrightarrow TM\\
+p&\longmapsto(\alpha\cdot X)(p)=\alpha\cdot X(p).
+\end{aligned}
+\]
+Muni de ces opérations, $\Gamma(TM)$ est un $\R$-espace vectoriel.
+
+\video{00:31:48}On peut faire beaucoup mieux, en multipliant le vecteur par $2$ en un point, par $3$ en un autre, par $-7$ en un troisième, dès lors que cela reste fait de façon lisse. On multiplie alors le champ de vecteurs non plus par un réel, mais par une fonction $f\in\Cinf(M)$, en posant
+\[
+(f\cdot X)(p)=f(p)\cdot X(p).
+\]
+À gauche, il s'agit de la multiplication par un scalaire dans $\Gamma(TM)$, le scalaire étant une fonction de $\Cinf(M)$. À droite, il s'agit de celle de $T_pM$ : $f(p)$ est un nombre réel, valeur de la fonction en $p$. Appliqué à une fonction, le vecteur obtenu donne le produit de deux nombres, $f(p)$ et la valeur de $X(p)$ sur cette fonction.
+
+\video{00:33:37}Une fonction de $\Cinf(M)$ est un scalaire au sens où $\Cinf(M)$ possède une addition et une multiplication, définies point par point, comme dans un corps. L'élément neutre de l'addition est la fonction nulle, celui de la multiplication est la fonction qui vaut $1$ partout. La différence est que toutes les fonctions non nulles ne sont pas inversibles : $\Cinf(M)$ n'est pas un corps mais un anneau.
+
+\video{00:35:29}Cela change tout. Si $\Cinf(M)$ était un corps, on dirait que $\Gamma(TM)$ est un $\Cinf(M)$-espace vectoriel ; comme ce n'est qu'un anneau, on parle de module. En particulier, un espace vectoriel a toujours une base, si l'on accepte l'axiome du choix, ce que l'on fait en général, tandis qu'un module n'en a pas toujours une.
+
+\video{00:37:49}La structure de $\Cinf(M)$-module est plus riche que celle de $\R$-espace vectoriel. Dans un $\R$-espace vectoriel, on est obligé de multiplier les vecteurs de tous les points par le même nombre ; ici, on peut moduler le champ de vecteurs point par point. La première opération reste possible : il suffit de prendre une fonction constante, égale à $\alpha$ partout.
+
+\video{00:38:57}Il faut que le résultat reste une section lisse, ce qui est garanti par le fait que la fonction par laquelle on multiplie varie elle-même de façon lisse. La démonstration n'était pas demandée : dans une carte de l'atlas $\Cinf$, on est ramené au produit de deux fonctions $\Cinf$, que l'on dérive avec la règle de Leibniz, ce qui donne des sommes et des produits de fonctions continues.
+
+\subsection*{Question 6 : dérivée covariante}
+
+\video{00:40:07}Le cours sur les dérivées covariantes venant tout juste d'être fait, la question est simple. On considère la dérivée covariante $\nabla_XY$ d'un champ de vecteurs $Y$ dans la direction d'un champ de vecteurs $X$. D'après les axiomes définissant une dérivée covariante, et comme le rappelait l'énoncé, cette expression est
+\begin{center}
+$\R$-linéaire en $Y$,\qquad $\Cinf(M)$-linéaire en $X$,
+\end{center}
+et l'on demande ce que signifient ces propriétés.
+
+\video{00:41:28}La $\R$-linéarité en $Y$ signifie que, pour $\alpha\in\R$,
+\[
+\nabla_X(Y+\underset{\substack{\downarrow\\ \R}}{\alpha}\underset{\mathrlap{\substack{\searrow\\ \ \ \Gamma(TM)}}}{\cdot}Z)=\nabla_XY+\alpha\mathbin{\underset{\mathclap{\substack{\downarrow\\ \Gamma(TM)}}}{\cdot}}\nabla_XZ .
+\]
+La dérivée covariante d'un champ de vecteurs étant un champ de vecteurs, les deux multiplications sont celles de $\Gamma(TM)$, le $\Cinf(M)$-module dont on vient de parler. Elles ne deviennent la multiplication de $T_pM$ que si l'on se place en un point, et c'est à partir de cette dernière que l'on définit la multiplication dans $\Gamma(TM)$.
+
+\video{00:43:20}La $\Cinf(M)$-linéarité en $X$ signifie que, pour $f$ qui n'est plus un réel mais une fonction de $\Cinf(M)$,
+\[
+\nabla_{X_1+\underset{\mathclap{\substack{\downarrow\\ \in\,\Cinf(M)}}}{f}\cdot X_2}Y=\nabla_{X_1}Y\mathbin{\underset{\mathclap{\substack{\downarrow\\ \Gamma(TM)}}}{+}}f\cdot\underbrace{\nabla_{X_2}Y}_{\in\,\Gamma(TM)} .
+\]
+On exploite ici entièrement la structure de $\Cinf(M)$-module. Les termes $\nabla_{X_1}Y$ et $\nabla_{X_2}Y$ sont des champs de vecteurs ; le $+$ et la multiplication sont ceux de $\Gamma(TM)$.
+
+\video{00:44:55}On demande enfin comment s'applique la règle de Leibniz pour la dérivée covariante du produit d'un vecteur par une fonction. Il s'agit de bien marquer la différence avec ce qui précède : en $Y$, il n'y a pas de $\Cinf(M)$-linéarité, mais seulement la linéarité qui correspond à la partie $\R$-espace vectoriel de $\Gamma(TM)$. Avec une fonction $f$,
+\[
+\nabla_X(Y+fZ)=\nabla_XY+\nabla_X(fZ),
+\qquad
+\nabla_X(fZ)=(\nabla_Xf)\,Z+f\,\nabla_XZ .
+\]
+En effet, $\nabla_X$ est un opérateur de dérivation : dans le produit $fZ$, à la fois $f$ et $Z$ varient, et il faut les prendre l'un après l'autre. Si $f$ est constante, seul reste $f\,\nabla_XZ$ et l'on retrouve la $\R$-linéarité. Sinon, le terme $(\nabla_Xf)\,Z$ s'ajoute, et l'expression n'est pas $\Cinf(M)$-linéaire en $Y$.
+
+\video{00:47:09}Par définition, la dérivée d'une fonction dans la direction $X$ est
+\[
+\nabla_Xf=X(f).
+\]
+C'est bien une fonction, qui multiplie ensuite le champ de vecteurs $Z$ : c'est de nouveau la multiplication par une fonction dans le $\Cinf(M)$-module $\Gamma(TM)$.
+
+\subsection*{Dernière question de cours : composantes de $\nabla_XY$ dans une carte}
+
+\video{00:47:48}On demande d'appliquer les propriétés de la question précédente pour calculer les composantes de $\nabla_XY$ dans la base associée à une carte $(\U,x)$ autour d'un point $p$. En tous les points de l'ouvert, on écrit
+\[
+X=X^i\dpar{}{x^i},\qquad Y=Y^j\dpar{}{x^j}.
+\]
+
+\video{00:49:04}On utilise d'abord la $\Cinf(M)$-linéarité en $X$, puis la règle de Leibniz :
+\[
+\begin{aligned}
+\nabla_XY&=\nabla_{X^i\dpar{}{x^i}}\;Y^j\dpar{}{x^j}\\
+&=X^i\,\nabla_{\dpar{}{x^i}}\left(Y^j\dpar{}{x^j}\right)\\
+&=X^i\dpar{Y^j}{x^i}\dpar{}{x^j}+X^iY^j\;\boxed{\nabla_{\dpar{}{x^i}}\dpar{}{x^j}}
+\end{aligned}
+\qquad\text{avec}\qquad
+\boxed{\nabla_{\dpar{}{x^i}}\dpar{}{x^j}}=\Gamma^k_{(x)\,ji}\,\dpar{}{x^k}.
+\]
+Dans le premier terme, on dérive la fonction $Y^j$ par rapport à $\dpar{}{x^i}$, c'est-à-dire qu'on lui applique ce vecteur.
+
+\video{00:50:21}L'expression encadrée est, par définition, ce que rappelait l'énoncé en introduisant les $\Gamma^k_{(x)\,ji}$. La dérivée d'un champ de vecteurs dans la direction d'un champ de vecteurs est un champ de vecteurs ; on définit la dérivée covariante en spécifiant les composantes de chacun de ces vecteurs. Il y a $n\times n$ combinaisons des indices $i$ et $j$, et $n$ composantes pour chacune, soit $n^3$ fonctions. Ce sont les fonctions composantes de la connexion dans la carte $x$ ; on a vu dans le cours comment elles se transforment quand on change de carte.
+
+\video{00:51:46}Pour extraire la $k$-ième composante de ce vecteur, on lui applique le $k$-ième vecteur de la base duale :
+\[
+\left(\nabla_XY\right)^k=dx^k\left(\nabla_XY\right)=X^i\dpar{Y^k}{x^i}+\Gamma^k_{(x)\,ji}\,X^iY^j .
+\]
+Les indices $i$ et $j$ sont sommés (sommation d'Einstein), et $k$ est bien le même dans tous les termes. Cela clôt la première partie.
+
+\section*{Deuxième partie : le fibré cotangent $T^*M$}
+
+\video{00:53:45}L'idée est de refaire, pour le fibré cotangent, la procédure qui montrait que l'on a canoniquement une structure de variété différentielle sur $TM$. On montre ainsi qu'il existe aussi une structure différentielle naturelle, canonique, sur $T^*M$, c'est-à-dire sur le dual du fibré tangent.
+
+\subsection*{Rappel : la structure différentielle de $TM$}
+
+\video{00:54:18}L'énoncé rappelle la construction pour le fibré tangent $TM$, union disjointe des $T_pM$. On part des cartes $(\U,x)$ de l'atlas $\mathcal{A}_\infty$ de la variété. À chacune, on associe une nouvelle carte $(\pi^{-1}(\U),\xi_{(x)})$, où $\pi$ est la projection canonique sur le fibré et où $\xi_{(x)}$ se fabrique à partir de $x$ d'une manière particulière, canonique.
+
+\begin{center}
+\begin{tikzcd}[column sep=large,row sep=large]
+(\U,y)\arrow[d] & (\U,x)\in\mathcal{A}_\infty \arrow[l]\arrow[d]\\
+\xi_{(y)} & \big(\pi^{-1}(\U),\,\xi_{(x)}\big)\in\mathcal{A}_\infty(TM)
+\end{tikzcd}
+\end{center}
+
+\video{00:55:46}Si $M$ est de dimension $n$, le fibré tangent est de dimension $2n$ : à un vecteur $X$, il faut associer $2n$ nombres. On pose
+\[
+\begin{aligned}
+\xi_{(x)}:\ \pi^{-1}(\U)&\longrightarrow\R^{2n}\\
+X&\longmapsto\big(\underbrace{x^1(p),\dots,x^n(p)}_{x(p)\,\in\,\R^n},\ \underbrace{X^1,\dots,X^n}_{\in\,\R^n}\big).
+\end{aligned}
+\]
+Comme $X\in TM$, on a $X\in T_pM$ pour un certain $p$. Les $n$ premières coordonnées sont celles de ce point $p$ dans la carte $x$. Les $n$ dernières sont les composantes de $X$ dans la base des $\dpar{}{x^i}$ :
+\[
+\exists!\,(X^1,\dots,X^n)\ \text{tq}\quad X=X^i\left(\dpar{}{x^i}\right)_p .
+\]
+
+\video{00:57:48}On a montré dans le cours que cela vérifie les propriétés voulues. L'application $\xi_{(x)}$ est continue et d'inverse continue, car la topologie de $TM$ a été construite pour cela : c'est la topologie initiale de toutes ces fonctions. On prend la topologie la plus grossière qui les rende continues (et non «~la plus fine~», comme il avait été dit par erreur dans le cours). On ne met donc que les ouverts nécessaires ; à les mettre tous, on arriverait à la topologie discrète, qui n'a pas d'intérêt particulier.
+
+\video{00:58:54}Cet atlas est lui aussi $\Cinf$-compatible, ce qui donne une structure différentielle à $TM$. Pour le montrer, on prend une autre carte $(\U,y)$ autour du même point, on définit $\xi_{(y)}$ de la même façon, et l'on vérifie que toutes les fonctions de changement de carte de $TM$ sont $\Cinf$, quelles que soient les cartes\footnote{NdR : l'écriture $\Cinf(\R^{2n})$ est abusive ; il s'agit d'une application $\Cinf$ entre ouverts de $\R^{2n}$, à valeurs dans $\R^{2n}$ et non dans $\R$.} :
+\[
+\xi_{(x)}\circ\xi_{(y)}^{-1}\in\Cinf(\R^{2n}).
+\]
+L'ensemble est très naturel : à un vecteur en un point, on associe les coordonnées du point et les composantes du vecteur, dans la base tirée de la carte dont on part. C'est en ce sens que la construction est canonique et donnée avec la structure différentielle de la variété.
+
+\subsection*{Première question : la carte de $T^*M$ associée à $(\U,x)$}
+
+\video{01:00:52}Le fibré cotangent est construit de la même manière à partir du dual de l'espace vectoriel tangent :
+\[
+T^*M=\dot{\bigcup_{p\in M}}\,T^*_pM .
+\]
+On note $\pi^*$ la projection canonique, avec une étoile pour être rigoureux : elle projette toujours sur le point de $M$, mais elle part maintenant de $T^*M$ et non de $TM$.
+
+\begin{center}
+\begin{tikzcd}[row sep=large]
+(\U,x)\in\mathcal{A}_\infty(M) \arrow[d]\\
+\big(\pi^{*-1}(\U),\,\xi^*_{(x)}\big)\in\mathcal{A}_\infty(TM)
+\end{tikzcd}
+\end{center}
+
+\video{01:01:46}La nouvelle carte appartient à l'atlas du fibré cotangent.\footnote{NdR : le tableau porte $\mathcal{A}_\infty(TM)$, resté du cas du fibré tangent ; il faut lire $\mathcal{A}_\infty(T^*M)$.} Le procédé est exactement le même, à ceci près que l'on part d'une forme linéaire en un point, c'est-à-dire d'un covecteur, et non plus d'un vecteur. Soit $\omega\in T^*M$. L'union étant disjointe,
+\[
+\exists!\,p\ \text{tq}\quad\omega\in T^*_pM .
+\]
+Les $n$ premières coordonnées sont celles de ce point $p$.
+
+\video{01:02:32}Pour les $n$ dernières, on ne met plus les composantes d'un vecteur, mais celles de la forme linéaire. L'énoncé demandait de préciser leur signification en rappelant quelle base de $T^*_pM$ est naturellement associée à la carte : c'est la base duale des $(dx^i)_p$. On a
+\[
+\exists!\,(\omega_1,\dots,\omega_n)\in\R^n\ \text{tq}\quad\omega=\omega_i\,(dx^i)_p ,
+\]
+et la carte fabriquée canoniquement à partir de $(\U,x)$ est
+\[
+\begin{aligned}
+\xi^*_{(x)}:\ \pi^{*-1}(\U)&\longrightarrow\R^{2n}\\
+\omega&\longmapsto\big(\underbrace{x^1(p),\dots,x^n(p)}_{x(p)\,\in\,\R^n},\ \underbrace{\omega_1^{(x)},\dots,\omega_n^{(x)}}_{\in\,\R^n}\big).
+\end{aligned}
+\]
+Qui avait compris la construction pour $TM$ devait pouvoir répondre à cette question.
+
+\subsection*{Deuxième question : loi de transformation des composantes}
+
+\video{01:04:35}Soit maintenant deux cartes $(\U,x)$ et $(\V,y)$ telles que $\U\cap\V\neq\emptyset$, et un point $p\in\U\cap\V$, qui peut donc être cartographié dans les deux. Soit une forme linéaire $\omega\in T^*_pM$, de composantes $\omega_i^{(x)}$ dans la base duale associée à $x$ et $\omega_j^{(y)}$ dans celle associée à $y$ :
+\[
+\omega=\omega_i^{(x)}(dx^i)_p=\omega_j^{(y)}(dy^j)_p .
+\]
+
+\video{01:05:45}On demande de rappeler la loi de transformation (covariante) donnant les composantes dans la carte $y$ en fonction de celles dans la carte $x$. Les composantes étant en bas, c'est la nouvelle carte qui figure en bas dans la dérivée :
+\[
+\boxed{\ \omega_j^{(y)}=\left(\dpar{x^i}{y^j}\right)\omega_i^{(x)}\ }
+\]
+
+\video{01:06:30}Il ne suffit pas d'écrire cette formule : la question demandait aussi de préciser la signification des symboles utilisés. Le terme $\dpar{x^i}{y^j}$ désigne
+\[
+\dpar{x^i}{y^j}\ \rightarrow\ \partial_j\big(\underbrace{x^i\circ y^{-1}}_{\R\,\leftarrow\,M\,\leftarrow\,\R^n}\big),
+\]
+c'est-à-dire la dérivée par rapport au $j$-ème «~slot~» de la fonction $x^i\circ y^{-1}$. L'application $y^{-1}$ part de $\R^n$ et remonte dans $M$ ; $x^i$ donne ensuite la $i$-ème coordonnée du point auquel on est parvenu. On a donc une application de $\R^n$ dans $\R$, que l'on sait dériver.
+
+\video{01:07:54}Il faut rappeler ce que cela veut dire parce qu'en soi $x^i$ ne dépend pas de $y$. On a en effet\footnote{NdR : ces applications sont notées au tableau comme définies sur $M$ ; en toute rigueur, elles ne le sont que sur l'ouvert de leur carte, $\U$ pour $x$ et $x^i$, $\V$ pour $y$.}
+\[
+x:M\longrightarrow\R^n,\qquad x^i:M\longrightarrow\R,\qquad y:M\longrightarrow\R^n .
+\]
+Dériver l'une de ces applications par rapport à l'autre ne veut strictement rien dire, et une telle écriture devrait remplir d'effroi, sauf si l'on sait qu'elle est une notation pour $\partial_j(x^i\circ y^{-1})$.
+
+\video{01:09:01}Ce point a été très souvent souligné dans le cours. Le cœur du formalisme de la relativité générale est de comprendre ce que signifie lire, dans une carte et en termes de nombres, ce qui se passe dans la réalité physique. Sans cela, on ne sait pas ce que l'on fait. La relativité générale dit ensuite quelle est la dérivée covariante $\nabla$ de l'espace-temps, celle qui donne sa forme à la variété. Une particule libre y suit une géodésique ; si elle n'est pas libre, son accélération est donnée par la force qui s'applique sur elle.
+
+\video{01:10:15}Il est fréquent, chaque année, d'être frustré de ne pas voir la physique arriver plus tôt. Mais il faut d'abord vraiment comprendre ce qu'est une variété munie d'une certaine dérivée covariante. Les équations d'Einstein disent ensuite comment cette dérivée covariante est déterminée par le contenu matériel. Cette partie est simple : on se donne une action, dont le lagrangien est essentiellement la courbure scalaire de Ricci $R$ (vue dans les deux prochains cours), et le principe de moindre action donne immédiatement les équations d'Einstein.
+
+\video{01:11:24}Comprendre la relativité générale, ce n'est donc pas tant voir les équations d'Einstein que comprendre ce qu'est une variété différentielle, ce qu'est une dérivée covariante, un transport parallèle, et une courbe autoparallèlement transportée, c'est-à-dire une géodésique. Le but de ce cours d'introduction est de saisir la signification géométrique des objets sur lesquels portent ces équations. Les conséquences (cosmologie, trous noirs, déflexion de la lumière, avance du périhélie de Mercure) relèvent plutôt d'un cours de M2 ; certaines ont été traitées l'an dernier dans des vidéos de compléments.
+
+\subsection*{Troisième question : changement de carte sur $T^*M$}
+
+\video{01:12:52}On demande d'en déduire l'expression explicite du changement de carte $\xi^*_{(y)}\circ\xi^{*-1}_{(x)}$, et de montrer qu'il est $\Cinf$. La carte construite à partir de $y$ associe au même objet $\omega$
+\[
+\xi^*_{(y)}:\ \omega\longmapsto\big(y^1(p),\dots,y^n(p),\ \omega_1^{(y)},\dots,\omega_n^{(y)}\big).
+\]
+Si le changement de carte est $\Cinf$ pour deux cartes quelconques, les cartes sont $\Cinf$-compatibles et l'on a bien une structure différentielle.
+
+\video{01:14:36}On peut le faire sur les coordonnées. Soit $a_1,\dots,a_n,b_1,\dots,b_n$ les $2n$ nombres qui représentent dans la carte $\xi^*_{(x)}$ l'élément de $T^*M$ considéré. On pose
+\[
+\xi^*_{(y)}\circ\xi^{*-1}_{(x)}\,(\underbrace{a_1,\dots,a_n},\underbrace{b_1,\dots,b_n})=(\underbrace{c_1,\dots,c_n},\underbrace{d_1,\dots,d_n}).
+\]
+
+\video{01:16:00}Les $c_i$ sont les coordonnées, dans la carte $y$, du point dont les coordonnées dans la carte $x$ sont $a_1,\dots,a_n$ :
+\[
+c_i=y^i\circ x^{-1}(a_1,\dots,a_n),
+\qquad\text{soit}\qquad
+(c_1,\dots,c_n)=\underbrace{y\circ x^{-1}}_{\Cinf}(a_1,\dots,a_n).
+\]
+C'est exactement le changement de carte de $M$, et non de $T^*M$. Il est $\Cinf$ parce que l'atlas de la variété est $\Cinf$-compatible. Les variables $b_1,\dots,b_n$ n'interviennent pas ; elles ne risquent donc pas de rendre ce passage discontinu ou non dérivable.
+
+\video{01:17:39}Les $d_i$ sont donnés par la loi de transformation de la question précédente :
+\[
+\boxed{\ d_i=\left(\dpar{x^j}{y^i}\right)_p b_j\ }
+\qquad\text{où}\qquad
+\dpar{x^j}{y^i}=\partial_i\big(\underbrace{x\circ y^{-1}}_{\Cinf}\big)^j .
+\]
+
+\video{01:18:34}Ce passage est aussi $\Cinf$, toujours pour la même raison : les fonctions de changement de carte dans $M$ sont $\Cinf$, donc $x\circ y^{-1}$ l'est, et sa dérivée l'est aussi. Ainsi, $d_i$ est une fonction $\Cinf$ des $b_j$, et le passage de la carte $\xi^*_{(x)}$ à la carte $\xi^*_{(y)}$ est $\Cinf$.
+
+\video{01:19:28}On peut aussi procéder de façon un peu plus formelle, en exprimant les composantes de la forme linéaire $\omega$ par son action sur les vecteurs de base :
+\[
+\omega_i^{(y)}=\omega\left(\dpar{}{x^i}\right)
+=\omega\left(\dpar{y^j}{x^i}\dpar{}{y^j}\right)
+=\dpar{y^j}{x^i}\,\omega_j^{(y)},
+\]
+la dernière égalité venant de la linéarité de $\omega$.\footnote{NdR : le premier membre doit être $\omega_i^{(x)}$ et non $\omega_i^{(y)}$, puisque l'on applique $\omega$ à $\partial/\partial x^i$. Le professeur le relève à l'oral («~là, c'est dans la carte $x$~»), en ajoutant qu'il a pris la relation à l'envers : on obtient $\omega_i^{(x)}=\dpar{y^j}{x^i}\,\omega_j^{(y)}$, relation inverse de la loi encadrée plus haut.} On redémontre ainsi la formule de transformation utilisée plus haut, ce qui n'était pas demandé.
+
+\video{01:21:28}Cela répond à la question et munit $T^*M$ d'une structure différentielle. La suite de la correction est donnée dans la vidéo suivante.
+
+\clearpage
+\section*{Annexe : photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:57} à \vlien{00:03:27}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth,height=0.38\textheight,keepaspectratio]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:00:12} à \vlien{00:05:09}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:00:12} à \vlien{00:09:33}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:03:51} à \vlien{00:12:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:12:42} à \vlien{00:17:10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:21:07} à \vlien{00:26:37}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:38:50} à \vlien{00:45:02}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:41:08} à \vlien{00:47:47}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:48:56} à \vlien{00:53:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth,height=0.38\textheight,keepaspectratio]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:31:01} à \vlien{00:56:18}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:56:09} à \vlien{01:00:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth,height=0.38\textheight,keepaspectratio]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{01:02:06} à \vlien{01:06:33}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{00:54:15} à \vlien{01:12:37}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth,height=0.38\textheight,keepaspectratio]{figures/c013.jpg}
+\caption*{Photo c013 : tableau de \vlien{00:54:48} à \vlien{01:17:52}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c014.jpg}
+\caption*{Photo c014 : tableau de \vlien{01:05:39} à \vlien{01:19:28}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c015.jpg}
+\caption*{Photo c015 : tableau de \vlien{00:55:57} à \vlien{01:21:22}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.38\textheight,keepaspectratio]{figures/c016.jpg}
+\caption*{Photo c016 : tableau de \vlien{00:31:01} à \vlien{01:22:16}}
+\end{figure}
+
+\end{document}

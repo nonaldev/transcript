@@ -27,6 +27,13 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Séance 9a | 16/03/2026 | [vidéo](https://www.youtube.com/watch?v=Dot6E8NN_K8) | [PDF](pdf/9a.pdf) | [LaTeX](latex/9a/notes.tex) |
 | Séance 9b | 16/03/2026 | [vidéo](https://www.youtube.com/watch?v=jvSdRzRdve8) | [PDF](pdf/9b.pdf) | [LaTeX](latex/9b/notes.tex) |
 | Séance 9c | 18/03/2026 | [vidéo](https://www.youtube.com/watch?v=GU1Pv-KRKTE) | [PDF](pdf/9c.pdf) | [LaTeX](latex/9c/notes.tex) |
+| Correction du Partiel (vidéo 1) | 18/03/2026 | [vidéo](https://www.youtube.com/watch?v=XsAChY1rguc) | [PDF](pdf/cor1.pdf) | [LaTeX](latex/cor1/notes.tex) |
+| Correction du Partiel (vidéo 2) | 20/03/2026 | [vidéo](https://www.youtube.com/watch?v=Tj9gh6MckKI) | [PDF](pdf/cor2.pdf) | [LaTeX](latex/cor2/notes.tex) |
+| Séance 10a | 23/03/2026 | [vidéo](https://www.youtube.com/watch?v=x4nDMqYXxTM) | [PDF](pdf/10a.pdf) | [LaTeX](latex/10a/notes.tex) |
+| Séance 10b | 23/03/2026 | [vidéo](https://www.youtube.com/watch?v=SFWK9dI1XK8) | [PDF](pdf/10b.pdf) | [LaTeX](latex/10b/notes.tex) |
+| Séance 11a | 01/04/2026 | [vidéo](https://www.youtube.com/watch?v=qUet8GoK-Xc) | [PDF](pdf/11a.pdf) | [LaTeX](latex/11a/notes.tex) |
+| Séance 11b | 01/04/2026 | [vidéo](https://www.youtube.com/watch?v=fHb_C2N0AWc) | [PDF](pdf/11b.pdf) | [LaTeX](latex/11b/notes.tex) |
+| Séance 12a | 14/04/2026 | [vidéo](https://www.youtube.com/watch?v=4TOasTanQtg) | [PDF](pdf/12a.pdf) | [LaTeX](latex/12a/notes.tex) |
 
 Source LaTeX : `notes.tex` et ses figures ; `latexmk -pdf notes.tex` dans le dossier.
 

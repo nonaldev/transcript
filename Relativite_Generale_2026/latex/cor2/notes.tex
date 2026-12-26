@@ -1,0 +1,593 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/Tj9gh6MckKI?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/Tj9gh6MckKI}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+% Terme barré au tableau
+\newcommand{\barre}[1]{\tikz[baseline=(n.base)]{\node[inner sep=1pt](n){$\displaystyle #1$};\draw[red](n.south west)--(n.north east);}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cinf}{\mathcal{C}^{\infty}}
+\newcommand{\dd}[2]{\frac{\partial #1}{\partial #2}}
+\setcounter{secnumdepth}{0}
+
+\title{Relativité Générale (2026)\\Correction du Partiel (vidéo 2)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:07}Cette séance termine la correction du partiel de Relativité Générale de l'année 2026. Elle fait suite à la vidéo~1, qui corrigeait les deux premières parties ; l'énoncé se trouve dans la description de la vidéo.
+
+%=====================================================================
+\section{Partie 3 : Tenseur métrique euclidien en coordonnées sphériques}
+
+\subsection{Préliminaire : la variété \texorpdfstring{$\R^n$}{Rn} et ses cartes}
+
+\video{00:00:29}On considère la variété $\R^n$ munie d'une métrique $g$, c'est-à-dire d'un tenseur de rang~2 (de type $(0,2)$) défini sur cette variété, dont on se donne les composantes dans les coordonnées cartésiennes standards. Dans le formalisme de la géométrie différentielle, $\R^n$ est la variété, et il existe une carte évidente qui la couvre à elle seule tout entière. On la note $(\R^n, c)$, avec $c$ comme « cartésienne ».
+
+\video{00:01:22}Il y a plusieurs cartes possibles ; celle que l'on retient est la carte « identité », au sens suivant. Elle part de la variété $M=\R^n$ et arrive dans $\R^n$, lequel n'est pas le même objet que la variété. Un point $p$ de la variété est un $n$-uplet de nombres, auquel la carte attribue des coordonnées :
+\[
+(\R^n,c)\ :\qquad
+\begin{tikzcd}[row sep=small, column sep=large]
+M=\R^n \arrow[r] & \R^n \quad\text{(cart.)}\\
+p=(x^1,\dots,x^n) \arrow[r,mapsto] & \bigl(c^1(x^1\dots x^n),\,c^2(x^1\dots x^n),\,\dots,\,c^n(x^1\dots x^n)\bigr)
+\end{tikzcd}
+\]
+c'est-à-dire $c^1(p),\dots,c^n(p)$. Parmi l'infinité de cartes possibles, la carte identité est celle pour laquelle
+\[
+\boxed{\,c^i(p)=x^i\,}\qquad\text{quand } p=(x^1,\dots,x^n).
+\]
+C'est la façon formelle de dire que l'on désigne le point qui \emph{est} ce multiplet par des coordonnées qui sont précisément les nombres du multiplet, dans le même ordre. On pourrait aussi bien modifier l'ordre, faire des rotations ou des translations.
+
+\video{00:03:36}La variété, elle, n'est qu'un ensemble de $n$-uplets de nombres : elle n'a pas de structure particulière tant qu'on ne lui en donne pas une. La variété dont on parle est $\R^n$ muni d'une topologie calquée sur celle des boules ouvertes définies dans cette carte. L'espace d'arrivée, en revanche, est l'espace vectoriel $\R^n$.
+
+\video{00:04:37}La seule chose que doit faire une carte est de cartographier, c'est-à-dire d'attribuer des coordonnées à chaque point d'une façon qui soit continue, bijective sur son image et d'inverse continue. La carte identité est évidemment bijective ; elle est continue et d'inverse continue si la topologie de la variété a été définie de manière compatible. On peut dire que l'on prend précisément la topologie initiale de cette carte.
+
+\video{00:05:31}On donne ensuite à $\R^n$ une structure différentielle, qu'il n'a pas par lui-même : ce n'est que la collection des multiplets de nombres, sans notion de proximité entre les points avant qu'on ait défini une topologie, et sans notion de différentiabilité. On fournit cette structure en décidant que la carte identité appartient à l'atlas. Elle sélectionne alors toutes les autres cartes possibles : celles pour lesquelles le changement de carte est $\Cinf$. La variété $\R^n$ est ainsi munie d'une structure différentielle.
+
+\video{00:06:33}On peut aussi bien prendre une autre carte, qui attribue au point $p=(x^1,\dots,x^n)$ les coordonnées
+\[
+c^i(p)=x^i+x_0^i ,
+\]
+ce qui revient, dans la carte, à faire une translation. On peut de même faire ce qui correspond à une rotation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0085cm,y=-0.0085cm,thick]
+  \draw (352,90) -- (367,428);
+  \draw (250,273) .. controls (285,258) and (330,262) .. (365,268) .. controls (410,276) and (450,288) .. (492,298);
+  \draw (545,88) .. controls (580,115) and (620,205) .. (660,272) -- (757,438);
+  \draw (535,352) .. controls (580,320) and (620,293) .. (660,272) .. controls (730,235) and (800,205) .. (867,203);
+\end{tikzpicture}
+\caption*{\douteux{Deux systèmes d'axes, le second tourné par rapport au premier.}}
+\end{figure}
+
+\video{00:07:17}Les \emph{coordonnées cartésiennes} sont les coordonnées obtenues à partir de la carte identité par un changement de carte qui est une isométrie de l'espace vectoriel muni du produit scalaire euclidien standard, c'est-à-dire une rotation, au sens géométrique usuel, et une translation\footnote{NdR : les isométries de l'espace euclidien comprennent aussi les réflexions, qui ne sont ni des rotations ni des translations.}.
+
+\video{00:08:01}Tout ceci met en garde sur le niveau de description auquel on se place : la variété (le monde) ou la carte. Il n'y a pas de structure différentielle native sur un ensemble de multiplets de nombres. On la lui donne en arrachant de l'atlas les pages qui ne conviennent pas : on écarte des cartes qui seraient bonnes au sens où elles sont bijectives, continues et d'inverse continue, parce qu'on a décidé de garder la carte identité. Seules sont alors admises les cartes reliées à celle-là par un changement de coordonnées $\Cinf$.
+
+\subsection{La métrique euclidienne}
+
+\video{00:09:00}Pour parler d'isométrie, il faut une notion de distance. Or la variété n'est qu'un ensemble de multiplets de nombres. La façon de parler de distance, c'est-à-dire de longueur de courbe, n'a pas encore été vue ; en tout cas, on définit une métrique $g$ par ses composantes dans la base associée à la carte $c$, dont les vecteurs de base sont les $\partial/\partial x^i$ :
+\[
+\boxed{\,g^{(x)}_{ij}\equiv g\!\left(\dd{}{x^i},\dd{}{x^j}\right)=\delta_{ij}\,}
+\]
+La première égalité est la définition des composantes de la métrique dans cette base ; la seconde caractérise la métrique dont on parle. Elle rappelle évidemment la métrique standard associée aux coordonnées cartésiennes quand on considère $\R^n$ comme espace vectoriel, ou le plan euclidien comme espace affine ; ces notions s'imbriquent, mais il est bon de les distinguer.
+
+\video{00:10:44}Dire que l'on prend des coordonnées cartésiennes impose ces composantes. Plusieurs cartes donnent les mêmes composantes de la métrique : toutes celles qui sont obtenues par rotation et translation, au sens usuel dans $\R^n$ espace vectoriel ou affine.
+
+\subsection{Loi de transformation des composantes}
+
+\video{00:11:26}On s'intéresse aux composantes de $g$ dans une autre carte, celle des coordonnées sphériques ; on se place donc dans $\R^3$. Il faut d'abord rappeler la loi de transformation générale des composantes d'un tenseur de rang $(0,2)$ lors d'un changement de carte, des coordonnées $x^i$ aux coordonnées $x'^i$. Dans la carte $x'$, les composantes sont définies de la même façon, mais avec les vecteurs de base associés à la nouvelle carte. Compte tenu du changement de base,
+\[
+\dd{}{x'^i}=\dd{x^a}{x'^i}\dd{}{x^a},\qquad
+\dd{}{x'^j}=\dd{x^b}{x'^j}\dd{}{x^b},
+\]
+on obtient, par multilinéarité,
+\[
+g^{(x')}_{ij}=g\!\left(\dd{}{x'^i},\dd{}{x'^j}\right)
+=\dd{x^a}{x'^i}\,\dd{x^b}{x'^j}\;
+\underbrace{g\!\left(\dd{}{x^a},\dd{}{x^b}\right)}_{g^{(x)}_{ab}} ,
+\]
+avec des sommes sous-entendues sur $a$ et $b$.
+
+\video{00:13:40}La loi de transformation est donc, en écrivant explicitement les sommes,
+\[
+\boxed{\,g^{(x')}_{ij}=\sum_a\dd{x^a}{x'^i}\sum_b\dd{x^b}{x'^j}\;g^{(x)}_{ab}\,}
+\]
+Les indices sont en bas : c'est donc la nouvelle base qui est en bas et l'ancienne en haut. Les indices $a$ et $b$ sont muets, et il y a bien $i$ et $j$ en bas des deux côtés.
+
+\subsection{La carte sphérique}
+
+\video{00:14:28}On considère la carte sphérique de $\R^3$ privé de l'axe $z$ ; on retire cet axe parce que $\varphi$ y est dégénéré. Le changement de carte entre $(x,y,z)$ et $(r,\theta,\varphi)$ est donné par
+\[
+\boxed{\begin{aligned}
+x&=r\sin\theta\cos\varphi\\
+y&=r\sin\theta\sin\varphi\\
+z&=r\cos\theta
+\end{aligned}}
+\]
+pour $r$ strictement positif, $\theta$ entre $0$ et $\pi$ et $\varphi$ entre $0$ et $2\pi$. On supprime aussi la valeur $\varphi=0$ ou $2\pi$ : si on refermait l'intervalle, on perdrait la continuité de la carte ou de son inverse. On définit ainsi un ouvert de $\R^3$ pour la topologie dont on parle. C'est bien une carte, et le passage de $(x,y,z)$ à $(r,\theta,\varphi)$ est un changement de carte autorisé, $\Cinf$.
+
+\subsection{2) a) Dérivées du changement de carte}
+
+\video{00:16:09}On demande de calculer les fonctions $\partial c^i/\partial s^j$, où $s$, comme « sphérique », désigne la carte sphérique :
+\[
+s(p)=\bigl(r(p),\theta(p),\varphi(p)\bigr),\qquad c(p)=\bigl(x(p),y(p),z(p)\bigr).
+\]
+Il s'agit du même point $p$, du même triplet de nombres dans $\R^3$. Avec le choix de la carte identité, les coordonnées cartésiennes $x,y,z$ sont précisément ces nombres ; $r,\theta,\varphi$ sont les coordonnées sphériques associées au même point.
+
+\video{00:17:24}Le calcul est fastidieux mais sans difficulté :
+\[
+\begin{array}{lll}
+\dd{x}{r}=\sin\theta\cos\varphi\,; &
+\dd{x}{\theta}=r\cos\theta\cos\varphi\,; &
+\dd{x}{\varphi}=-r\sin\theta\sin\varphi\,;\\[3mm]
+\dd{y}{r}=\sin\theta\sin\varphi\,; &
+\dd{y}{\theta}=r\cos\theta\sin\varphi\,; &
+\dd{y}{\varphi}=r\sin\theta\cos\varphi\,;\\[3mm]
+\dd{z}{r}=\cos\theta\,; &
+\dd{z}{\theta}=-r\sin\theta\,; &
+\dd{z}{\varphi}=0.
+\end{array}
+\]
+Rangées en matrice, ces dérivées forment ce qu'on appelle le jacobien de la transformation, c'est-à-dire du changement de carte ou du changement de base.
+
+\subsection{b) Composantes diagonales}
+
+\video{00:19:36}On demande ensuite les composantes diagonales de la matrice qui représente la métrique dans la carte sphérique. La métrique est la même ; dans la carte cartésienne, ses composantes sont $g^{(c)}_{ij}=\delta_{ij}$. C'est un calcul élémentaire, mais il faut l'avoir fait au moins une fois pour voir concrètement ce que signifient les sommes implicites.
+
+\video{00:20:57}Pour $g_{rr}$, les deux dérivations se font par rapport à $r$. Comme $g^{(c)}_{ab}=\delta_{ab}$, tous les termes avec $a\neq b$ de la double somme sont nuls : pour chaque valeur de $a$ (soit $x$, $y$, puis $z$), seul reste le terme $b=a$. Donc
+\[
+g^{(\mathrm{sph})}_{rr}=\dd{x}{r}\dd{x}{r}+\dd{y}{r}\dd{y}{r}+\dd{z}{r}\times\dd{z}{r}
+=\sin^2\theta\,(\cos^2\varphi+\sin^2\varphi)+\cos^2\theta ,
+\]
+d'où
+\[
+\boxed{\,g_{rr}=1\,}
+\]
+
+\video{00:23:39}Pour $g_{\theta\theta}$, on procède de même, avec deux dérivations par rapport à $\theta$ :
+\[
+g^{(\mathrm{sph})}_{\theta\theta}=\dd{x}{\theta}\dd{x}{\theta}+\dd{y}{\theta}\dd{y}{\theta}+\dd{z}{\theta}\dd{z}{\theta}
+=r^2\cos^2\theta\,(\cos^2\varphi+\sin^2\varphi)+r^2\sin^2\theta ,
+\]
+d'où
+\[
+\boxed{\,g_{\theta\theta}=r^2\,}
+\]
+
+\video{00:25:00}Enfin, pour $g_{\varphi\varphi}$ :
+\[
+g^{(\mathrm{sph})}_{\varphi\varphi}=\dd{x}{\varphi}\dd{x}{\varphi}+\dd{y}{\varphi}\dd{y}{\varphi}+\dd{z}{\varphi}\dd{z}{\varphi}
+=r^2\sin^2\theta\sin^2\varphi+r^2\sin^2\theta\cos^2\varphi ,
+\]
+d'où
+\[
+\boxed{\,g_{\varphi\varphi}=r^2\sin^2\theta\,}
+\]
+
+\subsection{c) Composantes hors diagonale}
+
+\video{00:26:18}L'énoncé fait remarquer que $g$ est symétrique : si elle l'est dans une base, elle l'est dans toutes. Dans la matrice $3\times3$, dont les termes diagonaux sont déjà connus, il ne reste donc que trois nombres à calculer.
+
+\video{00:26:58}Pour $g_{r\theta}$ (ligne $r$, colonne $\theta$), la première valeur de $a$ donne
+\[
+\dd{x}{r}\dd{x}{\theta}\,g_{xx}+\dd{x}{r}\dd{y}{\theta}\,g_{xy}+\cdots
+\]
+avec $g_{xx}=1$ et $g_{xy}=0$ : là encore, un terme n'est non nul que lorsque les deux indices sont les mêmes. Il reste
+\begin{align*}
+g_{r\theta}&=\dd{x}{r}\dd{x}{\theta}+\dd{y}{r}\dd{y}{\theta}+\dd{z}{r}\dd{z}{\theta}\\
+&=r\cos\theta\sin\theta\cos^2\varphi+r\cos\theta\sin\theta\sin^2\varphi-r\cos\theta\sin\theta=0 .
+\end{align*}
+
+\video{00:29:40}De même,
+\begin{align*}
+g_{r\varphi}&=\dd{x}{r}\dd{x}{\varphi}+\dd{y}{r}\dd{y}{\varphi}+\dd{z}{r}\dd{z}{\varphi}\\
+&=-r\sin^2\theta\cos\varphi\sin\varphi+r\sin^2\theta\cos\varphi\sin\varphi+0=0 ,
+\end{align*}
+et il suffit de remplacer $r$ par $\theta$ dans les dérivées pour obtenir le dernier terme :
+\begin{align*}
+g_{\theta\varphi}&=\dd{x}{\theta}\dd{x}{\varphi}+\dd{y}{\theta}\dd{y}{\varphi}+\dd{z}{\theta}\dd{z}{\varphi}\\
+&=-r^2\cos\theta\sin\theta\cos\varphi\sin\varphi+r^2\cos\theta\sin\theta\cos\varphi\sin\varphi+0=0 .
+\end{align*}
+
+\video{00:31:05}Les composantes hors diagonale sont donc nulles. Avec les conventions habituelles, la matrice des coefficients $g_{ij}$ dans la carte sphérique est
+\[
+\begin{bmatrix}
+1&0&0\\
+0&r^2&0\\
+0&0&r^2\sin^2\theta
+\end{bmatrix}
+\]
+
+\video{00:31:45}Le calcul est trivial, mais on écrit partout des indices avec des sommes implicites, et c'est au moment de mettre ces sommes en œuvre qu'apparaît parfois une hésitation. Elle est normale, et c'est pour la lever qu'il faut avoir fait ce calcul une fois.
+
+%=====================================================================
+\section{Crochet de Lie}
+
+\video{00:32:26}La dernière partie porte sur le crochet de Lie, qui n'avait pas encore été vu en cours au moment du partiel. L'intérêt est de voir comment se débrouiller, en suivant l'énoncé, avec une définition nouvelle mais élémentaire, qui ne fait intervenir que la notion déjà connue de champ de vecteurs.
+
+\video{00:32:48}On a une variété différentielle $(M,\mathcal{O},\mathcal{A})$, une carte $(\mathcal{U},x)$, et deux champs de vecteurs $V$ et $W$, lisses sur $\mathcal{U}$, de composantes $V^i$ et $W^j$ dans la base associée à cette carte :
+\[
+V=V^i\dd{}{x^i},\qquad W=W^j\dd{}{x^j},\qquad V^i,W^j\in\Cinf(\mathcal{U}).
+\]
+Toutes les composantes $V^i$ et $W^j$ sont donc des fonctions $\Cinf$ de $\mathcal{U}$ dans $\R$.
+
+\subsection{Action d'un champ de vecteurs sur une fonction}
+
+\video{00:35:18}Un champ de vecteurs $X\in\Gamma(TM)$ est d'abord une section du fibré tangent : il prend un point et donne un vecteur en ce point\footnote{NdR : au tableau, la flèche entre les ensembles $M$ et $TM$ est écrite $\longmapsto$ ; la notation usuelle est $M\longrightarrow TM$.} :
+\[
+\Gamma(TM)\ni X\ :\qquad
+\begin{tikzcd}[row sep=small]
+M \arrow[r,mapsto] & TM\\
+p \arrow[r,mapsto] & X(p)\in T_pM
+\end{tikzcd}
+\]
+L'appartenance de $X(p)$ à $T_pM$ est la condition $\pi\circ X=\mathrm{Id}_M$, où $\pi$ est la projection canonique : si l'on redescend sur la variété, on retrouve bien $p$.
+
+\video{00:36:02}L'énoncé rappelle qu'un champ de vecteurs $X$ peut aussi être vu comme agissant sur une fonction $f$, en donnant une nouvelle fonction $X(f)$ :
+\[
+X\ :\qquad
+\begin{tikzcd}[row sep=small]
+\Cinf(M) \arrow[r] & \Cinf(M)\\
+f \arrow[r,mapsto] & X(f)
+\end{tikzcd}
+\qquad\text{avec}\qquad
+X(f)\ :\quad
+\begin{tikzcd}[row sep=small]
+M \arrow[r] & \R\\
+p \arrow[r,mapsto] & X(f)(p)\equiv \underbrace{X(p)}_{\in T_pM}(f)
+\end{tikzcd}
+\]
+On utilise donc le champ de vecteurs de deux façons différentes. En tant que section, il prend un point de $M$ et fait un vecteur. Ici, c'est une définition supplémentaire, issue du même objet : il prend une fonction et fait une fonction.
+
+\video{00:37:49}Écrire $X(f)$ est une convention de notation, naturelle, qui signifie
+\[
+\textcolor{red}{X(f)\,(p)\equiv X(p)\,(f)} .
+\]
+En un point, un vecteur prend une fonction et fait un nombre. Un champ de vecteurs étant défini partout sur la variété, on obtient un nombre en chaque point, c'est-à-dire une fonction ; et tout cela reste lisse par composition.
+
+\subsection{1) \texorpdfstring{$X(f)$}{X(f)} est une fonction lisse}
+
+\video{00:39:09}Il faut justifier que, si $f\in\Cinf(M)$ et $X\in\Gamma(TM)$, alors $X(f)$ est bien une fonction $\Cinf$ sur $M$. L'indication de l'énoncé est d'exprimer $X(f)$ dans la carte $(\mathcal{U},x)$. Dans la base associée,
+\[
+X=X^i\dd{}{x^i},\qquad X(f)=X^i\,\dd{f}{x^i} .
+\]
+C'est ce qui rend la notation $X(f)$ naturelle : la formule s'obtient en appliquant directement l'expression de $X$ à $f$. Il reste à vérifier qu'elle est légitime.
+
+\video{00:40:59}Dans cette expression, les composantes $X^i$ sont des fonctions $\Cinf$, puisque le champ est défini en tout point et a des composantes en chaque point. La dérivée de $f$ est elle aussi une fonction. En un point $p$,
+\[
+X(f)(p)=X^i(p)\underset{\R}{\times}\left(\dd{f}{x^i}\right)_{\!p},
+\qquad
+\left(\dd{f}{x^i}\right)_{\!p}=\bigl(\partial_i\, f\circ x^{-1}\bigr)\Big|_{x(p)} ,
+\]
+où le produit est celui des nombres réels.
+
+\video{00:42:35}Pour savoir si une fonction est $\Cinf$ sur une variété dont la structure différentielle est réalisée par un atlas, il suffit de regarder si, lue dans une carte, elle varie de manière $\Cinf$ en fonction des coordonnées $x^1,\dots,x^n$ du point. Or :
+\begin{itemize}
+\item $X^i(p)$ est une fonction $\Cinf$, par définition, parce que $X\in\Gamma(TM)$ est un champ de vecteurs lisse ;
+\item $\bigl(\partial_i\, f\circ x^{-1}\bigr)\big|_{x(p)}$ est une fonction $\Cinf$ parce que $f$ est $\Cinf$, ce qui veut dire précisément que $f$, lue dans une carte, varie de manière $\Cinf$ en fonction des coordonnées du point.
+\end{itemize}
+Le produit de fonctions $\Cinf$ étant $\Cinf$, $X(f)$ est une fonction $\Cinf$ des coordonnées du point, donc une fonction $\Cinf$ sur la variété.
+
+\video{00:45:11}C'est ainsi que l'on définit la différentiabilité sur une variété, qui n'en a pas de notion par elle-même. On ne peut pas y former un taux d'accroissement $\dfrac{f(q)-f(p)}{q-p}$ : la différence $q-p$ de deux points n'a aucun sens. On dit que la fonction, lue dans une carte, est différentiable, ou $\Cinf$ en l'occurrence ; c'est ce que permet la structure différentielle.
+
+\video{00:46:06}Les questions de ce type sont simples, mais il faut être rigoureux sur les objets que l'on manipule : de quel espace dans quel espace vont-ils ?
+
+\subsection{2) Calcul de \texorpdfstring{$V(W(f))$}{V(W(f))}}
+
+\video{00:47:55}Puisqu'un champ de vecteurs appliqué à une fonction $\Cinf(M)$ est à nouveau une fonction $\Cinf(M)$, on peut à nouveau lui appliquer un champ de vecteurs, ce qui donne encore une fonction $\Cinf(M)$ :
+\[
+\underbrace{V\bigl(\underbrace{W(f)}_{\Cinf(M)}\bigr)}_{\Cinf(M)} .
+\]
+L'expression $V(W(f))$ n'a de sens que parce qu'on en a donné un à $W(f)$.
+
+\video{00:48:35}On calcule cette expression dans la carte $(\mathcal{U},x)$, en développant explicitement et en mettant en évidence les termes contenant des dérivées secondes. Il s'agit de la dérivée d'un produit de fonctions des $x^i$, c'est-à-dire d'analyse standard :
+\begin{align*}
+V(W(f))&=V^i\dd{}{x^i}\left(W^j\dd{f}{x^j}\right)\\
+&=V^i\,\dd{W^j}{x^i}\,\dd{f}{x^j}+\textcolor{red}{\boxed{\textcolor{black}{V^iW^j\,\frac{\partial^2 f}{\partial x^i\partial x^j}}}}
+\end{align*}
+Le terme encadré est le seul qui contienne des dérivées secondes. C'est sur sa présence que la question voulait attirer l'attention.
+
+\subsection{3) La composée de deux champs de vecteurs}
+
+\video{00:50:19}On considère l'opérateur $V\circ W$, « $V$ après $W$ », défini par
+\[
+V\circ W\,(f)=V(W(f)) .
+\]
+Il faut en déduire qu'il n'est pas, en général, un champ de vecteurs. Le critère qui permet de le voir immédiatement est la présence d'une dérivée seconde. Un champ de vecteurs est une dérivation directionnelle, donc une dérivée première : si $V\circ W$ en était un, on devrait pouvoir écrire localement, dans une carte,
+\[
+V\circ W=A^i\dd{}{x^i},\qquad V\circ W\,(f)=A^i\dd{f}{x^i} .
+\]
+Or il y a bien un terme de cette forme, mais il y a aussi un terme de dérivée seconde. Ce n'est donc pas un champ de vecteurs.
+
+\video{00:51:36}On peut ainsi composer des champs de vecteurs, puisqu'un champ de vecteurs appliqué à une fonction donne une fonction, mais le résultat n'est pas automatiquement un champ de vecteurs. Il ne le serait que si le terme de dérivée seconde s'annulait, ce qui n'est pas le cas en général pour deux champs de vecteurs quelconques.
+
+\subsection{4) Le crochet de Lie}
+
+\video{00:52:30}On définit le crochet de Lie $[V,W]$ comme un objet qui agit sur les fonctions de la manière suivante :
+\[
+[V,W]\,(f)=V(W(f))\underset{\substack{\downarrow\\ \Cinf(M)}}{-}W(V(f)) .
+\]
+C'est la différence de deux fonctions $\Cinf$ ; le signe « $-$ » est donc celui de $\Cinf(M)$. Cette différence se fait point par point : en chaque point $p$, on soustrait deux nombres.
+
+\video{00:53:44}On demande de calculer ce crochet dans la carte $(\mathcal{U},x)$ et de montrer que les termes de dérivée seconde s'annulent. Le premier terme est déjà calculé ; le second s'en déduit en échangeant $V$ et $W$ :
+\[
+[V,W](f)=V^i\dd{W^j}{x^i}\dd{f}{x^j}
++\barre{V^iW^j\frac{\partial^2f}{\partial x^i\partial x^j}}
+-W^i\dd{V^j}{x^i}\dd{f}{x^j}
+-\barre{W^iV^j\frac{\partial^2f}{\partial x^i\partial x^j}} .
+\]
+
+\video{00:55:05}Les indices $i$ et $j$ étant muets, on peut les renommer dans le dernier terme, qui devient le membre de gauche ci-dessous. L'ordre des dérivations est ensuite indifférent : dériver d'abord par rapport à $x^i$ puis à $x^j$, ou l'inverse, donne le même résultat. Donc
+\[
+V^iW^j\frac{\partial^2f}{\partial x^j\partial x^i}=V^iW^j\frac{\partial^2f}{\partial x^i\partial x^j} ,
+\]
+et ce terme, précédé d'un signe moins, élimine l'autre terme de dérivée seconde.
+
+\video{00:56:24}En prenant le commutateur, on élimine ainsi les termes d'ordre~2 et il ne reste que des dérivées premières. En mettant $f$ en facteur,
+\[
+[V,W](f)=\left(V^i\dd{W^j}{x^i}\dd{}{x^j}-W^i\dd{V^j}{x^i}\dd{}{x^j}\right)(f) .
+\]
+Il ne reste aucun indice libre, ni à gauche ni à droite. L'égalité étant vraie quel que soit $f$, les deux objets sont égaux. Or celui de droite est un champ de vecteurs, puisqu'il est directement développé sur la base des $\partial/\partial x^j$\footnote{NdR : une expression en marge du tableau, « $V^i\dd{W^j}{x^i}-V$ », est restée inachevée (photo \texttt{c011}).}.
+
+\video{00:58:13}Le crochet de Lie $[V,W]$ est donc bien un champ de vecteurs. On demande ses composantes : la $k$-ième s'obtient en lui appliquant $dx^k$, soit
+\[
+\textcolor{red}{\boxed{\textcolor{black}{\,[V,W]^k=V^i\,\dd{W^k}{x^i}-W^i\,\dd{V^k}{x^i}\,}}}
+\]
+
+\video{00:59:25}Composer deux champs de vecteurs ne donne pas un champ de vecteurs ; en revanche, si l'on retranche la composition dans l'autre ordre, on obtient un champ de vecteurs. C'est toute la magie de la dérivée de Lie, sur laquelle le cours reviendra et à laquelle le crochet est associé.
+
+\video{01:00:11}La force de cette définition est qu'elle ne demande aucune structure supplémentaire : elle est donnée directement avec la structure différentielle de la variété. Dès lors qu'on a cette structure, on a un espace vectoriel tangent en chaque point, un fibré tangent qui permet de définir des champs de vecteurs, et ce crochet sur les champs de vecteurs.
+
+\video{01:00:52}On retrouvera le crochet de Lie dans l'étude des symétries de l'espace-temps. Elles sont essentielles pour résoudre les équations d'Einstein dans des cas symétriques, et surtout pour comprendre ce qu'est une symétrie : que veut-on dire quand on dit que l'espace-temps est stationnaire, qu'il est de révolution, ou qu'il a une symétrie sphérique, comme pour la métrique de Schwarzschild ou un trou noir ? Ce n'est pas si simple à définir, car on a l'habitude de confondre la carte et l'objet. Voir quelque chose de rond dans une carte ne signifie pas que c'est rond dans le monde réel : si l'on change de carte, ce ne sera plus rond. Définir une symétrie utilise justement ce genre d'outils.
+
+\subsection{Crochet de deux vecteurs de base}
+
+\video{01:02:13}L'énoncé emploie ici la notation $\partial_i$ pour $\partial/\partial x^i$. Elle ne pose pas de problème tant qu'on n'utilise qu'une seule carte. Avec deux cartes, $\partial/\partial y^i$ s'écrirait aussi $\partial_i$ et l'on ne saurait plus de quoi on parle ; il vaut donc mieux, en général, éviter cette notation et écrire l'expression complète.
+
+\video{01:02:57}On demande de montrer que le crochet de Lie de deux vecteurs de base, qui est un champ de vecteurs, est le champ de vecteurs nul. Cela veut dire qu'appliqué à n'importe quelle fonction il donne zéro :
+\[
+\left[\dd{}{x^i},\dd{}{x^j}\right](f)=0\qquad\forall f .
+\]
+Une première façon de le voir est d'appliquer directement la définition :
+\[
+\dd{}{x^i}\left(\dd{f}{x^j}\right)-\dd{}{x^j}\left(\dd{f}{x^i}\right)=0 ,
+\]
+par commutation des dérivées secondes.
+
+\video{01:04:13}Une seconde façon est d'utiliser les composantes du crochet. Le premier vecteur est $V=V^a\,\partial/\partial x^a$ avec $V^a=\delta^a_i$, qui vaut $1$ pour $a=i$ et $0$ sinon, puisque c'est directement un vecteur de base ; de même, le second a pour composantes $W^b=\delta^b_j$. En changeant le nom des indices muets, on peut reporter ces composantes dans l'expression de $[V,W]^k$. Elles sont constantes (peu importe qu'elles vaillent $1$ ou $0$), donc leurs dérivées sont toutes nulles :
+\[
+[V,W]^k=V^i\,\barre{\dd{W^k}{x^i}}-W^i\,\barre{\dd{V^k}{x^i}}=0\qquad\forall k .
+\]
+
+\video{01:05:44}Il n'y a donc aucune difficulté de calcul dans ce partiel, à condition de s'approprier les objets dont on parle : champs de vecteurs, fonctions, etc.
+
+\subsection{Question bonus : règle de Leibniz}
+
+\video{01:06:08}Il faut vérifier que le crochet de Lie satisfait la règle de Leibniz. L'indication est de développer $V(W(fg))$ en utilisant deux fois la règle de Leibniz, puis de procéder de même avec $W(V(fg))$. On pourrait répondre que le crochet vérifie la règle de Leibniz puisqu'on a montré que c'est un champ de vecteurs, donc une dérivée première. L'idée est ici de le montrer abstraitement, sans écrire de composantes faisant apparaître les vecteurs de base.
+
+\video{01:07:12}Le champ de vecteurs $W$ vérifie la règle de Leibniz, donc
+\begin{center}
+\begin{tikzpicture}[inner sep=1.5pt, node distance=0pt]
+  \node (a) {$\displaystyle V(W(fg))=V\bigl(W(f)$};
+  \node[base right= of a] (d1) {$\cdot$};
+  \node[base right= of d1] (g) {$g$};
+  \node[base right=2pt of g] (pl) {$+$};
+  \node[base right=2pt of pl] (f) {$f$};
+  \node[base right= of f] (d2) {$\cdot$};
+  \node[base right= of d2] (w) {$W(g)\bigr)$};
+  \node (c1) at ([xshift=-7mm,yshift=-11mm]d1) {$\Cinf(M)$};
+  \node (c2) at ([xshift=1mm,yshift=-11mm]f) {$\Cinf(M)$};
+  \draw[->] ([yshift=-2mm]d1.center) -- (c1.north);
+  \draw[->] ([yshift=-2mm]pl.center) -- (c2.north west);
+  \draw[->] ([yshift=-2mm]d2.center) -- (c2.north);
+\end{tikzpicture}
+\end{center}
+Le « fois » et le « plus » sont ceux de $\Cinf(M)$ : $W(f)$, $f$, $g$ et $W(g)$ sont des fonctions, que l'on multiplie et que l'on additionne point par point.
+
+\pagebreak
+\video{01:07:57}On applique ensuite $V$, avec à nouveau la règle de Leibniz sur chaque produit, puis on fait de même en échangeant $V$ et $W$\footnote{NdR : la première version écrite au tableau (photo \texttt{c014}) était fausse : elle s'arrêtait à trois termes, $V(W(f))\cdot g+W(f)V(g)+f\cdot W(g)$ et $W(V(f))\cdot g+V(f)W(g)+f\cdot V(g)$, faute d'avoir appliqué $V$ (respectivement $W$) au second produit. Le professeur la corrige ensuite ; c'est la version corrigée qui est donnée ici.} :
+\begin{align*}
+V(W(fg))&=V(W(f))\cdot g+\barre{W(f)\,V(g)}+\barre{V(f)\cdot W(g)}+f\cdot V(W(g))\\
+W(V(fg))&=W(V(f))\cdot g+\barre{V(f)\,W(g)}+\barre{W(f)\cdot V(g)}+f\cdot W(V(g))
+\end{align*}
+
+\video{01:09:53}La différence de ces deux lignes est, par définition, $[V,W](fg)$. Les termes croisés s'éliminent deux à deux et, en factorisant dans $\Cinf(M)$,
+\[
+[V,W](fg)=\underbrace{\bigl[V(W(f))-W(V(f))\bigr]\cdot g}_{[V,W](f)\,\cdot\, g}
++\underbrace{f\cdot\bigl(V(W(g))-W(V(g))\bigr)}_{f\,\cdot\,[V,W](g)}
+\]
+soit
+\[
+[V,W](fg)=[V,W](f)\cdot g+f\cdot[V,W](g) .
+\]
+C'est la règle de Leibniz, montrée explicitement sans passer par une carte.
+
+\video{01:15:16}Dans une carte, où l'on a déjà les composantes du crochet, la règle de Leibniz est évidente, puisqu'il s'agit de composantes multipliant des $\partial/\partial x^j$. La démonstration abstraite est une autre façon de voir pourquoi le bon objet n'est pas $V\circ W$, mais
+\[
+\textcolor{blue}{\boxed{\textcolor{black}{\,V\circ W-W\circ V\,}}}
+\]
+On peut parler de commutateur, exactement comme pour deux opérateurs en physique quantique :
+\[
+[\hat A,\hat B]=\hat A\hat B-\hat B\hat A ,
+\]
+où le produit d'opérateurs, comme le produit de matrices, est en fait leur composition. Algébriquement, c'est le même objet.
+
+\video{01:16:09}Le développement montre que $V\circ W$ est un opérateur mais pas un champ de vecteurs, tandis que $V\circ W-W\circ V$ en est un. On l'a vu de deux manières : en composantes, analytiquement, avec la disparition de la dérivée seconde ; et abstraitement, de manière algébrique, avec la règle de Leibniz. C'est la même chose, puisque la règle de Leibniz s'applique parce qu'il s'agit d'une dérivée. C'était le but de cette question bonus, hors barème.
+
+\video{01:17:37}Il n'y avait essentiellement pas de calcul dans ce partiel ; l'important est de bien comprendre le statut mathématique des objets que l'on manipule.
+
+%=====================================================================
+\clearpage
+\appendix
+\section{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.63\textwidth]{figures/c004.jpg}
+\caption*{Photo \texttt{c004} : tableau de \vlien{00:00:12} à \vlien{00:14:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/c011.jpg}
+\caption*{Photo \texttt{c011} : tableau de \vlien{00:00:12} à \vlien{00:58:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/c003.jpg}
+\caption*{Photo \texttt{c003} : tableau de \vlien{00:00:48} à \vlien{00:13:12}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.33\textwidth]{figures/c000.jpg}
+\caption*{Photo \texttt{c000} : tableau de \vlien{00:05:00} à \vlien{00:07:51}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/c001.jpg}
+\caption*{Photo \texttt{c001} : tableau de \vlien{00:06:45} à \vlien{00:09:00}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.14\textwidth]{figures/c002.jpg}
+\caption*{Photo \texttt{c002} : tableau de \vlien{00:09:06} à \vlien{00:12:18}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/c008.jpg}
+\caption*{Photo \texttt{c008} : tableau de \vlien{00:13:51} à \vlien{00:30:34}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/c005.jpg}
+\caption*{Photo \texttt{c005} : tableau de \vlien{00:20:07} à \vlien{00:23:19}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.24\textwidth]{figures/c006.jpg}
+\caption*{Photo \texttt{c006} : tableau de \vlien{00:20:07} à \vlien{00:25:31}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/c013.jpg}
+\caption*{Photo \texttt{c013} : tableau de \vlien{00:26:01} à \vlien{01:05:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/c015.jpg}
+\caption*{Photo \texttt{c015} : tableau de \vlien{00:26:01} à \vlien{01:18:01}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.23\textwidth]{figures/c007.jpg}
+\caption*{Photo \texttt{c007} : tableau de \vlien{00:26:37} à \vlien{00:27:55}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/c009.jpg}
+\caption*{Photo \texttt{c009} : tableau de \vlien{00:32:22} à \vlien{00:45:02}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/c012.jpg}
+\caption*{Photo \texttt{c012} : tableau de \vlien{00:50:09} à \vlien{01:00:39}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/c010.jpg}
+\caption*{Photo \texttt{c010} : tableau de \vlien{00:50:30} à \vlien{00:52:24}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.69\textwidth]{figures/c014.jpg}
+\caption*{Photo \texttt{c014} : tableau de \vlien{01:08:46} à \vlien{01:11:31}}
+\end{figure}
+
+\end{document}
