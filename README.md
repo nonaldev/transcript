@@ -19,7 +19,6 @@ README.md
 <Cours>/
   README.md          liste des séances
   pdf/               notes
-  pdf_nuit/          mêmes notes, fond sombre
   latex/<séance>/    source LaTeX et figures
 ```
 
