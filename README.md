@@ -4,7 +4,7 @@ Ce dépôt rassemble des notes rédigées à partir des vidéos des cours du pro
 
 ## Cours
 
-- [Relativité Générale (2026)](Relativite_Generale_2026/) — 19 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlygw515oRvc-vLi1ssrqGkj))
+- [Relativité Générale (2026)](Relativite_Generale_2026/) — 21 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlygw515oRvc-vLi1ssrqGkj))
 
 ## À lire avant d'utiliser ces notes
 

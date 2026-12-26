@@ -68,11 +68,11 @@
 \DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/_0sKhclUW9I?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
 \newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/_0sKhclUW9I}\end{center}}
 \DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
-% --- Ajouts au préambule
 \usepackage{tikz}
-\usetikzlibrary{babel,arrows.meta,shapes.geometric}
-\tikzset{>={Stealth[length=2mm]}, every picture/.style={line cap=round,line join=round}}
-\newcommand{\NdR}[1]{\footnote{NdR : #1}}
+\usetikzlibrary{arrows.meta,babel,shapes.geometric}
+\tikzset{>={Stealth[length=2mm]},
+  pt/.style={circle,fill,inner sep=1.3pt},
+  lab/.style={font=\small}}
 
 \title{Relativité Générale (2026) -- Séance 2a}
 \author{}
@@ -82,616 +82,604 @@
 \maketitle
 \videotitre
 
-\section*{Retour sur la séance précédente}
+%=====================================================================
+\section*{Rappels : espace-temps, référentiels, loi d'inertie}
 
-\video{00:00:27} L'idée principale de la séance précédente est celle de l'espace-temps comme objet géométrique. Elle conduit à réinterpréter la notion de référentiel : dans l'espace-temps, qui lui est absolu, ce que l'on appelait un référentiel n'est rien d'autre que le choix d'un système particulier de coordonnées.
+\video{00:00:27} L'espace-temps est un objet géométrique. La notion de référentiel s'y réinterprète : un référentiel n'est rien d'autre qu'un choix, un système particulier de coordonnées dans l'espace-temps. Ordinairement, on se donne un référentiel et, au sein de ce référentiel, on peut faire différents choix de repères et de systèmes de coordonnées ; dans l'espace-temps, qui lui est absolu, ce qu'on appelait avant un référentiel est un système particulier de coordonnées, mais pas n'importe lequel.
 
-\video{00:01:36} Le passage à l'espace-temps permet aussi de reformuler la loi d'inertie : un corps qui ne subit aucune force (et ne subir aucune force est quelque chose d'objectif) va \emph{tout droit} dans l'espace-temps. La ligne droite de l'espace-temps correspond à la notion habituelle de mouvement rectiligne uniforme, rapporté à un référentiel galiléen, dont la particularité est précisément d'avoir pour axe du temps une ligne droite à travers l'espace-temps.
+\video{00:01:36} Le passage à l'espace-temps permet aussi de reformuler la loi d'inertie : un corps qui ne subit aucune force (et ne subir aucune force est quelque chose d'objectif) va tout droit dans l'espace-temps. Il y a donc une notion de ligne droite dans l'espace-temps, qui correspond à la notion habituelle de mouvement rectiligne uniforme. Ce dernier est rapporté à un référentiel galiléen, dont la particularité est précisément que l'axe qui définit son temps est une ligne droite à travers l'espace-temps.
 
+%=====================================================================
 \section*{Qu'est-ce qu'une ligne droite ?}
 
-\video{00:02:45} Il a été beaucoup question de lignes droites ; reste à savoir ce qu'est une ligne droite. La réponse paraît évidente : sur le tableau, on reconnaît immédiatement un tracé droit et un tracé qui ne l'est pas. Mais justifier cette distinction est plus délicat, à moins de faire appel à des notions sous-jacentes dont rien ne dit qu'elles soient vraies.
+\video{00:02:45} La question se pose alors : qu'est-ce qu'une ligne droite ? Devant deux tracés au tableau, il paraît évident que l'un est droit et que l'autre ne l'est pas ; il est plus délicat de dire pourquoi, sauf à faire appel à des notions sous-jacentes dont rien ne dit qu'elles soient vraies.
 
-\video{00:03:48} Une première réponse est que la courbe n'est pas droite parce qu'elle est
-\[
-\neq \text{ le chemin le \douteux{plus court}},
-\]
-ce qui suppose que le tableau est \emph{euclidien}.
-
-\video{00:04:30} Une deuxième réponse consiste à repérer chaque point par ses coordonnées,
-\[
-M\;\left|\begin{array}{l} x\\ y\end{array}\right.
-\]
-la courbe étant définie par une contrainte $f(x,y)=0$ (une équation $f=3$ s'y ramène en remplaçant $f$ par $f-3$). Dire que la ligne est droite revient alors, en gros, à dire que
-\[
-\bigl[\ \text{dérivée de qch} = 0\ \bigr].
-\]
-
-\video{00:06:16} Ces deux réponses font appel à deux notions fondamentales. Dire « le chemin le plus court » requiert une notion de \emph{distance} sous-jacente. L'autre réponse fait appel à une notion différentielle, celle de \emph{dérivée} : si l'on regarde la tangente à la courbe, on s'aperçoit que, pour la courbe qui n'est pas droite, ce n'est pas toujours la même direction.
-
-\begin{center}
-\begin{tikzpicture}[scale=0.95]
-  % ligne droite
-  \draw (0,0) -- (2.9,3.45);
-  \draw[->,thick] (0,0) -- (0.78,0.93);
-  \draw[->,thick] (0.95,1.13) -- (1.75,2.08);
-  \draw (0.83,1.2)--(1.07,1.06);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  % droite
+  \draw (0,0) -- (2.7,3.2);
+  \draw[->] (0,0) -- (0.72,0.853);
+  \draw[->] (0.86,1.02) -- (1.55,1.837);
+  \draw (0.76,1.10) -- (0.96,0.94);
   % courbe
-  \begin{scope}[shift={(4.2,0.2)}]
-  \draw (0,0) .. controls (0.1,1) and (0.6,1.75) .. (1.9,1.95) .. controls (2.8,2.0) and (3.1,2.6) .. (3.25,3.5);
-  \draw[->,thick] (0,0) -- (0.12,0.85);
-  \draw[->,thick] (0.42,1.2) -- (0.95,1.8);
-  \draw[->,thick] (1.9,1.95) -- (2.85,2.08);
-  \fill (0,0) circle (1.3pt) (0.42,1.2) circle (1.3pt) (1.9,1.95) circle (1.3pt);
-  \end{scope}
-  % ligne brisée
-  \begin{scope}[shift={(9,0.3)}]
-  \draw (0,0)--(0.55,1.3)--(2.0,1.1)--(2.7,2.5)--(3.9,2.6)--(4.4,3.4);
-  \draw[->,thick] (0.55,1.3)--(0.68,1.75);
-  \draw[->,thick] (0.55,1.3)--(1.15,1.215);
-  \end{scope}
+  \draw (4.0,0) .. controls (4.0,1.0) and (4.5,1.75) .. (5.1,1.95)
+        .. controls (5.7,2.15) and (6.2,2.0) .. (6.6,2.1)
+        .. controls (7.3,2.25) and (7.7,2.9) .. (7.8,3.5);
+  \draw[->] (4.0,0) -- (4.08,0.8);
+  \draw[->] (4.36,1.2) -- (4.86,1.85);
+  \draw[->] (6.1,2.05) -- (7.1,2.13);
+  \draw[->] (7.3,2.55) -- (7.72,3.2);
+  % droite par morceaux
+  \draw (8.6,0) -- (9.2,1.3) -- (10.9,1.05) -- (11.6,2.5) -- (12.9,2.65) -- (13.4,3.4);
+  \draw[->] (9.2,1.3) -- (9.4,1.75);
+  \draw[->] (9.2,1.3) -- (9.8,1.21);
 \end{tikzpicture}
-\end{center}
+\caption*{Une droite, une courbe qui n'est pas droite, un tracé droit par morceaux, avec leurs vecteurs tangents.}
+\end{figure}
 
-\video{00:07:19} Un tracé peut aussi être droit \emph{par morceaux} : en un point anguleux, on ne sait pas quelle est la tangente, et la courbe n'y est pas dérivable. Dans tous les cas, il y a une structure différentielle, et l'on associe l'idée d'aller tout droit au fait que la \emph{direction} ne change pas, cette direction de déplacement étant donnée, d'une façon ou d'une autre, par une dérivée.
+\video{00:03:48} Deux types de réponses se présentent.
+\begin{itemize}
+  \item La ligne droite est \textbf{le chemin le plus court}. L'autre tracé est « $\neq$ le chemin le \douteux{plus court} ». Le tableau étant supposé \emph{euclidien}, on fait ici appel à une notion de \fbox{distance}.
+  \item On repère un point $M$ par ses coordonnées $(x,y)$, la courbe étant définie par une contrainte $f(x,y)=0$, et l'on dit que la \textbf{dérivée de quelque chose} est nulle. On fait ici appel à une notion différentielle.
+\end{itemize}
 
-\video{00:08:24} Pour parler de ligne droite, on a donc besoin soit d'une notion de distance, soit d'une notion de direction :
-\[
-\boxed{\text{distance}}\qquad\qquad \boxed{\text{direction}}
-\]
-Rien ne dit que la droite définie comme le chemin le plus court coïncide avec la droite définie comme le chemin dont la direction ne change pas. Ces deux notions sont conceptuellement indépendantes ; elles coïncident dans la géométrie euclidienne, qui est la géométrie intuitive, celle du tableau, identifiée par les Grecs.
+\video{00:06:41} En creusant cette seconde idée, on regarde la tangente à la courbe : si la courbe n'est pas droite, la tangente n'a pas toujours la même direction. Un tracé peut aussi être droit par morceaux ; aux points anguleux, il n'est pas dérivable et on ne sait pas quelle est la tangente. Il y a donc une structure différentielle sous-jacente, et l'idée d'aller tout droit est associée au fait que la direction ne change pas. Cette direction est donnée, d'une façon ou d'une autre, par une dérivée, qui repère une direction de déplacement : on fait appel à une notion de \fbox{direction}.
 
-\video{00:09:39} En relativité générale, ce n'est plus vrai, pour deux raisons :
+\video{00:08:24} Pour parler d'une ligne droite, on a donc besoin soit d'une notion de distance, soit d'une notion de direction. Or rien ne dit \emph{a priori} que la droite définie comme le chemin le plus court coïncide avec la droite définie comme la ligne qui ne change pas de direction. Ces deux notions peuvent être définies de façon conceptuellement indépendante ; elles coïncident du fait de la géométrie particulière du tableau, la géométrie intuitive identifiée par les Grecs.
+
+\video{00:09:39} En relativité générale, ceci n'est pas vrai, pour deux raisons :
 \begin{enumerate}
   \item il n'y a pas de notion de distance entre les points ;
-  \item la notion de direction devra être construite.
+  \item la notion de direction doit être construite, et elle peut être telle qu'une courbe qui ne paraît pas droite le soit en fait.
 \end{enumerate}
-Cette dernière peut être telle qu'une courbe que l'on jugeait non droite soit en fait droite. Affirmer qu'une courbe n'est pas droite, c'est prétendre connaître la géométrie sous-jacente de l'espace, donc faire appel à des notions en général cachées et supposées, qui doivent avoir une signification mathématique et un support dans la réalité physique. En particulier, pour parler du chemin le plus court entre deux points, encore faut-il que la notion de distance soit définie ; or elle ne l'est pas nécessairement.
+Dire qu'une courbe n'est pas droite, c'est dire que l'on connaît la géométrie sous-jacente de l'espace et que, dans cette géométrie, elle n'est pas droite. C'est faire appel à des notions en général cachées, supposées, mais qui doivent être construites, qui ont une signification mathématique et doivent avoir un support dans la réalité physique. De même, pour prendre le chemin le plus court entre deux points, il faut que la notion de distance soit définie ; or elle ne l'est pas nécessairement.
 
+%=====================================================================
 \section*{Structure affine}
 
-\video{00:11:28} Les espaces auxquels on est habitué sont métriques et, en tout cas, affines ; c'est vrai aussi de l'espace-temps de Minkowski. On peut y définir des vecteurs entre deux points. Un espace est un ensemble de points $\mathcal E$, mais il possède une structure d'espace vectoriel sous-jacente $V$ : la donnée est celle d'un couple $(\mathcal E, V)$ et d'une application bien définie
+\video{00:11:28} Les espaces auxquels on est habitué sont affines, et métriques également ; c'est vrai aussi de l'espace-temps de Minkowski. On y a l'habitude de définir des vecteurs entre deux points. Un espace est un ensemble de points $\mathcal E$, muni d'une structure d'espace vectoriel sous-jacente $V$ : à deux points quelconques $A$ et $B$, on associe un vecteur bien défini de $V$. On a donc un couple $(\mathcal E, V)$ et une application
 \[
-\begin{aligned}
-\mathcal E\times\mathcal E &\longrightarrow V\\
-(A,B)&\longmapsto \overrightarrow{AB}
-\end{aligned}
+\begin{array}{rcl}
+\mathcal E\times\mathcal E & \longrightarrow & V\\
+(A,B) & \longmapsto & \overrightarrow{AB}
+\end{array}
 \]
 Inversement, un point $C$ et un vecteur $\vec V$ de l'espace vectoriel désignent un et un seul point $D$ tel que
 \[
 \vec V=\overrightarrow{CD}.
 \]
-S'y ajoutent toutes les règles habituelles.
+À cela s'ajoutent toutes les règles habituelles.
 
-\begin{center}
-\begin{tikzpicture}[scale=1]
-  \draw[->,thick] (0,0) node{$\times$} node[above left]{$A$} -- (2.2,1.35) node[right]{$B$};
-  \draw[->,thick] (4,0.5) node{$\times$} node[below=2pt]{$C$} -- node[below]{$\vec V$} (6,0.9) node[right]{$D$};
-  \draw[->] (8,0) -- (8.9,1.05);
-  \draw[->] (9.6,-0.4) -- (11.8,1.4);
-  \draw[->] (9.9,-0.6) -- (11.75,1.5);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw[->] (0,0) node{$\times$} node[above left]{$A$} -- (1.9,1.1) node{$\times$} node[above right]{$B$};
+  \draw[->] (4,0.3) node{$\times$} node[below]{$C$} -- node[below]{$\vec V$} (5.8,0.6) node{$\times$} node[right]{$D$};
+  \draw[->] (7.7,0.1) -- (8.5,1.0);
+  \draw[->] (9.6,-0.3) -- (11.6,1.35);
+  \draw[->] (10.1,-0.3) -- (11.65,1.4);
 \end{tikzpicture}
-\end{center}
+\caption*{Vecteurs associés à deux points ; comparaison de vecteurs en des endroits différents.}
+\end{figure}
 
-\video{00:13:13} Une telle structure permet de comparer les vecteurs : deux vecteurs peuvent avoir la même direction mais pas la même longueur, ou n'avoir ni la même direction ni la même longueur. Ces comparaisons utilisent un produit scalaire ; c'est l'aspect métrique, la distance entre $A$ et $B$ étant la norme $\|\overrightarrow{AB}\|$ du vecteur associé au bipoint $(A,B)$.
+\video{00:13:13} Une telle structure permet de comparer des vecteurs : dire que ce vecteur n'est pas le même que celui-là, qu'il n'a ni la même direction ni la même longueur, ou qu'il a la même direction mais pas la même longueur. L'aspect métrique vient d'un produit scalaire sous-jacent, qui donne une notion d'orthogonalité et de distance : la distance entre $A$ et $B$ est la norme $\|\overrightarrow{AB}\|$ du vecteur associé au bipoint $(A,B)$. Comme il y a un espace vectoriel global, sous-jacent à l'ensemble de l'espace, on peut comparer des vecteurs en des endroits différents et dire si c'est le même ou non. On peut alors définir la ligne droite comme une ligne dont le vecteur tangent reste le même : cette définition capture exactement l'intuition, dès lors qu'on dispose d'une notion de vecteur d'espace.
 
-\video{00:14:05} Comme un unique espace vectoriel global est sous-jacent à l'ensemble de l'espace, on peut comparer des vecteurs situés en des endroits différents, et dire si c'est le même ou non. Cela donne un sens à la définition suivante : une ligne est droite si ses vecteurs tangents sont partout les mêmes. Il faut d'abord qu'il y ait une tangente ; si ce n'est le cas que par morceaux, on a une droite par morceaux. Cette définition est raisonnable et capture exactement l'intuition, dès lors que l'on dispose d'une notion de vecteur d'espace.
+\video{00:15:17} Rappelons ce qu'est la tangente. On paramétrise la courbe, par exemple par le temps pour simplifier le langage, mais ce peut être n'importe quel paramètre. Un point $O$ permet de repérer la position $M(t)$, $M(t_1)$, $M(t_2)$, etc., par le rayon vecteur $\vec r=\overrightarrow{OM}$.
 
-\video{00:15:20} Pour définir le vecteur tangent, on paramétrise la courbe, par exemple par le temps, bien que n'importe quel paramètre convienne. À partir d'un point $O$, la position $M(t)$ est repérée par le rayon vecteur $\vec r=\overrightarrow{OM}$.
-
-\begin{center}
-\begin{tikzpicture}[scale=1.15]
-  \coordinate (O) at (1.1,-2.1);
-  \coordinate (A) at (0,0); \coordinate (B) at (0.42,1.2); \coordinate (C) at (1.9,1.95);
-  \draw (A) .. controls (0.1,0.6) and (0.2,0.9) .. (B) .. controls (0.75,1.65) and (1.2,1.9) .. (C) .. controls (2.8,2.0) and (3.1,2.6) .. (3.25,3.3);
-  \draw[->,thick] (A) -- (0.13,0.8);
-  \draw[->,thick] (B) -- (0.85,1.75);
-  \draw[->,thick] (C) -- (2.85,2.05);
-  \draw[->] (O)--(A); \draw[->] (O)--(B); \draw[->] (O)--(C);
-  \node[left] at (A) {$M(t)$}; \node[above left] at (B) {$M(t_2)$}; \node[above] at (C) {$M$};
-  \node[below right] at (O) {$O$}; \node at (O) {$\times$};
-  \node[left] at (0.45,-1.15) {$\vec r=\overrightarrow{OM}$};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \coordinate (O) at (1.3,-3.0);
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (0.62,1.5);
+  \coordinate (M3) at (2.3,2.25);
+  \draw (M1) .. controls (0.05,0.6) and (0.3,1.1) .. (M2)
+        .. controls (1.0,2.0) and (1.6,2.2) .. (M3)
+        .. controls (3.2,2.25) and (3.7,3.0) .. (3.8,3.8);
+  \draw[->] (M1) -- (0.14,0.95);
+  \draw[->] (M2) -- (1.12,2.2);
+  \draw[->] (M3) -- (3.3,2.33);
+  \draw[->] (O) node{$\times$} node[below right]{$O$} -- (M1) node[left]{$M(t)$};
+  \draw[->] (O) -- (M2) node[above left]{$M(t_2)$};
+  \draw[->] (O) -- (M3) node[above]{$M$};
+  \node at (-0.35,-1.7) {$\vec r=\overrightarrow{OM}$};
 \end{tikzpicture}
-\end{center}
+\end{figure}
 
-\video{00:16:11} La structure d'espace vectoriel permet de former la différence $\vec r(t+dt)-\vec r(t)$, de la diviser par $dt$ et de prendre la limite. Si cette limite existe, et si elle est la même pour $dt$ positif et pour $dt$ négatif, elle définit la vitesse :
+\noindent On peut former la différence $\vec r(t+dt)-\vec r(t)$, ce qui utilise la structure d'espace vectoriel, la diviser par $dt$, puis prendre la limite quand $dt$ tend vers $0$. Si cette limite existe, et est la même par $dt$ négatif et par $dt$ positif, elle définit la vitesse :
 \[
-\lim_{dt\to0}\left(\frac{\vec r(t+dt)-\vec r(t)}{dt}\right)=\vec v(t).
+\lim_{dt\to0}\frac{\vec r(t+dt)-\vec r(t)}{dt}=\vec v(t).
 \]
-On dispose ainsi en chaque point d'un vecteur qui caractérise la courbe, et l'on peut voir s'il reste le même au cours du temps : si c'est le cas, la courbe est une droite.
+On obtient ainsi un vecteur qui caractérise la courbe en chaque point ; s'il reste le même au cours du temps, la courbe est appelée une droite.
 
-\video{00:17:24} Tout cela repose sur la possibilité d'écrire, au départ, un vecteur d'espace, donc sur une structure affine. Cette structure existe dans l'espace euclidien et dans l'espace de Minkowski, mais pas dans un espace général. Il faudra donc réécrire toute la physique en s'affranchissant de cette donnée essentielle qu'est le vecteur position.
+\video{00:17:24} Tout cela repose sur le fait d'être capable, au départ, d'écrire un vecteur d'espace, donc sur une structure affine. Cette structure existe dans l'espace euclidien et dans l'espace de Minkowski ; elle n'existe pas dans un espace général. Il faut par conséquent réécrire toute la physique en s'affranchissant de cette donnée essentielle qu'est le vecteur position.
 
+%=====================================================================
 \section*{Vecteurs d'espace et vecteurs en un point}
 
-\video{00:18:01} Considérons le dessin d'un exercice de physique standard : un corps de masse $m$, lancé avec une vitesse initiale $\vec v_0$ dans un champ de pesanteur $\vec g(\vec r)$, est soumis à son poids $\vec P=m\vec g(\vec r)$. En chaque point de sa trajectoire, il est caractérisé, une origine $O$ quelconque étant choisie, par son rayon vecteur $\vec r(t)$ et sa vitesse $\vec v(t)$. Le champ $\vec g$ peut dépendre de la position, même si on le néglige en général.
+\video{00:18:12} Considérons un exercice de physique standard : un corps de masse $m$, lancé avec une vitesse initiale $\vec v_0$ dans un champ de pesanteur caractérisé par l'accélération $\vec g$, est soumis à son poids $\vec p=m\vec g(\vec r)$ ($\vec g$ peut dépendre de la position, même si en général on néglige cette dépendance). Une origine $O$ étant choisie, il est caractérisé à chaque instant par son rayon vecteur $\vec r$ et sa vitesse $\vec v$.
 
-\begin{center}
-\begin{tikzpicture}[scale=0.8]
-  \coordinate (M) at (0,0); \coordinate (N) at (4.7,1.85); \coordinate (O) at (0,-4);
-  \draw (M) .. controls (1.3,1.1) and (2.8,1.95) .. (N) .. controls (6.1,1.75) and (7.1,0.9) .. (7.9,0);
-  \draw[->,thick] (M) -- node[above left]{$\vec v_0$} (1.3,1.1);
-  \draw[->,thick] (M) -- (0.1,-1.75); \node[right] at (0.1,-1.0) {$\vec P=m\vec g(\vec r)$};
-  \node[left] at (-0.05,0) {$m$}; \fill (M) circle (1.8pt) (N) circle (1.8pt);
-  \draw[->,thick] (-1.7,-0.3) -- (-1.7,-2.05) node[below]{$\vec g(\vec r)$};
-  \draw[->] (O) -- node[right=4pt,pos=0.62]{$\vec r(t)$} (N);
-  \node at (O) {$\times$}; \node[below left] at (O) {$O$};
-  \draw[->,thick] (N) -- (6.6,1.65) node[above]{$\vec v(t)$};
-  \draw[->,thick] (N) -- (4.72,-0.25) node[right,pos=0.85]{$\vec P(\vec r)$};
-  \draw[red] (1.1,-4.2) -- (1.0,-6.0);
-  \draw[red] (0.97,-4.2)--(1.23,-4.2) (0.87,-6)--(1.13,-6);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \coordinate (M) at (0,2.6);
+  \coordinate (P) at (4.1,4.2);
+  \coordinate (O) at (0,-0.4);
+  \draw (M) .. controls (1.2,3.8) and (2.6,4.25) .. (P);
+  \draw[->] (M) node[pt]{} node[left]{$M$} -- (1.05,3.5) node[above left]{$\vec v_0$};
+  \draw[->] (M) -- (0,1.2);
+  
+  \draw[->] (-1.5,2.4) -- (-1.5,1.0) node[below]{$\vec g(\vec r)$};
+  \draw[->] (O) node{$\times$} node[below left]{$O$} -- node[pos=.67,above left=-1pt]{$\vec r(t)$} (P);
+  \node[right,fill=white,inner sep=1pt] at (0.08,1.45) {$\vec p=m\vec g(\vec r)$};
+  \node[pt] at (P) {};
+  \draw[->] (P) -- (5.7,4.1) node[above]{$\vec v(t)$};
+  \draw[->] (P) -- (4.1,2.5) node[right=2pt,pos=.8]{$\vec p(\vec r)$};
+  \draw[magenta] (1.6,-0.3) node{\footnotesize$+$} -- (1.6,-1.4) node{\footnotesize$+$};
+  \node at (7.2,1.5) {$\vec v(t+dt)-\vec v(t)$};
+  \node at (7.2,0.4) {$\vec f=m\vec a$};
 \end{tikzpicture}
+\end{figure}
+
+\video{00:19:12} Des vecteurs de natures très différentes sont ainsi représentés sur le même tableau. Un seul, $\vec r$, est un vecteur d'espace, qui relie deux points. Tous les autres sont des vecteurs définis \emph{en un point}. La vitesse ne va pas d'un point à un autre ; on la dessine sur le tableau parce qu'on sait lui associer une direction qui a un sens spatial : à cet instant, le corps est en train de se déplacer par là. Mais ce n'est pas un vecteur de l'espace affine : elle vit dans son propre espace, l'espace des vitesses, et $\vec r+\vec v$ ne veut absolument rien dire.
+
+\video{00:20:46} De même, le poids appartient à un autre espace, l'espace des forces. Une direction dans cet espace n'est pas \emph{a priori} reliée à une direction de l'espace réel, sauf justement par la loi de Newton $\vec f=m\vec a$ : on peut donner à l'accélération un sens spatial, car c'est la direction dans laquelle la vitesse change. La différence $\vec v(t+dt)-\vec v(t)$ n'a de sens que dans l'espace des vitesses ; comme on sait attribuer à la vitesse elle-même une direction dans l'espace géométrique, par la procédure de dérivation, la flèche tracée au tableau a un sens. L'espace des vitesses en un point est en soi un espace vectoriel : en ce point, on peut avoir une vitesse $\vec v_1$, une vitesse $\vec v_2$, et en faire toutes les combinaisons linéaires.
+
+\video{00:22:44} On peut objecter que $\vec v$, limite de combinaisons linéaires de vecteurs $\vec r$, appartient au même espace vectoriel. Pour un physicien, la réponse facile est que ces vecteurs n'ont même pas la même dimension, et qu'on ne peut donc pas les combiner. Mathématiquement, on touche à la structure différentielle sous-jacente : le processus de limite donne un vecteur défini en un point, qui appartient à un espace vectoriel associé à ce point. Les vecteurs vitesse en deux points différents sont-ils comparables ? Avec une structure affine, oui, parce que tous sont formés à partir de la même notion sous-jacente, celle des vecteurs d'espace. Si l'espace n'est plus affine, il n'y a plus de vecteur $\vec r$, et les vecteurs en deux points différents ne sont pas \emph{a priori} comparables. On ne peut plus former $\vec v_1-\vec v_2$, ni donc, \emph{a priori}, définir d'accélération. Il faudra pour cela une structure supplémentaire, construite petit à petit.
+
+\video{00:26:22} Il suffit de considérer une surface courbe, comme la surface de la Terre, pour comprendre que définir un vecteur allant d'un point à un autre n'a aucun sens.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick,scale=1.15]
+  \def\R{1.6}
+  \draw (0,0) circle (\R);
+  \foreach \a in {0.55,1.2}{
+    \draw[thin] (0,\R) arc[start angle=90,end angle=-90,x radius=\a,y radius=\R];
+    \draw[thin] (0,\R) arc[start angle=90,end angle=270,x radius=\a,y radius=\R];}
+  \foreach \p in {-35,0,35}{
+    \draw[thin] ({-\R*cos(\p)},{\R*sin(\p)}) arc[start angle=180,end angle=360,x radius={\R*cos(\p)},y radius={0.25*\R*cos(\p)}];}
+  \coordinate (A) at (-0.85,0.45); \coordinate (B) at (0.8,0.75);
+  \draw[magenta] (A) to[bend left=30] (B);
+  \draw[magenta] (A) to[bend right=25] (B);
+  \draw[magenta] (A) .. controls (-0.7,1.35) and (-0.2,1.15) .. (0,1.12) .. controls (0.3,1.1) and (0.6,1.35) .. (B);
+  \fill[magenta] (A) circle (2pt) (B) circle (2pt);
+\end{tikzpicture}
+\caption*{Entre deux points d'une surface courbe, aucun des tracés ne définit \og le \fg{} vecteur qui les relie.}
+\end{figure}
+
+\noindent On peut tracer des traits avec des flèches, cela ne fait pas un vecteur. Lorsqu'on introduit les vecteurs à l'école comme des flèches entre deux points, on suppose déjà une notion d'aller tout droit. Quel est le vecteur qui relie Paris et Nantes ? Il n'existe pas, et il n'y a pas moyen de le définir.
+
+\video{00:27:50} L'application qui, à deux points, associe de façon unique un vecteur fait partie de la structure de l'espace : si on ne la considère pas, elle n'est pas présente, et il faut la mettre à la main. Est-ce toujours possible ? Il n'y a absolument aucune raison. Le point clé est donc qu'il va falloir éliminer entièrement la notion de vecteur d'espace, alors que toute la physique, y compris la physique relativiste restreinte, s'appuie sur elle.
+
+%=====================================================================
+\section*{Continuité, différentiabilité et structure minimale de l'espace-temps}
+
+\video{00:30:00} Si l'on abandonne la notion de distance, pourquoi garder celle de différentiabilité ? Il semble que les évolutions physiques soient à la fois continues et différentiables, en un sens à préciser ; on le conserve parce qu'on le constate. Même à la surface d'une sphère, il y a un sens à aller tout droit : aller de Paris à Nantes en passant par Bordeaux, ce n'est pas tout droit, et un avion de Paris à Tokyo ne suit pas un parallèle. Si l'on continue tout droit, on finit par revenir sur soi-même par l'autre côté : ce sont des droites un peu particulières, mais il y a un sens à marcher tout droit. Il y a aussi une notion de distance parcourue, différente de la distance entre deux points : à chaque trajectoire on peut associer une distance, et la longueur de la ligne d'univers d'un objet est précisément le temps qui s'est écoulé pour lui.
+
+\video{00:32:17} Pourra-t-on tenir la différentiabilité, et même la continuité, jusqu'au bout en physique ? On ne le sait pas ; on n'a jamais eu besoin de s'en affranchir. Dans toute la physique établie, y compris quantique, on conserve ces deux notions. Ainsi, dans l'équation de Schrödinger
+\[
+i\hbar\,\frac{\partial}{\partial t}|\psi\rangle=\hat H\,|\psi\rangle ,
+\]
+la dérivée par rapport au temps et le hamiltonien sont des opérateurs différentiels, et $|\psi\rangle$ est un vecteur de l'espace des états, qui n'est pas un espace géométrique. Les lois de la physique font donc appel à la continuité et à la différentiabilité des trajectoires, dans l'espace ou dans l'espace des états.
+
+\video{00:33:55} On va s'attacher à définir ces notions de la manière la plus ouverte possible, en imposant le moins possible de structures qu'on ne constaterait pas dans la réalité physique. L'espace-temps sera construit comme une variété différentielle de dimension $4$, munie d'une métrique lorentzienne et d'une connexion \douteux{affine}, celle de Levi-Civita ; tous ces mots seront définis.
+
+Pour dire qu'une trajectoire qui saute n'est pas continue, la structure affine euclidienne du tableau n'est pas nécessaire. Avec cette structure, la continuité est évidente : un vecteur varie de façon continue si ses coefficients sur une base varient continûment en tant que nombres réels. Mais il suffit d'une structure beaucoup plus faible, qu'on appelle une \emph{topologie}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw (0,0) .. controls (0.8,0.7) and (1.3,0.1) .. (1.8,-0.5) .. controls (2.2,-0.95) and (2.8,-0.9) .. (3.3,-0.6);
+  \draw (5,0) .. controls (5.5,0.45) and (6.0,0.35) .. (6.4,0.0);
+  \draw (6.4,-0.8) .. controls (6.9,-1.0) and (7.4,-0.9) .. (7.9,-0.5);
+\end{tikzpicture}
+\caption*{Une trajectoire continue ; \douteux{une trajectoire qui ne l'est pas}.}
+\end{figure}
+
+\video{00:36:29} La structure euclidienne elle aussi était constatée dans le monde, par notre intuition, et elle marche très bien dans la vie quotidienne et dans l'immense majorité des situations physiques. On n'avait même pas conscience de l'imposer. Quand on regarde dans le détail, on s'aperçoit pourtant que l'espace n'est pas euclidien :
+\begin{center}
+$\neq$ euclidien \quad R.G.\\[2pt]
+$\neq$ simultanéité \underline{absolue}
 \end{center}
 
-\video{00:19:12} Tous ces vecteurs sont dessinés de la même façon, mais ils sont de natures très différentes. Seul $\vec r(t)$ est un vecteur d'espace, reliant deux points. Tous les autres sont des vecteurs définis \emph{en un point}. La vitesse ne va pas d'un endroit du tableau à un autre : on la représente sur le tableau parce que l'on sait lui associer une direction qui a un sens spatial, celle dans laquelle le corps est en train de se déplacer. Elle appartient à son propre espace, l'espace des vitesses, et $\vec r+\vec v$ ne veut absolument rien dire.
+\video{00:37:26} En relativité générale, fait rare en physique, c'est le raisonnement qui a mené à une découverte aussi profonde. Aucune expérience n'avait imposé que l'espace ne soit pas euclidien ; Einstein a compris qu'on pouvait traiter la gravitation comme un effet géométrique, la théorie a été développée, et ses conséquences ont ensuite été vérifiées expérimentalement. On a ainsi compris par des arguments théoriques que l'espace-temps n'était pas minkowskien, qu'il n'y avait pas de structure affine dessous, avant de le constater.
 
-\video{00:20:46} De même, le poids appartient à un autre espace, et on pourrait le représenter \douteux{à part, comme le segment rouge du dessin}. Sa direction, dans l'espace des forces, n'est pas a priori reliée à une direction de l'espace réel, sauf précisément par la loi de Newton :
-\[
-\vec f=m\vec a .
-\]
-L'accélération reçoit en effet un sens spatial, celui de la direction dans laquelle les vitesses changent. La différence
-\[
-\vec v(t+dt)-\vec v(t)
-\]
-n'a de sens que dans l'espace des vitesses ; mais comme on peut attribuer à la vitesse elle-même une direction dans l'espace géométrique, on peut aussi en attribuer une à l'accélération et tracer une flèche, via cette procédure de dérivation.
+\video{00:39:03} Le cas de la relativité restreinte est différent : l'absence de simultanéité absolue, c'est-à-dire d'un sens objectif à dire que deux événements sont simultanés (on peut définir une simultanéité au sein d'un référentiel), a en quelque sorte été constatée, moyennant un peu de raisonnement, dans l'expérience de Michelson-Morley, qui montre que la vitesse de la lumière est la même dans tous les référentiels. De même, en physique quantique, c'est l'expérience qui impose que des grandeurs soient quantifiées et que certains états n'aient pas de valeur pour certaines grandeurs.
 
-\video{00:22:23} Il faut donc distinguer les vecteurs d'espace et les vecteurs en un point de l'espace. L'espace des vitesses en un point est un espace vectoriel en soi : on peut y faire toutes les combinaisons linéaires de vitesses $\vec v_1$, $\vec v_2$ en ce point.
-
-\video{00:22:44} On pourrait objecter que $\vec v$, limite de combinaisons linéaires de vecteurs $\vec r$, appartient au même espace vectoriel. Pour un physicien, la réponse facile est que ces vecteurs n'ont pas la même dimension, et qu'on ne peut donc pas les combiner. Mathématiquement, la question touche à la structure différentielle sous-jacente : le processus de limite fournit un vecteur défini en un point, élément d'un espace vectoriel associé à ce point.
-
-\video{00:24:08} Les vitesses en deux points différents sont-elles comparables ? Oui, quand on a une structure affine, précisément parce que tous ces vecteurs dérivent de la même notion sous-jacente, celle des vecteurs d'espace, que l'on peut comparer partout. Dans un espace qui n'est plus affine, il n'y a plus de vecteur $\vec r$, et les vecteurs en deux points différents ne sont pas a priori comparables. On ne peut alors plus former $\vec v_1-\vec v_2$, ni donc, a priori, d'accélération. On verra comment le faire quand même, au moyen d'une structure différentielle supplémentaire.
-
-\video{00:26:22} Il suffit de considérer une surface courbe, comme la surface de la Terre, pour comprendre que définir un vecteur allant d'un point à un autre n'a aucun sens. Un vecteur irait « tout droit » d'un point à l'autre, mais cela suppose déjà les vecteurs. Lequel des tracés ci-dessous serait le vecteur ? Tracer des traits avec des flèches ne suffit pas à faire un vecteur : il n'existe pas de vecteur reliant Paris à Nantes.
-
-\begin{center}
-\begin{tikzpicture}[scale=1.4]
-  \draw (0,0) .. controls (0.35,1.0) and (1.2,1.55) .. (2.3,1.4) .. controls (2.35,0.7) and (2.1,0.1) .. (1.9,-0.35);
-  \draw (0,0) .. controls (0.5,-0.8) and (1.2,-1.0) .. (1.75,-0.75);
-  \draw (0.2,0.42) .. controls (0.7,-0.25) and (1.4,-0.45) .. (2.1,-0.15);
-  \draw (0.5,0.8) .. controls (0.9,0.25) and (1.5,0.1) .. (2.15,0.3);
-  \draw (0.2,-0.4) .. controls (0.5,0.1) and (0.75,0.5) .. (0.85,0.75);
-  \draw (0.85,-0.9) .. controls (1.15,-0.2) and (1.25,0.6) .. (1.2,1.35);
-  \draw (1.65,-0.8) .. controls (1.9,-0.1) and (1.95,0.6) .. (1.85,1.1);
-  \coordinate (P) at (0.85,0.75); \coordinate (Q) at (1.85,1.1);
-  \draw[red] (P) .. controls (1.1,1.15) and (1.5,1.25) .. (Q);
-  \draw[red] (P) .. controls (1.2,0.6) and (1.6,0.7) .. (Q);
-  \draw[red] (P) .. controls (0.85,1.35) and (1.1,1.05) .. (1.25,1.25) .. controls (1.45,1.45) and (1.6,1.1) .. (Q);
-  \fill (P) circle (1.5pt); \fill[red] (Q) circle (1.5pt);
-\end{tikzpicture}
-\end{center}
-
-\video{00:27:50} Mathématiquement, c'est normal : l'espace vectoriel sous-jacent et l'application qui associe de façon unique un vecteur à deux points font partie de la structure de l'espace affine. Si cette structure n'est pas présente, il faut la mettre à la main, et il n'y a aucune raison de pouvoir toujours le faire. Le point clé est donc qu'il va falloir éliminer entièrement la notion de vecteur d'espace, alors que toute la physique, y compris la physique relativiste restreinte, s'appuie sur elle.
-
-\section*{Continuité et différentiabilité}
-
-\video{00:30:02} Si l'on abandonne la notion de distance, pourquoi garder celle de différentiabilité ? Il semble, parce qu'on le constate, que les évolutions physiques sont à la fois continues et différentiables, en un sens qu'il faut préciser. Même à la surface de la Terre, à grande échelle, il y a un sens à aller tout droit : aller de Paris à Nantes en passant par Bordeaux, ce n'est pas aller tout droit, et l'avion de Paris à Tokyo ne suit pas un parallèle. On peut marcher sans tourner, quitte à revenir sur soi-même : ce sont des droites un peu particulières.
-
-\video{00:31:33} La notion de direction subsiste donc, ainsi qu'une notion de distance, mais de distance \emph{parcourue}, ce qui est différent de la distance entre deux points. À chaque trajectoire, on peut associer une distance ; la longueur de la ligne d'univers d'un objet est précisément le temps qui s'est écoulé pour lui.
-
-\video{00:32:17} On ne sait pas si la différentiabilité, et même la continuité, pourront être maintenues jusqu'au bout en physique, mais on n'a jamais eu besoin de s'en affranchir. La physique établie les conserve, y compris en physique quantique. L'équation de Schrödinger
-\[
-i\hbar\frac{\partial}{\partial t}|\psi\rangle=\hat H|\psi\rangle
-\]
-est différentielle, $\hat H$ fait lui aussi intervenir des opérateurs différentiels, et $|\psi\rangle$ est un vecteur d'un espace qui n'est pas géométrique, l'espace des états. Les lois de la physique font ainsi appel à la différentiabilité des trajectoires, dans l'espace ou dans l'espace des états.
-
-\begin{center}
-\begin{tikzpicture}
-  \draw (0,0) .. controls (1.2,0.9) and (1.6,-0.3) .. (2.4,-0.9) .. controls (3.1,-1.4) and (3.8,-1.2) .. (4.3,-0.85);
-\end{tikzpicture}
-\end{center}
-
-\video{00:33:55} Il faut donc définir une notion de continuité et une notion de différentiabilité, de la manière la plus ouverte possible, c'est-à-dire en imposant le moins possible de structures que l'on ne constaterait pas dans la réalité physique. L'espace-temps sera construit comme une variété différentielle de dimension 4, munie d'une métrique lorentzienne et d'une connexion \douteux{affine}, de Levi-Civita ; tous ces mots seront définis.
-
-\video{00:34:54} A-t-on besoin de la structure affine euclidienne du tableau pour dire qu'une trajectoire n'est pas continue ? Non. Avec cette structure maximale, la continuité est évidente : un vecteur varie de façon continue si ses coefficients dans une base varient de façon continue en tant que nombres réels. Mais une structure beaucoup plus faible suffit, appelée \emph{topologie}.
-
-\video{00:36:29} La structure euclidienne est elle aussi constatée dans le monde, par notre intuition, et elle convient très bien dans l'immense majorité des situations physiques, au point que l'on n'avait pas conscience de l'imposer. Mais en regardant dans le détail, on s'aperçoit que non :
-\[
-\begin{array}{ll}
-\neq \text{euclidien} & \qquad\text{R.G.}\\[2pt]
-\neq \text{simultanéité \underline{absolue}} &
-\end{array}
-\]
-
-\video{00:37:26} Dans le cas de la relativité générale, et c'est rare en physique, c'est le raisonnement et non l'expérience qui a mené à la découverte. Einstein a compris que la gravitation pouvait être traitée comme un effet géométrique ; la théorie qui en découle a des conséquences qui ont ensuite été regardées expérimentalement, et l'on constate alors que l'espace n'est pas euclidien et que l'espace-temps n'est pas minkowskien. L'absence de simultanéité absolue a été, elle, en quelque sorte constatée, moyennant un peu de raisonnement, par l'expérience de Michelson-Morley, qui montre que la vitesse de la lumière est la même dans tous les référentiels. En physique quantique aussi, c'est l'expérience qui impose l'existence de grandeurs quantifiées et d'états qui n'ont pas de valeur pour certaines grandeurs.
-
-\section*{Topologie, variété, variété différentielle}
-
-\video{00:40:25} On cherche donc à construire l'espace-temps en supposant le minimum de choses. Ce que l'on garde se résume ainsi :
-
-\begin{center}
-\begin{tikzpicture}[every node/.style={inner sep=5pt}]
-  \node[draw,rounded corners] (d) at (0,1.5) {distance};
-  \node[draw,ellipse] (c) at (0,0) {\underline{continue}};
-  \node[draw,ellipse] (t) at (4,1.6) {topologie};
-  \node[draw,ellipse] (f) at (3.6,-0.5) {\underline{différentiable}};
-  \node[draw,ellipse] (q) at (7.2,0.2) {$\boxed{\text{4D}}$};
-  \node[draw,rounded corners] (v) at (9.3,1.9) {\tikz[baseline=(x.base)]\node[draw,ellipse,inner sep=2pt](x){variété}; différentielle};
-  \draw[->] (c) -- (t);
-\end{tikzpicture}
-\end{center}
-
+\video{00:40:25} On construit donc l'espace-temps en supposant le minimum de choses. On garde :
 \begin{itemize}
-  \item La continuité exige une topologie sur l'espace.
-  \item « 4D » signifie, grosso modo, que l'on peut repérer les points avec quatre coordonnées, mais pas forcément à l'échelle globale. Sur la Terre, deux coordonnées suffisent, par exemple la latitude et la longitude ; mais au pôle Nord, à la latitude $+90^\circ$, la longitude est dégénérée. Localement en revanche, c'est toujours possible. Continuité et dimension 4 réunies donnent la notion de \emph{variété}.
-  \item Si l'on veut de plus donner un sens à la différentiabilité des trajectoires, on obtient la notion de \emph{variété différentielle}.
+  \item la \textbf{continuité}, qui exige une \emph{topologie} ;
+  \item les \textbf{quatre dimensions} (4D) : grosso modo, on peut repérer les points par quatre coordonnées. Avec la topologie, cela donne la notion de \emph{variété} ;
+  \item la \textbf{différentiabilité}, qui donne la notion de \emph{variété différentielle}.
 \end{itemize}
 
-\video{00:42:03} Il faut en effet qu'une trajectoire puisse être différentiable : toutes les lois de la physique, y compris les équations de Maxwell, sont écrites comme des équations différentielles. La physique se passe même à l'ordre 2, comme l'avait déjà compris Newton : une force ne fait pas changer la position, elle fait changer la vitesse, qui fait changer la position. Pour que l'ordre 2 ait un sens, il faut déjà que l'ordre 1 existe.
-
-\video{00:43:50} On commencera par les variétés topologiques. La partie délicate, cœur mathématique de la construction, sera de mettre la structure différentielle. Jusqu'à présent, la différentiabilité provenait des vecteurs d'espace et de leurs dérivées ; ces vecteurs n'existant plus, il faut la construire de façon native, et définir des vitesses sans définir de vecteurs position. C'est l'objet de la géométrie différentielle.
-
-\video{00:45:02} Reprenons le cas simple de la surface de la Terre et d'une trajectoire sur cette surface. En chaque point, on peut identifier différentes directions de déplacement, et c'est une exigence de la réalité physique : on peut aller par ici ou par là, aller deux fois plus vite, ou un peu dans une direction et beaucoup dans une autre. Il y a donc une notion de direction, une notion d'intensité et une notion de combinaison, c'est-à-dire une structure d'espace vectoriel sur les directions en ce point, que l'on représente par des flèches dans le plan tangent.
-
-\begin{center}
-\begin{tikzpicture}[scale=1.25]
-  \draw (0,0) circle (2);
-  \foreach \a in {0.75,1.55}{
-    \draw (0,2) .. controls (\a*1.25,1.2) and (\a*1.25,-1.2) .. (0,-2);
-    \draw (0,2) .. controls (-\a*1.25,1.2) and (-\a*1.25,-1.2) .. (0,-2);}
-  \draw (-1.95,0.4) .. controls (-0.8,0.05) and (0.8,0.05) .. (1.95,0.4);
-  \draw (-1.6,1.2) .. controls (-0.6,0.9) and (0.6,0.9) .. (1.6,1.2);
-  \draw (-1.95,-0.45) .. controls (-0.8,-0.8) and (0.8,-0.8) .. (1.95,-0.45);
-  \draw (-1.55,-1.25) .. controls (-0.6,-1.55) and (0.6,-1.55) .. (1.55,-1.25);
-  % trajectoire
-  \draw[thick] (-1.05,0.45) .. controls (-0.9,0.9) and (-0.5,1.1) .. (-0.1,0.65) .. controls (0.2,0.25) and (0.5,0.0) .. (1.0,-0.2);
-  % plans tangents
-  \draw[red] (-1.5,0.75)--(-0.75,1.15)--(-0.2,0.5)--(-0.85,0.05)--cycle;
-  \draw[red,->,thick] (-0.85,0.62)--(-0.4,0.85); \draw[red,->,thick] (-0.85,0.62)--(-1.05,0.95); \draw[red,->,thick] (-0.85,0.62)--(-0.85,0.25);
-  \draw[red] (0.65,0.3)--(1.3,0.05)--(1.2,-0.6)--(0.6,-0.3)--cycle;
-  \draw[red,->,thick] (1.0,-0.2)--(1.22,-0.22); \draw[red,->,thick] (1.0,-0.2)--(0.78,-0.05);
-  \draw[red] (0.1,2.0)--(0.75,2.2)--(1.6,1.75)--(1.0,1.5)--cycle;
-  \draw[red,->,thick] (0.85,1.82)--(1.25,1.75); \draw[red,->,thick] (0.85,1.82)--(0.65,2.05);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick,every node/.style={font=\normalsize}]
+  \node[draw] (d) at (0,1.5) {distance};
+  \node[draw,ellipse,inner sep=3pt] (c) at (0,0) {\underline{continue}};
+  \node[draw,ellipse,inner sep=3pt] (f) at (3.3,-0.7) {\underline{différentiable}};
+  \node[draw,ellipse,inner sep=4pt] (t) at (3.6,1.5) {topologie};
+  \node[draw,ellipse,double,inner sep=4pt] (q) at (6.9,0.4) {4D};
+  \node[draw,inner sep=5pt] (v) at (8.9,1.9) {\tikz[baseline=(n.base)]\node[draw,ellipse,inner sep=2pt](n){variété}; différentielle};
+  \draw[->] (c) -- (t);
 \end{tikzpicture}
-\end{center}
+\end{figure}
 
-\video{00:46:40} On a ainsi une notion de vitesse locale, mais la vitesse a toujours été locale. La différence est qu'ici il saute aux yeux que les plans tangents en deux points ne sont pas le même espace. Dans le cas affine, il n'y a qu'un espace vectoriel : une même base, certes arbitraire, sert pour tout le monde, et deux vecteurs sont les mêmes s'ils ont les mêmes composantes. Ici, on choisit librement une base dans chaque plan tangent, et l'égalité des composantes n'a plus de signification.
+\video{00:41:07} On ne peut pas forcément repérer les points par des coordonnées à l'échelle globale. À la surface de la Terre, chaque point est repéré par sa latitude et sa longitude, mais au pôle Nord, à la latitude $+90^\circ$, la longitude est dégénérée : les coordonnées ne conviennent que localement.
 
-\video{00:47:57} Le programme est donc le suivant. On définira d'abord une notion de vitesse sans dérivation d'un vecteur position, puisqu'il n'y en a pas. On trouvera ensuite un moyen de relier une vitesse en un point à une vitesse en un autre point, mais pas de façon absolue, faute de quoi on aurait un espace affine. Le vecteur que l'on dira « le même » en un autre point dépendra de la trajectoire suivie. C'est précisément cela, la \emph{courbure} : l'impossibilité d'identifier les plans tangents en différents endroits.
+\video{00:42:03} Quant à la différentiabilité, toutes les lois de la physique, y compris les équations de Maxwell, sont écrites comme des équations différentielles, et la physique semble se passer à l'ordre 2. C'était déjà compris par Newton : une force ne fait pas changer la position, elle fait changer la vitesse, qui fait changer la position. Si ce qui se passe se passe à l'ordre 2, il faut déjà que l'ordre 1 existe. Le premier chapitre portera donc sur les variétés différentielles, en commençant par les variétés topologiques. La partie délicate, le cœur mathématique, sera d'y mettre la structure différentielle : jusqu'à présent, la différentiabilité s'obtenait à partir des vecteurs d'espace et de leurs dérivées, qui n'existent plus. Il faut construire une notion native de différentiabilité, et définir des vitesses sans définir de vecteurs position.
 
+%=====================================================================
+\section*{Plans tangents et courbure}
+
+\video{00:44:48} Cette construction de la notion de vitesse est l'objet de la géométrie différentielle. Prenons le cas simple d'un espace courbe, la surface de la Terre, et une trajectoire sur cette surface. La vitesse, tangente à la courbe, appartient à l'espace tangent au point considéré. En chaque point, on peut identifier différentes directions ; c'est une exigence de la réalité physique. On peut aussi les combiner linéairement : aller par là deux fois plus vite, ou un peu par là et beaucoup par là, ce qui fait une autre direction. Il y a donc une notion de direction, une notion d'intensité de déplacement et une notion de combinaison, c'est-à-dire une structure d'espace vectoriel sur les directions en ce point, qu'on représente par des flèches dans le plan tangent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick,scale=1.3]
+  \def\R{1.7}
+  \draw (0,0) circle (\R);
+  \foreach \a in {0.45,1.15}{
+    \draw[thin] (0,\R) arc[start angle=90,end angle=-90,x radius=\a,y radius=\R];
+    \draw[thin] (0,\R) arc[start angle=90,end angle=270,x radius=\a,y radius=\R];}
+  \foreach \p in {-35,0,28,55}{
+    \draw[thin] ({-\R*cos(\p)},{\R*sin(\p)}) arc[start angle=180,end angle=360,x radius={\R*cos(\p)},y radius={0.2*\R*cos(\p)}];}
+  \draw (-0.75,0.35) .. controls (-0.3,1.0) and (0.0,0.8) .. (0.3,0.35) .. controls (0.55,0.0) and (0.9,-0.05) .. (1.3,0.2);
+  \begin{scope}[magenta]
+    \draw[fill=white,fill opacity=.6] (-1.15,0.65) -- (-0.75,1.0) -- (-0.3,0.6) -- (-0.7,0.2) -- cycle;
+    \draw[->] (-0.72,0.62) -- (-0.42,0.78);
+    \draw[->] (-0.72,0.62) -- (-0.92,0.82);
+    \draw[->] (-0.72,0.62) -- (-0.72,0.32);
+    \draw[fill=white,fill opacity=.6] (0.6,0.45) -- (1.2,0.3) -- (1.1,-0.35) -- (0.5,-0.15) -- cycle;
+    \draw[->] (0.82,0.04) -- (1.12,0.02);
+    \draw[->] (0.82,0.04) -- (0.9,0.32);
+    \draw[fill=white,fill opacity=.6] (0.1,1.75) -- (0.7,1.85) -- (1.35,1.5) -- (0.7,1.35) -- cycle;
+    \draw[->] (0.7,1.6) -- (1.1,1.55);
+    \draw[->] (0.7,1.6) -- (0.4,1.7);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Une trajectoire sur la sphère et les plans tangents en différents points.}
+\end{figure}
+
+\video{00:46:51} La vitesse a toujours été locale. La différence est qu'ici, il saute aux yeux que les vitesses en deux points différents n'appartiennent pas au même espace : chacune appartient à son plan tangent. Quel sens y a-t-il à dire que ce sont les mêmes ? Avoir les mêmes composantes ne suffit pas : par rapport à quelle base ? On choisit une base dans chaque espace vectoriel, et ces choix sont indépendants. Dans une structure affine au contraire, l'espace vectoriel est le même partout, donc la base est la même pour tout le monde.
+
+\video{00:47:57} On procédera en deux temps. On définira d'abord une notion de vitesse sans dériver de vecteur position, puisqu'il n'y en a pas. On trouvera ensuite un moyen de relier d'une certaine façon une vitesse en un point à une vitesse en un autre point. Mais cela ne peut pas se faire de façon absolue, sinon l'espace serait affine : dire que ce vecteur-ci est le même que celui-là dépendra de la trajectoire suivie. C'est précisément la \emph{courbure}, que l'on définira comme l'impossibilité d'identifier les plans tangents en différents endroits.
+
+%=====================================================================
 \section*{Principe d'équivalence}
 
-\video{00:49:30} L'autre aspect discuté à la séance précédente est la gravitation, à travers le principe d'équivalence :
+\video{00:49:30} L'autre aspect à rappeler est la gravitation, à travers le principe d'équivalence
 \[
-m_i=m_g .
+m_i=m_g ,
 \]
-La masse gravitationnelle, active ou passive, est égale à la masse inertielle. La conséquence majeure en est que l'on peut annuler la gravitation, au moins localement, en se plaçant dans le bon référentiel, celui qui est en chute libre, où elle est entièrement effacée pour tous les corps. La gravitation se présente ainsi comme une force d'inertie, au sens où elle se manifeste dans un référentiel qui n'est « pas le bon ».
+la masse gravitationnelle, active ou passive, étant égale à la masse inertielle. La conséquence majeure est que l'on peut annuler la gravitation, localement, en se mettant dans le bon référentiel. La gravitation se présente comme une force d'inertie, au sens où elle se manifeste dans un référentiel qui n'est pas \og le bon \fg. Il y a toujours un bon référentiel, celui qui est en chute libre, dans lequel la gravitation est localement entièrement effacée, pour tous les corps.
 
-\section*{Conséquences physiques}
+\subsection*{Conséquences et preuves de la relativité générale}
 
-\video{00:50:49} La relativité générale a des conséquences physiques qui se vérifient :
+\video{00:50:52} La relativité générale a des conséquences physiques, qui se vérifient :
+\begin{itemize}
+  \item GPS $\longrightarrow$ redshift gravitationnel, effet Shapiro ;
+  \item ondes gravitationnelles ;
+  \item périhélie de Mercure ;
+  \item trous noirs ;
+  \item lentilles gravitationnelles $=$ déflexion de la lumière ;
+  \item CMB $\longrightarrow$ expansion.
+\end{itemize}
+Tout cela est lié, puisque tout découle de la structure particulière de l'espace-temps tel qu'il est modelé par les masses, mais ce sont néanmoins des effets différents.
 
-\begin{center}
-\begin{tikzpicture}[every node/.style={anchor=west}]
-  \node[draw,ellipse,anchor=west,inner sep=2pt] (gps) at (0,0) {GPS};
-  \node[draw=red,ellipse,anchor=west,inner sep=2pt] (red) at (4.2,0.4) {redshift gravitat.};
-  \node (sh) at (4.5,-0.45) {effet Shapiro};
-  \draw[->] (gps) -- (red.west);
-  \node at (0,-1) {ondes gravitationnelles};
-  \node at (0,-1.65) {périhélie de Mercure};
-  \node at (0,-2.3) {trous noirs};
-  \node (l) at (0,-3) {lentilles grav. $=$};
-  \node[draw=red,ellipse,anchor=west,inner sep=2pt] at (3.1,-3) {déflexion de la lumière};
-  \node at (0,-3.7) {CMB $\longrightarrow$ expansion};
+\video{00:53:53} \textbf{Périhélie de Mercure.} Si la relativité générale a été développée par la raison, cette observation l'a pourtant précédée ; mais il paraît impossible d'en déduire la relativité générale. Elle date de \douteux{1846 ou 1856}\footnote{NdR : 1846 est l'année de la découverte de Neptune ; Le Verrier a annoncé l'avance anormale du périhélie de Mercure en 1859.} et le calcul est dû à Le Verrier, celui qui a découvert Neptune à partir des perturbations de la trajectoire d'Uranus. La trajectoire de Mercure sous l'influence du Soleil se calcule bien avec les lois de Newton : c'est un problème à deux corps, dont la solution est une ellipse. Mais il y a aussi, dans le système solaire, la Terre et surtout Jupiter, qui perturbent les trajectoires et font avancer un peu le périhélie : l'ellipse ne se reboucle pas sur elle-même, elle tourne.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \foreach \a in {0,14,28,42}{
+    \draw[rotate=\a,thin] (-1.152,0) ellipse (1.7 and 1.25);}
+  \fill (0,0) circle (2.5pt);
 \end{tikzpicture}
-\end{center}
+\caption*{Avance du périhélie, très exagérée.}
+\end{figure}
 
-Tous ces effets découlent de la même théorie, c'est-à-dire de la structure particulière de l'espace-temps tel qu'il est modelé par les masses et de sa courbure, mais ce sont néanmoins des effets différents.
+\video{00:56:05} Le périhélie avance d'environ $500''$ d'arc par siècle, une seconde d'arc étant $1^\circ$ divisé par $3600$, bien moins que la résolution angulaire de l'œil. Le Verrier montre que l'influence de Jupiter et des autres planètes en explique environ $460''$ par siècle, les chiffres étant donnés comme ordres de grandeur\footnote{NdR : les valeurs modernes sont d'environ $575''$ par siècle pour l'avance observée (précession des équinoxes déduite) et $532''$ pour l'effet newtonien des autres planètes, dont la contribution principale est celle de Vénus et non celle de Jupiter. L'écart est bien de $43''$.} :
+\[
+\sim 500''/\text{siècle},\qquad 460''/\text{siècle},\qquad \text{il manque } 40''.
+\]
+Il faut une précision folle de la mesure, et une confiance incroyable dans un calcul très complexe, pour affirmer qu'il y a là un autre effet. C'était un mystère. L'une des premières choses que fait Einstein, une fois la relativité générale établie, est ce calcul : moyennant des approximations, car ce sont de tout petits effets, on trouve $43''/\text{siècle}$. On avait donc une observation d'un effet de gravitation avant la théorie.
 
-\video{00:53:53} L'avance du périhélie de Mercure est une observation qui a précédé la découverte de la relativité générale, même s'il était impossible d'en déduire la théorie. Elle date de \douteux{1846 ou 1856}\NdR{Neptune a été découverte en 1846 ; l'anomalie du périhélie de Mercure a été annoncée par Le Verrier en 1859.} et est due au calcul de Le Verrier. Ce dernier avait auparavant découvert Neptune : constatant que la trajectoire d'Uranus était perturbée, il en avait conclu qu'une autre planète devait exister et en avait indiqué la position. Un astronome allemand l'y a observée quelques mois après\NdR{Galle a en fait observé Neptune le 23 septembre 1846, le jour même où il a reçu la lettre de Le Verrier.}.
+\video{00:59:31} \textbf{Expansion, trous noirs, lentilles.} L'application de la théorie à l'univers entier permet de prédire l'expansion, confirmée ensuite par l'observation ; les scénarios de Big Bang en découlent rapidement, dans les années 20 (Lemaître, Friedmann, etc.). L'existence des trous noirs a été confirmée beaucoup plus tard ; elle est maintenant établie, même si les preuves restent indirectes puisqu'on ne fait que regarder de la lumière venue du cosmos. Les lentilles gravitationnelles sont liées à la déflexion des rayons lumineux par les masses.
 
-\video{00:55:18} Sous la seule influence du Soleil, la trajectoire de Mercure se calcule bien avec les lois de Newton : c'est un problème à deux corps, dont la solution est une ellipse. Mais les autres planètes, surtout Jupiter, perturbent cette trajectoire ; l'ellipse ne se reboucle pas sur elle-même, elle tourne un peu, et le périhélie avance.
+\video{01:01:12} \textbf{Ondes gravitationnelles.} Rien ne peut se propager plus vite que la lumière. Si l'on déplace un corps, la force d'attraction est modifiée ailleurs dans l'univers, mais il faut le temps que l'information arrive. Si la gravitation est liée à la géométrie de l'espace, un changement de gravitation est un changement de géométrie, qui ne peut se propager que de proche en proche : cela est associé à des ondes. Très claires dans la théorie depuis le début, elles n'ont été détectées qu'en 2015.
 
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-  \foreach \r in {0,10,20,30}{\draw[rotate=\r,shift={(-0.5,0)}] (0,0) ellipse (1.9 and 1.45);}
-  \foreach \r in {75,125}{\draw[gray,rotate=\r,shift={(-0.95,0)}] (0,0) ellipse (1.9 and 1.0);}
-  \draw[fill=yellow!60] (0,0) circle (3pt);
+\subsection*{Accélération et champ de pesanteur}
+
+\video{01:02:47} La déflexion de la lumière et le redshift gravitationnel sont inévitables, indépendamment des équations d'Einstein, dès que l'on admet le principe d'équivalence : la gravitation et l'accélération, c'est pareil. On peut simuler entièrement, toujours localement, un champ gravitationnel en se mettant dans un référentiel accéléré.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw[magenta] (0,0) rectangle (2.1,2.1);
+  \draw[magenta,->] (1.05,2.1) -- (1.05,3.6);
+  \draw[magenta] (1.05,1.12) circle (0.13);
+  \draw[magenta] (1.05,0.99) -- (1.05,0.5) (0.8,0) -- (1.05,0.5) -- (1.3,0) (0.75,0.9) -- (1.05,0.72) -- (1.4,0.88);
+  \draw (-1.6,-0.42) .. controls (0.2,0.05) and (1.9,0.05) .. (3.7,-0.42);
+  \node[magenta] at (0.8,-0.95) {$\vec a=-\vec g$};
 \end{tikzpicture}
-\end{center}
+\caption*{Cage fermée : à la surface d'une planète, ou accélérée loin de toute masse.}
+\end{figure}
 
-\video{00:56:37} L'avance est de l'ordre de
-\[
-\sim 500''/\text{siècle}
-\]
-(les chiffres sont donnés de mémoire), une seconde d'arc valant $1^\circ/3600$, bien moins que la résolution angulaire de l'œil. Le Verrier montre que l'influence des autres planètes, essentiellement Jupiter\NdR{La contribution la plus grande est en fait celle de Vénus (environ $278''$ par siècle), devant celle de Jupiter (environ $154''$). L'avance observée est d'environ $574''$ par siècle, dont environ $531''$ sont expliqués par les planètes.}, explique
-\[
-460''/\text{siècle}.
-\]
-Il manque environ $40''$, qui ne sont pas attribuables aux autres planètes. Pour l'affirmer, il faut à la fois une précision folle de la mesure et une confiance incroyable dans un calcul très complexe.
+\video{01:03:40} Dans une cage fermée, sans rien voir de l'extérieur, on lâche un objet et on constate qu'il tombe ; on sent aussi soi-même une force. On n'a aucun moyen de savoir si l'on est à la surface d'une planète, dans un champ gravitationnel, ou en l'absence de champ gravitationnel dans une fusée qui accélère, pourvu que l'accélération soit $\vec a=-\vec g$\footnote{NdR : le tableau porte $\vec a=\vec g$ ; le professeur corrige ensuite oralement en $\vec a=-\vec g$.}, vers le haut : c'est exactement pareil que s'il y avait un champ de pesanteur $\vec g$ vers le bas. Physiquement, aucune expérience ne peut faire la différence entre un champ gravitationnel et une accélération par rapport à un référentiel galiléen local. Il existe des versions faible et forte du principe, selon qu'on parle des expériences non gravitationnelles ou de toutes les expériences, y compris gravitationnelles ; cela n'a pas beaucoup d'importance ici.
 
-\video{00:58:28} C'était donc un mystère. Quand Einstein établit la relativité générale, la première chose qu'il fait est de calculer cet effet. Le calcul, qui n'est pas trivial mais se fait moyennant des approximations, puisque l'effet est tout petit, donne
-\[
-43''/\text{s.}
-\]
-soit 43 secondes d'arc par siècle. Il sera fait à la fin du cours.
-
-\video{00:59:58} Les scénarios de Big Bang découlent rapidement de la théorie, dans les années 20 (Lemaître, Friedmann). La prédiction des trous noirs est très importante, mais leur existence, encore discutée à l'époque où le professeur faisait sa thèse, n'a été confirmée que beaucoup plus tard ; elle est maintenant absolument établie. Les lentilles gravitationnelles sont liées à la déflexion des rayons lumineux par les masses.
-
-\video{01:01:12} Les ondes gravitationnelles sont claires dans la théorie depuis le début. Rien ne peut se propager plus vite que la lumière : si l'on déplace un corps, la force d'attraction est modifiée ailleurs dans l'univers, mais il faut le temps que l'information vienne. Si la gravitation est liée à la géométrie de l'espace, un changement de gravitation est un changement de géométrie, qui ne peut se propager que de proche en proche. À cela sont associées des ondes, détectées seulement en 2015.
-
-\video{01:02:42} Le GPS, enfin, est lié au redshift gravitationnel et à l'effet Shapiro. On montre maintenant que la déflexion de la lumière et le redshift gravitationnel sont inévitables, indépendamment des équations d'Einstein, dès lors que l'on admet le principe d'équivalence.
-
-\video{01:03:40} Dans une cage fermée, sans rien voir de l'extérieur, on lâche un objet et l'on constate qu'il tombe. On n'a aucun moyen de savoir si l'on est à la surface d'une planète, dans un champ de pesanteur, ou bien en l'absence de champ gravitationnel, dans une fusée qui accélère vers le haut.
-
-\begin{center}
-\begin{tikzpicture}[red]
-  \draw (0,0) rectangle (2.1,2.1);
-  \draw[->,thick] (1.05,2.1) -- (1.05,3.6);
-  \draw (1.1,1.1) circle (0.12);
-  \draw (1.1,0.98)--(1.1,0.55) (1.1,0.55)--(0.9,0.0) (1.1,0.55)--(1.35,0.0) (1.1,0.78)--(1.45,0.8) (1.1,0.75)--(0.88,0.9);
-  \node[right] at (2.5,0.9) {$\vec a=\vec g$};
-\end{tikzpicture}
-\end{center}
-
-Il suffit que l'accélération soit\NdR{La formule du tableau est $\vec a=\vec g$ ; le professeur la corrige peu après en $\vec a=-\vec g$, l'accélération étant dirigée vers le haut.} $\vec a=\vec g$ : c'est exactement pareil que s'il y avait un champ de pesanteur $\vec g$ vers le bas.
-
-\video{01:04:54} Physiquement, aucune expérience ne peut faire la différence entre un champ gravitationnel et une accélération par rapport à un référentiel galiléen local. Il y a des versions fortes ou faibles de ce principe, selon que l'on parle de toute expérience non gravitationnelle ou de toute expérience, y compris gravitationnelle ; cette distinction a peu d'importance ici. Accélération et champ de pesanteur sont indistinguables, puisque l'on peut annuler l'un par l'autre, de façon locale mais parfaite, et universelle, pour tous les corps.
-
+%=====================================================================
 \section*{Déflexion de la lumière}
 
-\video{01:06:14} On se place dans un vaisseau loin de toute masse, sans champ gravitationnel, qui accélère vers le haut avec l'accélération $-\vec g$ par rapport à un référentiel galiléen local ; cela simule un champ de pesanteur $\vec g$ vers le bas. À $t=0$, la vitesse du vaisseau est nulle dans le référentiel de départ, et de la lumière entre par un trou, ou est émise par une lampe, orthogonalement à la paroi. Que le vaisseau accélère ou non, les photons se propagent en ligne droite, puisqu'on est dans le vide, loin de tout.
-
-\video{01:08:15} Pendant ce temps, le vaisseau acquiert de la vitesse et se déplace :
+\video{01:06:14} On se place dans un vaisseau loin de toute masse, sans champ gravitationnel, accéléré par rapport à un référentiel galiléen local avec l'accélération $-\vec g$, vers le haut. À l'instant $t=0$, la vitesse du vaisseau est nulle par rapport au référentiel de départ, et l'on envoie de la lumière, perpendiculairement à la paroi. Les photons se propagent en ligne droite, que le vaisseau accélère ou non. Mais pendant ce temps le vaisseau acquiert de la vitesse : à l'instant $t$,
 \[
-t\ \longrightarrow\quad
-\begin{aligned}[t]
-v&=gt\\
-h&=\tfrac12\,gt^2
-\end{aligned}
+t\;\longrightarrow\; v=gt,\qquad h=\tfrac12\,g t^2,\qquad g=|\vec g| .
 \]
 
-\begin{center}
-\begin{tikzpicture}[scale=0.95]
-  \definecolor{vert}{RGB}{60,150,60}
-  % référentiel de départ
-  \draw[orange!90!black] (0.14,1.15) rectangle (2.84,4.25);
-  \draw[blue] (0.07,0.55) rectangle (2.77,3.65);
-  \draw[vert] (0.035,0.2) rectangle (2.735,3.3);
-  \draw[thick] (0,0) rectangle (2.7,3.1);
-  \draw[->,thick] (1.3,3.1) -- (1.3,5.0) node[right]{$-\vec g$};
-  \draw[->,red,thick] (-0.5,1.0) -- (2.7,1.0);
-  \node[below] at (1.35,-0.05) {$1\,\mathrm m$};
-  % référentiel du vaisseau
-  \begin{scope}[shift={(6,0)}]
-  \draw[thick] (0,0) rectangle (3.6,3.3);
-  \draw[->] (0,1.5) .. controls (1.3,1.3) and (2.4,0.75) .. (3.5,-0.55);
-  \fill[vert] (0.85,1.32) circle (2.2pt); \fill[blue] (1.85,0.89) circle (2.2pt); \fill[orange] (2.99,0.0) circle (2.2pt);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  % referentiel de depart
+  \draw[green!60!black,thin] (0,0.17) rectangle (2.2,2.97);
+  \draw[blue!70,thin] (0,0.67) rectangle (2.2,3.47);
+  \draw[orange,thin] (0,1.35) rectangle (2.2,4.15);
+  \draw (0,0) rectangle (2.2,2.8);
+  \draw[->] (1.1,2.8) -- (1.1,4.7) node[right]{$-\vec g$};
+  \draw[magenta,->] (0,1.35) -- (2.2,1.35);
+  \draw[|-|,thin] (0,-0.35) -- node[below]{$1$ m} (2.2,-0.35);
+  % referentiel de l'ascenseur
+  \begin{scope}[xshift=5cm]
+    \draw (0,0) rectangle (2.2,2.8);
+    \draw plot[domain=0:1.95,samples=30] (\x,{1.35-0.467*\x*\x});
+    \fill[green!60!black] (0.6,1.182) circle (2pt);
+    \fill[blue!70] (1.2,0.678) circle (2pt);
+    \fill[orange] (1.7,0) circle (2pt);
+  \end{scope}
+  % au-dessus de la Terre
+  \begin{scope}[xshift=9cm,yshift=0.3cm]
+    \draw (0,1.6) .. controls (1.3,1.7) and (2.4,1.0) .. (3.2,0.1);
+    \draw (0,0.4) .. controls (1.3,0.75) and (2.6,0.3) .. (3.6,-0.6);
   \end{scope}
 \end{tikzpicture}
-\end{center}
+\caption*{À gauche : le vaisseau aux instants successifs (vert, bleu, orange), la lumière allant tout droit. Au milieu : trajectoire de la lumière vue du vaisseau. À droite : la lumière au-dessus de la Terre.}
+\end{figure}
 
-\video{01:09:28} À gauche, la lumière va tout droit dans le référentiel de départ tandis que le vaisseau monte. À droite, dans le référentiel du vaisseau, la lumière est un peu plus bas à l'instant vert, encore plus bas à l'instant bleu, et elle est sortie à l'instant orange : sa trajectoire est incurvée.
+\video{01:09:28} Dans le référentiel du vaisseau, la lumière est donc de plus en plus bas aux instants vert, bleu, puis sort à l'instant orange : sa trajectoire est incurvée. Or, d'après le principe d'équivalence, être accéléré vers le haut ou être dans un vrai champ de pesanteur vers le bas, c'est pareil. La lumière au-dessus de la Terre est donc incurvée : les masses défléchissent les rayons lumineux.
 
-\video{01:10:06} D'après le principe d'équivalence, que l'on accélère vers le haut ou qu'il y ait un vrai champ de pesanteur vers le bas, c'est pareil. Au-dessus de la Terre, la lumière est donc incurvée :
+\video{01:10:36} L'effet est petit. Pour un ascenseur de $1$ m de large, la lumière, à $300\,000$ km par seconde, sort au bout d'un $300$ millionième de seconde. Pendant ce temps, l'ascenseur s'est déplacé de pas beaucoup, mais ce n'est pas nul. Pour que l'effet soit plus visible, il vaut mieux prendre le Soleil comme masse et des rayons qui passent au ras de celui-ci.
 
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-  \draw (0,0) .. controls (1.8,0.2) and (3.6,-0.3) .. (5.2,-1.5);
-  \draw[->] (0,1.9) .. controls (1.7,1.9) and (3.2,1.4) .. (4.5,0.1);
-  \node[right] at (5.2,-1.5) {\small\douteux{Terre}};
-  \node[right] at (4.5,0.1) {\small\douteux{lumière}};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw (0,0) circle (0.8);
+  \draw (-4,0.35) .. controls (-1.6,0.83) and (-0.5,0.87) .. (0.1,0.86) .. controls (1.0,0.82) and (2.0,0.55) .. (3,0.15);
+  \draw[thin] (-1.2,0.86) -- (3.4,0.95);
+  \draw[thin] (0.95,0.95) -- (0.95,-0.8);
 \end{tikzpicture}
-\end{center}
+\caption*{Rayon lumineux passant au ras du Soleil.}
+\end{figure}
 
-\video{01:10:29} Les masses défléchissent ainsi les rayons lumineux. L'effet est faible, parce que la lumière va très vite : pour un mètre de large, elle sort au bout d'un trois-cent-millionième de seconde. Pendant cette durée, l'ascenseur s'est déplacé de très peu, mais ce n'est pas nul.
+\video{01:11:52} La prédiction de la déflexion découle directement du principe d'équivalence. Celui-ci est cependant local, et le champ gravitationnel n'a pas la même direction tout au long de la trajectoire : il faut recoller tout cela. À la limite, on voit bien que le résultat peut se tirer du principe d'équivalence\footnote{NdR : appliqué de proche en proche, le principe d'équivalence seul ne donne que la moitié de la déflexion prédite par la relativité générale ; l'autre moitié vient de la courbure de l'espace.}, mais pour un calcul exact et détaillé, mieux vaut disposer de la théorie complète et des équations d'Einstein. Ce calcul est très simple une fois connue la métrique autour du Soleil, la métrique de Schwarzschild. On prédit alors que la lumière d'une étoile passant au ras du Soleil est vue légèrement décalée, un peu plus bas\footnote{NdR : la position apparente de l'étoile s'écarte du Soleil ; pour un rayon qui passe au-dessus du Soleil, comme sur le dessin, l'étoile est donc vue un peu plus \emph{haut}.}, de quelques secondes d'arc, \douteux{$17$ secondes}\footnote{NdR : la valeur prédite au bord du Soleil est $1{,}75''$ (le professeur donne ce chiffre de mémoire, sans certitude).}.
 
-\video{01:11:34} Pour que l'effet soit plus visible, il faut prendre le Soleil comme masse et une lumière rasante. La prédiction de la déflexion découle directement du principe d'équivalence ; mais celui-ci est local, et autour du Soleil le champ gravitationnel n'a pas partout la même direction, si bien qu'il faut recoller ces descriptions locales. Le calcul exact nécessite donc la théorie complète ; il est très simple une fois connue la métrique autour du Soleil, la métrique de Schwarzschild, et il sera fait.
+\video{01:13:21} Cela a été vérifié lors d'une éclipse, puisque sinon le Soleil empêche de voir les étoiles situées derrière lui : on peut alors observer que le champ d'étoiles s'est décalé. L'amas des Hyades se trouvait à peu près dans le champ lors de l'éclipse solaire totale de 1919, et Eddington a mené l'expédition, en deux endroits différents. Le déplacement est minime et ces mesures sont extrêmement délicates ; on dit que la validation, en tout cas quantitative, n'était pas tout à fait conclusive. C'est depuis vérifié mille fois.
 
-\begin{center}
-\begin{tikzpicture}[scale=1]
-  \draw (4.1,0) circle (0.95);
-  \draw[->] (0,0.35) .. controls (2.3,0.85) and (3.3,0.97) .. (4.1,0.97) .. controls (5.0,0.95) and (6.2,0.75) .. (7.4,0.35);
-  \draw[gray] (4.4,0.95) -- (6.1,0.97);
-  \draw[gray] (4.5,0.93) .. controls (5.2,0.75) and (6.2,0.2) .. (7.5,-0.5);
-  \draw[thick] (5.3,1.0) -- (5.35,-1.0);
-\end{tikzpicture}
-\end{center}
-
-\video{01:12:42} La lumière d'une étoile passant au ras du Soleil serait vue un tout petit peu \douteux{plus bas}\NdR{La position apparente de l'étoile est déplacée en s'éloignant du Soleil.}, de quelques secondes d'arc : \douteux{17 secondes}\NdR{La déflexion prédite au ras du Soleil est de $1{,}75''$. Le professeur donne ce chiffre de mémoire, sans en être sûr.}. Cela a été vérifié lors d'une éclipse, seule situation où l'on peut voir les étoiles derrière le Soleil et observer que le champ d'étoiles s'est décalé. Lors de l'éclipse solaire totale de 1919, l'amas des Hyades se trouvait à peu près dans le champ. Eddington a mené cette expédition, en deux endroits différents. Les mesures sont extrêmement délicates, et l'on dit que la validation quantitative n'était alors pas tout à fait conclusive ; l'effet a depuis été vérifié mille fois.
-
+%=====================================================================
 \section*{Redshift gravitationnel}
 
-\video{01:15:07} Le deuxième effet s'obtient de la même façon. On se place dans une enceinte accélérée vers le haut avec $-\vec g$, loin de tout champ gravitationnel. De la lumière est émise du bas vers le haut, où se trouve un détecteur à la hauteur $h$ de la source, et l'on compare la fréquence détectée à la fréquence émise.
+\video{01:15:38} On se place à nouveau dans un vaisseau, sans champ de gravitation. On émet de la lumière vers le haut, et un détecteur placé à une distance $h$ de la source mesure sa fréquence. Dans le vide, la lumière va tout droit, et le vaisseau autour n'y change rien : dans un même référentiel, la fréquence reçue est la fréquence émise. Mais elle change si l'on change de référentiel, c'est l'effet \underline{Doppler} : si le détecteur se rapproche de la source, la fréquence augmente, elle est décalée vers le bleu (\emph{blueshift}) ; s'il s'éloigne, elle diminue, car les crêtes le rattrapent moins \douteux{souvent}.
 
-\begin{center}
-\begin{tikzpicture}[scale=1.1]
-  \draw[thick] (0,0) rectangle (2.4,3);
-  \draw[->,thick] (1.85,3) -- (1.85,4.1) node[right]{$-\vec g$};
-  \draw[<->] (-0.35,0) -- node[left]{$h$} (-0.35,3);
-  \draw[dashed] (1.1,0.6) -- (1.1,3);
-  \draw[->,line width=1.6pt] (1.1,0) -- (1.1,0.6);
-  \draw[line width=2pt] (0.9,3)--(1.3,3) (0.9,0)--(1.3,0);
-  \node[below] at (0.1,-0.05) {$\nu_{\text{émise}}$};
-  \node[right] at (2.45,2.85) {$\nu_{\text{reçue}}$};
-  \begin{scope}[orange!90!black]
-   \draw[line width=2pt] (1.65,3)--(2.05,3) (1.65,0)--(2.05,0);
-   \draw[->,thick] (1.85,3)--(1.85,2.4) node[right]{$\nu$};
-   \draw[->,thick] (1.85,0)--(1.85,0.6);
-   \node[right] at (2.45,0.95) {$v=\dfrac{gh}{c}$};
-   \node[right] at (2.45,-0.2) {$\dfrac vc=\dfrac{gh}{c^2}$};
-  \end{scope}
-  \node[right] at (2.0,-0.35) {$\nu$};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw (0,0) rectangle (2.4,3);
+  \draw[<->] (-0.5,0) -- node[left]{$h$} (-0.5,3);
+  \draw[->] (1.8,3) -- (1.8,4.1) node[right]{$-\vec g$};
+  \draw[->,line width=1.6pt] (1.0,0) -- (1.0,0.6);
+  \draw[dashed] (1.0,0.6) -- (1.0,3);
+  \draw[line width=2pt] (0.75,0) -- (1.25,0) (0.75,3) -- (1.25,3);
+  \draw[orange,->] (1.8,3) -- (1.8,2.3);
+  \draw[orange,->] (1.8,0) -- (1.8,0.7);
+  \draw[orange,line width=2pt] (1.55,3) -- (2.05,3) (1.55,0) -- (2.05,0);
+  \node[orange,left] at (1.75,2.55) {$\nu$};
+  \node[left] at (0,-0.35) {$\nu_{\text{émise}}$};
+  \node[right] at (2.5,2.9) {$\nu_{\text{reçue}}$};
+  \node[orange,right] at (3.6,1.6) {$v=\dfrac{gh}{c}$};
+  \node[orange,right] at (3.6,0.4) {$\dfrac vc=\dfrac{gh}{c^2}$};
 \end{tikzpicture}
-\end{center}
+\caption*{En blanc au tableau (ici en noir) : émission vers le haut. En orange : émission vers le bas.}
+\end{figure}
 
-\video{01:16:56} Dans le vide, la lumière ne se soucie pas de la fusée qui l'entoure : la fréquence qui arrive est celle qui a été émise, \emph{dans un même référentiel}. Si l'on change de référentiel, ce n'est plus la même fréquence : c'est l'effet \emph{Doppler}. Un mur qui se rapproche de la source détecte une fréquence plus grande (\emph{blueshift}) ; un mur qui s'éloigne, une fréquence plus faible, parce que les crêtes le rattrapent moins souvent.
-
-\video{01:17:47} Or ici, la lumière est émise à la fréquence $\nu$ à l'instant où la vitesse de l'enceinte est nulle. Quand elle arrive en haut, le détecteur collé au plafond recule par rapport à la source. L'effet Doppler au premier ordre donne
+\video{01:17:47} Le vaisseau accélère vers le haut à partir d'une vitesse nulle à $t=0$. Dans le référentiel de départ, la fréquence reste $\nu$, mais le détecteur collé au plafond recule par rapport à la source : la fréquence reçue est plus faible. Au premier ordre en $\beta=v/c$ (on n'a pas besoin de l'effet Doppler relativiste, en $\frac{1-\beta}{1+\beta}$ \footnote{NdR : il manque une racine carrée, $\nu_{\text{reçue}}/\nu_{\text{émise}}=\sqrt{\frac{1-\beta}{1+\beta}}$, ce qui redonne bien $-v/c$ au premier ordre.}),
 \[
-\frac{\Delta\nu}{\nu}=-\frac vc ,\qquad\qquad
+\frac{\Delta\nu}{\nu}=-\frac vc ,\qquad
 (\nu_{\text{rec}}-\nu_{\text{ém}})=-\frac vc\,\nu_{\text{ém}} .
 \]
-En relativiste, on aurait $\dfrac{1-\beta}{1+\beta}$ avec $\beta=v/c$, mais on peut rester au premier ordre.\NdR{Le rapport des fréquences est la racine carrée de cette expression, $\sqrt{(1-\beta)/(1+\beta)}$.}
 
-\video{01:20:13} Il reste à calculer la vitesse au moment où la lumière arrive. Le trajet a pris un temps $h/c$, et l'accélération vaut $g$ :
+\video{01:20:13} La lumière met un temps $h/c$ pour atteindre le récepteur. Avec l'accélération $g$, la vitesse est alors
 \[
-t=\frac hc\quad\longrightarrow\quad v=\frac{gh}{c},
+t=\frac hc\;\longrightarrow\; v=\frac{gh}{c},
 \]
-d'où\NdR{Compte tenu de $\Delta\nu/\nu=-v/c$ ci-dessus, il manque un signe moins pour la lumière qui monte : la formule encadrée, comme celle de $\Delta E/E$ plus bas, donne la valeur absolue de la variation.}
+d'où\footnote{NdR : pour la lumière émise vers le haut, il manque le signe $-$ : $\Delta\nu=-\frac{gh}{c^2}\nu$ et $\Delta E/E=-\frac{gh}{c^2}$, conformément à la formule précédente. Les formules encadrées donnent la valeur absolue, et le bon signe pour la lumière émise vers le bas.}
 \[
-\boxed{\ \Delta\nu=\frac{gh}{c^2}\,\nu\ }
-\]
-
-\video{01:21:13} Cette situation relève d'un effet Doppler trivial, complètement non relativiste. Mais, d'après le principe d'équivalence, elle est identique à celle où l'on est sur Terre dans un champ de pesanteur : la lumière émise du sol vers le plafond y est détectée avec une fréquence plus faible. Comme $E=h\nu$, son énergie décroît aussi, avec
-\[
-\frac{\Delta E}{E}=\frac{gh}{c^2}.
+\boxed{\;\Delta\nu=\frac{gh}{c^2}\,\nu\;}
 \]
 
-\video{01:22:47} Sur Terre, on a l'impression de ne pas se déplacer ni de gagner de la vitesse. Mais se déplacer, dans l'absolu, ne veut rien dire, et sentir la gravitation signifie que l'on n'est pas dans le bon référentiel. Le référentiel naturel, inertiel, est celui qui est en chute libre ; le sol nous en extrait en nous poussant. Par rapport à ce référentiel, dans un champ homogène, on gagne bien à chaque seconde une vitesse $g\times 1$. Se demander ce qui se passe quand le référentiel en chute libre arrive au centre de la Terre, c'est commencer à explorer le fait que le champ gravitationnel n'est pas homogène.
-
-\video{01:25:30} Inversement, si la lumière est émise du haut vers le bas, le récepteur situé en bas de la fusée se déplace vers la source à la vitesse $v=gh/c$, soit $\dfrac vc=\dfrac{gh}{c^2}$, et l'on a de nouveau $\Delta\nu/\nu=gh/c^2$. Le spectre de la lumière émise par le néon du plafond est ainsi décalé pour un détecteur placé \douteux{en bas}, vers les plus basses fréquences, donc vers les plus grandes longueurs d'onde\NdR{Pour une lumière qui descend, le décalage se fait au contraire vers les plus hautes fréquences, comme le montre le calcul qui précède ; le décalage vers les basses fréquences concerne la lumière qui monte.}. C'est une conséquence immédiate du principe d'équivalence.
-
-\video{01:26:40} On ne s'en était pas rendu compte parce que l'effet est tout petit : s'il était énorme, un néon rouge vu de près serait bleu vu d'en bas. Pour $2\,\mathrm m$ entre le néon et le sol, avec $g\simeq 10\,\mathrm{m/s^2}$,
+\video{01:21:09} La situation décrite est parfaitement claire : c'est un effet Doppler trivial, non relativiste. Mais, d'après le principe d'équivalence, elle est la même que celle où l'on est simplement sur Terre avec un champ de pesanteur. Si l'on émet de la lumière du sol vers le plafond, on la détecte au plafond avec une fréquence plus faible. Et si la fréquence décroît, l'énergie décroît, puisque $E=h\nu$ (où $h$ est ici la constante de Planck) :
 \[
-\frac{gh}{c^2}\ \longrightarrow\ \frac{2\times10}{9\cdot10^{16}}\simeq 2\cdot10^{-16}.
+\boxed{\;\frac{\Delta E}{E}=\frac{gh}{c^2}\;}
 \]
 
-\video{01:27:47} Une fois que l'on a la relativité générale, on peut chercher à vérifier cet effet. Cela a été fait par Pound \& Rebka (1960), sur une idée de 1959. Il faut utiliser la spectroscopie Mössbauer, avec des transitions de niveaux nucléaires : des rayons gamma sont émis en bas d'une tour (\douteux{20 ou 30 mètres}), et le taux d'absorption des photons permet de voir si l'on est dans la résonance. Les mesures sont extrêmement fines.
+\video{01:22:35} Dans l'espace, la vitesse du vaisseau qui accélère augmente au cours du temps ; mais sur Terre, dans quel sens se déplace-t-on ? Se déplacer ne veut rien dire en soi. On est immobile dans le référentiel de la Terre, mais si l'on sent la gravitation, c'est qu'on n'est pas dans le bon référentiel. Le référentiel naturel, inertiel, est celui qui est en chute libre ; on en est extrait par le sol, qui nous pousse. Par rapport à lui, dans un champ homogène, on gagne à chaque seconde une vitesse $g\times 1$. Se demander ce que devient ce référentiel lorsqu'il arrive au centre de la Terre, c'est commencer à explorer le fait que le champ gravitationnel n'est pas homogène.
 
-\section*{L'énergie des photons}
-
-\video{01:29:02} Où va l'énergie des photons ? Un photon qui va vers le bas gagne de l'énergie, un photon qui va vers le haut en perd. C'est exactement ce qui arrive à n'importe quel corps, que l'on lâche ou que l'on lance vers le haut. La difficulté est qu'un photon ne peut pas accélérer : il va à la vitesse $c$ dans n'importe quel référentiel. Il gagne néanmoins de l'énergie, et son énergie relative augmente de $gh/c^2$.
-
-\video{01:31:41} On a envie de dire que, comme pour un corps normal, cette énergie vient de l'énergie potentielle gravitationnelle. Pour un corps de masse $m$ qui tombe, il suffit en effet de réécrire
+\video{01:25:30} Inversement, si l'on émet la lumière du haut vers le bas, le récepteur, en bas, se déplace vers le haut à la rencontre de la lumière. Sa vitesse est $g$ fois le temps de traversée $h/c$, donc à nouveau
 \[
-\frac{\Delta E}{E}=\frac{gh}{c^2}=\frac{mgh}{mc^2}.
+\frac vc=\frac{gh}{c^2},\qquad \frac{\Delta\nu}{\nu}=\frac{gh}{c^2}.
 \]
-Dans cette expression, $mgh$ est l'énergie potentielle à la hauteur $h$, rapportée à l'énergie $mc^2$ du corps, devant laquelle l'énergie cinétique, pour une vitesse atteinte de $\sqrt{gh}$ environ\NdR{Un corps lâché d'une hauteur $h$ atteint la vitesse $\sqrt{2gh}$.}, est complètement négligeable. Le gain d'énergie relatif est donc le même que pour un corps massif.
+Autrement dit, le spectre de la lumière émise par un néon au plafond est décalé pour un détecteur placé \douteux{en bas}, vers les plus basses fréquences, c'est-à-dire les plus grandes longueurs d'onde\footnote{NdR : si le détecteur est en bas, c'est l'inverse : la lumière est décalée vers les plus \emph{hautes} fréquences, comme le disent la phrase précédente et l'exemple du néon rouge vu bleu. Le décalage vers les basses fréquences concerne la lumière reçue plus haut que la source.}. C'est une conséquence immédiate du principe d'équivalence.
 
-\section*{L'énergie en relativité générale}
-
-\video{01:33:03} La deuxième réponse est plus vertigineuse : en relativité générale, on ne peut plus vraiment parler d'énergie, ni de conservation de l'énergie. Il y aura un équivalent, qui s'écrit avec le tenseur énergie-impulsion
+\video{01:26:40} On ne s'en était pas rendu compte parce que l'effet est tout petit ; s'il était d'un facteur $2$, le néon, rouge vu de près, serait bleu vu d'en bas. Entre un néon et le sol, avec $h=2$ m et $g\simeq10$ m\,s$^{-2}$,
 \[
-\nabla_\nu T^{\mu\nu}=0 ,
-\]
-analogue de l'équation de continuité, loi de conservation locale de la masse ou de la charge électrique :
-\[
-\operatorname{div}\vec j+\frac{\partial\rho}{\partial t}=0 ,\qquad \vec j=\rho\vec v .
+\frac{\Delta E}{E}=\frac{gh}{c^2}\;\longrightarrow\;\frac{2\times10}{9\cdot10^{16}}\simeq 2\cdot10^{-16}.
 \]
 
-\video{01:34:03} On ne peut cependant plus définir l'énergie de façon complètement cohérente. Invoquer l'énergie potentielle gravitationnelle est troublant, puisque l'on a dit qu'il n'y avait pas de gravitation, mais seulement une force d'inertie, à laquelle aucune énergie n'est associée. Il est difficile d'attribuer de l'énergie au champ gravitationnel, sachant que l'on peut localement le faire disparaître. C'est différent du champ électromagnétique, auquel est associée la densité d'énergie
+\video{01:27:47} L'effet a pourtant été vérifié par Pound \& Rebka en 1960, l'idée étant sortie en 1959. La mesure, ultra-fine, utilise la spectroscopie Mössbauer : on observe des rayons $\gamma$ de transitions entre niveaux nucléaires, émis en bas d'une tour de \douteux{$20$ ou $30$ mètres}, et le taux d'absorption des photons permet de voir si l'on est dans la résonance.
+
+%=====================================================================
+\section*{D'où vient l'énergie des photons ?}
+
+\video{01:29:08} Un photon qui va vers le bas gagne de l'énergie, un photon qui va vers le haut en perd. D'où vient cette énergie ? Deux remarques répondent à la question : la première est belle, la seconde vertigineuse.
+
+\video{01:30:43} \textbf{Première remarque.} Un corps qu'on lâche gagne aussi de l'énergie en tombant, et en perd lorsqu'il monte. C'est exactement ce qui se passe pour le photon, à ceci près qu'il ne peut pas accélérer, puisqu'il va à la vitesse $c$ dans n'importe quel référentiel : il ne gagne pas de vitesse, mais il gagne de l'énergie. Il suffit de réécrire
 \[
-\frac{B^2}{2\mu_0}+\frac12\,\varepsilon_0E^2 .
+\frac{\Delta E}{E}=\frac{gh}{c^2}=\frac{mgh}{mc^2} ,
 \]
+où $mgh$ est l'énergie potentielle, à la hauteur $h$, d'un corps normal de masse $m$, rapportée à son énergie $mc^2$ (l'énergie cinétique, avec une vitesse atteinte de l'ordre de $\sqrt{gh}$ \footnote{NdR : plus précisément, la vitesse atteinte est $\sqrt{2gh}$.}, est complètement négligeable). Le gain relatif d'énergie est le même que pour un corps massif.
 
-\video{01:35:24} Il y a pourtant manifestement de l'énergie associée au champ gravitationnel : l'énergie potentielle de pesanteur n'est pas une idée complètement vaine, et une onde gravitationnelle fait changer des distances. Mais comme l'énergie est la source du champ gravitationnel, cette énergie elle-même pèse. Le résultat est qu'il n'y a pas de manière totalement cohérente de définir une énergie gravitationnelle locale : localement, on peut toujours annuler le champ, et néanmoins il y a des effets gravitationnels.
+\video{01:33:03} \textbf{Deuxième remarque.} En relativité générale, on ne peut plus vraiment parler d'énergie ni de conservation de l'énergie. Il y aura un équivalent, qui porte sur le tenseur énergie-impulsion :
+\[
+\nabla_\nu T^{\mu\nu}=0 .
+\]
+C'est l'analogue de la loi de conservation locale de la masse ou de la charge électrique, l'équation de continuité
+\[
+\operatorname{div}\vec\jmath+\frac{\partial\rho}{\partial t}=0,\qquad \vec\jmath=\rho\vec v ,
+\]
+avec les dérivées spatiales et la dérivée temporelle. Mais on ne peut plus définir l'énergie de façon complètement cohérente.
 
-\video{01:36:37} Le point clé est que l'on n'en a pas besoin. L'énergie et sa conservation, comme bien d'autres notions qui paraissaient essentielles, restent pertinentes dans les situations où l'espace-temps est, grosso modo, plat ; mais ce ne sont pas les bonnes notions fondamentales, et l'on peut très bien s'en passer.
+\video{01:34:15} On a dit en effet que le photon gagnait de l'énergie potentielle gravitationnelle, mais aussi qu'il n'y avait pas de gravitation, seulement une force d'inertie. Il est difficile d'attribuer de l'énergie à un champ gravitationnel que l'on peut localement faire disparaître. C'est différent du champ électromagnétique, auquel est associée la densité d'énergie
+\[
+\frac{B^2}{2\mu_0}+\douteux{\frac12\,\varepsilon_0E^2} .
+\]
+Néanmoins il y a manifestement de l'énergie associée à la gravitation : l'énergie potentielle de pesanteur n'est pas une idée complètement vaine, et une onde gravitationnelle fait bouger des choses, au sens où elle fait changer des distances.
 
-\section*{Des notions déjà abandonnées en relativité restreinte}
+\video{01:35:53} De plus, comme l'énergie est la source du champ gravitationnel, cette énergie elle-même pèse : le champ gravitationnel génère du champ gravitationnel. Le résultat est qu'il n'y a pas de manière totalement cohérente de définir une énergie gravitationnelle locale. Le point clé est qu'on n'en a pas besoin. C'est l'une de ces notions qui paraissaient essentielles et que l'on abandonne ; elle reste pertinente là où, grosso modo, l'espace-temps est plat, mais ce n'est pas la bonne notion fondamentale.
 
-\video{01:37:43} La relativité restreinte a déjà fait abandonner la notion d'instantanéité, ce qui est plus perturbant encore : la conservation de l'énergie est une construction faite après coup, alors que l'instantanéité est au fond de notre représentation du monde. D'autres notions ont disparu sans qu'on le remarque toujours.
+\subsection*{Notions déjà abandonnées en relativité restreinte}
 
-\video{01:38:10} C'est le cas de la loi des actions réciproques. Considérons deux charges $q_1$ et $q_2$ qui s'éloignent l'une de l'autre. La force que $q_1$ exerce sur $q_2$ fait intervenir
+\video{01:37:43} La relativité restreinte a déjà fait abandonner la notion d'instantanéité, ce qui est plus perturbant que le reste : la conservation de l'énergie est construite après coup, tandis que l'instantanéité est au fond de notre représentation du monde. Elle fait aussi disparaître la loi de l'action et de la réaction. Si deux charges $q_1$ et $q_2$ se déplacent dans l'espace-temps, la force exercée par l'une sur l'autre est
 \[
 \frac{q_1q_2}{4\pi\varepsilon_0 r^2},
 \]
-mais quel $r$ faut-il prendre ? « La distance à l'instant considéré » n'est pas la même pour les deux charges : l'événement de la ligne d'univers de $q_1$ qui est simultané, dans le référentiel de $q_2$, à un événement donné de $q_2$ n'est pas celui qui l'est dans le référentiel de $q_1$.
+mais quel $r$ faut-il prendre, à quel moment ?
 
-\begin{center}
-\begin{tikzpicture}[scale=0.85]
-  \draw[thick] (0,-2.8) node[below]{$q_1$} -- (0,3);
-  \draw[thick] (2.45,-1.6) -- (4.9,4.0);
-  \node[below] at (2.4,-1.6) {$q_2$};
-  \coordinate (E) at (3.15,0);
-  \draw (-0.6,0) -- (5.6,0);
-  \draw (-1.9,-1.75) -- (5.6,0.85);
-  \fill (E) circle (2.4pt) (0,0) circle (1.6pt) (0,-1.09) circle (2.4pt);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw (0,-0.6) -- (0,3.6) node[above]{$q_1$};
+  \draw[double] (2.55,0.2) -- (3.75,3.5) node[above]{$q_2$};
+  \coordinate (E) at (3.0,1.44);
+  \draw (-1.0,1.44) -- (4.6,1.44);
+  \draw (-1.2,0.02) -- (4.6,1.98);
+  \node[pt] at (E) {};
+  \node[pt] at (0,0.42) {};
+  \node[pt] at (0,1.44) {};
+  \node[below] at (1.7,0.95) {$r$\,?};
 \end{tikzpicture}
-\end{center}
+\caption*{Lignes d'univers de deux charges : l'événement de la ligne de $q_1$ simultané à un événement de la ligne de $q_2$ dépend du référentiel.}
+\end{figure}
 
-\video{01:40:25} La notion de champ corrige tout cela : on ne réagit pas à la présence d'une charge ailleurs, mais au champ local créé par cette charge. Dès que l'on introduit les champs, il n'y a plus deux forces opposées à comparer, et la notion d'action et de réaction n'a plus de sens. De toute façon, parler de force entre des corps en mouvement relatif vole déjà en éclats, parce que l'instant à considérer dépend de l'observateur.
+\noindent La distance à l'instant considéré n'est pas la même pour l'une et pour l'autre : l'événement de la ligne d'univers de $q_1$ qui est simultané à un événement donné de celle de $q_2$ dépend du référentiel.
 
-\video{01:41:26} De même, on ne peut pas définir de façon cohérente le centre de masse d'un ensemble de corps ayant des vitesses relatives différentes : à quel instant, et pour qui ?
+\video{01:40:22} La notion de champ corrige cela : on ne réagit pas à la présence d'une charge ailleurs, mais au champ local, créé par cette charge. Dès lors, il n'y a plus deux forces que l'on pourrait comparer et trouver opposées, et l'action et la réaction n'ont plus de sens. Parler de force entre des corps en mouvement relatif volait déjà en éclats, puisqu'on ne sait pas définir \og quand \fg{} : cela dépend pour qui.
 
-\begin{center}
-\begin{tikzpicture}[scale=0.8]
-  \draw (0,1.9)--(0.55,0); \draw (0.85,1.75)--(1.6,0.1); \draw (1.85,2.1)--(2.3,0.15);
-  \draw (3.2,2.1)--(2.75,0.05); \draw (4.0,1.8)--(3.45,0.1); \draw (4.75,2.1)--(3.95,0.1);
+\video{01:41:26} Il en va de même du centre de masse : dès que les corps ont des vitesses relatives, on ne peut pas le définir de façon cohérente en relativité restreinte. À quel instant, et pour qui ? Les horloges se désynchronisent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw (0,1.9) -- (0.45,0);
+  \draw (0.7,1.7) -- (1.25,0.15) node[pt]{};
+  \draw (1.5,2.05) -- (1.85,0.35);
+  \draw (2.6,2.0) -- (2.2,0.2);
+  \draw (3.4,2.05) -- (2.8,0.3);
+  \draw (4.1,2.0) -- (3.2,0.25);
 \end{tikzpicture}
-\end{center}
+\caption*{Lignes d'univers de corps de vitesses différentes.}
+\end{figure}
 
-Cela ne gêne pas, parce que l'on ne raisonne plus à partir de ces notions : on regarde ce qui se passe sur la ligne d'univers d'une particule, et l'on calcule sa trajectoire dans l'espace-temps et ce qui lui arrive en fonction des forces.
+\noindent Cela ne gêne pas, parce qu'on ne raisonne plus à partir de ces notions : on regarde ce qui se passe sur la ligne d'univers d'une particule, on calcule sa trajectoire dans l'espace-temps et ce qui lui arrive en fonction des forces.
 
-\video{01:42:31} De la même façon, au niveau fondamental, on n'a pas vraiment besoin de l'énergie. On peut définir un tenseur énergie-impulsion en chaque point de l'espace-temps, mais il n'y a pas de moyen intrinsèque de définir l'énergie d'un système, ne serait-ce que parce que l'on parle toujours d'un système à un instant donné : quel temps prendre en ses différents endroits ?
+\video{01:42:31} De la même façon, au niveau fondamental, on n'a pas vraiment besoin de l'énergie. Il n'y a pas de moyen intrinsèque de définir l'énergie d'un système, ne serait-ce que parce que ses contours supposent un instant donné : en différents endroits du système, quel temps prendre ? On peut en revanche définir un tenseur énergie-impulsion en chaque point de l'espace-temps.
 
-\video{01:43:46} Dans l'espace de Minkowski, on peut encore choisir un référentiel, c'est-à-dire une direction du temps, et définir l'espace comme ce qui lui est perpendiculaire. Le tube d'univers d'un corps est alors coupé d'une certaine façon dans un référentiel, et d'une autre façon dans un autre.
+\video{01:43:46} Dans l'espace de Minkowski, on peut encore se placer dans un certain référentiel : une direction du temps étant choisie, l'espace est défini comme l'espace perpendiculaire à cette direction, et l'on peut dire que le tube d'univers d'un corps va, à un instant donné, de là à là, d'une façon qui dépend du référentiel.
 
-\begin{center}
-\begin{tikzpicture}[scale=0.85]
-  % tube d'univers
-  \draw[gray] (1.35,-1.2)--(1.35,3.8) (3.15,-1.2)--(3.15,3.8);
-  % premier référentiel
-  \draw[->] (0,-0.6)--(0,3.8);
-  \draw[->] (-2.2,0)--(6,0);
-  \draw[blue,line width=1.6pt] (1.35,0)--(3.15,0); \fill[blue] (1.35,0) circle (2pt) (3.15,0) circle (2pt);
-  % second référentiel
-  \draw[->] (-0.25,-0.45)--(2.0,3.6);
-  \draw[->] (-2.2,-1.22)--(6,3.33);
-  \draw[line width=1.6pt] (1.35,0.75)--(3.15,1.75);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[thick]
+  \draw[->] (0,-0.6) -- (0,3.4);
+  \draw[->] (-1.6,0) -- (5.4,0);
+  \draw[->] (-0.35,-0.7) -- (1.45,2.9);
+  \draw[->] (-1.4,-0.7) -- (5.2,2.6);
+  \draw (2.0,-0.6) .. controls (2.1,0.8) and (1.95,2.0) .. (2.05,3.3);
+  \draw (3.0,-0.6) .. controls (2.9,0.8) and (3.05,2.0) .. (2.95,3.3);
+  \draw[cyan!70!black,line width=2pt] (2.04,0) -- (2.95,0);
+  \draw[orange,line width=2pt] (2.04,1.02) -- (2.97,1.485);
 \end{tikzpicture}
-\end{center}
+\caption*{Deux directions du temps et les espaces associés ; un tube d'univers coupé selon deux référentiels.}
+\end{figure}
 
-\video{01:44:29} Dans un espace courbe, on ne peut même plus faire de telles constructions de façon cohérente à grande échelle, et toutes ces notions tombent. Localement, en revanche, on pourra toujours écrire le tenseur énergie-impulsion.
+\noindent Dans un espace courbe, on ne peut même plus faire cela de façon cohérente sur une grande échelle. Localement, en revanche, on pourra toujours écrire un tenseur énergie-impulsion.
 
-\video{01:44:45} D'où vient donc l'énergie du photon qui tombe dans un champ de pesanteur ? On peut dire, en se plaçant dans un certain contexte, qu'elle vient du champ gravitationnel ; mais il n'y a pas de manière intrinsèque et objective de le faire de façon rigoureuse.
+\video{01:44:45} D'où vient donc l'énergie du photon qui tombe dans un champ de pesanteur ? On peut dire qu'elle vient du champ gravitationnel, dans un certain contexte ; mais il n'y a pas de manière intrinsèque et objective de le dire de façon rigoureuse.
 
+%=====================================================================
 \clearpage
-\appendix
 \section*{Annexe : Photos du tableau}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\linewidth]{figures/c001.jpg}
-  \caption*{Photo c001 : tableau de \vlien{00:04:27} à \vlien{00:29:16}.}
+\centering
+\includegraphics[width=0.95\linewidth]{figures/c001.jpg}
+\caption*{Tableau de \vlien{00:04:09} à \vlien{00:29:19}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.55\linewidth]{figures/c000.jpg}
-  \caption*{Photo c000 : tableau de \vlien{00:12:18} à \vlien{00:17:55}.}
+\centering
+\includegraphics[width=0.5\linewidth]{figures/c000.jpg}
+\caption*{Tableau de \vlien{00:12:03} à \vlien{00:17:52}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=1\linewidth]{figures/c003.jpg}
-  \caption*{Photo c003 : tableau de \vlien{00:28:37} à \vlien{00:49:08}.}
+\centering
+\includegraphics[width=1\linewidth]{figures/c003.jpg}
+\caption*{Tableau de \vlien{00:19:04} à \vlien{00:49:05}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\linewidth]{figures/c002.jpg}
-  \caption*{Photo c002 : tableau de \vlien{00:33:19} à \vlien{00:44:53}.}
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c002.jpg}
+\caption*{Tableau de \vlien{00:33:19} à \vlien{00:44:53}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=1\linewidth]{figures/c008.jpg}
-  \caption*{Photo c008 : tableau de \vlien{00:52:57} à \vlien{01:45:18} (fin de séance).}
+\centering
+\includegraphics[width=1\linewidth]{figures/c008.jpg}
+\caption*{Tableau de \vlien{00:51:36} à \vlien{01:45:18} (fin de séance).}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.55\linewidth]{figures/c004.jpg}
-  \caption*{Photo c004 : tableau de \vlien{00:56:54} à \vlien{01:06:00}.}
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c004.jpg}
+\caption*{Tableau de \vlien{00:56:54} à \vlien{01:06:03}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.75\linewidth]{figures/c005.jpg}
-  \caption*{Photo c005 : tableau de \vlien{01:03:48} à \vlien{01:14:34}.}
+\centering
+\includegraphics[width=0.8\linewidth]{figures/c005.jpg}
+\caption*{Tableau de \vlien{00:57:03} à \vlien{01:14:52}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.55\linewidth]{figures/c006.jpg}
-  \caption*{Photo c006 : tableau de \vlien{01:04:51} à \vlien{01:29:32}.}
+\centering
+\includegraphics[width=0.55\linewidth]{figures/c006.jpg}
+\caption*{Tableau de \vlien{01:01:12} à \vlien{01:29:32}.}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.45\linewidth]{figures/c007.jpg}
-  \caption*{Photo c007 : tableau de \vlien{01:32:14} à \vlien{01:38:05}.}
+\centering
+\includegraphics[width=0.42\linewidth]{figures/c007.jpg}
+\caption*{Tableau de \vlien{01:32:14} à \vlien{01:38:05}.}
 \end{figure}
 
 \end{document}

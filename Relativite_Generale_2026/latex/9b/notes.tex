@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/jvSdRzRdve8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/jvSdRzRdve8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+
+\title{Relativité Générale (2026) -- Séance 9b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{3) Torsion, Courbure : contenu tensoriel de la connexion}
+
+\video{00:00:33} On se place dans le chapitre 5, consacré au transport parallèle, aux géodésiques et à la courbure. La variété différentielle est munie d'une connexion $\nabla$, représentée par ses fonctions coefficients :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (M) at (0,0) {$(\mathcal M,\ \mathcal O,\ \mathcal A_\infty,\ \nabla)$};
+  \node (G) at (-0.9,-1.5) {$\Gamma^{\,i}_{(x)\,jk}$};
+  \node (T) at (2.6,-1.5) {tenseur $(1,2)$};
+  \draw[->] (1.05,-0.28) to[bend left=25] (-0.15,-1.05);
+  \draw[->] (G) -- (T);
+  \draw (1.35,-1.95) -- (3.85,-1.1);
+  \draw (2.1,-0.85) -- (3.2,-2.2);
+  \draw (-1.85,0.35) -- (-1.85,-1.95);
+\end{tikzpicture}
+\end{center}
+Ce sont $n^3$ fonctions données dans une carte. Comme une carte ne couvre pas forcément toute la variété, il faut donner en chaque point la valeur de ces coefficients dans au moins une carte, avec une relation de compatibilité entre cartes. Ces coefficients ne sont pas les composantes d'un tenseur : leur loi de transformation, quand on passe d'une carte à une autre, n'est pas du tout celle d'un tenseur.
+
+\video{00:01:37} Néanmoins, à partir d'une connexion, on peut toujours fabriquer deux tenseurs, qui jouent un rôle important : le premier est la torsion, le second la courbure.
+
+\subsection*{a) Torsion : tenseur de rg $(1,2)$}
+
+\video{00:01:58} On entend moins souvent parler de la torsion en relativité générale, parce qu'elle est toujours nulle dans la théorie d'Einstein. Mais le fait qu'elle soit nulle est une caractéristique importante de la connexion.
+
+La torsion est un tenseur ou, plus exactement, un champ tensoriel de rang $(1,2)$. Elle prend un champ de covecteurs, c'est-à-dire une section du fibré cotangent, et deux champs de vecteurs. En chaque point, un covecteur et deux vecteurs donnent un nombre ; sur l'ensemble de la variété, on obtient donc une fonction $\mathcal C^\infty$ :
+\begin{align*}
+T:\ \Gamma(T^*M)\times\Gamma(TM)\times\Gamma(TM) &\longrightarrow \mathcal C^\infty(M)\\
+(\omega,\,X,\,Y) &\longmapsto T(\omega,X,Y).
+\end{align*}
+
+\video{00:03:39} Ce tenseur est défini de la façon suivante :
+\[
+T(\omega,X,Y)=\omega\big(\nabla_X Y-\nabla_Y X-\!\!\underset{\substack{\downarrow\\[1pt] \text{crochet de Lie}}}{[X,Y]}\!\!\big).
+\]
+On prend la dérivée du deuxième champ de vecteurs dans la direction du premier, moins la dérivée du premier dans la direction du second, moins le crochet de Lie. Chacun de ces trois termes est un champ de vecteurs. Un champ de covecteurs appliqué à un champ de vecteurs donne un nombre en chaque point, donc bien une fonction.
+
+\video{00:05:11} Il reste à définir le crochet de Lie, qu'on retrouvera plus tard dans le cours parce qu'il est important pour définir les symétries. Ce doit être un champ de vecteurs. Or un vecteur en un point agit sur une fonction pour donner un nombre, la dérivée directionnelle de la fonction dans la direction du vecteur ; un champ de vecteurs appliqué à une fonction donne donc une fonction. Par définition, pour $f\in\mathcal C^\infty(M)$,
+\[
+[X,Y]\,f\equiv \underbrace{X(\underbrace{Y f}_{\in\,\mathcal C^\infty(M)})}_{\mathcal C^\infty(M)}-\underbrace{Y(Xf)} .
+\]
+Cela fait penser au commutateur de la mécanique quantique, en quelque sorte «~$XY-YX$~». Mais la multiplication de deux vecteurs ne veut rien dire en elle-même : ce qu'il faut entendre par là, c'est précisément l'action sur une fonction ci-dessus, d'abord du deuxième champ puis du premier, moins d'abord du premier puis du deuxième.
+
+Cette expression a l'air de contenir des dérivées secondes, alors qu'un champ de vecteurs agit comme une dérivée première. Chacun des deux termes en contient effectivement, mais elles s'en vont dans la différence, et il ne reste qu'une dérivée première : $[X,Y]$ est bien un champ de vecteurs (c'était un exercice du partiel).\footnote{NdR : il est aussi dit à l'oral que, pour montrer que $[X,Y]$ est un champ de vecteurs, il suffit de montrer que c'est multilinéaire. C'est la règle de Leibniz $[X,Y](fg)=f\,[X,Y]g+g\,[X,Y]f$ qu'il faut vérifier ; le crochet n'est d'ailleurs pas $\mathcal C^\infty(M)$-linéaire en $X$ et $Y$, comme le montre le calcul de $[fX,Y]$ plus loin.}
+
+\video{00:08:18} Il faut encore montrer que l'objet $T$ est un tenseur. Par construction, il prend un champ de covecteurs et deux champs de vecteurs et en fait une fonction, mais cela ne suffit pas : il faut qu'il soit $\mathcal C^\infty(M)$-linéaire dans chacun des slots.
+
+\video{00:09:02} Pour le premier slot, c'est évident. Par définition,
+\[
+T(\underbrace{f\omega},X,Y)=f\omega\,\big(\nabla_XY-\nabla_YX-[X,Y]\big),
+\qquad f\in\mathcal C^\infty(M),\quad \omega\in\Gamma(T^*M).
+\]
+Le produit $f\omega$ est un nouveau champ de covecteurs, obtenu en multipliant $\omega$ par le scalaire $f$, l'opération se faisant point par point : au point $p$, il vaut $f(p)\times\omega(p)\in T^*_pM$. En chaque point, $f(p)$ n'est qu'un nombre, et l'expression ci-dessus est donc égale à $f$ fois $\omega$ appliqué au même champ de vecteurs, c'est-à-dire à $f$ fois $T(\omega,X,Y)$ : le $f$ sort immédiatement.
+
+\video{00:10:59} La chose est un peu moins évidente pour le deuxième slot. Par définition,
+\[
+T(\omega,fX,Y)=\omega\big(\nabla_{fX}Y-\nabla_Y(fX)-[fX,Y]\big).
+\]
+Dans le premier terme, $f$ sort directement, puisque la dérivée covariante est $\mathcal C^\infty$-linéaire dans ce slot-là : $\nabla_{fX}Y=f\,\nabla_XY$. Dans le deuxième, il y a en revanche une règle de Leibniz :
+\[
+\nabla_Y(fX)=(\nabla_Yf)\,X+f\,\nabla_YX ,
+\]
+où $\nabla_Yf$, la dérivée de la fonction $f$ dans la direction de $Y$, n'est rien d'autre que $Y(f)$ ; c'est une fonction, multipliée ici par un champ de vecteurs.
+
+\video{00:13:18} Le troisième terme, $[fX,Y]$, demande un aparté. Pour caractériser un champ de vecteurs, il faut dire comment il agit sur une fonction. On l'applique donc à une autre fonction $g\in\mathcal C^\infty(M)$, en écrivant la définition :
+\begin{align*}
+[fX,Y](g)&=fX\big(Y(g)\big)-Y\big(fX(g)\big)\\
+&=fX\big(Y(g)\big)-Y(f)\cdot X(g)-f\,Y\big(X(g)\big)\\
+&=f\cdot[X,Y](g)-Y(f)\,X(g)\\
+&=\big[\,f\cdot[X,Y]-Y(f)\,X\,\big](g).
+\end{align*}
+À la deuxième ligne, $Y$ dérive d'abord $f$ sans toucher à $X(g)$, puis $X(g)$ sans toucher à $f$ ; le produit $Y(f)\cdot X(g)$ est un produit de fonctions de $\mathcal C^\infty(M)$. À la troisième, on a regroupé le premier et le dernier terme, qui forment $f$ fois la définition de $[X,Y](g)$.
+
+\video{00:16:30} Dans la dernière ligne, $Y(f)\,X$ est un champ de vecteurs multiplié par une fonction, donc un champ de vecteurs. On utilise ici le fait que $\Gamma(TM)$ est un $\mathcal C^\infty(M)$-module :
+\[
+\Gamma(TM)\ :\ \mathcal C^\infty(M)\text{-module},\qquad X\to fX .
+\]
+On ne se contente pas de multiplier les champs de vecteurs par des nombres réels, c'est-à-dire par la même valeur en chaque point : le nombre par lequel on multiplie peut différer d'un point à un autre, dès lors qu'il varie de façon lisse, pour garder une section lisse du fibré tangent $TM$. Comme $\mathcal C^\infty(M)$ n'est pas un corps mais un anneau, on n'obtient pas un espace vectoriel, mais un module. De même, le signe moins entre $f\cdot[X,Y]$ et $Y(f)\,X$ est celui du module $\Gamma(TM)$, alors que celui de la ligne précédente est celui de $\mathcal C^\infty(M)$, les champs y étant déjà appliqués à $g$ ; par définition, le premier agit sur les fonctions point par point.
+
+\video{00:19:52} En tant que champ de vecteurs, $[fX,Y]$ est donc $f\,[X,Y]-Y(f)\,X$. En remplaçant dans l'expression de départ,
+\begin{align*}
+T(\omega,fX,Y)&=\omega\big(\nabla_{fX}Y-\nabla_Y(fX)-[fX,Y]\big)\\
+&=\omega\big(f\,\nabla_XY-\textcolor{red}{\underbrace{\textcolor{black}{(\nabla_Yf)}}_{Y(f)}}X-f\,\nabla_YX-f\,[X,Y]+\textcolor{red}{Y(f)\,X}\big)\\
+&=f\,\underbrace{\omega\big(\nabla_XY-\nabla_YX-[X,Y]\big)}_{T(\omega,X,Y)} .
+\end{align*}
+Les deux termes en $Y(f)\,X$ s'éliminent (ils sont barrés au tableau), et il ne reste que des termes en facteur de $f$, qui sort parce que $\omega$ est $\mathcal C^\infty(M)$-linéaire. L'application $T$ est donc linéaire dans le deuxième slot.
+
+\video{00:21:30} On pourrait raisonner exactement de la même façon pour le troisième slot, mais il est encore plus simple de constater que
+\[
+\forall\,\omega,X,Y,\qquad T(\omega,X,Y)=-T(\omega,Y,X).
+\]
+Grâce à cette antisymétrie, la linéarité dans le deuxième slot entraîne la linéarité dans le troisième. L'objet qui définit la torsion est donc bien un tenseur.
+
+\video{00:22:58} Il est intéressant de regarder ses composantes dans une carte donnée. Soit $p\in M$ et une carte $(\mathcal U,x)$ avec $p\in\mathcal U$. On utilise les bases induites par la carte, $dx^i$ pour les covecteurs et $\tfrac{\partial}{\partial x^j}$ pour les vecteurs. Par multilinéarité, on connaît $T(\omega,X,Y)$ pour des arguments quelconques dès lors qu'on connaît l'image des vecteurs de base. Par définition, les composantes sont
+\[
+T^{\,i}_{(x)\,jk}=T\Big(dx^i,\frac{\partial}{\partial x^j},\frac{\partial}{\partial x^k}\Big)
+=dx^i\Bigg(\nabla_{\frac{\partial}{\partial x^j}}\frac{\partial}{\partial x^k}-\nabla_{\frac{\partial}{\partial x^k}}\frac{\partial}{\partial x^j}-\underbrace{\Big[\frac{\partial}{\partial x^j},\frac{\partial}{\partial x^k}\Big]}_{=0}\Bigg).
+\]
+
+\video{00:25:31} Le crochet de Lie est nul ici, parce que les deux champs de vecteurs ne sont pas quelconques : ce sont, en chaque point, les vecteurs de base associés à la carte. Pour le voir, on l'applique à une fonction $f$ :
+\[
+\Big[\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^k}\Big](f)
+=\frac{\partial}{\partial x^i}\Big(\frac{\partial f}{\partial x^k}\Big)-\frac{\partial}{\partial x^k}\Big(\frac{\partial f}{\partial x^i}\Big)
+=\frac{\partial^2 f}{\partial x^i\partial x^k}-\frac{\partial^2 f}{\partial x^k\partial x^i}=0 .
+\]
+Les dérivées partielles secondes ne dépendent pas de l'ordre de dérivation. Appliqué à n'importe quelle fonction, ce champ donne la fonction nulle : c'est le champ de vecteurs nul. Il s'agit ici de champs restreints à $\mathcal U$, puisqu'une carte ne couvre pas forcément toute la variété, mais cela est vrai autour de chaque point $p$.
+
+\video{00:27:50} Il reste deux termes. Par linéarité de $dx^i$, le premier est la $i$-ième composante de la dérivée covariante du $k$-ième vecteur de base dans la direction du $j$-ième, ce qui est la définition de $\Gamma^{\,i}_{(x)\,kj}$ : d'abord l'indice du vecteur qu'on dérive, puis celui de la direction dans laquelle on dérive. Le second s'obtient en intervertissant $k$ et $j$ :
+\[
+T^{\,i}_{(x)\,jk}=\Gamma^{\,i}_{(x)\,kj}-\Gamma^{\,i}_{(x)\,jk}.
+\]
+Les coefficients du tenseur de torsion ne sont donc rien d'autre que la différence entre les coefficients de la connexion avec les deux indices du bas inversés.
+
+\video{00:29:24} Cela peut sembler bizarre, puisque les coefficients de la connexion ne sont pas les composantes d'un tenseur. Individuellement, aucun des deux termes ne se transforme comme un tenseur, mais leur différence, oui : la différence de deux connexions est un tenseur et, en l'occurrence, c'est la différence entre la connexion et sa symétrique, si l'on peut dire.
+
+\video{00:30:02} On peut le vérifier en passant à une carte $y$. Le calcul fait dans la carte $x$ peut se refaire dans la carte $y$, et on connaît la loi de transformation des coefficients de la connexion : une partie tensorielle (un indice en haut, la nouvelle carte en haut ; un indice en bas, la nouvelle carte en bas), plus un terme avec des dérivées secondes. On obtient
+\begin{align*}
+T^{\,i}_{(y)\,jk}&=\Gamma^{\,i}_{(y)\,kj}-\Gamma^{\,i}_{(y)\,jk}\\
+&=\Bigg[\Big(\frac{\partial y^i}{\partial x^a}\Big)\Big(\frac{\partial x^b}{\partial y^k}\Big)\Big(\frac{\partial x^c}{\partial y^j}\Big)\Gamma^{\,a}_{(x)\,bc}
++\frac{\partial y^i}{\partial x^l}\frac{\partial^2x^l}{\partial y^k\partial y^j}\Bigg]\\
+&\quad-\Bigg[\Big(\frac{\partial y^i}{\partial x^a}\Big)\Big(\frac{\partial x^c}{\partial y^j}\Big)\Big(\frac{\partial x^b}{\partial y^k}\Big)\Gamma^{\,a}_{(x)\,cb}
++\frac{\partial y^i}{\partial x^l}\frac{\partial^2x^l}{\partial y^j\partial y^k}\Bigg].
+\end{align*}
+
+\video{00:34:17} D'après le théorème de Schwarz, les deux termes en dérivées secondes sont égaux et s'éliminent dans la différence (ils sont barrés au tableau). Les indices $b$ et $c$ sont muets : on peut les renommer, en remplaçant les $b$ par des $c$ et les $c$ par des $b$, à condition de le faire partout. On aboutit à
+\[
+T^{\,i}_{(y)\,jk}=\Big(\frac{\partial y^i}{\partial x^a}\Big)\Big(\frac{\partial x^b}{\partial y^j}\Big)\Big(\frac{\partial x^c}{\partial y^k}\Big)\overbrace{\Big[\Gamma^{\,a}_{(x)\,bc}-\Gamma^{\,a}_{(x)\,cb}\Big]}^{T^{\,a}_{(x)\,bc}} .
+\]
+C'est exactement la loi de transformation des composantes d'un tenseur de rang $(1,2)$, sans autre terme en plus.\footnote{NdR : erreur de signe au tableau. Une fois $b$ et $c$ échangés, le crochet est $\Gamma^{\,a}_{(x)\,cb}-\Gamma^{\,a}_{(x)\,bc}$, qui est bien égal à $T^{\,a}_{(x)\,bc}$ d'après la formule $T^{\,i}_{(x)\,jk}=\Gamma^{\,i}_{(x)\,kj}-\Gamma^{\,i}_{(x)\,jk}$ établie plus haut. La conclusion (loi de transformation tensorielle) est inchangée.} Strictement parlant, ce calcul montre à lui seul que l'objet défini par ces composantes est un tenseur ; la démonstration abstraite qui précède n'était pas nécessaire, mais elle est plus agréable et permet de voir comment s'obtient la linéarité, par élimination des termes en trop.
+
+\video{00:37:34} Si l'on a
+\[
+\Gamma^{\,a}_{(x)\,bc}-\Gamma^{\,a}_{(x)\,cb}=0
+\]
+dans une carte, on a donc aussi $\Gamma^{\,i}_{(y)\,kj}-\Gamma^{\,i}_{(y)\,jk}=0$ dans n'importe quelle autre carte. La symétrie des fonctions coefficients de la connexion dans les deux indices du bas est ainsi une propriété tensorielle : ou bien elle est vraie dans toutes les cartes, ou bien elle ne l'est dans aucune.
+
+\video{00:38:57} \textbf{Déf. :} On dit que la connexion $\nabla$ est \underline{sans torsion} si $T=0$
+\[
+\Longleftrightarrow\qquad \Gamma^{\,i}_{jk}=\Gamma^{\,i}_{kj},
+\]
+quels que soient la carte et les indices. Le tenseur $T$ ne dépend que de la connexion : le crochet de Lie, lui, est donné avec la structure différentielle de la variété, de façon canonique, dès qu'on a deux champs de vecteurs. Pour une connexion sans torsion, la convention choisie pour l'ordre des indices du bas (d'abord celui du vecteur qu'on dérive, puis celui de la direction) n'a pas d'importance.
+
+\video{00:40:55} Une fois la connexion choisie, on peut calculer ce tenseur, qui est nul ou ne l'est pas. De manière générale, on a le choix complet des $n^3$ fonctions coefficients, et il n'y a a priori aucune raison que l'échange des indices du bas redonne la même fonction. En relativité générale, la connexion utilisée, fabriquée d'une façon particulière et appelée connexion de Levi-Civita, est automatiquement sans torsion.
+
+\subsection*{b) Courbure de Riemann : Champ tensoriel de rang $(1,3)$}
+
+\video{00:41:58} Le deuxième tenseur qu'on peut former à partir de la connexion est la courbure de Riemann, ou champ de tenseur courbure de Riemann. Elle prend un champ de covecteurs et trois champs de vecteurs ; en chaque point, elle donne un nombre, et donc globalement une fonction, tout cela de façon lisse :
+\begin{align*}
+R:\ \Gamma(T^*M)\times\Gamma(TM)\times\Gamma(TM)\times\Gamma(TM)&\longrightarrow\mathcal C^\infty(M)\\
+(\omega,\,Z,\,X,\,Y)&\longmapsto R(\omega,Z,X,Y).
+\end{align*}
+
+\video{00:43:22} Par définition,
+\[
+R(\omega,Z,X,Y)\equiv\omega\big(\nabla_X(\nabla_YZ)-\nabla_Y(\nabla_XZ)-\nabla_{[X,Y]}Z\big).
+\]
+Les deux premiers termes expriment la commutation des dérivées secondes, mais des dérivées covariantes. À eux seuls, ils ne donneraient pas un tenseur : la linéarité en $\omega$ serait assurée, mais pas celle en $X$, $Y$ et $Z$. Le dernier terme, dérivée de $Z$ dans la direction du crochet de Lie $[X,Y]$, qui est un champ de vecteurs, élimine tous les termes qui font défaut à la linéarité.
+
+\video{00:45:21} En tant qu'application, $R$ est bien définie. La notation $\nabla_X(\nabla_YZ)$ désigne la dérivée, dans la direction $X$, du champ de vecteurs $\nabla_YZ$ : la dérivée d'un champ de vecteurs est un champ de vecteurs, qu'on peut dériver à nouveau. Les trois termes sont donc des champs de vecteurs et $\omega$, appliqué à leur somme, donne une fonction. Il faut encore montrer que cette fonction est $\mathcal C^\infty(M)$-linéaire en $\omega$, en $Z$, en $X$ et en $Y$. Cela se fait exactement comme pour la torsion ; il y a une dérivée de plus, donc deux fois la règle de Leibniz. C'est un peu fastidieux, mais c'est un bon entraînement, laissé en exercice. Le résultat est que $R$ est effectivement un tenseur de rang $(1,3)$.
+
+\video{00:47:30} On s'intéresse maintenant à ses composantes dans une carte $(\mathcal U,x)$ autour d'un point $p$ : une composante contravariante et trois composantes covariantes. Par multilinéarité, il suffit de les connaître pour obtenir $R$ appliqué à des arguments quelconques. Par définition,
+\[
+R^{\,i}_{(x)\,jkl}=\textcolor{red}{\boxed{\textcolor{black}{R\Big(dx^i,\frac{\partial}{\partial x^j},\frac{\partial}{\partial x^k},\frac{\partial}{\partial x^l}\Big)}}}
+=dx^i\Bigg(\nabla_{\frac{\partial}{\partial x^k}}\Big(\underbrace{\nabla_{\frac{\partial}{\partial x^l}}\frac{\partial}{\partial x^j}}_{\Gamma^{\,a}_{jl}\frac{\partial}{\partial x^a}}\Big)-\nabla_{\frac{\partial}{\partial x^l}}\Big(\underbrace{\nabla_{\frac{\partial}{\partial x^k}}\frac{\partial}{\partial x^j}}_{\Gamma^{\,b}_{(x)\,jk}\frac{\partial}{\partial x^b}}\Big)\Bigg).
+\]
+Le troisième terme de la définition a disparu : le crochet de Lie de deux vecteurs de base est nul, et la dérivée covariante dans la direction du vecteur nul est nulle. Ce vecteur est en effet la tangente à une courbe statique : quand le paramètre varie, on reste au même point et rien ne bouge.
+
+\video{00:50:41} Les accolades donnent la définition des coefficients de la connexion : le $j$-ième champ de vecteurs de base, dérivé dans la direction $l$, a pour composantes $\Gamma^{\,a}_{jl}$. Il faut ensuite dériver ces produits d'une fonction par un vecteur avec la règle de Leibniz : d'abord la fonction, dont la dérivée directionnelle est le vecteur appliqué à la fonction, puis le vecteur :
+\[
+=dx^i\Bigg(\underbrace{\frac{\partial\Gamma^{\,a}_{jl}}{\partial x^k}}\frac{\partial}{\partial x^a}+\Gamma^{\,a}_{jl}\,\nabla_{\frac{\partial}{\partial x^k}}\frac{\partial}{\partial x^a}-\underbrace{\frac{\partial\Gamma^{\,b}_{jk}}{\partial x^l}}\frac{\partial}{\partial x^b}-\Gamma^{\,b}_{jk}\,\nabla_{\frac{\partial}{\partial x^l}}\frac{\partial}{\partial x^b}\Bigg).
+\]
+
+\video{00:56:11} On applique enfin $dx^i$, qui est linéaire. Les fonctions sortent et, comme les $dx^i$ forment la base duale des $\tfrac{\partial}{\partial x^j}$, le premier terme donne
+\[
+\frac{\partial}{\partial x^k}\Gamma^{\,a}_{jl}\;\underbrace{dx^i\Big(\frac{\partial}{\partial x^a}\Big)}_{\delta^i_a},
+\]
+ce qui revient à remplacer $a$ par $i$. Dans le deuxième terme, $dx^i\big(\nabla_{\frac{\partial}{\partial x^k}}\frac{\partial}{\partial x^a}\big)$ est par définition $\Gamma^{\,i}_{ak}$. Les deux derniers termes se traitent de la même façon, le troisième avec $\delta^i_b$ et le quatrième avec $\Gamma^{\,i}_{bl}$. D'où les composantes du tenseur de courbure de Riemann :
+\[
+\textcolor{red}{\boxed{\textcolor{black}{\ R^{\,i}_{(x)\,jkl}=\frac{\partial\Gamma^{\,i}_{jl}}{\partial x^k}+\Gamma^{\,a}_{jl}\,\Gamma^{\,i}_{ak}-\frac{\partial\Gamma^{\,i}_{jk}}{\partial x^l}-\Gamma^{\,b}_{jk}\,\Gamma^{\,i}_{bl}\ }}}
+\]
+Chaque terme a bien l'indice $i$ en haut et les indices $j,k,l$ en bas ; $a$ et $b$ sont des indices de sommation.
+
+\video{00:59:26} Qualitativement, cette expression contient des dérivées des fonctions $\Gamma$ et des produits de fonctions $\Gamma$. On verra au prochain cours comment on tire la connexion d'une métrique, et que la connexion fait intervenir la dérivée première de la métrique. Le tenseur de courbure fera donc intervenir des dérivées secondes de la métrique : la physique est d'ordre 2, comme c'était déjà le cas avec Newton. Les produits de $\Gamma$, eux, rendront les équations d'Einstein hautement non linéaires.
+
+\video{01:00:56} On cherche maintenant une interprétation géométrique de cette courbure. C'est elle qui s'oppose à la possibilité d'identifier les plans tangents à la variété. Le plan tangent en un point et le plan tangent en un autre point ne sont pas les mêmes espaces, même s'ils sont tous isomorphes à $\mathbb R^n$ : on ne peut donc pas identifier un vecteur en un point et un vecteur en un autre. Une connexion permet de transporter parallèlement un vecteur le long d'une courbe, mais rien ne garantit qu'on obtienne le même vecteur en suivant deux courbes différentes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0055cm,y=-0.0055cm,line cap=round,line join=round,>={Stealth[length=1.8mm]}]
+  % surface
+  \draw (80,150) -- (240,550) .. controls (300,410) and (420,385) .. (510,385)
+        .. controls (650,385) and (790,450) .. (890,525) -- (990,370)
+        .. controls (1050,270) and (1110,240) .. (1145,190)
+        .. controls (1080,110) and (800,20) .. (590,20)
+        .. controls (380,20) and (200,80) .. (135,190);
+  % plans tangents
+  \draw[thick] (340,180) -- (430,155) -- (450,270) -- (390,285) -- cycle;
+  \draw[thick] (815,125) -- (960,205) -- (905,290) -- (770,255) -- cycle;
+  % deux courbes
+  \draw[thick] (400,205) .. controls (500,100) and (700,95) .. (860,225);
+  \draw[thick] (400,205) .. controls (530,380) and (790,380) .. (860,225);
+  % vecteurs
+  \draw[->,thick] (400,205) -- (438,165);
+  \draw[->,thick] (860,225) -- (918,205);
+\end{tikzpicture}
+\hspace{1.8cm}
+\begin{tikzpicture}[x=0.0072cm,y=-0.0072cm,line cap=round,>={Stealth[length=1.5mm]}]
+  \draw (350,300) ellipse [x radius=255,y radius=222];
+  % équateur
+  \draw (100,240) .. controls (190,320) and (420,330) .. (640,290);
+  % méridiens
+  \draw (270,95) .. controls (130,260) and (150,420) .. (215,490);
+  \draw (335,80) .. controls (370,260) and (400,470) .. (260,510) .. controls (205,480) and (215,400) .. (245,308);
+  \draw (440,100) .. controls (450,230) and (530,400) .. (470,505);
+  % trajet
+  \draw[line width=1.3pt] (345,78) .. controls (290,150) and (265,230) .. (252,308);
+  \draw[line width=1.3pt] (345,78) .. controls (470,85) and (570,200) .. (600,297);
+  % vecteurs transportés
+  \draw[->,line width=1.5pt] (345,78) -- (300,185);
+  \draw[->,line width=1.5pt] (345,78) -- (490,135);
+  \foreach \x/\y in {235/306,300/312,365/313,425/311,490/306,545/302}
+    \draw[->,thick] (\x,\y) -- +(0,78);
+\end{tikzpicture}
+\caption*{À gauche : deux courbes joignant deux points d'une variété, avec le plan tangent en chacun d'eux. À droite : transport parallèle d'un vecteur sur la sphère, du pôle Nord à l'équateur, le long de l'équateur, puis retour au pôle.}
+\end{figure}
+
+\video{01:01:59} L'exemple classique est celui de la sphère ronde. On part du pôle Nord, on descend jusqu'à l'équateur, on le suit en continuant à propager parallèlement le vecteur, sans tourner, c'est-à-dire avec une dérivée nulle compte tenu de la connexion choisie, puis on remonte. Tout le long de la courbe, la dérivée du vecteur dans la direction de la vitesse est nulle, et néanmoins, à la fin, on n'a pas le même vecteur. Pendant le trajet, on ne peut pas comparer les vecteurs, qui ne vivent pas dans le même espace. Mais, revenu au point de départ, on est dans le même espace vectoriel tangent et on peut faire la différence des deux vecteurs : elle n'est pas nulle, précisément quand il y a une courbure. La courbure caractérise donc le fait qu'un vecteur propagé parallèlement à lui-même tout au long d'une courbe fermée n'est plus le même au retour.
+
+\subsubsection*{$\bullet$ signification géométrique}
+
+\video{01:04:24} Si l'on fixe $X$ et $Y$ dans ce tenseur de rang $(1,3)$ et qu'on laisse les deux premiers slots ouverts, on obtient, avec la notation au point déjà utilisée,
+\begin{align*}
+R(\,\cdot\,,\,\cdot\,,X,Y):\ \Gamma(T^*M)\times\Gamma(TM)&\longrightarrow\mathcal C^\infty(M)\\
+(\omega,\,Z)&\longmapsto R(\omega,Z,X,Y).
+\end{align*}
+Comme $R$ est linéaire dans tous les slots, il l'est en particulier dans les deux premiers : cet objet est un \emph{tenseur de rang $(1,1)$}, puisqu'il prend un champ de covecteurs et un champ de vecteurs.
+
+\video{01:05:58} Un tenseur de rang $(1,1)$ peut \underline{aussi} être vu comme une application linéaire de $\Gamma(TM)$ dans $\Gamma(TM)$, qui à un champ de vecteurs associe un autre champ de vecteurs. Cela repose sur l'identification du double dual : un vecteur est vu comme l'objet qui, appliqué à une forme linéaire, donne ce que donne la forme linéaire appliquée à ce vecteur.
+
+\video{01:07:17} En termes de composantes,
+\[
+R^{\,a}_{\ bij}=R\Big(dx^a,\frac{\partial}{\partial x^b},\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}\Big).
+\]
+À $i$ et $j$ fixés, il reste un objet avec un indice contravariant et un indice covariant, qui fait passer d'un vecteur à un autre, comme une matrice. C'est sous cette forme que l'interprétation géométrique de la courbure est la plus facile à voir.
+
+\video{01:08:46} On part d'un certain point de la variété et on se déplace le long de courbes coordonnées. Dans une carte, une courbe coordonnée s'obtient en changeant une coordonnée sans changer les autres ; elle est paramétrée par la coordonnée elle-même. On suit la courbe coordonnée $x^i$ pendant $\lambda$, puis la courbe coordonnée $x^j$ pendant $\mu$, puis la courbe coordonnée $x^i$ de $\lambda$ dans l'autre sens, et enfin la courbe coordonnée $x^j$ de $\mu$ dans l'autre sens, ce qui ramène au point de départ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line cap=round,>={Stealth[length=2mm]},
+   cb/.style={blue!55!black}, v/.style={->,red!80!black,thick}]
+  \coordinate (A) at (440,770); \coordinate (B) at (845,685);
+  \coordinate (C) at (805,285); \coordinate (D) at (340,330);
+  % circuit
+  \draw[cb,->] (A) .. controls (510,725) .. (640,697);
+  \draw[cb] (640,697) -- (B);
+  \draw[cb,->] (B) -- (803,420); \draw[cb] (803,420) -- (C);
+  \draw[cb,->] (C) .. controls (650,278) .. (515,293); \draw[cb] (515,293) -- (D);
+  \draw[cb,->] (D) -- (342,560); \draw[cb] (342,560) .. controls (360,680) .. (A);
+  % vecteur propagé : bas
+  \draw[v] (A) -- (465,645);
+  \draw[v] (525,728) -- (560,615);
+  \draw[v] (625,700) -- (655,615);
+  % droite
+  \draw[v] (B) -- (905,595);
+  \draw[v] (826,560) -- (868,455);
+  \draw[v] (803,400) -- (855,295);
+  % haut
+  \draw[v] (C) -- (822,155);
+  \draw[v] (740,281) -- (725,120);
+  \draw[v] (620,283) -- (600,145);
+  \draw[v] (510,294) -- (455,160);
+  \draw[v] (400,315) -- (360,160);
+  % gauche
+  \draw[v] (D) -- (235,205);
+  \draw[v] (340,420) -- (205,265);
+  \draw[v] (342,520) -- (245,385);
+  \draw[v] (372,655) -- (305,540);
+  \draw[v] (A) -- (325,655);
+  % légendes
+  \node[red!80!black] at (310,790) {$Z'$};
+  \node[red!80!black] at (475,815) {$Z$};
+  \node[cb,align=center,anchor=north] at (700,760) {courbe coord. $x^i$\\ pdt $\lambda$};
+  \node[cb,anchor=west] at (890,380) {courbe coord. $x^j$};
+  \node[cb,anchor=west] at (890,480) {$\mu$};
+  \node[cb] at (615,340) {$\lambda$};
+  \node[cb] at (425,262) {$x^i$};
+  \node[cb] at (150,530) {$x^j$};
+  \node[cb] at (265,650) {$\mu$};
+\end{tikzpicture}
+\caption*{Transport parallèle d'un vecteur $Z$ le long d'un petit circuit fermé de courbes coordonnées.}
+\end{figure}
+
+\video{01:10:30} On part d'un certain vecteur $Z$, qu'on propage parallèlement à lui-même le long de chacune de ces courbes, compte tenu de la connexion de la variété ; on a vu que cela ne dépend pas de la paramétrisation. De retour au point de départ, on a un nouveau vecteur $Z'$, qu'on peut comparer à $Z$. La composante $a$ de la différence est
+\[
+Z'^{\,a}-Z^a=\lambda\mu\,R^{\,a}_{\ bij}\,Z^b+\cdots
+\]
+où les points désignent des termes d'ordre 3 (en $\lambda^3$, $\mu^3$, $\lambda^2\mu$, $\lambda\mu^2$).\footnote{NdR : erreur de signe. Avec la définition de $R$ donnée au b) et le sens de parcours de la figure ($x^i$ puis $x^j$), on trouve $Z'^{\,a}-Z^a=-\lambda\mu\,R^{\,a}_{\ bij}\,Z^b+\cdots$ ; la formule du tableau correspond au parcours en sens inverse.} L'indice $b$ est muet ; $i$ et $j$ sont fixés et indiquent les courbes coordonnées suivies.
+
+\video{01:11:51} Le déplacement doit être infinitésimal, parce que la courbure n'a aucune raison d'être la même en tous les points. Pour un petit déplacement, les coefficients du tenseur de courbure dans une carte ne changent pas au premier ordre, et la différence est proportionnelle à $\lambda\mu$, c'est-à-dire à la «~surface~» enveloppée, vue dans la carte. Sur un grand tour, on aurait une espèce de moyenne de la courbure aux différents points enserrés. En faisant tendre $\lambda$ et $\mu$ vers 0, on caractérise la courbure en ce point-là.
+
+\video{01:13:23} Le tenseur de courbure détermine donc la différence entre le vecteur de départ et le vecteur d'arrivée. Pour chaque $i$ et chaque $j$, on a une matrice $R^{\,a}_{\ b}$, c'est-à-dire une application linéaire qui fait passer des composantes de $Z$ à cette différence. Si la courbure est nulle, et elle l'est alors dans toutes les cartes, on a $Z'=Z$ quel que soit le chemin suivi : puisqu'une boucle redonne le même vecteur, on peut aller d'un point à un autre par un chemin ou par un autre et obtenir le même vecteur. Si la courbure est nulle partout, on peut donc identifier les vecteurs en différents points,\footnote{NdR : c'est vrai localement, ou si la variété est simplement connexe. Sinon, même à courbure nulle, le transport parallèle le long d'une boucle non contractile peut donner $Z'\neq Z$.} et l'on a alors la structure affine. De manière générale, on n'a pas cette structure, et c'est précisément le tenseur de courbure, défini en chaque point, qui caractérise le défaut de parallélisme global, ou défaut de transport parallèle.
+
+\subsubsection*{$\bullet$ signification algébrique}
+
+\video{01:16:29} On reprend la définition du tenseur de Riemann, en la spécialisant aux vecteurs de base $\tfrac{\partial}{\partial x^i}$ et $\tfrac{\partial}{\partial x^j}$ associés à une carte. Leur crochet de Lie\footnote{NdR : appelé par lapsus «~crochet de Poisson~» à l'oral.} est nul, et il reste
+\[
+R\Big(\omega,Z,\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}\Big)=\omega\Big(\underbrace{\nabla_{\frac{\partial}{\partial x^i}}\big(\nabla_{\frac{\partial}{\partial x^j}}Z\big)-\nabla_j(\nabla_iZ)}\Big).
+\]
+Ainsi spécialisé, le tenseur de courbure caractérise le défaut de commutation des dérivées covariantes. Pour une fonction, $\tfrac{\partial^2f}{\partial x^i\partial x^j}-\tfrac{\partial^2f}{\partial x^j\partial x^i}$ est évidemment nul ; mais les dérivées covariantes d'un champ de vecteurs, en général, ne commutent pas. Il faut faire attention à ce genre d'écriture : il s'agit toujours de la dérivée du champ de vecteurs dérivé.
+
+\video{01:19:43} En prenant la composante $a$, on obtient
+\[
+\Big[\nabla_{\frac{\partial}{\partial x^i}}\big(\nabla_{\frac{\partial}{\partial x^j}}Z\big)\Big]^a-\Big[\nabla_{\frac{\partial}{\partial x^j}}\big(\nabla_{\frac{\partial}{\partial x^i}}Z\big)\Big]^a=R^{\,a}_{\ bij}\,Z^b .
+\]
+Tel est le contenu algébrique du tenseur de courbure. Pour chaque paire de dérivées qu'on veut inverser, on a une paire d'indices $i$ et $j$, et il reste une matrice qui transforme le vecteur en le défaut de commutation.
+
+\video{01:20:51} Le lien avec la signification géométrique est le suivant. Le petit circuit le long des courbes coordonnées tendait vers zéro, pour capturer ce qui se passe en un point ; les dérivations sont elles aussi prises en un point. Un champ de vecteurs $Z$ y a une certaine dérivée dans une direction et une certaine dérivée dans une autre ; la dérivée dans la première direction du champ dérivé dans la seconde n'est pas la même chose que l'inverse, et cette différence est justement la courbure.
+
+\video{01:22:01} Il ne s'agit pas de la courbure de la variété en tant que variété différentielle, pas plus que la torsion n'était celle de la variété : c'est la courbure \emph{de la connexion}, et la torsion \emph{de la connexion}. Dire d'une variété différentielle qu'elle a une courbure ou une torsion n'a aucun sens. C'est seulement si on la munit d'une certaine dérivée covariante,
+\[
+(\mathcal M,\ \mathcal O,\ \mathcal A,\ \nabla),
+\]
+qu'on peut définir la torsion et la courbure et voir ce qu'elles valent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0075cm,y=-0.0075cm,line cap=round]
+  % grande sphère
+  \draw (252,247) ellipse [x radius=188,y radius=138];
+  \draw (175,118) .. controls (110,200) and (85,300) .. (140,368);
+  \draw (230,122) .. controls (195,220) and (190,310) .. (240,383);
+  \draw (290,122) .. controls (270,220) and (270,310) .. (325,370);
+  \draw (350,160) .. controls (370,220) and (370,300) .. (408,352);
+  \draw (122,162) .. controls (180,220) and (320,225) .. (395,200);
+  \draw (72,245) .. controls (180,295) and (340,300) .. (408,245);
+  \draw (135,308) .. controls (190,330) and (240,340) .. (285,343);
+  % petite sphère
+  \draw (640,278) ellipse [x radius=66,y radius=57];
+  \draw (612,228) .. controls (635,265) and (635,300) .. (608,330);
+  \draw (655,223) .. controls (672,260) and (668,300) .. (642,334);
+  \draw (588,245) .. controls (620,275) and (660,275) .. (698,262);
+  \draw (578,285) .. controls (620,305) and (660,305) .. (704,298);
+  % cacahuète
+  \draw (890,60) .. controls (820,70) and (780,130) .. (785,190)
+        .. controls (795,260) and (820,305) .. (850,305)
+        .. controls (880,290) and (880,280) .. (900,285)
+        .. controls (960,300) and (985,350) .. (975,400)
+        .. controls (950,450) and (905,460) .. (912,510)
+        .. controls (940,570) and (1040,600) .. (1110,588)
+        .. controls (1180,570) and (1200,510) .. (1180,465)
+        .. controls (1160,390) and (1090,370) .. (1055,345)
+        .. controls (1010,310) and (990,240) .. (958,175)
+        .. controls (990,130) and (950,60) .. (890,60);
+  \draw (787,155) -- (884,64);
+  \draw (800,245) .. controls (850,190) .. (922,95);
+  \draw (850,303) .. controls (920,250) .. (962,180);
+  \draw (850,75) .. controls (870,150) .. (955,210);
+  \draw (800,160) .. controls (830,220) .. (890,262);
+  \draw (968,345) -- (1003,275);
+  \draw (930,505) .. controls (1010,460) .. (1065,372);
+  \draw (1045,575) .. controls (1110,510) .. (1140,415);
+  \draw (1015,335) .. controls (1060,400) .. (1150,445);
+  \draw (985,430) .. controls (1040,490) .. (1110,525);
+  \draw (950,450) .. controls (975,510) .. (1050,560);
+\end{tikzpicture}
+\caption*{Trois objets qui, en tant que variétés différentielles, sont tous $S^2$.}
+\end{figure}
+
+\video{01:22:46} En tant que variétés différentielles, les trois objets de la figure sont tous $S^2$, avec la même structure différentielle : il existe des difféomorphismes entre eux, et ils sont absolument indistinguables de ce point de vue. C'est la connexion qui donne, en quelque sorte, une forme à la variété.
+
+\video{01:23:14} Pour la sphère ronde, on a vu que
+\[
+\nabla_{\text{ronde}}\ :\ \to\quad
+\Gamma^{\,\varphi}_{\ ij}=\begin{bmatrix}0&\dfrac{\cos\theta}{\sin\theta}\\[8pt]\text{\textquotedbl}&0\end{bmatrix},
+\qquad
+\Gamma^{\,\theta}_{\ ij}=\begin{bmatrix}0&0\\[4pt]0&-\cos\theta\sin\theta\end{bmatrix},
+\]
+la première matrice étant symétrique.
+
+\video{01:24:16} Une chose est d'avoir $S^2$ avec sa topologie et son atlas ; en dimension 2, il n'y a d'ailleurs qu'une seule structure différentiable sur une telle variété, à difféomorphisme près. Autre chose est d'avoir la connexion ronde, qui permet de parler de la sphère ronde :
+\[
+(S^2,\ \mathcal O,\ \mathcal A_\infty,\ \nabla_{\text{ronde}}).
+\]
+C'est elle qui fait que, lorsqu'on se déplace le long d'un méridien ou de l'équateur, on obtient exactement ce que cela donne sur la sphère ronde ; elle caractérise ce qu'est une ligne droite, une géodésique, sur la sphère.
+
+\video{01:25:12} On peut changer de connexion, par exemple avec un ellipsoïde de révolution aplati aux pôles. Si on l'imagine plongé dans l'espace euclidien à trois dimensions, il est donné par
+
+\medskip\noindent
+\begin{minipage}{0.5\linewidth}
+\centering
+\begin{tikzpicture}[x=0.0105cm,y=-0.0105cm,line cap=round]
+  \draw (345,248) ellipse [x radius=290,y radius=108];
+  \draw (350,30) -- (350,355);
+  \draw (175,160) .. controls (140,220) .. (138,305);
+  \draw (275,145) .. controls (240,220) .. (242,335);
+  \draw (372,141) .. controls (345,220) .. (350,345);
+  \draw (452,150) .. controls (430,250) .. (435,350);
+  \draw (515,160) .. controls (535,250) .. (510,338);
+  \draw (165,165) .. controls (230,225) and (480,235) .. (620,215);
+  \draw (105,212) .. controls (200,300) and (480,305) .. (632,270);
+  \draw (60,258) .. controls (130,320) .. (275,344);
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.5\linewidth}
+\[
+\begin{aligned}
+x&=a\sin\theta\cos\varphi\\
+y&=a\sin\theta\sin\varphi\\
+z&=c\cos\theta
+\end{aligned}
+\]
+\end{minipage}
+
+\medskip\noindent
+avec $c<a$ s'il est aplati aux pôles, et $c>a$ s'il est étiré aux pôles. C'est l'ensemble des points vérifiant
+\[
+\frac{x^2+y^2}{a^2}+\frac{z^2}{c^2}=1 .
+\]
+
+\video{01:26:36} En tant que variété différentielle, avec un atlas $\mathcal C^\infty$-compatible, c'est toujours $S^2$. Mais si on la munit de la connexion de l'ellipsoïde, les coefficients sont différents :
+\[
+\nabla_{\text{ellipsoïde}}\ \to\quad
+\Gamma^{\,\theta}_{\ ij}=\begin{bmatrix}(c^2-a^2)\sin\theta\cos\theta&0\\[6pt]0&\dfrac{-a^2\sin\theta\cos\theta}{a^2\cos^2\theta+c^2\sin^2\theta}\end{bmatrix},
+\qquad
+\Gamma^{\,\varphi}_{\ ij}=\begin{bmatrix}0&\dfrac{\cos\theta}{\sin\theta}\\[10pt]\dfrac{\cos\theta}{\sin\theta}&0\end{bmatrix},
+\]
+où $i$ et $j$ (la colonne) valent $\theta$ ou $\varphi$.\footnote{NdR : il manque un dénominateur dans le premier coefficient du tableau. Pour l'ellipsoïde ci-dessus, $\Gamma^{\,\theta}_{\ \theta\theta}=\big[(c^2-a^2)\sin\theta\cos\theta\big]\big/\big[a^2\cos^2\theta+c^2\sin^2\theta\big]$.}
+
+\video{01:28:21} La composante $\varphi$ est la même que pour la sphère ronde, ce qui n'est pas étonnant : l'ellipsoïde est toujours de révolution, et cela ne change rien au transport parallèle et aux géodésiques dans leur aspect $\varphi$. En revanche, l'aplatissement modifie la composante $\theta$ : on n'a plus $0$ pour le premier coefficient. Si $c=a$, ce coefficient redevient nul, on peut simplifier par $a^2$ dans l'autre, et on retrouve $-\cos\theta\sin\theta$, c'est-à-dire la sphère ronde. C'est donc juste une autre connexion sur la même variété. On pourrait aussi bien y mettre un $\nabla$ «~patatoïde~», celui de n'importe quelle patate : c'est la connexion qui donne sa forme à la variété, en un sens intuitif assez clair.
+
+\video{01:30:05} Il reste à introduire les coordonnées normales. On a vu que les $\Gamma^{\,i}_{(y)\,jk}$ s'expriment en fonction des $\Gamma^{\,a}_{(x)\,bc}$, avec en plus des termes contenant des dérivées secondes, qui font que ce n'est pas un tenseur. Par une transformation de coordonnées non linéaire, on peut donc passer de coefficients nuls partout à des coefficients qui ne le sont pas. Inversement, quels que soient le point $p$ et la connexion,\footnote{NdR : il faut que la connexion soit sans torsion. Puisque $T^{\,i}_{(x)\,jk}=\Gamma^{\,i}_{(x)\,kj}-\Gamma^{\,i}_{(x)\,jk}$ est un tenseur, les $\Gamma$ ne peuvent s'annuler tous en $p$, dans quelque carte que ce soit, que si $T(p)=0$.} on peut trouver une carte autour de $p$ dans laquelle, en ce point-là, tous les $\Gamma$ sont nuls :
+\[
+\forall\,p\in M,\qquad (\mathcal U,x)\quad p\in\mathcal U,\qquad \douteux{\Gamma^{\,i}_{(x)\,jk}(p)=0}\quad\text{pour tous } i,j,k .
+\]
+Cela vaut en un point particulier, et non dans un voisinage de ce point. Si les $\Gamma$ n'y sont pas déjà nuls, on choisit un changement de carte $\mathcal C^\infty$ de façon à compenser le terme en dérivées secondes.
+
+\video{01:31:43} Les coordonnées qui permettent cela s'appellent les \emph{coordonnées normales}. Elles ne sont pas uniques : si l'on fait un changement de coordonnées linéaire, toutes les dérivées secondes sont nulles, et les $\Gamma$ valent encore zéro en $p$ dans la nouvelle carte. Toute transformation linéaire de coordonnées normales donne donc encore des coordonnées normales.
+
+\video{01:34:09} On termine par un point sur les symétries du tenseur de courbure. À $i$ et $j$ fixés, on a vu qu'il donne un tenseur de rang $(1,1)$, c'est-à-dire une application linéaire ; les deux derniers slots, eux, sont les directions dans lesquelles on dérive. Dans
+\[
+R(\omega,Z,X,Y)=\omega\big(\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\big)=-R(\omega,Z,Y,X),
+\]
+échanger $X$ et $Y$ échange les deux premiers termes et change le signe de $[X,Y]$, qui est en quelque sorte «~$XY-YX$~» : on trouve l'opposé. En composantes,
+\[
+\textcolor{red}{\boxed{\textcolor{black}{\ R^{\,a}_{\ bji}=-R^{\,a}_{\ bij}\ }}}
+\]
+Cette relation limite le nombre de composantes indépendantes du tenseur de courbure.
+
+\video{01:36:05} Il existe une autre relation, appelée première identité de Bianchi. On y reviendra en présence d'une métrique, qui permettra d'associer à $R^{\,a}_{\ bij}$ un autre tenseur de courbure, de rang $(0,4)$, avec d'autres propriétés de symétrie :
+\[
+R^{\,a}_{\ bij}\ \longrightarrow\ R_{abij}.
+\]
+
+\clearpage
+\section*{Annexe : photos du tableau}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.32\linewidth]{figures/c000.jpg}
+\caption*{Photo c000 : tableau de \vlien{00:00:21} à \vlien{00:03:00}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{figures/c001.jpg}
+\caption*{Photo c001 : tableau de \vlien{00:00:21} à \vlien{00:04:12}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c002.jpg}
+\caption*{Photo c002 : tableau de \vlien{00:00:21} à \vlien{00:08:39}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.54\linewidth]{figures/c003.jpg}
+\caption*{Photo c003 : tableau de \vlien{00:09:12} à \vlien{00:10:33}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.57\linewidth]{figures/c004.jpg}
+\caption*{Photo c004 : tableau de \vlien{00:04:00} à \vlien{00:12:57}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\linewidth]{figures/c005.jpg}
+\caption*{Photo c005 : tableau de \vlien{00:13:48} à \vlien{00:19:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{figures/c006.jpg}
+\caption*{Photo c006 : tableau de \vlien{00:11:48} à \vlien{00:22:07}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c007.jpg}
+\caption*{Photo c007 : tableau de \vlien{00:30:19} à \vlien{00:38:38}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c008.jpg}
+\caption*{Photo c008 : tableau de \vlien{00:00:21} à \vlien{00:41:35}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c009.jpg}
+\caption*{Photo c009 : tableau de \vlien{00:00:21} à \vlien{00:54:03}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c010.jpg}
+\caption*{Photo c010 : tableau de \vlien{00:45:38} à \vlien{01:03:21}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.77\linewidth]{figures/c011.jpg}
+\caption*{Photo c011 : tableau de \vlien{00:44:50} à \vlien{01:08:31}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.36\linewidth]{figures/c012.jpg}
+\caption*{Photo c012 : tableau de \vlien{00:00:21} à \vlien{01:09:37}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c013.jpg}
+\caption*{Photo c013 : tableau de \vlien{01:06:49} à \vlien{01:13:07}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c014.jpg}
+\caption*{Photo c014 : tableau de \vlien{01:16:19} à \vlien{01:22:49}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c015.jpg}
+\caption*{Photo c015 : tableau de \vlien{01:23:10} à \vlien{01:27:14}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/c016.jpg}
+\caption*{Photo c016 : tableau de \vlien{01:23:26} à \vlien{01:29:50}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c017.jpg}
+\caption*{Photo c017 : tableau de \vlien{01:16:19} à \vlien{01:32:26}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/c018.jpg}
+\caption*{Photo c018 : tableau de \vlien{00:33:13} à \vlien{01:37:17} (fin de séance).}
+\end{figure}
+
+\end{document}

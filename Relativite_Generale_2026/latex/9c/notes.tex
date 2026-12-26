@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/GU1Pv-KRKTE?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/GU1Pv-KRKTE}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+% --- Ajouts au préambule
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,shapes.geometric}
+
+\title{Relativité Générale (2026) -- Séance 9c}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chap. 6 : Métrique et géodésiques version 2}
+
+\video{00:00:18} Cette séance termine la reprise de la séance 9, dont la fin ouvrait le chapitre 6. Le titre porte la mention «~version 2~» parce qu'une première version des géodésiques a déjà été vue : la géodésique y est définie comme une courbe auto-parallèlement transportée, c'est-à-dire une courbe dont le vecteur vitesse est de dérivée nulle quand on se promène le long de la courbe. C'est en ce sens que le vecteur vitesse «~reste identique à lui-même~». On ne peut pas comparer les vecteurs vitesse en deux points différents, puisqu'ils n'appartiennent pas au même espace vectoriel tangent, mais on peut dire que la dérivée est nulle : c'est à cela que sert la dérivée covariante.
+
+\video{00:01:30} La version 1 demande une variété, donc une topologie et un atlas $\mathcal C^\infty$ (une structure différentielle), ainsi qu'une dérivée covariante. Dans la version 2, objet de ce chapitre, il n'y a pas besoin de dérivée covariante ; on se donne en revanche une métrique.
+
+\video{00:02:00} La notion de métrique a déjà été rencontrée. La correction de la deuxième feuille d'exercices, sur l'algèbre multilinéaire, discute en détail l'isomorphisme canonique qui existe entre un espace vectoriel et son dual dès lors qu'on dispose d'une forme bilinéaire symétrique non dégénérée $g$ (peut-être notée $S$ dans la feuille d'exercices). Cette forme est un «~produit scalaire~», avec des guillemets car elle n'est pas forcément définie positive. Avec les notations habituelles pour les vecteurs, on associe à un vecteur $\vec v$ une forme linéaire $\mathrm{Bra}(\vec v)$, qui prend un vecteur et en fait un nombre :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (V)   at (0,0)      {$V$};
+  \node (Vs)  at (3,0)      {$V^*$};
+  \node (v)   at (0,-0.9)   {$\vec v$};
+  \node (bv)  at (3,-0.9)   {$\mathrm{Bra}(\vec v)$};
+  \node (V2)  at (2.4,-2.5) {$V$};
+  \node (R)   at (4.6,-2.5) {$\mathbb R$};
+  \node (u)   at (2.4,-3.4) {$\vec u$};
+  \node[anchor=west] (bvu) at (3.9,-3.4) {$\mathrm{Bra}(\vec v)(\vec u)=g(\vec v,\vec u)$};
+  \draw[->]  (V) -- (Vs);
+  \draw[|->] (v) -- (bv);
+  \draw[->]  (bv.south) to[out=-90,in=100] (3.4,-2.2);
+  \draw[->]  (V2) -- (R);
+  \draw[|->] (u) -- (bvu);
+\end{tikzpicture}
+\end{center}
+Dès lors que $g$ est fournie et non dégénérée, on montre que l'application $\vec v\mapsto\mathrm{Bra}(\vec v)$ est un isomorphisme. La démonstration est faite en détail dans la correction des exercices, qui insiste aussi sur plusieurs pièges.
+
+\video{00:04:12} Cet isomorphisme a donc un inverse, noté $\mathrm{Ket}$. Ces noms viennent d'une analogie avec la physique quantique : à un état, c'est-à-dire un vecteur d'état de l'espace de Hilbert (un ket), on associe une forme linéaire (un bra) en s'appuyant sur le produit scalaire natif de l'espace de Hilbert. En géométrie différentielle, une variété n'a pas de produit scalaire natif ; mais une variété munie d'une métrique va pouvoir réaliser cette correspondance. Ce sera le cas de l'espace-temps : les équations d'Einstein sont justement des équations qui fixent la métrique.
+
+\subsection*{1) Métrique}
+
+\video{00:05:09} En relativité générale, et en géométrie différentielle en général, quand on parle de métrique, on parle en fait d'un champ :
+\[
+  \text{\underline{Métrique} : champ}\;
+  \left|\;\begin{array}{@{}l@{}}\text{métrique.}\\[2pt]\text{de métriques.}\end{array}\right.
+\]
+En chaque point, il y a une métrique au sens d'une forme bilinéaire symétrique non dégénérée. Réunies de façon $\mathcal C^\infty$, ces métriques locales forment un champ au sens plein, c'est-à-dire une section du fibré tensoriel associé.
+
+\medskip
+\noindent\textbf{\underline{Déf.} :} une métrique est un champ tensoriel de rang $(0,2)$
+\[
+  g:\ \Gamma(TM)\times\Gamma(TM)\longrightarrow \mathcal C^\infty(M).
+\]
+
+\video{00:06:24} En chaque point, $g$ prend deux vecteurs et donne un nombre ; à l'échelle de la variété, $g$ prend donc deux champs de vecteurs, c'est-à-dire deux sections du fibré tangent, et donne une fonction $\mathcal C^\infty$ sur $M$. Ce champ tensoriel doit de plus vérifier deux conditions : être symétrique et être non dégénéré.
+
+\medskip
+\noindent\textbf{Symétrique :} quels que soient $X$ et $Y$,
+\[
+  g(X,Y)=g(Y,X).
+\]
+
+\noindent\textbf{Non dégénéré :} l'application suivante, de l'ensemble des champs de vecteurs dans l'ensemble des champs de covecteurs, est un isomorphisme :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (G)  at (0,0)     {$\Gamma(TM)$};
+  \node[draw,ellipse,inner sep=1pt] (Gs) at (3.4,0) {$\Gamma(T^*M)$};
+  \node (X)  at (0,-1.1)  {$X$};
+  \node (gX) at (3.4,-1.1){$g(X,\,\cdot\,)$};
+  \node at (4.35,-1.1) {$:$};
+  \draw[->] (G) -- node[above] {$\sim$} (Gs);
+  \draw[->] (X) -- (gX);
+  \node[anchor=west] (H) at (4.8,-0.8) {$\begin{array}{@{}r@{\;}c@{\;}l@{}}
+      \Gamma(TM)&\longrightarrow&\mathcal C^\infty(M)\\[2pt]
+      Y&\longmapsto& g(X,Y)\end{array}$};
+  \draw (H.south west) -- (H.north west) -- (H.north east);
+\end{tikzpicture}
+\end{center}
+
+\video{00:08:19} Cette application peut être notée $\mathrm{Bra}$ : $\mathrm{Bra}(X)=g(X,\,\cdot\,)$. L'appellation n'est pas officielle, mais elle est parlante pour qui a fait un peu de physique quantique : on passe du ket au bra, et inversement d'une forme linéaire au ket associé. La notation $g(X,\,\cdot\,)$ désigne, comme d'habitude, l'application obtenue en laissant une entrée ouverte : elle prend un champ de vecteurs $Y$ et en fait la fonction $g(X,Y)$.
+
+\video{00:09:44} L'application $\mathrm{Bra}$ est toujours définie, quel que soit $g$. Elle est linéaire en $X$, puisque $g$ est linéaire dans chaque entrée ; et $g(X,\,\cdot\,)$ est bien un champ de formes linéaires, donc un élément de $\Gamma(T^*M)$, puisque $g$, tenseur de rang $(0,2)$, est linéaire dans la deuxième entrée. Dire que le champ métrique est non dégénéré, c'est dire que cette application est un isomorphisme.
+
+\video{00:10:36} Il existe alors une application inverse, elle-même un isomorphisme : c'est l'application $\mathrm{Ket}$, qui fait passer d'un champ tensoriel de rang $(0,1)$, c'est-à-dire d'un champ de formes linéaires, à un champ de vecteurs, de rang $(1,0)$. En chaque point, c'est le théorème de Riesz-Fréchet, vu abondamment en TD : toute forme linéaire réalise le produit scalaire avec un certain vecteur, «~produit scalaire~» étant pris au sens de l'application de la forme bilinéaire. Cet isomorphisme est dit canonique au sens où il ne fait appel à rien d'autre qu'à la forme bilinéaire, donc ici à la métrique : une fois la métrique donnée, la correspondance est immédiate.
+
+\video{00:11:58} Ce rappel prépare la prochaine séance, où l'on définira la longueur d'une courbe en s'appuyant sur la métrique. On pourra alors regarder comment s'écrit l'exigence que cette longueur soit stationnaire quand on varie la courbe, c'est-à-dire quand on en déplace les points de façon continue et $\mathcal C^\infty$ (pour pouvoir prendre des dérivées, et pour que dire que la dérivée première est nulle ait un sens), en maintenant les deux points extrêmes fixés. Cela rappelle le principe de moindre action, et l'on pourra d'ailleurs l'écrire comme un principe de moindre action dont le Lagrangien sous-jacent est la longueur de la courbe\footnote{NdR : c'est l'action qui est la longueur de la courbe ; le Lagrangien est l'intégrande, c'est-à-dire la norme du vecteur vitesse.}.
+
+\medskip
+\video{00:13:04} Reste à expliciter comment on passe du champ de vecteurs au champ de covecteurs associé, et inversement. C'est exactement ce qui a été fait dans la feuille d'exercices, dont les démonstrations ne sont pas reprises ici. On se place dans une carte $(\mathcal U,x)$ autour d'un point $p\in\mathcal U$, qui fournit les bases naturelles
+\[
+  \begin{array}{c}(\mathcal U,x)\\[2pt] p\in\mathcal U\end{array}
+  \quad\longrightarrow\quad
+  \begin{array}{c}\left(\dfrac{\partial}{\partial x^i}\right)_{\!p}\\[10pt] (dx^i)_p\end{array}
+\]
+
+\video{00:13:44} Il faut prendre garde à ce que $\Gamma(TM)$ n'est pas considéré comme un espace vectoriel, mais comme un $\mathcal C^\infty(M)$-module. Ce pourrait être un espace vectoriel sur $\mathbb R$, mais sans grand intérêt : on ne pourrait multiplier un champ de vecteurs que par un même nombre en tous les points. On peut plus généralement le multiplier par un nombre qui varie de façon $\mathcal C^\infty$ sur la variété. Pour $X\in\Gamma(TM)$ et $f\in\mathcal C^\infty(M)$, on définit $fX$ comme le champ de vecteurs qui vaut, en un point $p$ donné,
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node[inner sep=1pt] (a) at (0,0) {$(f$};
+  \node[inner sep=1pt,anchor=base west] (b) at (a.base east) {$X)(p)=f(p)\,X(p)$};
+  \node (c) at (-0.9,-1.1) {$\in\mathcal C^\infty(M)$};
+  \draw[->] (a.south) -- (c);
+\end{tikzpicture}
+\end{center}
+La valeur $f(p)$ par laquelle on multiplie le vecteur peut être différente en chaque point. Si $f$ est constante, on a multiplié tout le champ par un même nombre ; mais on peut aussi moduler le vecteur différemment en chaque point, de façon lisse. La structure de $\mathcal C^\infty(M)$-module de $\Gamma(TM)$ est donc plus riche que celle d'un simple $\mathbb R$-espace vectoriel.
+
+\video{00:15:58} Puisque $\Gamma(TM)$ est un $\mathcal C^\infty(M)$-module et pas un espace vectoriel, il n'est pas garanti qu'il possède une base : sur une sphère, par exemple, il n'y a pas de base de champs de vecteurs. Mais localement, dans une carte, les vecteurs $\left(\frac{\partial}{\partial x^i}\right)_p$ forment toujours une base de $T_pM$ et, sur l'ensemble de la carte, une base des champs de vecteurs restreints à la carte.
+
+\video{00:16:38} Pour les covecteurs, la base duale est celle des $dx^i$, avec $dx^i\!\left(\frac{\partial}{\partial x^j}\right)=\delta^i_j$. Un champ de vecteurs $X$ s'exprime alors localement, dans la carte, par
+\[
+  X=X^i\left(\frac{\partial}{\partial x^i}\right),
+\]
+soit, en chaque point, $X(p)=X^i(p)\left(\frac{\partial}{\partial x^i}\right)_p$. La base varie de point en point : comme les espaces tangents sont différents, il n'y a aucun sens à dire que c'est le même vecteur de base, mais il est exprimé en chaque point comme le $\frac{\partial}{\partial x^i}$ au point $p$. De même, un champ de covecteurs général s'écrit
+\[
+  \omega=\omega_i\,dx^i,
+\]
+soit, en un point $p$, $\omega_i(p)\,(dx^i)_p$.
+
+\video{00:17:32} Étant donné la métrique, on associe à $X$, de façon canonique, le champ de covecteurs $\mathrm{Bra}(X)$, qui se développe lui aussi sur la base duale :
+\[
+  \longrightarrow\quad \mathrm{Bra}(X)=\bigl[\mathrm{Bra}(X)\bigr]_i\,dx^i .
+\]
+La question est de relier les composantes du bra dans la base duale à celles de $X$ dans la base de départ.
+
+\video{00:19:28} Les composantes de la métrique dans la base associée à la carte sont, par définition des composantes d'un tenseur, obtenues en appliquant le tenseur aux éléments de la base :
+\[
+  g_{ij}=g\!\left(\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}\right).
+\]
+L'image des vecteurs de base en chaque point donne celle de n'importe quels champs de vecteurs $X$ et $Y$, restreints à la carte, par multilinéarité :
+\[
+  X^iY^j g_{ij}
+  =g\!\left(X^i\frac{\partial}{\partial x^i},\,Y^j\frac{\partial}{\partial x^j}\right)
+  =g(X,Y).
+\]
+
+\video{00:20:46} Les composantes, covariantes puisqu'il s'agit d'un covecteur, de $\mathrm{Bra}(X)$ s'obtiennent alors tout simplement à partir des $g_{ij}$ :
+\[
+  \boxed{\;\bigl[\mathrm{Bra}(X)\bigr]_i=g_{ij}\,X^j\;}
+\]
+
+\video{00:21:18} Inversement, à un champ de covecteurs $\omega$, l'application inverse $\mathrm{Ket}$ associe un champ de vecteurs, qui se développe sur la base associée à la carte :
+\[
+  \omega=\omega_i\,dx^i\quad\longrightarrow\quad
+  \mathrm{Ket}(\omega)=\bigl[\mathrm{Ket}(\omega)\bigr]^i\,\frac{\partial}{\partial x^i}.
+\]
+Ses composantes s'expriment en fonction de celles de $\omega$ sous la forme
+\[
+  \boxed{\;\bigl[\mathrm{Ket}(\omega)\bigr]^i=h^{ij}\,\omega_j\;}
+\]
+
+\video{00:22:46} Le résultat vu en TD pour les $h^{ij}$ est très simple. Comme $\mathrm{Ket}$ est l'inverse de $\mathrm{Bra}$, il suffit d'écrire que $\mathrm{Bra}\circ\mathrm{Ket}$ est l'identité :
+\[
+  \mathrm{Bra}(\mathrm{Ket}(\omega))=\omega,
+  \qquad\text{d'où}\qquad
+  h^{ij}\,g_{jk}=\delta^i_{\;k}.
+\]
+Rangeons ces coefficients, qui sont juste des nombres, en matrices : $h^{ij}$ est l'élément de la $i$\textsuperscript{e} ligne et de la $j$\textsuperscript{e} colonne de la matrice $h$, et $g_{kl}$ celui de la $k$\textsuperscript{e} ligne et de la $l$\textsuperscript{e} colonne de la matrice $g$ :
+\[
+  [h]^{ij}=h^{ij},\qquad [g]_{kl}=g_{kl}.
+\]
+La relation précédente dit alors que
+\[
+  h=g^{-1}.
+\]
+De même, $\mathrm{Ket}(\mathrm{Bra}(X))=X$ : ce sont vraiment des applications inverses l'une de l'autre. C'est la définition d'une métrique non dégénérée.
+
+\video{00:24:41} Les coefficients de $g$ permettent ainsi de «~baisser les indices~». Souvent, en effet, $\mathrm{Bra}(X)$ est encore noté $X$ (c'est là qu'est le piège), et l'on écrit
+\[
+  X_i=g_{ij}\,X^j .
+\]
+C'est l'écriture habituelle. Inversement, $\mathrm{Ket}(\omega)$ est encore noté $\omega$, mais avec un indice en haut : on est censé comprendre qu'il s'agit des composantes d'un champ de vecteurs, et non de celles du $\omega$ initial, qui était un champ de covecteurs. On écrit donc
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node[inner sep=1pt] (h) at (0,0) {$h^{ij}$};
+  \node[inner sep=1pt,anchor=base east] at (h.base west) {$\omega^i=$};
+  \node[inner sep=1pt,anchor=base west] at (h.base east) {$\,\omega_j$};
+  \draw (h.south west) to[out=-60,in=-120] (h.south east);
+  \node (gm) at (0,-1.4) {$(g^{-1})^{ij}$};
+  \node (g)  at (0,-2.7) {$g^{ij}$};
+  \draw[->] (0,-0.5) -- (gm);
+  \draw[->] (gm) -- (g);
+\end{tikzpicture}
+\end{center}
+
+\video{00:25:38} Ici, $h^{ij}$ est la composante, $i$\textsuperscript{e} ligne et $j$\textsuperscript{e} colonne, de la matrice inverse de la matrice formée par les $g_{ij}$, eux-mêmes parfaitement définis une fois données la métrique et la base associée à la carte. Les $h^{ij}$ sont donc entièrement déterminés par $g$, mais il faut faire cette inversion de matrice pour les avoir. Sans métrique sur la variété, rien de tout cela n'est possible.
+
+\video{00:26:21} Pour se souvenir que ces coefficients sont issus de la métrique, on ne les note pas $h$. On écrit parfois $(g^{-1})^{ij}$, mais ce que l'on fait toujours, \emph{in fine}, en géométrie différentielle ou en relativité générale, c'est écrire simplement $g^{ij}$. Le tenseur $g$ étant de rang $(0,2)$, donc avec deux indices en bas, le simple fait que les indices soient en haut rappelle que l'on parle de la métrique inverse. C'est une convention à avoir en tête.
+
+\video{00:27:33} Les noms $\mathrm{Bra}$ et $\mathrm{Ket}$ sont une appellation personnelle. Dans les livres, on trouve parfois «~dièse~» à la place de $\mathrm{Ket}$ et «~bémol~» à la place de $\mathrm{Bra}$ :
+\begin{center}
+\begin{tikzpicture}
+  \node[draw,inner sep=7pt] (K) at (0,0) {$\bigl[\mathrm{Ket}(\omega)\bigr]^i=h^{ij}\,\omega_j$};
+  \node[below=1mm of K] {Dièse};
+  \node[draw,inner sep=7pt] (B) at (6,0) {$\bigl[\mathrm{Bra}(X)\bigr]_i=g_{ij}\,X^j$};
+  \node[above=1mm of B] {Bémol};
+  \node[below=1mm of B] {$X_i=g_{ij}\,X^j$};
+\end{tikzpicture}
+\end{center}
+L'idée est musicale : bémol est l'application qui baisse les indices, dièse celle qui les monte. Quelle que soit l'appellation, il faut comprendre que l'on utilise la même lettre avec un indice en haut pour les composantes d'un vecteur et avec un indice en bas pour celles d'un covecteur ; si la lettre est la même, c'est que les deux objets sont associés l'un à l'autre par l'isomorphisme, fourni par la métrique, entre champs de vecteurs et champs de covecteurs.
+
+\video{00:29:03} La prochaine séance définira les géodésiques et établira le lien entre les deux définitions : longueur stationnaire d'une part, courbe auto-parallèlement transportée (dérivée de la vitesse nulle) d'autre part. Cela caractérisera une connexion particulière, la connexion de Levi-Civita, directement issue de la métrique : se donner une métrique, c'est se donner de manière canonique une connexion. Ce sera une connexion sans torsion.
+
+\clearpage
+\section*{Annexe : Photos du tableau}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\textwidth]{figures/c000.jpg}
+  \caption*{Photo c000 : tableau de \vlien{00:02:21} à \vlien{00:04:15}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.75\textwidth]{figures/c001.jpg}
+  \caption*{Photo c001 : tableau de \vlien{00:00:21} à \vlien{00:11:51}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.3\textwidth]{figures/c002.jpg}
+  \caption*{Photo c002 : tableau de \vlien{00:14:48} à \vlien{00:18:07}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\textwidth]{figures/c003.jpg}
+  \caption*{Photo c003 : tableau de \vlien{00:00:21} à \vlien{00:21:19}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\textwidth]{figures/c004.jpg}
+  \caption*{Photo c004 : tableau de \vlien{00:09:39} à \vlien{00:23:37}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\textwidth]{figures/c005.jpg}
+  \caption*{Photo c005 : tableau de \vlien{00:17:52} à \vlien{00:25:10}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\textwidth]{figures/c006.jpg}
+  \caption*{Photo c006 : tableau de \vlien{00:00:21} à \vlien{00:30:04} (fin de séance)}
+\end{figure}
+
+\end{document}

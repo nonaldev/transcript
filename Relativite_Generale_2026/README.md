@@ -25,6 +25,8 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Exercices d'algèbre multilinéaire (vidéo 3) | 07/03/2026 | [vidéo](https://www.youtube.com/watch?v=O3i1VSTg1uY) | [PDF](pdf/ex3.pdf) | [nuit](pdf_nuit/ex3_nuit.pdf) | [LaTeX](latex/ex3/notes.tex) |
 | Séance 8 | 09/03/2026 | [vidéo](https://www.youtube.com/watch?v=4z0vYNGsRUk) | [PDF](pdf/8.pdf) | [nuit](pdf_nuit/8_nuit.pdf) | [LaTeX](latex/8/notes.tex) |
 | Séance 9a | 16/03/2026 | [vidéo](https://www.youtube.com/watch?v=Dot6E8NN_K8) | [PDF](pdf/9a.pdf) | [nuit](pdf_nuit/9a_nuit.pdf) | [LaTeX](latex/9a/notes.tex) |
+| Séance 9b | 16/03/2026 | [vidéo](https://www.youtube.com/watch?v=jvSdRzRdve8) | [PDF](pdf/9b.pdf) | [nuit](pdf_nuit/9b_nuit.pdf) | [LaTeX](latex/9b/notes.tex) |
+| Séance 9c | 18/03/2026 | [vidéo](https://www.youtube.com/watch?v=GU1Pv-KRKTE) | [PDF](pdf/9c.pdf) | [nuit](pdf_nuit/9c_nuit.pdf) | [LaTeX](latex/9c/notes.tex) |
 
 Version nuit : même contenu, fond sombre et texte clair, pour lire le soir. Source LaTeX : `notes.tex` et ses figures ; `latexmk -pdf notes.tex` dans le dossier.
 
