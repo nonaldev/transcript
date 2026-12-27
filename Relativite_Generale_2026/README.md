@@ -34,6 +34,12 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Séance 11a | 01/04/2026 | [vidéo](https://www.youtube.com/watch?v=qUet8GoK-Xc) | [PDF](pdf/11a.pdf) | [LaTeX](latex/11a.tex) |
 | Séance 11b | 01/04/2026 | [vidéo](https://www.youtube.com/watch?v=fHb_C2N0AWc) | [PDF](pdf/11b.pdf) | [LaTeX](latex/11b.tex) |
 | Séance 12a | 14/04/2026 | [vidéo](https://www.youtube.com/watch?v=4TOasTanQtg) | [PDF](pdf/12a.pdf) | [LaTeX](latex/12a.tex) |
+| Séance 12b | 14/04/2026 | [vidéo](https://www.youtube.com/watch?v=CbDjIPCUcVQ) | [PDF](pdf/12b.pdf) | [LaTeX](latex/12b.tex) |
+| Séance 13a | 18/04/2026 | [vidéo](https://www.youtube.com/watch?v=CG-Vx50PUAg) | [PDF](pdf/13a.pdf) | [LaTeX](latex/13a.tex) |
+| Séance 13b | 19/04/2026 | [vidéo](https://www.youtube.com/watch?v=nFqUMRow-30) | [PDF](pdf/13b.pdf) | [LaTeX](latex/13b.tex) |
+| Séance 14a | 23/05/2026 | [vidéo](https://www.youtube.com/watch?v=JbVAonPfi_I) | [PDF](pdf/14a.pdf) | [LaTeX](latex/14a.tex) |
+| Séance 14b | 24/05/2026 | [vidéo](https://www.youtube.com/watch?v=F5Jeyob8JNU) | [PDF](pdf/14b.pdf) | [LaTeX](latex/14b.tex) |
+| Séance 15 : MÉTRIQUE DE SCHWARZSCHILD : COMPLÉMENTS | 24/05/2026 | [vidéo](https://www.youtube.com/watch?v=PasvuuAIJKA) | [PDF](pdf/15.pdf) | [LaTeX](latex/15.tex) |
 
 Source LaTeX : `latex/<séance>.tex` ; `latexmk -pdf <séance>.tex` dans `latex/`.
 

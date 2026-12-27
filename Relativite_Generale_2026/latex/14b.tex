@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/F5Jeyob8JNU?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/F5Jeyob8JNU}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\tikzset{every picture/.style={>={Stealth[length=2mm]}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\M}{\mathcal{M}}
+
+\title{Relativité Générale (2026) -- Séance 14b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+%=====================================================================
+\section*{Symétries \ldots{} ou perturbations}
+
+\video{00:00:00}Pour résoudre les équations d'Einstein, on impose des \underline{symétries}, ce qui simplifie évidemment beaucoup la vie, ou bien on procède de manière perturbative. Dans ce second cas, on écrit la métrique
+\[
+g_{\mu\nu}=g^{(0)}_{\mu\nu}+\delta g_{\mu\nu},
+\]
+où $g^{(0)}_{\mu\nu}$ est une métrique connue : soit $\eta_{\mu\nu}$, soit une solution exacte obtenue moyennant certaines hypothèses, par exemple de symétrie. On connaît ainsi la métrique de Schwarzschild, la métrique de Kerr (trou noir en rotation), la métrique de Reissner--Nordström (trou noir chargé), celle de Kerr--Newman (trou noir chargé en rotation), ou encore la métrique de Friedmann--Lemaître--Robertson--Walker de la cosmologie « standard ».
+
+On regarde ensuite les équations à l'ordre linéaire en $\delta g_{\mu\nu}$. C'est en particulier ainsi que l'on obtient les ondes gravitationnelles : avec une perturbation de la métrique au premier ordre, et en se plaçant dans une jauge qui convient, on tombe sur une équation d'ondes.
+
+\begin{center}
+\begin{tikzpicture}
+  \node (g) at (0,0) {$g_{\mu\nu}=g^{(0)}_{\mu\nu}+\delta g_{\mu\nu}$};
+  \draw (-1.9,-0.45) -- (1.8,-0.45);
+  \draw[->] (0,-0.45) -- (0,-1.15);
+  \node at (0.5,-1.5) {$\eta_{\mu\nu}$ ou $g_{\mathrm{schw}}$};
+  \draw[->] (-1.9,-0.45) to[out=200,in=130] (-2.1,-2.1);
+  \node (og) at (-1.6,-2.5) {ondes grav.};
+  \node (box) at (2.2,-3.1) {$\Box\, h_{\mu\nu}=0$};
+  \node (dal) at (-1.4,-3.6) {$\dfrac{\partial^2}{\partial t^2}-\dfrac{1}{c^2}\Delta$};
+  \draw[->] (box.west) -- (dal.east);
+\end{tikzpicture}
+\end{center}
+
+L'opérateur $\Box$ est le d'Alembertien\footnote{NdR : la place du facteur $1/c^2$ est inversée au tableau ; le d'Alembertien est, au signe global près, $\dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2}-\Delta$.}. On voit au passage que les ondes gravitationnelles se propagent à la vitesse de la lumière. Elles sont extrêmement faibles et extrêmement difficiles à détecter, mais on sait aujourd'hui le faire. Tout cela est contenu dans l'équation d'Einstein $G=\kappa T$, écrite de façon simple, intrinsèque et puissante.
+
+\video{00:03:27}Si l'on veut en revanche résoudre exactement les équations d'Einstein, c'est-à-dire à tous les ordres, on est obligé d'imposer des symétries lourdes. Cela ne correspond jamais exactement à la réalité mais, dans bien des cas, la solution de Schwarzschild offre un très bon cadre de description.
+
+%=====================================================================
+\section*{Solution de Schwarzschild}
+
+\video{00:04:19}Cette solution repose sur deux hypothèses :
+\[
+\left\|\;\begin{array}{l}\text{\underline{vide}}\\[2pt] \text{symétrie sphérique}\end{array}\right.
+\]
+Dans le vide, le membre de droite de l'équation d'Einstein est nul. L'équation d'Einstein est une équation locale, une équation de champs :
+\[
+\forall p\in\M,\qquad G(p)=\kappa\,T(p).
+\]
+Le champ d'Einstein est à gauche, le champ d'énergie-impulsion à droite ; c'est un champ tensoriel de rang $(0,2)$ ou $(2,0)$, suivant que l'on met les indices en bas ou en haut avec la métrique. Les deux sont égaux en chaque point ; dans le vide, l'équation devient $G(p)=0$.
+
+\video{00:05:21}C'est ce qui explique qu'une solution du vide puisse décrire des objets extrêmement massifs. Soit une masse $M$ seule au monde : partout ailleurs, c'est vide. En un point $p$ hors de la masse, il n'y a pas de matière, donc $T_{\mu\nu}(p)=0$, et
+\[
+R_{\mu\nu}-\frac12\, g_{\mu\nu}R=0 .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[gray!60] (0,0) circle (0.18); \draw (0,0) circle (0.18);
+  \node[below=4pt] at (0.1,0) {$M$};
+  \node at (3,-0.5) {$\times$}; \node[above right] at (3,-0.5) {$p$};
+  \node at (3.3,-1.1) {$T_{\mu\nu}(p)=0$};
+  \node at (2.2,0.7) {$g_{\mu\nu}$};
+\end{tikzpicture}
+\end{center}
+
+La solution de Schwarzschild est donc valable en dehors de la masse. Elle ne décrit un trou noir que si la masse est concentrée dans un rayon plus petit que le rayon de Schwarzschild qui lui est associé. Ainsi, la métrique autour du Soleil est la métrique de Schwarzschild, mais le rayon du Soleil est bien plus grand que le rayon de Schwarzschild associé à sa masse : il n'y a pas d'horizon dans le Soleil. Le rayon de Schwarzschild se trouve quelque part à l'intérieur, là où l'on n'est plus dans le vide et où cette métrique n'est plus valable ; il faut y résoudre non plus $G=0$, mais $G=\kappa T$ avec le $T_{\mu\nu}$, non nul, du Soleil.
+
+\video{00:07:59}En prenant la trace de l'équation, on obtient que si $T_{\mu\nu}$ est nul, alors $T$ est nul et $R_{\mu\nu}$ est nul aussi. Mais $R_{\mu\nu}=0$ ne veut pas dire que la courbure est nulle : on peut avoir
+\[
+R^{i}{}_{jkl}\neq 0 .
+\]
+La métrique de Minkowski, qui s'écrit dans une carte particulière
+\[
+g_{\mathrm{mink}}=\eta_{\mu\nu}\,\dd x^\mu\otimes \dd x^\nu ,
+\]
+vérifie bien les équations d'Einstein dans le vide, avec une courbure nulle et donc sans effet gravitationnel. Elle a la symétrie maximale : le nombre maximal de champs de Killing indépendants est $n(n+1)/2$, soit $10$, et cette métrique a bien les dix symétries, à savoir 3 rotations spatiales, 4 boosts\footnote{NdR : il y a 3 boosts, et non 4 ; le compte est $3+3+4=10$.} et 4 translations (3 spatiales et 1 temporelle).
+
+\video{00:10:24}Mais il y a énormément d'autres solutions de l'équation dans le vide : toutes les distributions de masse, partout où il n'y a pas de masse, et toutes les ondes gravitationnelles, que l'on écrit comme des perturbations. Le champ gravitationnel, c'est la courbure, et cela peut se propager. C'est exactement comme pour les équations de Maxwell : toutes les ondes électromagnétiques, produites par n'importe quelle distribution de courants ou par des transitions atomiques, sont des solutions des équations de Maxwell dans le vide.
+
+\video{00:11:48}Quant à la symétrie sphérique, elle signifie qu'il existe des vecteurs de Killing $K_{(1)}, K_{(2)}, K_{(3)}$ qui forment l'algèbre de $SO(3)$ :
+\[
+\bigl[K_{(i)},K_{(j)}\bigr]=\varepsilon_{ijk}K_{(k)} .
+\]
+Chaque algèbre de Lie est associée à ses propres constantes de structure, et la symétrie sphérique est précisément celle dont les constantes de structure sont les $\varepsilon_{ijk}$. Pour les trouver, il faut étudier le groupe $SO(3)$ des rotations de l'espace à trois dimensions en tant que groupe de Lie : son algèbre de Lie est le plan tangent à ce groupe à l'identité. Ces constantes sont celles que l'on rencontre en physique quantique pour le moment cinétique, exactement pour la même raison.
+
+\video{00:12:52}On connaît déjà une métrique à symétrie sphérique, celle de Minkowski :
+\[
+g_{\mathrm{mink}}=-c^2\,\dd t\otimes \dd t+\dd x\otimes \dd x+\dd y\otimes \dd y+\dd z\otimes \dd z .
+\]
+On peut regarder le même espace-temps dans une autre carte, en coordonnées sphériques \fbox{$(t,r,\theta,\varphi)$}. C'est toujours la même métrique, qui s'écrit
+\[
+g_{\mathrm{mink}}=-c^2\,\dd t\otimes \dd t+\dd r\otimes \dd r+r^2\,\dd\theta\otimes \dd\theta+r^2\sin^2\theta\,\dd\varphi\otimes \dd\varphi .
+\]
+
+\video{00:14:08}Cet espace-temps, isotrope et homogène, possède toutes les symétries voulues, et l'on y identifie facilement trois champs de Killing qui matérialisent la symétrie sphérique. Dans la première carte,
+\[
+K_x=y\frac{\partial}{\partial z}-z\frac{\partial}{\partial x},\qquad K_y=\text{perm. circ.}
+\]
+Le champ $K_x$ est le générateur de la rotation autour de l'axe $x$, et le crochet de Lie donne $[K_x,K_y]=K_z$\footnote{NdR : le second terme de $K_x$ doit être $-z\,\partial/\partial y$. Avec $K_x=y\,\partial_z-z\,\partial_y$ et ses permutations circulaires, on trouve par ailleurs $[K_x,K_y]=-K_z$, et de même pour les expressions en coordonnées sphériques qui suivent ; la relation $[K_{(i)},K_{(j)}]=\varepsilon_{ijk}K_{(k)}$ s'obtient en changeant le signe des trois champs.}. Dans la carte sphérique, les mêmes champs s'écrivent
+\begin{align*}
+K_{(3)}&=\frac{\partial}{\partial\varphi},\\
+K_{(1)}&=-\sin\varphi\,\frac{\partial}{\partial\theta}-\operatorname{cotan}\theta\,\cos\varphi\,\frac{\partial}{\partial\varphi},\\
+K_{(2)}&=\cos\varphi\,\frac{\partial}{\partial\theta}-\operatorname{cotan}\theta\,\sin\varphi\,\frac{\partial}{\partial\varphi}.
+\end{align*}
+
+\video{00:18:28}Ce qui fait qu'un champ $K$ est un champ de Killing, c'est que la dérivée de Lie de la métrique dans la direction $K$ est nulle :
+\[
+\boxed{\;\Lie_K\, g=0\;}
+\]
+Le champ de vecteurs lisse $K$ est défini sur toute la variété ; il a des lignes de champ, donc un flot, le long duquel on peut propager la métrique : on retrouve alors la même métrique.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[left] at (0,-0.1) {$g$};
+  \draw (0,0.15) to[out=40,in=182] (3.3,1.4);
+  \draw[->,thick] (0.02,0.17) -- (0.62,0.62);
+  \draw[->,thick] (0.75,0.72) -- (1.45,1.1);
+  \draw[->,thick] (1.55,1.13) -- (2.35,1.36);
+  \draw (0.1,-0.15) to[out=12,in=150] (3.6,-0.35);
+  \draw[->,thick] (0.12,-0.15) -- (0.85,0.02);
+  \draw[->,thick] (1.05,0.06) -- (1.9,0.09);
+  \draw[->,thick] (2.2,0.07) -- (3.15,-0.15);
+  \draw (0.1,-0.5) to[out=5,in=135] (3.3,-1.5);
+  \draw[->,thick] (0.12,-0.5) -- (0.8,-0.47);
+  \draw[->,thick] (1.1,-0.5) -- (1.85,-0.63);
+  \draw[->,thick] (2.25,-0.8) -- (3.0,-1.24);
+\end{tikzpicture}
+\end{center}
+
+\video{00:19:36}Le point clé est que ces champs de Killing ne dépendent ni de $t$ ni de $r$ : ils ne concernent que la partie $(\theta,\varphi)$ de la métrique. On peut donc mettre n'importe quoi devant les autres termes, il y aura toujours la symétrie sphérique. Autrement dit, si dans une certaine carte $(t,r,\theta,\varphi)$, sans préjuger de ce que ces coordonnées veulent dire physiquement, la métrique s'écrit
+\[
+\boxed{\;g=g_{tt}(r,t)\,\dd t\otimes \dd t+g_{rr}(r,t)\,\dd r\otimes \dd r+r^2\bigl(\dd\theta\otimes \dd\theta+\sin^2\theta\,\dd\varphi\otimes \dd\varphi\bigr)\;}
+\]
+alors les champs précédents sont des champs de Killing de cette métrique, qui a la symétrie sphérique. Il faut que $g_{tt}$ et $g_{rr}$ ne dépendent que de $r$ et de $t$ : s'ils dépendaient de $\theta$ et de $\varphi$, on perdrait le fait d'avoir isolé la partie qui fournit à elle seule la symétrie sphérique.
+
+\video{00:20:49}Cette écriture sert d'ansatz pour trouver la solution de Schwarzschild. On calcule $R_{\mu\nu}$ à partir de ce $g$ (dérivées, symboles $\Gamma$, tenseur de courbure, trace) et l'on écrit
+\[
+R_{\mu\nu}-\frac12\,g_{\mu\nu}R=0 .
+\]
+Ce sont des équations différentielles, d'où une constante d'intégration $R_s$. On arrive assez rapidement à
+\[
+\left\|\;\begin{aligned}
+g_{tt}&=-\Bigl(1-\frac{R_s}{r}\Bigr)\\[2pt]
+g_{rr}&=-\frac{1}{g_{tt}}
+\end{aligned}\right.
+\qquad\text{pour } R_s\in\mathbb{R}.
+\]
+
+\video{00:24:33}On voit que rien ne dépend du temps. C'est le théorème de Birkhoff (1923) : dès lors qu'il y a symétrie sphérique et que l'on est dans le vide, la métrique est nécessairement de cette forme. Elle est stationnaire, et même statique, ce qui n'est pas tout à fait la même chose. Le théorème affirme que c'est la seule solution possible, qu'il y a forcément une carte dans laquelle la métrique s'écrit ainsi ; c'est plus fort que de partir de l'ansatz et de chercher ce qu'il implique. On l'admet ici.
+
+\video{00:25:38}En rétablissant le facteur $c^2$, on obtient la \emph{métrique de Schwarzschild} :
+\[
+\boxed{\;g_{\mathrm{schw}}=-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,\dd t\otimes \dd t+\frac{1}{1-\dfrac{R_s}{r}}\,\dd r\otimes \dd r+r^2\bigl(\dd\theta\otimes \dd\theta+\sin^2\theta\,\dd\varphi\otimes \dd\varphi\bigr)\;}
+\]
+C'est une famille de solutions, indexée par le paramètre libre $R_s$, qui est un nombre réel. Les équations d'Einstein seraient vérifiées avec un $R_s$ négatif, mais cela correspondrait à une gravitation attractive\footnote{NdR : il faut comprendre « répulsive ». C'est $R_s>0$ qui correspond à une gravitation attractive (voir plus loin $R_s=2GM/c^2$).}, que l'on ne connaît pas : dans la réalité physique, $R_s$ semble être nécessairement positif.
+
+\video{00:27:20}La métrique étant statique, peut-on en déduire une conservation de l'énergie ? En relativité générale, il n'y a pas de conservation de l'énergie : on ne peut pas définir de façon cohérente une densité d'énergie associée au champ gravitationnel ; on peut définir des pseudo-tenseurs d'énergie, ou se placer à l'infini et parler de l'énergie à l'infini, mais l'infini dépend de la carte. Ce qui équivaut, dans un cadre minkowskien, à la conservation de l'énergie, c'est
+\[
+\nabla_\mu T^{\mu\nu}=0 .
+\]
+Dans un espace-temps courbe, la conservation de l'énergie n'est pas une notion réellement pertinente. Ce qui en joue le rôle est la quantité conservée le long d'une géodésique $\gamma$ pour un vecteur de Killing $K$ :
+\[
+\boxed{\;g(K,v_\gamma)=0\;}
+\qquad\qquad
+\boxed{\;\Lie_K\,g=0\;}
+\]
+À chaque $K$ qui engendre une isométrie de la métrique, c'est-à-dire une symétrie continue avec $\Lie_Kg=0$, correspond une grandeur conservée le long des géodésiques, $g(K,v_\gamma)$\footnote{NdR : la formule encadrée « $g(K,v_\gamma)=0$ » est inexacte : cette quantité est constante le long de la géodésique, pas nécessairement nulle. Il faut lire $g(K,v_\gamma)=\text{cte}$, soit $\nabla_{v_\gamma}\bigl(g(K,v_\gamma)\bigr)=0$.}. On s'en servira comme d'une conservation de l'énergie.
+
+\video{00:30:47}Regardons maintenant cette métrique droit dans les yeux. Elle est écrite dans une carte, donc c'est une lecture particulière du vrai monde : on a un ouvert $\mathcal{U}$ de la variété $\M$, et la carte $(\mathcal{U},x_{\mathrm{schw}})$ le projette dans $\mathbb{R}^n$.
+
+\begin{center}
+\begin{tikzpicture}
+  % variété
+  \draw (0,0) to[out=100,in=180] (2,1.25) to[out=0,in=80] (3.6,-0.1) to[out=185,in=-10] (0.5,-0.4) to[out=170,in=270] (0,0);
+  \node at (-0.2,1.0) {$\M$};
+  \draw (0.35,0.0) to[out=80,in=100] (1.45,-0.05);
+  \draw (0.35,0.0) to[out=-50,in=230] (1.45,-0.05);
+  \draw (0.45,0.35) to[out=20,in=100] (1.35,-0.2);
+  \draw (0.7,0.55) to[out=0,in=100] (1.65,-0.15);
+  \draw (0.4,-0.1) to[out=60,in=200] (1.35,0.6);
+  \draw[thick] (1.5,0.45) to[out=60,in=130] (2.2,0.5) to[out=-50,in=230] (3.0,0.45);
+  % flèche
+  \draw[->] (0.9,-0.1) -- (0.65,-1.9);
+  \node[right] at (0.9,-1.15) {$(\mathcal{U},x_{\mathrm{schw}})$};
+  % grille
+  \begin{scope}[shift={(-0.6,-4.6)}]
+    \node at (-0.9,2.6) {$\mathbb{R}^n$};
+    \draw[->] (0,-0.2) -- (0,2.6) node[right] {$t$};
+    \foreach \y in {0.2,0.8,1.4,2.0} \draw (-0.6,\y) -- (3.6,\y);
+    \draw[->] (-0.6,0.2) -- (3.9,0.2) node[right] {$r$};
+    \foreach \x in {0.8,1.7,2.5} \draw (\x,-0.2) -- (\x,2.3);
+    \draw[dashed,thick] (1.15,-0.4) -- (1.15,2.5);
+    \node[below] at (1.15,-0.4) {$R_s$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Pour cette carte, on a
+\[
+-\infty<t<+\infty,\qquad r\in\,]0,R_s[\;\cup\;]R_s,+\infty[\,,\qquad \theta\in\,]0,\pi[\,,\qquad \varphi\in\,]0,2\pi[\,.
+\]
+En $r=R_s$, le coefficient de $\dd t\otimes \dd t$ s'annule : on aurait une métrique dégénérée, qui ne serait pas lorentzienne. De plus, le coefficient de $\dd r\otimes \dd r$ y diverge. La valeur $r=R_s$ est donc exclue. Il manque aussi des bouts sur la partie sphérique, mais cela, on sait le traiter : une variété n'est pas forcément couverte par une seule carte. On ne s'intéresse désormais qu'aux coordonnées $r$ et $t$.
+
+\video{00:33:58}Pour $r>R_s$, on a $g_{rr}>0$ et $g_{tt}<0$, donc
+\begin{align*}
+g\Bigl(\frac{\partial}{\partial r},\frac{\partial}{\partial r}\Bigr)&>0 &&\longrightarrow\quad \frac{\partial}{\partial r}\ \text{est un vecteur de genre espace},\\
+g\Bigl(\frac{\partial}{\partial t},\frac{\partial}{\partial t}\Bigr)&<0 &&\longrightarrow\quad \frac{\partial}{\partial t}\ \text{est un vecteur de genre temps}.
+\end{align*}
+Pour $r<R_s$, c'est l'inverse :
+\[
+\frac{\partial}{\partial r}:\ \text{vecteur de genre temps},\qquad
+\frac{\partial}{\partial t}:\ \text{vecteur de genre espace}.
+\]
+
+\video{00:35:58}Ce qui se passe dans la carte se passe dans la carte. Dans la variété, il y a en chaque point tout un cône de directions temporelles possibles, c'est-à-dire de vecteurs dont la pseudo-norme par la métrique de Schwarzschild est négative ; c'est vrai pour $r<R_s$ comme pour $r>R_s$, sans aucun problème. Simplement, pour $r>R_s$, il se trouve que le vecteur tangent aux lignes de la coordonnée $t$ est de genre temps.
+
+\video{00:37:40}La lecture dans une carte peut être trompeuse. Prenons pour variété $\mathbb{R}^2$ euclidien, et une courbe qui est un cercle. Dans la carte identité $x_{\mathrm{id}}$, la courbe est traduite par elle-même. Dans la carte polaire $x_{\mathrm{pol}}$, de coordonnées $r$ et $\theta$, elle est représentée par une droite, de $-\pi$ à $\pi$ (ou de $0$ à $2\pi$).
+
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,0) circle (0.75);
+  \draw[->] (-0.95,0) -- (1.3,0); \draw[->] (0,-0.75) -- (0,1.2);
+  \node at (1.3,1.05) {$\mathbb{R}^2_{\mathrm{eucl}}$};
+  \draw[->] (-0.45,-0.85) -- (-1.75,-2.0) node[midway,left=3pt] {$x_{\mathrm{pol}}$};
+  \draw[->] (0.6,-0.75) -- (2.3,-2.0) node[midway,right=4pt] {$x_{\mathrm{id}}$};
+  \begin{scope}[shift={(3.2,-3.4)}]
+    \draw (0,0) circle (0.75);
+    \draw[->] (-1.1,0) -- (1.3,0); \draw[->] (0,-1.0) -- (0,1.3);
+  \end{scope}
+  \begin{scope}[shift={(-3.4,-3.8)}]
+    \draw[->] (0,-1.4) -- (0,1.7) node[left] {$\theta$};
+    \draw[->] (-0.5,0) -- (2.5,0) node[below] {$r$};
+    \draw (-0.12,1.15) -- (0.12,1.15); \node[left] at (-0.1,1.15) {$\pi$};
+    \draw (-0.12,-1.15) -- (0.12,-1.15); \node[left] at (-0.1,-1.15) {$-\pi$};
+    \draw[thick] (1,-1.15) -- (1,1.15);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ce qui compte, c'est ce que la courbe est dans la variété. La traduction de la réalité physique dans une carte ou dans une autre n'a pas en soi de sens physique.
+
+\video{00:39:09}Au lieu de $(t,r,\theta,\varphi)$, on peut ainsi inventer des coordonnées $y^0,y^1,y^2,y^3$, fonctions des précédentes, et la même métrique s'écrit
+\[
+g_{\mathrm{schw}}=g_{\mu\nu}\,\dd y^\mu\otimes \dd y^\nu .
+\]
+On a alors les vecteurs de la base associée à ces coordonnées, $\dfrac{\partial}{\partial y^0},\dfrac{\partial}{\partial y^1},\ldots$ Certains sont éventuellement de genre espace, d'autres de genre temps, et cela n'a pas de signification en soi. Si l'on trace sur la variété les images par $x^{-1}$ des lignes de coordonnées, le résultat peut être très compliqué. Le vecteur tangent à l'une de ces lignes est le $\partial/\partial x^i$ en question, et il n'y a aucun obstacle à ce qu'il soit de genre espace à un endroit, puis de genre temps à un autre : dans un espace-temps, on peut tracer les courbes que l'on veut.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \clip (-0.3,-0.5) rectangle (5.2,4.2);
+  \foreach \r in {1.7,2.5,3.3,4.2} \draw (0.2,-0.2) ++(80:\r) arc[start angle=80,end angle=0,radius=\r];
+  \foreach \r in {1.7,2.7,3.8} \draw (0.2,4.0) ++(-85:\r) arc[start angle=-85,end angle=-3,radius=\r];
+\end{tikzpicture}
+\end{center}
+
+\video{00:41:27}La métrique, elle, ne change pas du tout de signature. En chaque point, on peut faire un changement de coordonnées tel que
+\[
+g_{\cdot\cdot}=\operatorname{Diag}(-1,1,1,1).
+\]
+On peut imaginer qu'à une échelle quantique la description de l'espace-temps permette un changement de signature, mais on ne dispose pas de théorie quantique de la gravitation, et ce n'est pas la relativité générale. En relativité générale, on a
+\[
+(\M,\mathcal{O},\mathcal{A},\nabla,g,T),
+\]
+et $g$ est en tout point une métrique lorentzienne.
+
+\video{00:42:44}Le fait que la coordonnée $t$ soit de genre espace à certains endroits et de genre temps à d'autres n'a donc aucune signification particulière, sinon qu'il ne faut surtout pas se laisser avoir par le fait que cette variable s'appelle $t$ et penser que c'est le temps. De même, les coordonnées $\theta$ et $\varphi$ correspondent bien à la symétrie sphérique, mais le fait que l'autre s'appelle $r$ fait croire que c'est la distance au centre. Or personne n'a dit que c'était la distance au centre ; d'abord, personne n'a parlé de centre. C'est suggéré par le fait que $r$ démarre à $0$. Mais pourquoi $r$ s'arrête-t-il à $0$ ? Et pourquoi $t$ s'arrête-t-il à $-\infty$ et à $+\infty$ ? N'y a-t-il pas un au-delà ? La question paraît idiote tant que l'on pense que $t$ est un temps ; mais $t$ n'est qu'une coordonnée.
+
+\video{00:44:45}Pour le voir, reprenons $\mathbb{R}^2$ avec la carte polaire $(r,\theta)$ :
+\[
+\theta\in\,]0,2\pi[\,,\qquad r\in\,]0,\infty[\,.
+\]
+Le point $r=0$ est exclu de cette carte : tous les $\theta$ y seraient valables, et la carte n'y serait plus inversible. Il n'est pas pour autant exclu de la variété ; c'est juste que cette carte ne couvre pas toute la variété. Elle exclut non seulement ce point, mais toute une ligne, la demi-droite $\theta=0$ ; on pourrait choisir d'en exclure une autre, avec d'autres coordonnées polaires.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \foreach \r in {1.0,1.5} \draw (0,0) circle (\r);
+  \draw[thick] (0,0) circle (1.85);
+  \foreach \a in {30,62,-28,-70,-122,-157} \draw[thick] (0,0) -- (\a:2.9);
+  \draw (0,0) -- (180:1.7);
+  \draw[->] (0,-1.85) -- (0,2.05);
+  \draw[very thick] (0,0) -- (3.6,0);
+  \draw[->] (0,0) -- (1.85,0);
+  \fill (0,0) circle (0.07);
+  \node (a) at (3.6,1.9) {$(r,\theta)$};
+  \node (b) at (5.4,0.3) {$(r,\tan\theta)$};
+  \draw[->] (a) -- (b);
+\end{tikzpicture}
+\end{center}
+
+\video{00:46:05}Changeons maintenant de carte, et prenons $(r,\tan\theta)$ au lieu de $(r,\theta)$\footnote{NdR : $\tan$ n'est pas injective sur $]0,2\pi[$ et diverge en $\pi/2$ et $3\pi/2$ ; $(r,\tan\theta)$ n'est une carte que sur un domaine comme $\theta\in\,]-\pi/2,\pi/2[$, celui de la portion de cercle considérée ensuite.}. Considérons la portion du cercle précédent comprise entre $-\pi/2$ et $\pi/2$. Dans la nouvelle carte, elle est toujours au même $r$, mais elle va de $-\infty$ à $+\infty$ : une courbe parfaitement finie se traduit par une ligne infinie. En regardant la carte, on se dit qu'aller plus loin que $-\infty$ n'a pas de sens. En réalité, la courbe continue ; elle n'est simplement plus cartographiée par la carte. La carte $(r,\tan\theta)$ est légitime, mais elle ne couvre pas toute la variété, ce qui est le cas général : ne serait-ce qu'une sphère, on ne peut pas la couvrir par une seule carte.
+
+\video{00:48:01}De même, dans la carte de Schwarzschild, que $t$ soit compris entre $-\infty$ et $+\infty$ ne veut pas dire qu'il n'y a pas quelque chose au-delà, une autre partie du monde qui n'est pas couverte par la carte. Et le problème en $r=R_s$ est peut-être du même type que celui du point $0$ en coordonnées polaires : le point n'est pas dans la carte, mais il est peut-être dans la variété. C'est exactement ce qui se passe ici.
+
+\video{00:48:52}Il ne faut donc pas se laisser avoir par ce que dit la carte. Elle peut dire qu'une ligne est droite alors que c'est un cercle ; elle ne peut pas dire qu'une ligne est discontinue si elle ne l'est pas, car une carte exige le respect de la continuité ; mais elle peut faire croire qu'une ligne est complète alors qu'il en manque des bouts.
+
+\video{00:49:45}Le même jeu peut se faire dans Minkowski. Avec les coordonnées $x$ et $ct$, les lignes $ct=\text{cte}$ et $x=\text{cte}$ forment un quadrillage ; en chaque point, $\partial/\partial x$ est de genre espace et $\partial/\partial t$ de genre temps. Prenons ensuite une autre carte minkowskienne, celle associée à un corps en mouvement rectiligne uniforme : c'est une nouvelle façon de lire le même espace-temps. Là encore, $\partial/\partial t'$ est partout de genre temps et $\partial/\partial x'$ partout de genre espace.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \begin{scope}
+    \foreach \y in {0.6,1.2,1.8,2.4} \draw (-0.6,\y) -- (3.0,\y);
+    \foreach \x in {0.6,1.2,1.8,2.4} \draw (\x,-0.4) -- (\x,2.8);
+    \draw[->] (-0.6,0) -- (3.4,0) node[below] {$x$};
+    \draw[->] (0,-0.5) -- (0,3.1) node[left] {$ct$};
+    \foreach \p in {(1.2,1.2),(0.6,1.8),(1.8,1.8),(1.8,2.4)} \draw[->,very thick] \p -- ++(0.55,0);
+    \draw[->,very thick] (1.2,1.8) -- ++(0,0.55);
+    \draw[->,very thick] (0.6,0.6) -- ++(0,0.55);
+    \draw (0.6,0) -- ++(0.35,0.35) (0.6,0) -- ++(-0.35,0.35) (0.6,0) -- ++(0.35,-0.35) (0.6,0) -- ++(-0.35,-0.35);
+  \end{scope}
+  \begin{scope}[shift={(6.2,0)}]
+    \draw (-1.0,0) -- (4.4,0); \draw (0,-0.8) -- (0,2.6);
+    \begin{scope}[cm={0.92,0.5,0.32,1.0,(0,0)}]
+      \foreach \y in {0.5,1.0,1.5,2.0} \draw (-0.6,\y) -- (3.0,\y);
+      \foreach \x in {-0.6,0.7,1.4,2.1,2.8} \draw (\x,-0.7) -- (\x,2.3);
+      \draw[thick] (0,-0.7) -- (0,2.5); \draw[thick] (-0.7,0) -- (3.3,0);
+      \coordinate (T) at (0,2.7); \coordinate (X) at (3.4,0);
+      \coordinate (P) at (1.4,1.0); \coordinate (Pt) at (1.4,1.6); \coordinate (Px) at (2.1,1.0);
+      \coordinate (Q) at (1.4,1.5); \coordinate (Qx) at (2.1,1.5);
+    \end{scope}
+    \draw[->,very thick] (0,0) -- (T) node[right] {$t'$};
+    \draw[->,very thick] (0,0) -- (X) node[below right] {$x'$};
+    \draw[->,very thick] (P) -- (Pt); \draw[->,very thick] (P) -- (Px);
+    \draw[->,very thick] (Q) -- (Qx);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{00:51:12}Mais on peut aussi regarder le même espace-temps minkowskien dans la carte suivante, qui est parfaitement légitime, avec une coordonnée $y$. Le long d'une même ligne de coordonnée, $\partial/\partial y$ est à un endroit de genre temps, à un autre de genre espace, et entre les deux de genre lumière. Il n'y a là aucun problème : en chaque point, les lignes de coordonnées définissent toujours une base, exactement comme avec les coordonnées $(r,\theta)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[->,gray] (1.2,-0.4) -- (1.2,4.2);
+  \draw[->,gray] (-0.2,1.2) -- (4.6,1.2);
+  \begin{scope}
+    \clip (-0.7,-0.5) rectangle (5.2,4.9);
+    \foreach \r in {1.7,2.4,3.1,3.8,4.5} \draw (-0.4,0.0) ++(88:\r) arc[start angle=88,end angle=-8,radius=\r];
+    \foreach \r in {4.0,5.2} \draw (-0.6,5.4) ++(-90:\r) arc[start angle=-90,end angle=-12,radius=\r];
+  \end{scope}
+  \draw[thick] (-0.6,5.4) ++(-90:2.9) arc[start angle=-90,end angle=-5,radius=2.9];
+  \draw[->,very thick] ($(-0.6,5.4)+(-80:2.9)$) -- ++(10:0.9);
+  \node[below] at (0.75,2.45) {$\frac{\partial}{\partial y}$};
+  \draw[->,very thick] ($(-0.6,5.4)+(-45:2.9)$) -- ++(45:0.9);
+  \node[below right] at (1.85,3.6) {$\frac{\partial}{\partial y}$};
+  \draw[->,very thick] ($(-0.6,5.4)+(-5:2.9)$) -- ++(85:0.8) node[right] {$\frac{\partial}{\partial y}$};
+  \node[left] at (2.25,5.75) {$y$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:52:34}La carte de Schwarzschild a une propriété agréable : elle permet de voir la symétrie sphérique. Quand on passe à d'autres coordonnées, celles de Kruskal par exemple, on garde toujours cette partie en $\theta$ et $\varphi$ ; mais $r$ et $t$, eux, ne sont pas forcément bien choisis. Partir de l'ansatz, avec un $g_{tt}(t,r)$ et un $g_{rr}$, n'était pas idiot, et le résultat est instructif. Il y a effectivement quelque chose qui se passe en $R_s$ mais, pour le comprendre, il ne faut pas regarder naïvement les composantes dans une carte.
+
+\video{00:53:39}Regardons l'hypersurface\footnote{NdR : avec deux conditions, $t=t_0$ et $r=r_0$, il s'agit d'une surface de dimension 2, et non d'une hypersurface.}
+\[
+t=t_0,\qquad r=r_0 .
+\]
+En Minkowski, c'est une sphère centrée sur $0$. Ici, pour en calculer la surface, on intègre sur l'angle solide, qui vaut $4\pi$, et l'on trouve par construction
+\[
+\boxed{\;\text{surface}=4\pi r^2\;}
+\]
+comme si c'était une sphère centrée sur un point $0$. Cela ne veut pas dire que $r$ est la distance au centre. Déjà, on ne peut pas intégrer continûment de $r=0$ à $r_0>R_s$, puisqu'il faut passer par $R_s$, où tout dégénère.
+
+\video{00:55:19}Prenons donc un chemin radial, du rayon $r_1$ au rayon $r_2$, avec $r_1,r_2>R_s$.
+
+\begin{center}
+\begin{tikzpicture}
+  \fill (0,0) circle (0.06);
+  \draw (0,0) circle (1.15); \draw (0,0) circle (1.95);
+  \draw (0,0) -- (35:4.1);
+  \draw[line width=2.2pt] (35:1.15) -- (35:1.95);
+  \node at (0.72,0.88) {$r_1$};
+  \node at (2.2,0.8) {$r_2$};
+  \draw[gray] (35:1.15) to[out=-80,in=60] (0.65,0.1) to[out=240,in=180] (0.75,-0.8) to[out=0,in=230] (1.35,0.05)
+     to[out=50,in=200] (2.6,0.1) to[out=20,in=-60] (3.5,1.6) to[out=120,in=60] (2.0,2.3) to[out=240,in=95] (35:1.95);
+\end{tikzpicture}
+\end{center}
+
+On considère la courbe
+\[
+\gamma:\ \begin{array}[t]{rcl}[0,1]&\longrightarrow&\M\\ \lambda&\longmapsto&\gamma(\lambda)\end{array}
+\]
+lue dans la carte de Schwarzschild. Elle est radiale et prise à un instant donné, donc
+\[
+x_{\mathrm{schw}}\circ\gamma=\bigl(\underset{\substack{\|\\ t_0}}{t(\lambda)},\ \underset{\substack{\|\\ r_1+\lambda(r_2-r_1)}}{r(\lambda)},\ \underset{\substack{\|\\ \theta_0}}{\theta(\lambda)},\ \underset{\substack{\|\\ \varphi_0}}{\varphi(\lambda)}\bigr),
+\qquad
+v_\gamma=(0,\,r_2-r_1,\,0,\,0).
+\]
+La longueur de la courbe ne dépend pas de son paramétrage. La courbe étant de genre espace, $g(v_\gamma,v_\gamma)$ est positif et
+\[
+L[\gamma]=\int_0^1 \dd\lambda\,\sqrt{g(v_\gamma,v_\gamma)}
+=\int_0^1\frac{(r_2-r_1)}{\sqrt{1-\dfrac{R_s}{r(\lambda)}}}\,\dd\lambda\;>\;r_2-r_1 .
+\]
+
+\video{00:59:31}Cette longueur n'est pas $r_2-r_1$. Elle le serait si $R_s$ valait $0$, c'est-à-dire en Minkowski ; mais ici, le dénominateur étant plus petit que $1$, elle est plus grande. Ainsi, les hypersurfaces $t=\text{cte}$, $r=\text{cte}$ ont bien une surface physique, en mètres carrés, égale à $4\pi r^2$, mais $r$ n'est pas du tout une distance : même entre deux coquilles de rayons $r_1$ et $r_2$, et même en suivant juste le rayon sans faire de détour, la distance n'est pas $r_2-r_1$.
+
+\video{01:01:47}En chaque point de l'espace-temps, il y a une métrique lorentzienne, avec son cône de lumière qui définit des directions temporelles, nulles et spatiales. La coordonnée $r$ a l'air d'être un rayon, à cause de la symétrie sphérique et de la surface $4\pi r^2$, mais ce n'est pas pour autant la distance à un centre.
+
+\video{01:02:34}Pour comprendre la nature physique de cette solution, il faut s'intéresser à des choses physiques, et non à leur traduction dans une carte, que l'on peut manipuler à volonté : une tangente ou un arc tangente suffit à envoyer à l'infini ce qui est en fait tout près. Les géodésiques sont des objets concrets de ce type. Quelle que soit la manière dont elle est lue dans une carte, une courbe $\gamma$ de l'espace-temps est ou n'est pas une géodésique, c'est-à-dire vérifie ou non
+\[
+\nabla_{v_\gamma}v_\gamma=0 .
+\]
+Physiquement, les géodésiques sont précisément les lignes d'univers des corps en chute libre : géodésiques de genre espace\footnote{NdR : il faut lire « de genre temps » pour un corps massif.} pour un corps massif, géodésiques de genre lumière, ou nulles, pour la lumière et les particules de masse nulle.
+
+%=====================================================================
+\section*{Géodésiques nulles}
+
+\video{01:03:58}On s'intéresse aux géodésiques nulles, c'est-à-dire aux trajectoires des photons, dans la partie $(r,t)$ seulement, puisque rien de particulier ne se passe en $\theta$ et $\varphi$. Rappelons la métrique, sans la partie angulaire :
+\[
+g_{\mathrm{schw}}=-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,\dd t\otimes \dd t+\frac{1}{1-\dfrac{R_s}{r}}\,\dd r\otimes \dd r+\ldots
+\]
+
+\video{01:05:22}Notons d'abord ce qui se passe loin :
+\[
+r\gg R_s\ \longrightarrow\ \text{Minkowski}.
+\]
+Là, $t$ est une variable temporelle typique de Minkowski, et $r$ est vraiment un rayon. En effet, si l'on paramètre la courbe radiale précédente par $r$, sa longueur s'écrit
+\[
+\int_{r_1}^{r_2}\frac{r_2-r_1}{\sqrt{1-\dfrac{R_s}{r}}}\,\dd r\,,
+\]
+et, si $r_1$ et $r_2$ sont tous les deux grands devant $R_s$, la racine vaut $1$ et l'on retrouve bien $r_2-r_1$ entre les deux coquilles\footnote{NdR : quand on paramètre par $r$, le facteur $r_2-r_1$ est absorbé dans $\dd r=(r_2-r_1)\,\dd\lambda$ ; il faut lire $\displaystyle\int_{r_1}^{r_2}\frac{\dd r}{\sqrt{1-R_s/r}}$.}. On dit que l'espace-temps de Schwarzschild est \emph{asymptotiquement plat}.
+
+\video{01:06:44}Dans les régions qui se retrouvent dans cette carte avec une très grande coordonnée $r$, $t$ est donc un temps ordinaire et $r$ une distance ordinaire à un centre. Vu de l'extérieur, on peut pointer le trou noir du doigt : il est par là. Une fois l'horizon traversé, on ne peut plus, parce que la singularité est dans toutes les directions. Toutes les lignes d'univers qui ont traversé l'horizon finissent sur la singularité, en un temps fini.
+
+\video{01:07:53}Il est intéressant de regarder aussi ce qui se passe au premier ordre en $R_s/r$. Le coefficient de $\dd t\otimes \dd t$ fait intervenir $1-R_s/r$, et celui de $\dd r\otimes \dd r$ devient
+\[
+\frac{1}{1-\dfrac{R_s}{r}}\ \longrightarrow\ \Bigl(1+\frac{R_s}{r}\Bigr).
+\]
+Or on avait obtenu, dans la limite newtonienne,
+\[
+g=-\Bigl(1+\frac{2\phi}{c^2}\Bigr)\dd t\otimes \dd t+\Bigl(1-\frac{2\phi}{c^2}\Bigr)\bigl(\dd x\otimes \dd x+\dd y\otimes \dd y+\dd z\otimes \dd z\bigr),
+\]
+qui donne l'accélération $\vec a=-\overrightarrow{\mathrm{grad}}\,\phi$\footnote{NdR : il manque un facteur $c^2$ devant $\dd t\otimes\dd t$ : le premier terme est $-\bigl(1+2\phi/c^2\bigr)c^2\,\dd t\otimes\dd t$.}.
+
+\video{01:08:57}Donc, pour $r$ grand, non seulement $r$ se comporte comme une distance à un centre, mais la métrique de Schwarzschild décrit en fait une métrique avec un potentiel gravitationnel :
+\[
+\frac{2\phi}{c^2}=-\frac{R_s}{r},\qquad\text{soit}\qquad \phi=-\frac{R_sc^2}{2r}.
+\]
+Ce potentiel en $1/r$, on le connaît : c'est le potentiel newtonien créé par une masse, ponctuelle ou à symétrie sphérique, quand on est en dehors de la masse :
+\[
+\boxed{\;\phi=-\frac{GM}{r}\;}
+\]
+La métrique de Schwarzschild décrit donc exactement, pour $r\gg R_s$, le potentiel gravitationnel d'une distribution sphérique de masse totale $M$, avec
+\[
+\boxed{\;M=\frac{R_sc^2}{2G}\;}\qquad\longrightarrow\qquad
+\boxed{\;R_s=\frac{2GM}{c^2}\;}
+\]
+À l'ordre 0, on retrouve Minkowski ; à l'ordre 1, un potentiel newtonien.
+
+\video{01:12:11}La solution de Schwarzschild est la seule solution à symétrie sphérique dans le vide, pour un $R_s$ quelconque. Si l'on change $R_s$, on a un espace-temps formellement identique, mais dont les effets gravitationnels à grande distance sont différents : ils équivalent à l'attraction par une masse $M$ différente. Qu'il y ait de la matière ou non, c'est une solution du vide, et tout se passe comme si, vu de l'extérieur, on ressentait les effets gravitationnels d'une masse, puisqu'il y a une courbure : les géodésiques se rapprochent, etc. D'après le théorème de Gauss, en symétrie sphérique, peu importe que la masse soit ponctuelle ou non : dès que l'on est à l'extérieur, seule compte la masse totale à l'intérieur.
+
+\video{01:15:37}Inversement, si l'on part d'une masse $M$ à symétrie sphérique, on est à l'extérieur dans le vide et en symétrie sphérique, donc la métrique est celle de Schwarzschild, car il n'y en a pas d'autre. (Il pourrait y avoir en plus des ondes gravitationnelles, mais on suppose la situation stabilisée.) Dire que l'on a une masse $M$, c'est dire que l'on observe de loin l'attraction de Newton : c'est ainsi que l'on définit la masse gravitationnelle, égale à la masse inertielle par le principe d'équivalence. Il faut donc $R_s=2GM/c^2$. Pour le Soleil,
+\[
+M_\odot=2\cdot10^{30}\ \mathrm{kg}\ \longrightarrow\ R_s=3\ \mathrm{km}.
+\]
+
+\video{01:18:36}De même, quand on dit qu'un trou noir a telle masse, on veut dire que la métrique est celle-là : on définit la masse ainsi. Il pourrait y avoir des trous noirs natifs, massifs en ce sens, sans qu'il y ait jamais eu de matière tombée dedans. On verrait d'ailleurs que, vu de l'extérieur, la matière ne traverse jamais l'horizon.
+
+\video{01:20:05}\textbf{Oppenheimer, Snyder.} Ces auteurs ont étudié \douteux{(dans les années 1950)}\footnote{NdR : l'article d'Oppenheimer et Snyder date de 1939 ; le professeur hésitait sur la date.} l'effondrement d'une étoile. Dans les coordonnées $(r,t)$, dessinées comme si l'on pouvait avoir $r$ négatif, la matière est au départ distribuée sur un rayon beaucoup plus grand que le rayon de Schwarzschild.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[->] (-1.9,0) -- (2.7,0) node[right] {$r$};
+  \draw (0,0) -- (0,3); \draw[->] (0,2.9) -- (0,3.2) node[right] {$t$};
+  \draw[thick] plot[domain=0:3,samples=120] ({0.07*sin(\x*900)},\x);
+  \draw[dashed] (0.6,-3.0) -- (0.6,2.9);
+  \draw[dashed] (-0.6,-1.2) -- (-0.6,2.9);
+  \draw[thick] (0,0) to[out=-40,in=95] (2.1,-3.0) -- (2.1,-3.35);
+  \draw[thick] (0,0) -- (0,-3.35);
+  \draw[thick] (0,-3.0) -- (2.1,-3.0); \draw (0.05,-2.9) -- (2.05,-2.9);
+  \begin{scope}[shift={(5.6,0.6)}]
+    \draw (0,0) circle (0.85); \draw (0,0) circle (0.25);
+    \begin{scope}\clip (0,0) circle (0.72);
+      \draw[thick] (-0.75,0.25) -- (-0.1,0.7) -- (-0.6,-0.15) -- (0.45,0.5) -- (-0.45,-0.5) -- (0.65,0.1) -- (0.0,-0.7);
+    \end{scope}
+    \node at (1.35,1.1) {$\times$}; \node at (1.35,-2.3) {$\times$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Si l'on coupe d'un seul coup la pression à l'intérieur du Soleil, en arrêtant les réactions nucléaires, la matière va s'effondrer. Dans le cas du Soleil, d'autres types de pression se mettent en place, comme la pression de dégénérescence électronique. Mais si la masse est suffisamment grande, toute la matière finit par passer dans le rayon de Schwarzschild et aboutit sur la singularité. (Attention : sur la figure, $t$ n'est plus une grandeur temporelle dans la région $r<R_s$.)
+
+\video{01:22:07}Au départ, la masse est une masse au sens ordinaire, de la vraie matière avec des protons. Pendant l'effondrement, qui est un peu plus complexe qu'une chute libre à cause de la pression, il y a une quantité conservée, associée au champ de Killing : l'énergie de chaque particule se conserve pendant la traversée. On peut ainsi relier la masse finale du trou noir à la masse de départ. Pour un observateur extérieur, rien ne change : tant que l'on est à $r>R_s$ et que l'effondrement est sphérique, le champ gravitationnel reste le même, comme chez Newton, même si l'objet pulse. C'est en ce sens que la masse est la même, que l'objet soit condensé dans un petit rayon ou non.
+
+\video{01:24:37}Mais rien n'empêche qu'il existe dans l'univers des solutions quasi-Schwarzschild jusqu'à une certaine distance, avec une certaine valeur du rayon de Schwarzschild, donc de la masse équivalente, sans que jamais aucune matière au sens ordinaire n'y soit entrée : c'est une structure de l'espace-temps. Ce serait local ; il faut raccrocher plusieurs solutions de Schwarzschild lorsqu'il y a deux trous noirs, qui s'influencent, mais, dès que l'on est loin du rayon de Schwarzschild, on est en gros asymptotiquement plat. On peut dire alors qu'il y a de l'énergie dans le champ gravitationnel. Regarder comment l'objet agit gravitationnellement à l'infini est une façon de définir la masse, que l'on appelle \douteux{la masse ADM}.
+
+\video{01:26:28}Revenons aux géodésiques nulles, trajectoires des rayons lumineux, qui permettent de voir les limites du cône de lumière. On se restreint aux géodésiques radiales : soit une courbe $\gamma$ telle que
+\[
+x_{\mathrm{schw}}\circ\gamma(\lambda)=\bigl(t(\lambda),\,r(\lambda),\,\theta_0,\,\varphi_0\bigr),
+\qquad
+v_\gamma=(\dot t,\,\dot r,\,0,\,0).
+\]
+On écrit l'équation de la géodésique
+\[
+\ddot x^i+\Gamma^i{}_{jk}\,\dot x^j\dot x^k=0
+\]
+avec les $\Gamma^i{}_{jk}$ de cette métrique (il existe une façon plus simple de procéder, sans avoir à les calculer), et l'on obtient
+\[
+\Bigl(1-\frac{R_s}{r}\Bigr)\dot t=A,
+\]
+où $A$ est une constante. Si de plus la géodésique est nulle, alors
+\[
+g(v_\gamma,v_\gamma)=0
+\quad\longrightarrow\quad
+-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,\dot t^2+\frac{1}{1-\dfrac{R_s}{r}}\,\dot r^2=0 .
+\]
+
+\video{01:28:56}On a donc un $\dot r$ lié à $\dot t$, d'où l'on tire $r(t)$. On admet le résultat :
+\[
+t=\pm\Bigl[\,r+R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr|\,\Bigr]+\text{cte}.
+\]
+Le signe $\pm$ vient des carrés, et la constante d'une intégration\footnote{NdR : le facteur $c$ est omis au tableau ; le membre de gauche doit être $ct$ pour que la formule soit homogène.}. On peut tracer toutes ces géodésiques dans la carte $(r,t)$, ou $(r,ct)$, avec la ligne verticale $r=R_s$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=2.3cm]
+  \begin{scope}
+    \clip (-0.02,-1.95) rectangle (4.1,1.95);
+    % sortantes (+), r>Rs et r<Rs
+    \foreach \c in {-0.7,-2,-3.2,-4.4}
+      \draw[green!50!black,thick] plot[domain=-4:1.15,samples=90] ({1+exp(\x)},{1+exp(\x)+\x+\c});
+    \foreach \c in {1.6,0.8,0,-0.9}
+      \draw[green!50!black,thick] plot[domain=-4.5:0,samples=90] ({1-exp(\x)},{1-exp(\x)+\x+\c});
+    % entrantes (-)
+    \foreach \c in {-0.7,-2,-3.2,-4.4}
+      \draw[red!75!black,thick] plot[domain=-4:1.15,samples=90] ({1+exp(\x)},{-(1+exp(\x)+\x+\c)});
+    \foreach \c in {1,-0.4,-1.3}
+      \draw[red!75!black,thick] plot[domain=-4.5:0,samples=90] ({1-exp(\x)},{-(1-exp(\x)+\x)+\c});
+  \end{scope}
+  % sens de parcours : s = ln|r/Rs-1|
+  \foreach \s/\c in {-0.3/-0.7,0.35/-2,0.65/-3.2,1.0/-4.4}
+    {\draw[->,green!50!black,thick] ({1+exp(\s)},{1+exp(\s)+\s+\c}) -- ({1+exp(\s+0.06)},{1+exp(\s+0.06)+\s+0.06+\c});
+     \draw[->,red!75!black,thick] ({1+exp(\s)},{-(1+exp(\s)+\s+\c)}) -- ({1+exp(\s-0.06)},{-(1+exp(\s-0.06)+\s-0.06+\c)});}
+  \foreach \c in {1.6,0.8,0,-0.9}
+     \draw[->,green!50!black,thick] ({1-exp(-0.4)},{0.6-exp(-0.4)+\c}) -- ({1-exp(-0.3)},{0.7-exp(-0.3)+\c});
+  \foreach \c in {1,-0.4,-1.3}
+     \draw[->,red!75!black,thick] ({1-exp(-0.4)},{-(0.6-exp(-0.4))+\c}) -- ({1-exp(-0.3)},{-(0.7-exp(-0.3))+\c});
+  % axes
+  \draw[->] (0,-2) -- (0,2.15) node[left] {$t$};
+  \draw[->] (0,0) -- (4.35,0) node[below] {$r$};
+  \draw[dashed,thick] (1,-2) -- (1,2.05);
+  % cônes de lumière, r>Rs (vers le haut) : dt/dr = +-r/(r-1)
+  \foreach \r/\t in {1.703/0.65,1.465/0,2/0,2.32/0.6,2.32/-0.6,2.68/0}
+    {\pgfmathsetmacro{\w}{0.2*(\r-1)/\r}
+     \draw[thick,fill=white,fill opacity=0.6] (\r,\t) -- ({\r+\w},{\t+0.2}) arc[start angle=0,end angle=180,x radius=\w,y radius=0.04] -- cycle;
+     \draw[thick] ({\r+\w},{\t+0.2}) arc[start angle=0,end angle=-180,x radius=\w,y radius=0.04];}
+  % cônes r<Rs (vers r=0)
+  \foreach \r/\t in {0.738/0.2,0.508/-0.2}
+    {\pgfmathsetmacro{\w}{0.13*\r/(1-\r)/1.6}
+     \draw[thick,fill=white,fill opacity=0.6] (\r,\t) -- ({\r-0.13/1.6},{\t+\w}) arc[start angle=90,end angle=270,x radius=0.035,y radius=\w] -- cycle;
+     \draw[thick] ({\r-0.13/1.6},{\t+\w}) arc[start angle=90,end angle=-90,x radius=0.035,y radius=\w];}
+  \draw[gray] (0.45,0.2) -- (0.95,0.2); \draw[gray] (0.738,-0.05) -- (0.738,0.5);
+  \node[below] at (1,-2) {$R_s$};
+  % légende
+  \node[green!50!black,right] at (4.15,1.2) {$+$ : sortantes};
+  \node[red!75!black,right] at (4.15,-1.2) {$-$ : entrantes};
+\end{tikzpicture}
+\end{center}
+
+\video{01:31:05}Avec le signe $+$ (en vert), on obtient ce que l'on appelle les \emph{géodésiques sortantes}. Il est intéressant de remarquer que, dans la région $r<R_s$, elles sont appelées sortantes mais ne sortent pas du tout : elles tombent toutes vers $r=0$.
+
+\video{01:32:46}Avec le signe $-$ (en rouge), on obtient les \emph{géodésiques entrantes}. Un photon envoyé depuis l'extérieur vers le trou noir va vers les $r$ décroissants, et $t$, qui reste là une variable temporelle, croît. De l'autre côté, pour $r<R_s$, ces géodésiques ont l'air de revenir de l'infini.
+
+\video{01:34:05}On voit tout de suite que la carte de Schwarzschild a un problème en $r=R_s$ : certaines géodésiques vont à l'infini, et d'autres reviennent de l'infini. Et si c'étaient les mêmes ? C'est ce que montre un changement de variable, celui des coordonnées d'Oppenheimer--Finkelstein\footnote{NdR : il s'agit des coordonnées d'Eddington--Finkelstein.} :
+\[
+t'=t-R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr| ,
+\]
+$r$ étant inchangé. Les géodésiques entrantes s'écrivent alors\footnote{NdR : pour que les géodésiques entrantes $ct=-r-R_s\ln|r/R_s-1|+\text{cte}$ deviennent $ct'=-r+\text{cte}$, il faut le signe $+$ : $ct'=ct+R_s\ln|r/R_s-1|$. Avec le signe $-$ écrit au tableau, ce sont les géodésiques sortantes qui deviennent des droites, $ct'=r+\text{cte}$.}
+\[
+ct'=-r+\text{cte} .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[->] (-1.4,0) -- (4.4,0) node[below] {$r$};
+  \draw[->] (0,-1.5) -- (0,3.3) node[right=6pt] {$t'$};
+  \draw[dashed,blue!70!black,thick] (1.2,-2.0) -- (1.2,3.0);
+  \node[blue!70!black,below right] at (1.35,-0.05) {$R_s$};
+  \foreach \c/\e in {3.1/4.3,2.1/3.6,0.9/2.8}
+    {\draw[red!75!black,thick] (0,\c) -- (\e,\c-\e);
+     \draw[red!75!black,thick,fill=white] (1.2,\c-1.2) circle (0.08);}
+\end{tikzpicture}
+\end{center}
+
+\video{01:35:32}On suit alors une ligne à $45$ degrés, comme en Minkowski, et la géodésique continue en ligne droite de l'autre côté de $R_s$. Le point $r=R_s$ n'existe pas dans la carte de Schwarzschild, parce qu'il correspond à $t=\infty$ ; mais c'est juste que $t$ n'est pas la bonne variable. C'est exactement comme avec $\tan\theta$ : c'est un point du monde qui n'est pas visible dans la carte. On ajoute ce point, ce qui donne une extension de la carte de Schwarzschild, et il n'y a plus aucun problème.
+
+\video{01:36:50}La métrique explose donc en $r=R_s$ parce que l'on a pris des coordonnées qui explosent à cet endroit-là, alors qu'il ne se passe rien dans le vrai monde. En effet, quand on s'approche de $r=R_s$, la courbure se comporte tout à fait normalement : elle tend vers la même valeur des deux côtés.
+
+\video{01:37:32}Dans la carte de Schwarzschild, on peut voir les cônes de lumière, puisque les géodésiques nulles sont le bord du cône. Loin de l'horizon, on a en gros Minkowski. Quand on s'approche de $R_s$, on a l'impression que les cônes se rétrécissent ; on l'entend partout, mais cela ne veut rien dire, c'est un effet de la carte : si l'on dilatait la carte, ils seraient évasés. Pour $r<R_s$, les cônes sont couchés vers $r=0$. Une particule peut très bien y aller vers l'avenir à $t=\text{cte}$, puisque $t$ n'y est pas une coordonnée temporelle. En revanche, $r=\text{cte}$ est impossible : on serait en dehors du cône de lumière.
+
+\end{document}

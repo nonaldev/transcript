@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/CG-Vx50PUAg?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/CG-Vx50PUAg}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+\title{Relativité Générale (2026) -- Séance 13a\\[1ex]
+\large Chap. 8 : symétries, flots, pullback, pushforward, dérivée de Lie,\\ champs de Killing, grandeurs conservées}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:02:31}Le titre du chapitre contient beaucoup de notions, dont plusieurs sont surtout de nature mathématique : les flots, la dérivée de Lie, les champs de Killing. Ce qui intéresse la physique, ce sont les symétries et les grandeurs conservées, mais on ne peut en parler de façon sensée qu'à travers ces notions : c'est pour cela qu'il faut les introduire. L'essentiel est d'expliciter l'ensemble du formalisme ; les applications viendront dans le chapitre suivant.
+
+\section*{La constante cosmologique}
+
+\video{00:03:28}Le cas de la constante cosmologique n'a pas encore été évoqué. On peut toujours ajouter un tel terme aux équations d'Einstein :
+\[
+\underbrace{R_{\mu\nu}-\frac12\,g_{\mu\nu}R}\;+\;\underbrace{\Lambda\,g_{\mu\nu}}\;=\;\frac{8\pi G}{c^4}\,T_{\mu\nu}.
+\]
+On obtient ce terme supplémentaire en ajoutant une constante dans l'action d'Einstein--Hilbert, c'est-à-dire l'action de l'espace-temps, intégrée dans une carte avec l'élément de volume invariant (donc corrigée du jacobien) :
+\[
+S_{\text{E-H}}=\frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,\bigl(\underset{\substack{\uparrow\\ \text{Ricci}}}{R}-\underset{\substack{\uparrow\\ \text{cste}}}{2\Lambda}\bigr),
+\qquad \delta S=0 .
+\]
+Le facteur $1/(16\pi G)$ est la normalisation par rapport au lagrangien de matière, donc la constante de couplage\footnote{NdR : la normalisation $1/(16\pi G)$ correspond à $c=1$, alors que l'équation du tableau garde le facteur $1/c^4$.}. Le scalaire de Ricci $R$ est le scalaire le plus simple que l'on puisse construire à partir de la courbure, c'est-à-dire de la métrique et de ses dérivées jusqu'à l'ordre 2, linéaire en l'ordre 2 pour que les équations du mouvement soient elles-mêmes du deuxième ordre. En variant par rapport à $g_{\mu\nu}$, on écrit $\delta S$ sous la forme $(\;\cdots\;)\,\delta g^{\mu\nu}$, et la parenthèse contient simplement un terme de plus.
+
+\video{00:05:33}Ni Einstein ni Hilbert n'ont procédé ainsi au début : il paraît plus naturel de ne mettre que $R$, qui dépend de la connexion, donc de la métrique via la connexion de Levi-Civita, tandis que $\Lambda$ est une constante qui semble sans lien avec la géométrie de l'espace-temps. Mais rien n'interdit d'ajouter un terme constant à la densité de lagrangien : cela ne contredit pas le fait que la physique est au deuxième ordre, et si l'on veut être le plus général possible, ce terme peut être là. Les observations cosmologiques semblent dire qu'il est là : il existe un effet, une accélération de l'expansion (suivant le signe de $\Lambda$), qui s'explique très simplement par sa présence. Rien ne prédit la valeur de $\Lambda$ ; c'est une grandeur à mesurer, tout comme $G$, qui est un couplage entre matière et espace-temps.
+
+\video{00:07:49}Ce terme a un statut particulier : on peut aussi le faire passer dans le membre de droite. On considère alors que les équations sont celles d'Einstein, mais que le tenseur énergie-impulsion contient un terme de plus\footnote{NdR : au facteur de couplage près ; le terme qui s'ajoute à $T_{\mu\nu}$ est $-\frac{c^4}{8\pi G}\,\Lambda\,g_{\mu\nu}$.},
+\[
+T_{\mu\nu}\;\longrightarrow\;-\Lambda\,g_{\mu\nu}\qquad\text{(énergie noire)}.
+\]
+C'est la même équation, lue de deux façons. Ou bien $\Lambda g_{\mu\nu}$ relève de la géométrie et vient d'un terme constant dans l'action de l'espace-temps ; ou bien il n'y a pas de $\Lambda$ dans l'action, mais il y a, distribué dans l'univers, un champ matériel dont le tenseur énergie-impulsion est celui-là. C'est ce que le langage cosmologique standard appelle l'énergie noire : un champ de matière qui ne produit rien de particulier, sauf des effets gravitationnels, puisqu'il modifie l'équation reliant la matière à la géométrie, et donc l'expansion de l'univers. Cette expansion s'obtient en appliquant les équations d'Einstein à l'univers entier, sous l'hypothèse d'une symétrie spatiale maximale (homogénéité et isotropie).
+
+\video{00:10:00}Le statut de $\Lambda$ n'est pas clair, parce qu'on peut potentiellement l'interpréter comme l'énergie du vide. Un oscillateur harmonique quantique ne peut pas avoir une énergie nulle : une particule ne peut pas être localisée au minimum du potentiel avec une impulsion nulle, car il n'existe pas d'état propre simultané de la position et de l'impulsion, dont les opérateurs ne commutent pas :
+\begin{center}
+\begin{minipage}{.4\linewidth}
+\[
+\begin{gathered}
+\Delta x\,\Delta p\geq\frac{\hbar}{2}\\[1ex]
+[x,p]=i\hbar
+\end{gathered}
+\]
+\end{minipage}
+\begin{minipage}{.4\linewidth}
+\centering
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw[->] (-1.5,0)--(1.7,0);
+\draw[->] (0,-.3)--(0,2);
+\draw[thick] plot[domain=-1.05:1.05,samples=40] (\x,{1.5*\x*\x});
+\fill (0,0) circle (1.5pt);
+\node at (1.7,1.2) {$\dfrac{\hbar\omega}{2}$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+Le plus bas niveau d'un oscillateur de pulsation $\omega$ est donc $\hbar\omega/2$. Dès lors qu'il y a des champs quantiques, il y a une énergie liée à la nature quantique de la réalité.
+
+\video{00:11:35}Or, en relativité générale, l'énergie est source de la géométrie. Même sans champ de matière, c'est-à-dire avec $T_{\mu\nu}=0$, les champs fondamentaux sont là, dans leur état fondamental ; parler de matière, c'est parler d'excitations de ces champs. De ce point de vue, l'état fondamental contient déjà de l'énergie, l'énergie de point zéro ou énergie du vide, et il devrait y avoir un terme qui influe sur la géométrie. Le problème est que, si l'on essaie d'estimer cette densité d'énergie du vide, en joules par mètre cube, on trouve une grandeur monstrueuse, supérieure de 120 ou 123 ordres de grandeur à ce que l'on mesure pour $\Lambda$.
+
+\video{00:13:27}Deux attitudes sont possibles. Ou bien il existe des symétries cachées, par exemple une supersymétrie, qui annulent des termes et ramènent l'énergie de point zéro à la valeur observée ; rien n'est très convaincant, et la recherche de la supersymétrie n'a apparemment pas abouti. Ou bien l'énergie du vide ne se couple pas à la gravitation. Son statut n'est manifestement pas clair : il faut renormaliser, avec des procédures (la somme des $n$ égale à $-\frac{1}{12}$, la force de Casimir) qui décrivent des effets mesurables mais restent effectives. S'attendre à ce qu'elle entre dans une équation classique au même titre qu'une énergie standard paraît assez naïf. L'énergie du vide a-t-elle un sens classiquement, et si oui, se couple-t-elle à la géométrie via une composante de $T_{\mu\nu}$ ? La question est ouverte.
+
+\video{00:16:14}L'équation avec $\Lambda$ est la plus générale au deuxième ordre. Le théorème de Cartan, étendu depuis par le théorème de Lovelock, caractérise le seul tenseur de rang 2 qui dépend de la métrique et de ses dérivées premières et secondes, qui est linéaire dans les dérivées secondes, et qui est de divergence nulle. Cette dernière condition est imposée par la conservation de l'énergie, $\nabla_\mu T^{\mu\nu}=0$ ; c'est elle qui a conduit Einstein à compléter son premier terme $R_{\mu\nu}$ par $-\frac12 g_{\mu\nu}R$. On demande en outre qu'il n'y ait pas de matière lorsqu'il n'y a pas de gravitation : pour
+\[
+g_{\mu\nu}=\eta_{\mu\nu},
+\]
+métrique sans courbure, le membre de gauche doit être nul. Le seul tenseur possible est alors celui d'Einstein, $G^{\mu\nu}$.
+
+\video{00:18:05}Si l'on relâche cette dernière exigence, on peut ajouter un terme proportionnel à la métrique :
+\[
+\nabla_\mu\bigl(G^{\mu\nu}+\douteux{c}\,g^{\mu\nu}\bigr)=0,
+\]
+puisque la connexion est compatible avec la métrique ($\nabla g=0$). Le terme que l'on ajoute ainsi peut lui-même être interprété comme de la matière, uniforme partout et proportionnelle à $g_{\mu\nu}$ : les deux interprétations de $\Lambda$ sont cohérentes entre elles, et c'est pourquoi l'interprétation n'est pas claire. On peut d'ailleurs répartir le terme comme on veut entre les deux membres, par exemple\footnote{NdR : dans le membre de droite, le tableau porte seulement $-\Lambda/2$ ; il manque le facteur $g_{\mu\nu}$.}
+\[
+R_{\mu\nu}-\frac12\,g_{\mu\nu}R+\frac{\Lambda}{2}\,g_{\mu\nu}=\frac{8\pi G}{c^4}\,T_{\mu\nu}-\frac{\Lambda}{2},
+\]
+ou encore un tiers d'un côté et deux tiers de l'autre. Il peut aussi y avoir à la fois une constante cosmologique et une énergie du vide, dont l'équation d'état pourrait évoluer au fil du temps. Rien de tout cela n'est établi.
+
+\section*{Qu'est-ce qu'une symétrie ?}
+
+\video{00:19:51}Les équations d'Einstein portent sur $g_{\mu\nu}$ : leur membre de gauche contient ses dérivées premières et secondes ainsi que des termes au carré. Les tenseurs étant symétriques, ce sont 10 équations aux dérivées partielles, non linéaires et couplées : on ne sait pas les résoudre. La seule chance d'y parvenir est d'exprimer des symétries, ce qui suppose de définir ce que c'est. Il en va toujours ainsi en physique : pour calculer des choses intéressantes, on regarde les quantités conservées. En physique newtonienne, la conservation du moment cinétique, de l'impulsion ou de l'énergie fournit les intégrales premières du mouvement, qui donnent accès à des résultats sans avoir à résoudre toutes les équations du mouvement.
+
+\video{00:21:31}Qu'est-ce qu'une symétrie ? Une première réponse est : une \emph{invariance par changement}, ou par \emph{transformation}. On fait une transformation, et quelque chose ne change pas. Il reste alors deux problèmes : qu'est-ce qu'une transformation, et qu'est-ce qu'un changement, c'est-à-dire comment comparer les choses avant et après ? La symétrie sphérique en est un exemple : dans le vide, elle a pour conséquence qu'il n'y a finalement qu'une solution, celle de Schwarzschild.
+
+\video{00:23:06}\textbf{Transformation $\to$ changement de carte ?} On pense aux symétries de l'espace-temps de Minkowski : translations, rotations, boosts (changements de référentiel). La question est de savoir comment on les définit. Soit un ouvert $\mathcal U$ d'une variété, muni d'une carte $x$ à valeurs dans $\mathbb R^n$ : une région, avec une courbe tracée dedans, y prend une certaine forme. Dans une autre carte $y$, à valeurs dans une autre copie de $\mathbb R^n$, la forme sera différente.
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round,line join=round]
+\draw[thick] plot[smooth cycle,tension=.75] coordinates {(-1.7,-1.1)(-2.4,.2)(-1.3,1.25)(.8,1.1)(2.4,.2)(2,-.35)(.3,-.05)(-1.3,-.15)};
+\draw plot[smooth cycle,tension=.8] coordinates {(-1.7,.35)(-.9,.8)(.9,.55)(.2,.2)(-1.1,.05)};
+\node at (-1.65,.85) {$\mathcal U$};
+\begin{scope}
+\clip plot[smooth cycle,tension=.8] coordinates {(-1.7,.35)(-.9,.8)(.9,.55)(.2,.2)(-1.1,.05)};
+\foreach \a in {-1.9,-1.6,...,.6} \draw[gray] (\a,0)--++(.7,.8);
+\end{scope}
+\draw[red!70!black,thick] (-1.3,.3) .. controls (-.9,.7) and (-.6,.1) .. (.1,.5);
+\draw[->] (-.8,.2)--node[right,pos=.6]{$x$}(-.8,-2);
+\draw[->] (-.1,.3)--node[right,pos=.55]{$y$}(1.9,-1.8);
+\begin{scope}[shift={(-1.6,-4)}]
+\draw[->] (0,-.1)--(0,1.7) node[left]{$\mathbb R^n$};\draw[->] (-.1,0)--(1.9,0);
+\draw plot[smooth cycle,tension=.8] coordinates {(.2,.8)(.7,1.15)(1.6,.45)(.7,.35)};
+\draw[red!70!black,thick] (.45,.7) .. controls (.8,1.1) and (.7,.3) .. (1.2,.7);
+\end{scope}
+\begin{scope}[shift={(1.7,-4)}]
+\draw[->] (0,-.1)--(0,1.8) node[left]{$\mathbb R^n$};\draw[->] (-.1,0)--(2.1,0);
+\draw plot[smooth cycle,tension=.8] coordinates {(.5,.2)(.4,.9)(.9,1.65)(1.6,1.5)(1.55,1.1)(1,.95)(.9,.35)};
+\draw[red!70!black,thick] (.65,.4) .. controls (.6,1.2) and (1.3,1) .. (1.35,1.45);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Mais la carte fait ce qu'elle veut, et changer de carte ne change pas la réalité.
+
+\video{00:26:54}\textbf{Transformation $\to$ application.} Il s'agit donc d'une application, mais de quoi dans quoi ? On peut penser à une application linéaire $T_pM\to T_pM$ : dans l'espace tangent, qui est un espace vectoriel, le mot « linéaire » a un sens, alors qu'il n'en a guère sur la variété. Il n'est pas nécessaire non plus que l'application, appliquée deux fois, redonne l'identité : une rotation de 45 degrés répétée deux fois est une rotation de 90 degrés. Ce que l'on cherche est une transformation active dans l'espace physique, qui envoie chaque point sur un autre point : une application $f$ de $M$ dans $M$.
+
+\video{00:30:42}On demande que cette application soit bijective (deux points ne se retrouvent pas au même endroit et il ne manque aucun point à l'arrivée), continue et différentiable, afin de garder toute la structure : c'est le même espace-temps. L'application $f$ est donc un \emph{difféomorphisme}. La différentiabilité de $M$ dans $M$ se lit dans des cartes, la seconde pouvant être la même que la première :
+\begin{center}
+\begin{tikzcd}[column sep=large,row sep=large]
+M \arrow[r,"f"] \arrow[d,"x"'] \arrow[d,dashed,bend right=60,"z"'] & M \arrow[d,"y"] \arrow[d,dashed,bend left=60,"\ell"]\\
+\mathbb R^n & \mathbb R^n
+\end{tikzcd}
+\qquad\qquad $y\circ f\circ x^{-1}\quad \mathcal C^\infty$
+\end{center}
+Avec d'autres cartes $z$ et $\ell$, la conclusion est la même, puisque les cartes de l'atlas sont $\mathcal C^\infty$-compatibles : il est objectif de dire que $f$ est $\mathcal C^\infty$. Les coordonnées d'un point et de son image dépendent de la carte, mais $f$ elle-même n'en dépend pas, et une courbe lisse reste lisse après la transformation.
+
+\video{00:33:39}Reste à définir la symétrie. On ne peut pas le faire dans une carte : une transformation telle que $x\to -x$, écrite dans une carte $x$, n'a aucune raison de se traduire par $y\to -y$ dans une autre. Il va falloir définir les choses sur la variété.
+
+\video{00:34:18}Dans l'espace usuel, la situation est plus simple. Un disque posé dans $\mathbb R^3$ a clairement une symétrie de rotation : on le fait tourner d'un angle quelconque, et c'est encore le même objet. Tourner a ici un sens : chaque vecteur est transformé selon
+\[
+\overrightarrow{OM'}=\mathsf M\,\overrightarrow{OM},\qquad \mathsf M\in O(n,\mathbb R),
+\]
+où la matrice orthogonale $\mathsf M$ (le produit de sa transposée par elle-même vaut l'identité) est définie par le fait qu'elle préserve la métrique : la norme des vecteurs et les angles entre eux. C'est une isométrie. Les rotations sont les isométries qui conservent un point\footnote{NdR : les réflexions conservent aussi un point et appartiennent à $O(n,\mathbb R)$ ; les rotations sont les éléments de déterminant $+1$.} ; les translations sont aussi des isométries. On définit de la même manière les symétries de l'espace-temps de Minkowski : l'ensemble des transformations qui préservent $\eta_{\mu\nu}$ comprend les rotations et les boosts, et, avec les translations, forme le groupe de Poincaré. Un objet est symétrique si, moyennant un renommage des points, rien n'a changé après la transformation.
+
+\video{00:38:25}Pour l'espace-temps, on veut donc savoir si, après la transformation, la métrique est encore la même. Dans un espace affine, c'est facile : deux points définissent un vecteur, leurs transformés en définissent un autre, et l'on peut comparer ces deux vecteurs, constater que la norme et les angles sont conservés, et parler objectivement de symétrie. Dans une variété, il n'y a pas de vecteur entre deux points. On ne peut que se placer dans une carte et y faire une rotation, au sens de $\mathbb R^n$ :
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round,line join=round]
+\begin{scope}
+\clip (0,0) circle (.85);
+\foreach \a in {-1.8,-1.4,...,1.4} \draw[gray] (\a,-1)--++(1.3,2);
+\end{scope}
+\draw[thick] (0,0) circle (.85);
+\draw[red!70!black,thick] (110:.62) arc (110:165:.62);
+\draw[red!70!black,thick] (15:.62) arc (15:60:.62);
+\draw[red!70!black,thick,->] (235:.65) arc (235:300:.65);
+\draw[->] (-.35,-1)--(-1.3,-2.5);
+\draw[->] (.35,-1)--(1.3,-2.5);
+\begin{scope}[shift={(-2.6,-4.3)}]
+\draw[->] (0,-.15)--(0,1.8);\draw[->] (-.15,0)--(1.9,0);
+\begin{scope}\clip (.95,.9) ellipse (.55 and .7);
+\foreach \a in {-.6,-.3,...,1.4} \draw[gray] (\a,.1)--++(1,1.6);\end{scope}
+\draw[thick] (.95,.9) ellipse (.55 and .7);
+\draw[red!70!black,thick] (.65,.5) to[bend right=30] (1.15,.45);
+\draw[red!70!black,thick] (1.1,1.3) to[bend left=30] (1.33,.95);
+\end{scope}
+\begin{scope}[shift={(1.1,-4.3)}]
+\draw[->] (0,-.15)--(0,1.8);\draw[->] (-.15,0)--(2.2,0);
+\draw[thick] plot[smooth cycle,tension=.8] coordinates {(.2,1.2)(.6,1.6)(.95,1.35)(1.15,.95)(1.7,1)(1.8,.55)(1.2,.25)(.75,.55)(.65,1.1)(.35,1.3)};
+\draw[red!70!black,thick] (.9,.5)--(.95,.75) (1.15,.7)--(1.35,.75) (1.4,.4)--(1.6,.7);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Dans une carte fidèle, au sens naïf, une rotation de l'objet, de 30 degrés par exemple, ressemble à une rotation. Mais le même objet a une tout autre allure dans une autre carte, et la rotation physique n'y est plus du tout une rotation des coordonnées. On n'a donc pas de notion de rotation définie dans la variété ; elle ne l'est que dans les cartes, et elle change avec elles.
+
+\video{00:41:37}En résumé, la transformation est un difféomorphisme, qui préserve la structure différentielle, et l'on veut pouvoir dire qu'après elle, c'est le même espace-temps. Or ce qui caractérise la géométrie de l'espace-temps, c'est la métrique : il faut trouver un moyen de dire que c'est la même métrique. La métrique est un tenseur de rang $(0,2)$ : elle prend deux vecteurs et donne un nombre. La différence fondamentale avec l'espace affine est que l'on ne peut plus comparer des vecteurs d'un point à un autre. On pourrait penser au transport parallèle, donc à la dérivée covariante, mais il dépend du chemin dès qu'il y a de la courbure. Ce ne sera pas une vraie comparaison : il faut les notions de pullback et de pushforward.
+
+\section*{1) Pullback d'une fonction par \texorpdfstring{$\phi$}{phi}}
+
+\video{00:45:17}Un vecteur est un objet local, défini en un point, qui agit sur les fonctions. Des vecteurs pris en des points différents agissent sur des fonctions qui ne sont pas définies au même endroit ; pour les comparer, il faut ramener des fonctions d'un endroit à un autre. Pour l'espace-temps, la variété d'arrivée sera la même que la variété de départ, mais la définition est beaucoup plus large, et ce n'est pas plus compliqué. Elle permet au passage de fabriquer la métrique induite sur une variété plongée dans une autre.
+
+\video{00:46:40}Soit
+\[
+M\xrightarrow{\;\phi\;}N,\qquad \phi\in\mathcal C^\infty,\qquad \dim M=m,\quad \dim N=n .
+\]
+On ne suppose pas que $\phi$ est un difféomorphisme, car $M$ et $N$ n'ont pas nécessairement la même dimension. Soit de plus une fonction lisse sur $N$, $f\in\mathcal C^\infty(N)$, $f:N\to\mathbb R$.
+
+\medskip\noindent\textbf{\underline{Déf.}} : le pullback de $f$ par $\phi$ est
+\[
+\begin{aligned}
+\phi^*(f)\in\mathcal C^\infty(M):\quad M&\longrightarrow\mathbb R\\
+p&\longrightarrow f\circ\phi(p).
+\end{aligned}
+\]
+
+\video{00:49:13}À partir d'une fonction définie sur $N$, on obtient ainsi une fonction définie sur $M$ : on va d'abord dans $N$, puis on prend l'image par $f$. Elle est lisse, comme composée de fonctions $\mathcal C^\infty$. En abrégé, $f\to\phi^*f=f\circ\phi$.
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw[thick] (0,0) ellipse (1.1 and .65); \node at (-.9,.95) {$M$};
+\draw[thick] (5,0) ellipse (1.1 and .8); \node at (6,1) {$N$};
+\fill (-.1,-.2) circle (1.5pt) node[below]{$p$};
+\draw[->,thick] (-.1,-.2)--(-.35,.3);
+\draw[->,thick] (-.1,-.2)--(.3,.3);
+\fill (4.9,-.15) circle (1.5pt) ; \node at (4.55,-1.05) {$\phi(p)$};
+\draw[->,thick] (4.9,-.15)--(5.55,.3);
+\draw[->,thick] (4.9,-.15)--(4.65,.4);
+\draw[->] (.6,.25) to[bend left=25] node[above]{$\phi$} (4.4,.2);
+\draw[->] (5.2,-.4)--node[right]{$f$}(5.2,-2);
+\draw[->] (.6,-.4)--node[below left]{$f\circ\phi$}(4.9,-2.05);
+\node at (5.35,-2.3) {$\mathbb R$};
+\end{tikzpicture}
+\end{center}
+S'il n'y avait que cela, il ne serait pas nécessaire d'introduire une notation. Mais cette opération permet, en sens inverse, de transformer un vecteur de $M$ en un vecteur de $N$.
+
+\section*{2) Pushforward d'un vecteur}
+
+\video{00:51:05}L'application $\phi$ engendre une application linéaire de $T_pM$ dans $T_{\phi(p)}N$, c'est-à-dire de l'espace tangent au point $p$ dans l'espace tangent à la variété image au point image. À $X\in T_pM$, on associe son pushforward $\phi_*X$, avec l'étoile en bas par convention (elle est en haut pour le pullback). Pour se repérer, on peut imaginer que la pente naturelle descend : on pousse vers le bas (pushforward), on ramène vers le haut (pullback).
+
+\video{00:53:10}Un vecteur tangent à $N$ est une dérivation directionnelle : il agit linéairement sur les fonctions de $\mathcal C^\infty(N)$ pour donner un nombre. Il faut donc dire comment $\phi_*X$ agit sur une fonction $f$ quelconque. Or $X$ ne peut pas agir sur $f$, puisqu'il agit sur les fonctions définies sur $M$ ; mais il peut agir sur le pullback de $f$ :
+\[
+\begin{aligned}
+X\in T_pM\;\to\;\phi_*X:\quad \mathcal C^\infty(N)&\longrightarrow\mathbb R\\
+f&\longmapsto X(\phi^*f)=X(f\circ\phi).
+\end{aligned}
+\]
+
+\video{00:54:40}Un vecteur en $p$ donne donc automatiquement un vecteur au point image. On voit apparaître l'idée qu'un vecteur en $\phi(p)$ peut être « le même » qu'un vecteur en $p$, s'il en est le pushforward ; mais il n'est le même que vis-à-vis de $\phi$. Une autre application $\phi$ n'arriverait en général même pas au même point.
+
+\section*{3) Pullback d'un covecteur}
+
+\video{00:56:59}Le but est à terme de ramener la métrique : on fera une transformation, on ramènera la métrique, et on regardera si c'est la même qu'au départ. Soit d'abord un covecteur, ou forme linéaire, au point d'arrivée : $\omega\in T^*_{\phi(p)}N$. On veut définir un covecteur au point de départ, $\phi^*\omega\in T^*_pM$, donc une forme linéaire agissant sur les vecteurs de $M$. On pose
+\[
+\boxed{\;(\phi^*\omega)(\underset{\in\,T_pM}{X})\equiv\omega(\phi_*X)\;}
+\]
+La forme ramenée donne sur un vecteur de $M$ le résultat que la forme de départ donne sur le vecteur poussé dans $N$.
+
+\video{01:00:50}Une application $\phi$ quelconque permet de pousser des vecteurs, mais pas de les ramener ; elle permet de ramener des fonctions, mais pas de les pousser. Une fonction définie sur $M$ ne permet pas en effet d'en définir une sur $N$, par exemple parce que certains points de $N$ peuvent ne jamais être atteints. Si $\phi$ est bijective, en revanche, le pushforward d'une fonction est le pullback par la fonction inverse\footnote{NdR : pour obtenir une fonction lisse, il faut que $\phi^{-1}$ soit elle aussi $\mathcal C^\infty$, donc que $\phi$ soit un difféomorphisme ; la bijectivité ne suffit pas.}, et il n'y a plus de problème. En résumé, la fonction, on la ramène ; le vecteur, on le pousse ; le covecteur, on le ramène. Ces correspondances sont canoniques dès lors que $\phi$ est donnée.
+
+\video{01:03:17}Pour les symétries, on prendra ensuite une application $\phi$ de $M$ dans $M$, qui sera un difféomorphisme. On partira de la métrique au point $\phi(p)$, on la ramènera au point $p$, et on demandera si c'est la même : c'est $\phi$ qui sera, ou non, une symétrie.
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw[thick] (0,0) circle (1); \node at (-.8,1.1) {$M$};
+\fill (-.1,.35) circle (1.5pt) node[left]{$p$};
+\fill (.1,-.5) circle (1.5pt) node[left]{$\phi(p)$};
+\draw[->] (-.1,.35) .. controls (.6,1.7) and (2.2,.7) .. (1.5,-.1) .. controls (1.2,-.5) and (.7,-.6) .. (.15,-.5);
+\node at (2.05,.4) {$\phi$};
+\node at (4.2,0) {$\phi^*g=g$};
+\end{tikzpicture}
+\end{center}
+On pourra aussi avoir tout un groupe continu de symétries, comme les rotations, où l'on peut tourner d'un peu ou de beaucoup : dans un plan, c'est un groupe à un paramètre. On verra comment relier de tels groupes à des flots de champs de vecteurs.
+
+\section*{4) Pullback d'une métrique}
+
+\video{01:05:59}La métrique est un tenseur de rang $(0,2)$. Lorsque $\phi$ est un difféomorphisme, on peut en fait ramener et pousser des tenseurs de n'importe quel rang, mais c'est la métrique qui importe ici. On part d'une métrique $g_N$ sur $N$ et l'on veut en faire une métrique $g_M$ sur $M$ :
+\[
+g_N\ \text{tenseur }(0,2)\text{ sur }N,\quad g_N\in\Gamma\bigl(T^{(0,2)}N\bigr)
+\qquad\longrightarrow\qquad
+g_M\in\Gamma\bigl(T^{(0,2)}M\bigr).
+\]
+La définition se fait point par point. Pour\footnote{NdR : au sens où $X$ et $Y$ sont chacun dans $T_pM$.} $(X,Y)\in T_pM$, on ne dispose que des produits scalaires de l'espace d'arrivée ; on y pousse donc les deux vecteurs :
+\[
+g_M(X,Y)\equiv g_N(\phi_*X,\phi_*Y).
+\]
+Cette construction est très importante, bien au-delà des symétries : elle permet d'importer une métrique d'un espace vers un autre\footnote{NdR : pour $\phi$ seulement $\mathcal C^\infty$, le pullback est toujours un tenseur $(0,2)$ symétrique, mais il peut être dégénéré ; pour obtenir une métrique, il faut au moins que $\phi$ soit une immersion (et, si $g_N$ n'est pas définie positive, que la restriction soit non dégénérée).}.
+
+\subsection*{Ex. : métrique induite par plongement}
+
+\video{01:09:12}On considère la sphère $S^2$ plongée dans l'espace $\mathbb R^3$ euclidien, avec un rayon $R$ constant :
+\begin{center}
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw[thick] (0,0) circle (1.1);
+\foreach \y/\w in {.55/.95,0/1.1,-.55/.95} \draw[gray] (-\w,\y) to[bend right=18] (\w,\y);
+\draw[gray] (-.35,1.04) to[bend right=15] (-.35,-1.04);
+\draw[gray] (.35,1.04) to[bend left=15] (.35,-1.04);
+\draw[thick,->] (-.6,.4) .. controls (.4,.8) and (-.3,-.7) .. (.75,-.55);
+\node at (1.25,.95) {$S^2$};
+\node at (-1.6,-.9) {$\mathbb R^3$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.4\linewidth}
+\[
+\left\{\begin{aligned}
+x&=R\sin\theta\cos\varphi\\
+y&=R\sin\theta\sin\theta\\
+z&=R\cos\theta
+\end{aligned}\right.
+\]
+\end{minipage}
+\end{center}
+où $x$, $y$, $z$ sont les coordonnées cartésiennes\footnote{NdR : le tableau porte $y=R\sin\theta\sin\theta$ ; il faut lire $y=R\sin\theta\sin\varphi$, comme le dit le professeur.} de $\mathbb R^3$. Ce plongement est une application $\phi$ de $S^2$ dans $\mathbb R^3$, qui à un point de la sphère associe un point de l'espace. Lue dans une carte, qui ne couvre pas toute la variété, elle s'écrit
+\[
+(\theta,\varphi)\longmapsto(x,y,z).
+\]
+Elle est différentiable dans cette carte et dans la carte triviale de $\mathbb R^3$, donc dans n'importe quelle carte.
+
+\video{01:12:00}Le plongement induit une métrique sur la sphère, compte tenu de la métrique de $\mathbb R^3$. C'est la métrique de la sphère ronde de rayon $R$, déjà rencontrée, \douteux{$R^2(d\theta^2+\sin^2\theta\,d\varphi^2)$} :
+\[
+\phi^*g_{\text{eucl. 3D}}=g_{\text{sph. ronde}}\;\longrightarrow\;\nabla,
+\]
+et l'on en tire la connexion de Levi-Civita et ses coefficients. Au départ, il n'y a aucune distance définie sur $S^2$ : c'est le plongement qui lui en donne une.
+
+\video{01:13:51}Cette métrique dépend du plongement. Si la même sphère $S^2$ est plongée autrement dans $\mathbb R^3$, on obtient une autre métrique :
+\begin{center}
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[line cap=round,line join=round,scale=.9]
+\newcommand{\patate}{plot[smooth cycle,tension=.7] coordinates {(-1.7,1)(-1.15,1.3)(-.7,.75)(-.1,.4)(.6,.85)(1.2,1.15)(1.75,.6)(1.85,-.4)(1.5,-1)(1,-.8)(.75,-.2)(.35,-.05)(.05,-.5)(-.3,-1.1)(-1.1,-1.1)(-1.7,-.5)}}
+\begin{scope}\clip \patate;
+\foreach \b in {-2.4,-1.9,...,1.6} \draw[gray] (-2,\b)--++(4,1.3);\end{scope}
+\draw[thick] \patate;
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.45\linewidth}
+\[
+g_{\text{patatoïde}}=\phi^*_{\text{pat}}\,g_{\text{eucl. 3D}} .
+\]
+\end{minipage}
+\end{center}
+La variété, en elle-même, ne se soucie pas de savoir si elle est plongée dans $\mathbb R^3$, $\mathbb R^4$ ou $\mathbb R^{12}$, ni comment ; mais à chaque plongement particulier correspond une métrique particulière, la métrique induite, et cette correspondance est précisément le pullback.
+
+\video{01:15:06}La métrique induite est aussi celle qui conserve les longueurs. La longueur d'une courbe, qui ne dépend pas de son paramétrage, peut être calculée intrinsèquement sur la variété avec la métrique ramenée, ou bien en voyant la courbe comme une courbe de l'espace 3D ; le résultat est le même :
+\[
+L=\int\sqrt{\phi^*g(v,v)}\,d\lambda,\qquad
+L=\int\sqrt{g_{\text{3D}}(v_{\text{3D}},v_{\text{3D}})}\,d\lambda .
+\]
+C'est vrai pour $M$ et $N$ quelconques, et ce peut être un bel exercice. Le pullback de la métrique par une immersion est l'un de ses cas d'application les plus naturels et les plus communs, même si on l'utilise le plus souvent sans le dire.
+
+\section*{5) Isométrie}
+
+\video{01:18:57}On prend maintenant $M\xrightarrow{\;\phi\;}M$, un difféomorphisme : une transformation objective au sein de la variété, qui envoie chaque point sur un autre point.
+
+\medskip\noindent\textbf{\underline{Déf.}} : on dit que $\phi$ est une isométrie, c'est-à-dire une « symétrie de la métrique », si
+\[
+\phi^*g=g .
+\]
+Dire que l'espace-temps est symétrique, c'est dire que la métrique l'est, puisque c'est elle que l'on compare avant et après la transformation.
+
+\video{01:21:06}Cette définition est globale. On cherche maintenant une définition locale, c'est-à-dire des symétries infinitésimales. On a en tête les translations et les rotations, mais comment caractériser le fait qu'un certain difféomorphisme est une translation ? Dans un espace affine, on dirait que tous les points se sont déplacés du même vecteur. Dans une carte, la question n'a pas de réponse, puisqu'un déplacement quelconque peut y prendre l'allure d'une translation si l'on déforme la carte comme il faut.
+
+\video{01:22:45}L'idée naturelle est d'utiliser la dérivée covariante : le champ de vecteurs $X$ porterait une symétrie si la dérivée de la métrique le long de $X$ était nulle, $\nabla_Xg=0$. Mais la connexion est compatible avec la métrique, et cette relation est vraie quel que soit $X$ : deux vecteurs transportés parallèlement le long de n'importe quel chemin gardent leurs normes et leur angle. Elle ne peut donc pas caractériser une symétrie. L'idée est pourtant la bonne, à condition de changer de dérivée :
+\[
+\nabla_Xg=0\quad\longrightarrow\quad\mathcal L_Xg=0,
+\]
+où $\mathcal L_X$ est la dérivée de Lie. C'est exactement pour cela qu'il faut la définir, et on se servira pour cela du flot d'un champ de vecteurs.
+
+\section*{6) Flot d'un champ de vecteurs lisse}
+
+\subsection*{a) Courbe intégrale (ligne de champ)}
+
+\video{01:25:39}La notion de flot porte bien son nom : elle est liée aux lignes de courant. Le champ de vitesse d'une rivière est, à une échelle convenable, un champ de vecteurs lisse, et ses lignes de courant sont ce qu'on appelle les courbes intégrales du champ. Il en va de même des lignes de champ électrique ou magnétique : on part d'un point et l'on suit le champ, ce qui donne une courbe tangente en chaque point au vecteur champ.
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw (0,2.6) .. controls (1.6,3.4) and (3.4,2.9) .. (4.7,1.6);
+\draw (.2,1.8) .. controls (1.6,2.6) and (3.3,2.1) .. (4.6,.6);
+\draw (.45,1.2) .. controls (1.8,1.6) and (3.2,.8) .. (4.2,-1.4);
+\draw (.2,.2) .. controls (1.2,.4) and (2.2,-.4) .. (2.6,-2.2);
+\foreach \x/\y/\u/\v in {1.07/2.126/.49/.096,2.07/2.142/.49/-.08,3.34/1.672/.43/-.25}{\fill (\x,\y) circle (1.4pt);\draw[->,thick] (\x,\y)--++(\u,\v);}
+\end{tikzpicture}
+\end{center}
+
+\video{01:27:25}Soit $X\in\Gamma(TM)$ un champ de vecteurs lisse. Une courbe intégrale est une courbe, définie sur un intervalle $I$ de $\mathbb R$,
+\[
+\begin{aligned}
+\gamma:\ I&\longrightarrow M\\
+\lambda&\longmapsto\gamma(\lambda)
+\end{aligned}
+\qquad\text{telle que}\qquad
+\boxed{\;v_{\gamma,\underset{p\,\in M}{\gamma(\lambda)}}=X_{(\gamma(\lambda))}\;}
+\]
+La vitesse de la courbe en chaque point est la valeur du champ en ce point.
+
+\video{01:29:04}\underline{\textbf{La}} courbe intégrale de $X$ au point $p$ est la courbe intégrale telle que $\gamma(0)=p$. Une courbe est en effet définie par son paramétrage, et l'on peut choisir la valeur du paramètre au passage en $p$ : la convention naturelle est $\lambda=0$. La courbe intégrale associée à un point $Q$ situé en aval sur la même ligne de champ est la même ligne, simplement reparamétrée : si $Q$ était atteint pour $\lambda=\lambda_0$, le nouveau paramètre est $\mu=\lambda-\lambda_0$.
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[thick] (0,0) .. controls (1.4,.8) and (3.2,.7) .. (5,-.1);
+\node at (1.5,.5) {$\times$}; \node[above] at (1.5,.6) {$p$};
+\fill (3.75,.365) circle (2pt);
+\node[above] at (3.75,.42) {$Q$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:31:16}La courbe intégrale existe et elle est unique : par $p$ passe, en $\lambda=0$, une et une seule courbe dont la vitesse est partout égale à $X$. C'est le même théorème que pour les lignes de champ de n'importe quel champ lisse. Lue dans une carte, la condition s'écrit en effet
+\[
+\dot x^i_\gamma\,\frac{\partial}{\partial x^i}=X^i\,\frac{\partial}{\partial x^i},\qquad x_\gamma(\lambda=0)=x(p),
+\]
+c'est-à-dire une équation différentielle du premier ordre avec sa condition initiale.
+
+\video{01:33:04}Si le champ s'annule sur tout un domaine, il passe encore une courbe par chaque point $p$ de ce domaine : c'est la courbe constante $\lambda\longmapsto p$, qui reste sur place, de vitesse nulle.
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[thick] (0,0) ellipse (.8 and .7);
+\node at (0,0) {$\times$};
+\node at (2.4,0) {$\lambda\longmapsto p$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:34:21}On dit que le champ est \emph{complet} si toute courbe intégrale peut être prolongée à $\mathbb R$ tout entier, c'est-à-dire si l'on peut prendre $I=\mathbb R=\;]{-}\infty,+\infty[$. On a besoin de cette propriété pour les groupes de symétrie, et elle est liée à la question des singularités. Si une ligne de champ rencontre une singularité en un temps fini, au centre d'un trou noir par exemple, elle s'y arrête et ne peut pas être prolongée jusqu'à l'infini :
+\begin{center}
+\begin{tikzpicture}[>=stealth,line cap=round]
+\draw[->,thick] (0,0)--(1.2,.05);\draw[->,thick] (1.2,.05)--(2.4,.05);\draw[thick] (2.4,.05)--(3.55,-.08);
+\draw[thick] (3.62,-.09) circle (2pt);
+\end{tikzpicture}
+\end{center}
+On ne peut pas non plus ralentir de plus en plus à son approche, puisque la vitesse doit être en chaque point la valeur du champ. De même, si l'on retire un point d'un espace-temps, un champ peut rester lisse et bien défini sans être complet. Ces subtilités ne changent pas les notions fondamentales.
+
+\video{01:36:17}L'objectif reste de définir les isométries et d'obtenir les champs de Killing, sans lesquels on ne sait pas exprimer les symétries et on n'a pas de quantité conservée. La notion de flot proprement dite, annoncée comme b), est reportée après la pause.
+
+\end{document}

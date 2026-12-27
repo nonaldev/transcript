@@ -1,0 +1,752 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/PasvuuAIJKA?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/PasvuuAIJKA}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,decorations.pathmorphing,calc}
+\tikzset{
+  >={Stealth[length=2mm]},
+  entr/.style={blue!70!black,thick},
+  sort/.style={green!50!black,thick},
+  conecol/.style={red!75!black},
+  sing/.style={thick,decorate,decoration={snake,amplitude=.7mm,segment length=3mm}},
+  horizon/.style={dashed,thick},
+  petit/.style={font=\footnotesize}
+}
+% cône de lumière ouvert vers le haut : sommet (x,y), demi-largeurs gauche et droite, hauteur
+\newcommand{\conehaut}[5]{%
+  \draw[conecol] (#1,#2)--({#1-#3},{#2+#5}) (#1,#2)--({#1+#4},{#2+#5});
+  \draw[conecol] ({#1+(#4-#3)/2},{#2+#5}) ellipse [x radius={(#3+#4)/2},y radius={0.16*#5}];}
+% cône de lumière ouvert vers les r décroissants : sommet (x,y), longueur, demi-hauteur
+\newcommand{\conegauche}[4]{%
+  \draw[conecol] (#1,#2)--({#1-#3},{#2+#4}) (#1,#2)--({#1-#3},{#2-#4});
+  \draw[conecol] ({#1-#3},#2) ellipse [x radius={0.25*#3},y radius=#4];}
+
+\title{Relativité Générale (2026) -- Séance 15\\ Métrique de Schwarzschild : compléments}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{La métrique de Schwarzschild et sa carte}
+
+\video{00:00:24}Cette séance termine le cours supplémentaire consacré aux applications physiques de la relativité générale, à travers une solution emblématique : la solution de Schwarzschild. C'est la solution des équations d'Einstein dans le vide à symétrie sphérique, et la première solution exacte à avoir été trouvée, par Schwarzschild, quelques semaines après la publication de la relativité générale par Einstein. On peut montrer que c'est la seule ; elle est statique et asymptotiquement plate, et s'écrit
+\[
+g_{\text{Schw}}=-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,dt\otimes dt+\frac{1}{1-\frac{R_s}{r}}\,dr\otimes dr+r^2\underbrace{\bigl(d\theta\otimes d\theta+\sin^2\theta\,d\varphi\otimes d\varphi\bigr)}_{\text{métrique de la sphère ronde } S^2 \text{ de rayon } 1}.
+\]
+Le paramètre $R_s$, le \emph{rayon de Schwarzschild}, est une constante d'intégration : un nombre réel quelconque.
+
+\video{00:01:31}Cette solution décrit l'espace-temps autour d'une masse à symétrie sphérique. Elle convient très bien pour la Terre (mouvement des satellites), pour le Soleil et le système solaire, et décrit aussi les trous noirs. On sait maintenant que des objets de ce type existent dans l'univers : on détecte les ondes gravitationnelles engendrées par des coalescences de trous noirs. Étant exacte, elle permet en outre d'explorer certaines propriétés de la relativité générale.
+
+\video{00:03:07}L'écriture ci-dessus pose manifestement un problème en deux endroits :
+\[
+r\neq R_s,\qquad r\neq 0 .
+\]
+Pour $r=R_s$, le coefficient de $dr\otimes dr$ diverge et celui de $dt\otimes dt$ s'annule : la métrique devient dégénérée, ce n'est plus une métrique d'espace-temps. Il y a aussi un souci en $r=0$.
+
+Pour $r\gg R_s$, les termes en $R_s/r$ disparaissent et l'on reconnaît la métrique de Minkowski, où $r$ est simplement la distance au centre. La métrique de Minkowski n'a d'ailleurs pas de centre privilégié : on peut écrire $\mathbb R^3$ euclidien en coordonnées sphériques autour de n'importe quel point.
+
+\video{00:04:32}Les surfaces $r=$ constante, $t=$ constante sont des sphères. Les coordonnées angulaires $\theta\in\,]0,\pi[$, $\varphi\in\,]0,2\pi[$ ne couvrent pas toute la sphère, qu'on ne peut pas couvrir avec une seule carte ; il suffit de changer la position des pôles pour la couvrir avec plusieurs cartes, et il n'y a donc pas de difficulté de ce côté. Au total, la carte de Schwarzschild est définie pour
+\[
+\boxed{t\in\,]-\infty,+\infty[}\,,\qquad r\in\,]0,R_s[\,\cup\,]R_s,+\infty[\,,\qquad \theta\in\,]0,\pi[\,,\qquad \varphi\in\,]0,2\pi[\,.
+\]
+
+\section*{Le monde et la carte}
+
+\video{00:05:44}Il faut distinguer le monde et la représentation du monde dans une carte. Ce n'est pas parce que la carte est décrite par ces coordonnées-là que la totalité de la solution de Schwarzschild s'y trouve. Si l'on ouvre un atlas à la page 42, celle qui couvre par exemple la France, la carte a une limite ; cela ne veut pas dire que le monde a une limite. La carte est une traduction, fidèle seulement au sens de la continuité et de l'inversibilité : elle est continue, inversible, d'inverse continu. La forme qu'y prennent les objets n'a pas la moindre signification : un arc de cercle vu dans la carte peut très bien correspondre à une géodésique du monde, sans en être une de $\mathbb R^2$ euclidien. En revanche, il y a des propriétés intrinsèques du monde, par exemple le fait d'être une géodésique : si l'on déforme la carte de façon différentiable, la courbe a l'air d'être autre chose, mais c'est la même courbe, traduite dans une autre carte.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95]
+  % globe
+  \draw[gray] (0,0) circle (1.5);
+  \foreach \a in {.5,1.05}{\draw[gray] (0,0) ellipse [x radius=\a,y radius=1.5];}
+  \draw[gray] (0,-1.5)--(0,1.5);
+  \foreach \h/\w in {-.75/1.3,0/1.5,.75/1.3}{\draw[gray] (-\w,\h) arc[start angle=180,end angle=360,x radius=\w,y radius=.25];}
+  \draw[thick] (-.35,-.4) rectangle (.35,.5);
+  \draw[->] (.4,.05) to[bend left=10] (2.6,0);
+  % carte trouée
+  \begin{scope}[shift={(3,-1.1)}]
+    \draw[->] (0,-.3)--(0,2.7); \draw[->] (-.3,0)--(2.6,0);
+    \draw[thick] (0,0) rectangle (2.1,2.2);
+    \draw[thick] (1.05,1.1) circle (.42);
+    \draw[thick] (1.05,2.2)--(1.05,1.52) (1.05,.68)--(1.05,0);
+    \node[petit] at (1.05,-.55) {page 42, avec un bout retiré};
+  \end{scope}
+  % carte (r,ct)
+  \begin{scope}[shift={(8.2,-1)}]
+    \draw[->] (0,-.5)--(0,2.8) node[left]{$ct$};
+    \draw[->] (-.5,0)--(3.6,0) node[below]{$r$};
+    \draw[thick] (1.2,-.5)--(1.2,2.7);
+    \node[below right] at (1.15,0) {$R_s$};
+    \foreach \y in {.55,1.15,1.75}{\draw[gray] (.15,\y) to[bend left=12] (1.1,\y+.25); \draw[gray] (1.3,\y+.27)--(2.7,\y+.45);}
+  \end{scope}
+\end{tikzpicture}
+\caption{Une carte peut être limitée, ou privée d'un morceau, sans que le monde le soit. À droite, la carte de Schwarzschild réduite à $(r,ct)$ : la droite $r=R_s$ n'en fait pas partie.}
+\end{figure}
+
+\video{00:08:31}Dans la carte de Schwarzschild, il y a l'air d'y avoir un saut en $r=R_s$. Est-ce la carte qui fait ce saut, ou y a-t-il une discontinuité dans le monde ? Sur la carte de la France, on peut décider de retirer un bout : tant qu'on va d'un ouvert dans un ouvert et que c'est inversible, c'est une bonne carte. De même, on lit dans la carte de Schwarzschild qu'il n'y a rien en $r=R_s$, mais peut-être n'est-ce pas le cas dans le monde. On peut également se demander pourquoi $r$ devrait rester strictement positif : ce n'est pas parce que la coordonnée s'appelle $r$ que c'est une distance à un centre.
+
+\noindent
+\begin{minipage}{.72\linewidth}
+\setlength{\parindent}{1.5em}
+En effet, la distance entre deux rayons $r_1$ et $r_2$ n'est pas $r_2-r_1$. Vu de loin, pour $r\gg R_s$, on trouve bien $r_2-r_1$ ; mais quand on se rapproche de $R_s$, le coefficient de $dr\otimes dr$ diverge. La distance entre deux rayons reste finie, mais elle est plus grande que $r_2-r_1$.
+\end{minipage}\hfill
+\begin{minipage}{.22\linewidth}
+\centering
+\begin{tikzpicture}[scale=.8]
+  \draw (55:1.6) arc (55:-10:1.6); \draw (50:2.6) arc (50:0:2.6);
+  \draw[thick] (22:1.6)--(22:2.6);
+  \fill (22:1.6) circle(1.3pt) (22:2.6) circle(1.3pt);
+  \node[below left] at (20:1.75) {$r_1$}; \node[right] at (22:2.6) {$r_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\video{00:10:52}De même, le fait que $t$ parcoure $]-\infty,+\infty[$ ne veut pas dire que la carte couvre tout. Prenons des coordonnées polaires $(r,\theta)$ dans $\mathbb R^2$ euclidien, avec $r>0$ et $-\pi<\theta<+\pi$ : on couvre $\mathbb R^2$ moins une demi-droite. Passons à la carte $(r,\tan\theta)$. Le long d'un cercle $r=r_0$, la coordonnée $\tan\theta$ va de $-\infty$ à $+\infty$ : on pourrait croire qu'on couvre tout, alors qu'on n'a couvert que la moitié du cercle. On a couvert tout ce que la carte couvre, mais la carte ne couvre pas nécessairement tout le monde.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95]
+  \draw[->] (0,-1.7)--(0,1.9); \draw[->] (0,0)--(2.2,0);
+  \draw[very thick] (-2,0)--(0,0);
+  \draw[gray] (90:1.35) arc (90:270:1.35);
+  \draw[very thick,blue!70!black] (-90:1.35) arc (-90:90:1.35);
+  \draw (0,0)--(38:1.35); \fill (38:1.35) circle (1.5pt);
+  \node at (52:.85) {$r_0$};
+  \draw[->] (.6,0) arc (0:36:.6); \node at (17:.85) {$\theta$};
+  \node at (0,-2.2) {$(r,\theta)$};
+  \draw[->] (2.8,0) -- (4.4,0);
+  \begin{scope}[shift={(5.6,0)}]
+    \draw[->] (0,-1.7)--(0,1.9) node[left]{$\tan\theta$};
+    \draw[->] (-.3,0)--(3,0) node[below]{$r$};
+    \draw[very thick,blue!70!black] (1.35,-1.7)--(1.35,1.8);
+    \node[below right] at (1.35,0) {$r_0$};
+    \node at (1.3,-2.2) {$(r,\tan\theta)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Le cercle $r=r_0$ : dans la carte $(r,\tan\theta)$, la droite entière ne représente qu'un demi-cercle.}
+\end{figure}
+
+\section*{Explorer le monde par ses géodésiques}
+
+\video{00:13:05}Une bonne façon d'explorer les limites de la carte est de se ramener à des réalités objectives de l'espace-temps sous-jacent, et pour cela rien de mieux que les géodésiques. Une géodésique est une courbe
+\[
+\gamma : I\to M,\quad \lambda\mapsto\gamma(\lambda),\qquad\text{telle que}\qquad \boxed{\nabla_{v_\gamma}v_\gamma=0}\,.
+\]
+On peut la lire dans la carte de Schwarzschild,
+\[
+x_{\text{Schw}}\circ\gamma=\bigl(t(\lambda),r(\lambda),\theta(\lambda),\varphi(\lambda)\bigr),
+\]
+calculer les coefficients de la connexion à partir de l'expression de la métrique dans cette carte, et écrire l'équation des géodésiques
+\[
+\ddot x^i+\Gamma^i_{jk}\,\dot x^j\dot x^k=0 .
+\]
+
+\video{00:15:40}Une géodésique tracée sur la carte peut être paramétrée en temps propre si elle est de genre temps (particule de masse non nulle), ou par un paramètre affine si elle est nulle. On constate alors éventuellement qu'elle atteint le bord de la carte en un temps propre fini, ou pour un paramètre affine fini, et que cette valeur change d'une géodésique à l'autre. Si une géodésique s'arrête ainsi brutalement sans aucune raison, c'est peut-être simplement que la carte est limitée et qu'en fait elle continue. Les géodésiques, même regardées dans une carte, donnent donc accès à des propriétés objectives, indépendantes de la carte.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.8]
+  \draw[thick] (0,0) rectangle (2.2,3);
+  \draw (0,2.5) to[bend right=15] (.8,3);
+  \draw (0,1.7) to[bend right=22] (1.6,3); \fill (0,1.7) circle(1.4pt) (1.6,3) circle(1.4pt);
+  \draw (0,.9) to[bend right=15] (2.2,1.9);
+  \draw (.1,0) to[bend right=12] (2.2,.9);
+\end{tikzpicture}
+\caption{Des géodésiques sur la carte de la page 42 : elles s'arrêtent au bord de la carte.}
+\end{figure}
+
+\section*{Géodésiques radiales de genre lumière}
+
+\video{00:17:16}La métrique de Schwarzschild est indépendante d'une carte, mais l'écrire comme plus haut, c'est l'écrire dans la base duale $(dt,dr,d\theta,d\varphi)$ de $T_p^*M$, pour tout $p$ couvert par la carte ; cela ne présage pas de l'existence de points qui ne sont pas couverts.
+
+\video{00:18:07}On s'intéresse aux géodésiques de genre lumière, ou géodésiques nulles, parce qu'elles sont la limite de ce que peut être la ligne d'univers d'un corps physique. On les prend radiales :
+\[
+x\circ\gamma=\bigl(t(\lambda),r(\lambda),\theta_0,\varphi_0\bigr),\qquad v_\gamma=(\dot t,\dot r,0,0)=\dot t\,\frac{\partial}{\partial t}+\dot r\,\frac{\partial}{\partial r},\qquad \dot t=\frac{dt}{d\lambda}.
+\]
+De telles géodésiques existent : si le vecteur vitesse initial n'a pas de composante suivant $\partial/\partial\theta$ et $\partial/\partial\varphi$, il n'en acquiert pas. On le voit sur les quatre équations des géodésiques, et c'est la conséquence de la symétrie : il n'y a aucune raison de tourner plus à droite qu'à gauche.
+
+\video{00:20:20}Dire que la géodésique est nulle, c'est dire que $g(v_\gamma,v_\gamma)=0$, soit
+\[
+-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,\dot t^{\,2}+\frac{1}{1-\frac{R_s}{r}}\,\dot r^{\,2}=0 .
+\]
+Pour une particule de masse $m>0$ paramétrée par son temps propre, on aurait $-c^2$ au second membre, par définition du temps propre. On obtient ainsi une relation entre $dt$ et $dr$. On peut montrer de plus que $r$ lui-même est un paramètre affine de cette géodésique : on peut donc la représenter sous la forme $\bigl(t(r),r,\theta_0,\varphi_0\bigr)$.
+
+\video{00:22:20}L'intégration donne
+\[
+ct=\pm\Bigl(r+R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr|\Bigr)+\text{c}^{\text{te}} ,
+\]
+où la constante est la constante d'intégration. On le vérifie en dérivant :
+\[
+\frac{dt}{dr}\ :\qquad 1+\frac{1}{\frac{r}{R_s}-1}=\frac{\frac{r}{R_s}-1+1}{\frac{r}{R_s}-1}=\frac{1}{1-\frac{R_s}{r}} ,
+\]
+ce qui est bien la relation précédente\footnote{NdR : cette quantité est $\pm c\,\dfrac{dt}{dr}$ ; le tableau porte seulement $\dfrac{dt}{dr}$, sans le facteur $c$ ni le signe.}.
+
+\section*{Les géodésiques nulles dans la carte de Schwarzschild}
+
+\video{00:24:43}Il y a donc deux familles de géodésiques : celles qu'on appelle \emph{entrantes} (signe $-$) et celles qu'on appelle \emph{sortantes} (signe $+$)\footnote{NdR : à \vlien{00:25:03}, le professeur attribue d'abord les signes dans l'ordre inverse ; il emploie ensuite, dans le tracé, l'attribution correcte donnée ici.}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.15cm,y=.82cm]
+  \begin{scope}
+    \clip (-.05,-4.6) rectangle (5.2,5);
+    % entrantes extérieures
+    \foreach \k in {-1,1,3,5.2,7.4}{
+      \draw[entr] plot[domain=-6:1.5,samples=70,variable=\u] ({1+exp(\u)},{\k-1-exp(\u)-\u});}
+    % entrantes intérieures
+    \foreach \k in {-3.6,-1.4,.8,2.6}{
+      \draw[entr] plot[domain=-8:0,samples=60,variable=\u] ({1-exp(\u)},{\k-1+exp(\u)-\u});}
+    % sortantes extérieures
+    \foreach \k in {-7.4,-5.2,-3,-1,1}{
+      \draw[sort] plot[domain=-6:1.5,samples=70,variable=\u] ({1+exp(\u)},{\k+1+exp(\u)+\u});}
+    % sortantes intérieures
+    \foreach \k in {-2.6,-.8,1.4,3.6}{
+      \draw[sort] plot[domain=-8:0,samples=60,variable=\u] ({1-exp(\u)},{\k+1-exp(\u)+\u});}
+  \end{scope}
+  \draw[->] (-.3,0)--(5.4,0) node[below]{$r$};
+  \draw[horizon] (1,-4.6)--(1,5.1);
+  \node[below right,fill=white,inner sep=1pt] at (1.04,-.08) {$R_s$};
+  \draw[sing] (0,-4.6)--(0,5); \node[left] at (-.06,4.8) {$ct$};
+  % flèches entrantes ext. (vers r décroissant)
+  \foreach \k/\u in {1/.7,3/.7,5.2/.75,7.4/1.0}{
+    \draw[entr,->] ({1+exp(\u)},{\k-1-exp(\u)-\u})--({1+exp(\u-.06)},{\k-1-exp(\u-.06)-\u+.06});}
+  % sortantes ext.
+  \foreach \k/\u in {-7.4/1.0,-5.2/.75,-3/.7,-1/.7}{
+    \draw[sort,->] ({1+exp(\u)},{\k+1+exp(\u)+\u})--({1+exp(\u+.06)},{\k+1+exp(\u+.06)+\u+.06});}
+  % intérieures : r décroît
+  \foreach \k/\u in {-3.6/-.9,-1.4/-.9,.8/-.9,2.6/-.9}{
+    \draw[entr,->] ({1-exp(\u)},{\k-1+exp(\u)-\u})--({1-exp(\u+.1)},{\k-1+exp(\u+.1)-\u-.1});}
+  \foreach \k/\u in {-2.6/-.9,-.8/-.9,1.4/-.9,3.6/-.9}{
+    \draw[sort,->] ({1-exp(\u)},{\k+1-exp(\u)+\u})--({1-exp(\u+.1)},{\k+1-exp(\u+.1)+\u+.1});}
+  % cônes extérieurs : demi-largeur h(1-1/x)
+  \conehaut{4.1}{1.2}{.32}{.32}{.42}
+  \conehaut{3.4}{3.2}{.3}{.3}{.42}
+  \conehaut{2.75}{-2.3}{.27}{.27}{.42}
+  \conehaut{2}{1.6}{.21}{.21}{.42}
+  \conehaut{1.5}{-2.9}{.14}{.14}{.42}
+  \conehaut{1.18}{3.6}{.07}{.07}{.45}
+  % cônes intérieurs : pente x/(1-x)
+  \conegauche{.86}{3.9}{.09}{.553}
+  \conegauche{.72}{-3.5}{.12}{.309}
+  \conegauche{.5}{.55}{.16}{.16}
+\end{tikzpicture}
+\caption{Géodésiques radiales nulles dans la carte de Schwarzschild : entrantes en bleu, sortantes en vert ; en rouge, les cônes de lumière. La ligne ondulée $r=0$ est la singularité, la droite $r=R_s$ n'est pas dans la carte.}
+\end{figure}
+
+\video{00:26:02}\emph{Entrantes, $r>R_s$.} Pour $r\gg R_s$, le terme en $r$ domine : $ct=-r+\text{c}^{\text{te}}$, des droites de pente $-1$. Quand $r$ tend vers $R_s$ par valeurs supérieures, le logarithme tend vers $-\infty$ et, avec le signe moins, $t$ tend vers $+\infty$. Tant que $r>R_s$, $t$ est une variable temporelle : quand $t$ augmente, $r$ diminue. C'est la trajectoire, lue dans la carte, d'un photon émis vers les $r$ décroissants.
+
+\video{00:29:21}\emph{Entrantes, $r<R_s$.} Quand $r$ tend vers $R_s$ par valeurs inférieures, $t$ tend encore vers $+\infty$ : ces géodésiques \og reviennent de l'infini \fg{}, de l'infini dans la carte. Que $t$ tende vers l'infini ne pose aucun problème : $t$ est peut-être, comme $\tan\theta$, la tangente d'un angle qui tend vers $\pi/2$. Ici, quand $r$ décroît, $t$ décroît. C'est évidemment que $t$ n'est pas le temps : c'est une variable de genre temps à l'extérieur, de genre espace à l'intérieur.
+
+\video{00:32:16}\emph{Sortantes.} Ce sont les mêmes courbes en miroir, $t\to-t$ ; elles viennent de $t=-\infty$. En résumé, il est noté au tableau :
+\[
+r>R_s :\quad r\nearrow\ \ t\nearrow\,;\qquad\qquad r<R_s :\quad r\searrow\ \ t\searrow ,
+\]
+la première ligne valant pour les sortantes et la seconde pour les entrantes. À l'extérieur, une géodésique sortante est la trajectoire d'un photon émis vers les $r$ croissants.
+
+\video{00:35:22}À l'intérieur, en revanche, il n'est pas possible d'envoyer un photon vers les $r$ croissants. On pourrait croire qu'il suffit de tourner sa lampe dans cette direction ; mais pour $r<R_s$, $r$ n'est plus une coordonnée spatiale, c'est une coordonnée temporelle. Ce serait comme vouloir tourner sa lampe pour envoyer le photon dans le passé. L'équation des géodésiques montre simplement que c'est impossible : un photon émis à l'intérieur sur une géodésique \og sortante \fg{} a son $t$ qui augmente et son $r$ qui diminue, et finit par s'arrêter en $r=0$.
+
+\section*{La singularité $r=0$ : courbure de Kretschmann}
+
+\video{00:37:34}Le point $r=0$ est la fin de la carte de Schwarzschild, mais est-ce la fin du monde ? Il faut regarder des choses objectives, en particulier la courbure. La courbure de Kretschmann est, un peu comme le scalaire de Ricci pour le tenseur de Ricci, un scalaire obtenu par contraction totale, cette fois directement à partir du tenseur de Riemann (dont on a baissé le premier indice avec la métrique) :
+\[
+K=R_{abcd}R^{abcd}=\frac{48\,G^2M^2}{r^6}
+\]
+pour la métrique de Schwarzschild\footnote{NdR : avec les facteurs $c$ conservés comme dans le reste du cours, $K=\dfrac{48\,G^2M^2}{c^4r^6}$.}.
+
+\video{00:39:46}Elle explose en $r=0$. Ce n'est pas une coordonnée qui devient infinie, comme une tangente ou un argument tangente hyperbolique dont la divergence recouvrirait une réalité finie : c'est la courbure, intrinsèque et indépendante de la carte. La singularité en $r=0$ est donc objective : là s'arrête le monde, en tout cas celui que peut décrire la relativité générale. On représente habituellement cette vraie singularité par une ligne ondulée. Les géodésiques s'y arrêtent.
+
+\section*{Cônes de lumière}
+
+\video{00:42:17}Les trajectoires de la lumière délimitent le cône de lumière. Celui-ci est dans $T_pM$, l'espace vectoriel tangent, et non dans l'espace-temps ; le dessiner sur la carte est seulement suggestif. En chaque point, il est limité par les vecteurs tangents à la géodésique entrante et à la géodésique sortante ; le petit cercle rétablit vaguement une dimension spatiale, alors qu'en réalité une sphère est associée à chaque point.
+
+\video{00:43:36}Loin, pour $r\gg R_s$, $r$ domine le logarithme, on a $ct=\pm r$ et les cônes sont ceux de Minkowski. Près de $R_s$, ils ont l'air de se resserrer énormément, ce qui ne veut rien dire : dans cette carte, la coordonnée $t$ est étirée à l'infini, alors qu'il n'y a rien d'infini dans l'affaire.
+
+\video{00:45:13}Pour $r<R_s$, le cône est délimité de la même façon par les deux géodésiques. Le futur est du côté des $r$ décroissants. Une particule peut y suivre n'importe quelle ligne d'univers qui reste à l'intérieur du cône, à $t$ constant, $t$ croissant ou $t$ décroissant, géodésique ou accélérée ; un vaisseau peut entrer sous l'horizon et continuer à mettre les gaz. Mais il finit par tomber sur la singularité, et là on ne sort pas de la carte : on sort du monde. Ce n'est plus un problème de carte, c'est un problème de monde.
+
+\section*{Traverser $r=R_s$ ?}
+
+\video{00:47:53}Dans la carte, un photon émis vers l'intérieur n'atteint jamais $R_s$ : on peut aller à $t$ aussi grand que l'on veut sans y arriver. Mais $t$ n'est qu'une variable. De même, une particule qui parcourt un cercle de $\mathbb R^2$ semble, dans la carte $(r,\tan\theta)$, ne jamais pouvoir franchir $\tan\theta=+\infty$ ; elle le franchit pourtant, mais l'endroit où elle va n'est pas dans la carte. Et si une particule passe de France en Allemagne alors que la carte s'arrête à la frontière, on ne la verra pas sur la carte, précisément parce qu'elle en est sortie. À moins que le monde ne s'arrête effectivement aux frontières de la France : on ne le saura pas en regardant la carte, mais en regardant des choses objectives que l'on peut en tirer.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \draw[thick,blue!70!black] (0,0) rectangle (1.9,1.2); \node[blue!70!black] at (.45,.95) {Fr};
+  \draw[thick,blue!70!black] (1.9,0) rectangle (3.8,1.2); \node[blue!70!black] at (3.4,.95) {Ge};
+  \draw[->] (.6,.35) to[bend left=10] (3.1,.45);
+  \begin{scope}[shift={(7,.6)}]
+    \draw (-1.1,0)--(1.1,0) (0,-1)--(0,1);
+    \draw[very thick,blue!70!black] (0,0) circle (.7);
+    \node[blue!70!black] at (1.9,-.6) {$r,\tan\theta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Sortir de la carte n'est pas sortir du monde.}
+\end{figure}
+
+\video{00:50:06}Pour une particule massive, on peut définir un temps propre. Lâchons-la sans vitesse initiale dans la carte de Schwarzschild, c'est-à-dire avec $\dot r=\dot\theta=\dot\varphi=0$. En chaque point elle reste à l'intérieur du cône de lumière, donc $t$ tend vers l'infini avant qu'elle n'atteigne $R_s$ ; mais elle atteint $t=+\infty$ en un temps propre fini. Rien n'empêche donc qu'elle continue : elle est simplement en train de sortir de la carte. Si son temps propre devenait infini, elle n'atteindrait jamais $R_s$.
+
+\section*{Ce que voit un observateur extérieur}
+
+\video{00:51:55}Beaucoup de bêtises se disent sur les trous noirs, faute de distinguer le monde et sa lecture dans une carte. Les objets physiques font ce qu'ils font indépendamment de la manière dont on repère les positions dans l'espace-temps par des coordonnées. L'oublier fait dire, par exemple, que la particule ne traverse jamais. Ce qui est vrai, c'est que, vu de l'extérieur ($r$ grand), on ne verra jamais une particule traverser l'horizon.
+
+\video{00:53:52}La raison n'est pas que $t$ serait \og le temps à l'infini \fg{}. À l'infini, là où l'on est, $t$ est le temps ; mais en un point donné, $t$ n'est pas le temps à l'infini de l'objet qui s'y trouve. Déjà en relativité restreinte, on ne peut pas assigner un temps à un objet ailleurs, puisque cela dépend du référentiel ; en relativité générale, cela n'a même pas de sens, car on ne peut pas définir de référentiel.
+
+\video{00:56:17}Voir un objet, c'est recevoir un photon qui en vient. Imaginons Alice et Bob stationnaires à l'extérieur, à des $r$ différents. Rester ainsi au repos dans la carte est possible, mais n'est pas géodésique : il faut pousser avec ses fusées, assez peu si l'on est loin (la force est en $1/r^2$ à l'ordre newtonien). Alice envoie un photon à Bob, qui le réfléchit avec un petit miroir ; le photon repart sur une géodésique sortante et Alice le récupère. Les deux peuvent communiquer ainsi.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=.56cm]
+  \draw[->] (0,-.6)--(0,11.4) node[left]{$ct$};
+  \draw[->] (-.2,0)--(4.2,0) node[below]{$r$};
+  \draw[horizon] (1,-.6)--(1,11.3); \node[below] at (.98,-.6) {$R_s$};
+  \draw[thick] (3.2,-.6)--(3.2,11.3); \node[below] at (3.2,-.6) {Alice};
+  \draw[gray,thick] (1.7,-.6)--(1.7,11.3); \node[below,petit] at (1.72,-.6) {Bob};
+  \draw[gray,thick] (1.1,-.6)--(1.1,11.3); \node[petit,fill=white,inner sep=1pt] at (1.38,8.6) {Bob, plus près};
+  \draw[entr] plot[domain=.788:-2.303,samples=60,variable=\u] ({1+exp(\u)},{3.988-1-exp(\u)-\u});
+  \draw[sort] plot[domain=-.357:.788,samples=30,variable=\u] ({1+exp(\u)},{1.302+1+exp(\u)+\u});
+  \draw[sort] plot[domain=-2.303:.788,samples=60,variable=\u] ({1+exp(\u)},{6.394+1+exp(\u)+\u});
+  \draw[entr,->] (2.4,1.252)--(2.36,1.32);
+  \draw[sort,->] (2.4,4.038)--(2.46,4.14);
+  \draw[sort,->] (2.4,9.13)--(2.46,9.23);
+  \fill (3.2,0) circle(1.6pt) node[above right,petit]{émission};
+  \fill (1.7,2.645) circle(1.6pt) (1.1,5.191) circle(1.6pt);
+  \fill (3.2,5.29) circle(1.6pt) node[right,petit]{retour};
+  \fill (3.2,10.38) circle(1.6pt) node[right,petit]{retour};
+\end{tikzpicture}
+\caption{Un photon envoyé par Alice (en bleu) est renvoyé par Bob (en vert). Plus Bob est proche de $R_s$, plus la coordonnée $t$ du retour est grande.}
+\end{figure}
+
+\video{00:58:34}Si Bob est plus près de l'horizon, il reçoit le photon à une coordonnée $t$ beaucoup plus grande, et Alice récupère celui-ci à une coordonnée $t$ encore plus grande. Il ne faut pas dire que cela prend plus de temps au photon : il n'a pas de temps propre. Mais pour Alice, $t$ est une coordonnée temporelle, et c'est quasiment son temps propre si elle est loin de $R_s$. Elle voit donc le retour du photon d'autant plus tard, avec son vrai temps, celui de son chronomètre, que Bob est proche de $R_s$ : mille ans, un million d'années, et à la limite l'infini.
+
+\video{01:00:53}C'est en ce sens qu'on ne peut jamais voir, de l'extérieur, quelque chose traverser l'horizon. Au mieux, les nouvelles arrivent sur le cône de lumière, et à l'extérieur la coordonnée $t$ ne peut que croître le long de celui-ci. On ne peut donc recevoir des nouvelles de ce qui se produit à la coordonnée $t$ qu'à une coordonnée ultérieure ; or il n'y a rien d'ultérieur à l'infini.
+
+\video{01:03:47}Touche-t-on aux limites de la carte ou à celles du monde ? Une géodésique part à l'infini, une autre en revient. De même, si l'on voit quelqu'un disparaître au bord de la carte de France, puis quelqu'un d'autre apparaître, c'est peut-être le même : il était sorti de la carte, pas du monde.
+
+\section*{Coordonnées d'Eddington--Finkelstein entrantes}
+
+\video{01:06:09}On fait un changement de carte ; le monde, lui, ne change pas. Les géodésiques entrantes montent à l'infini près de $R_s$ : l'idée est de retirer la partie qui diverge, déjà identifiée. On remplace donc $t$ par $t'$, les autres coordonnées étant inchangées :
+\[
+t\to t',\qquad ct'=ct+R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr| .
+\]
+C'est une translation de la coordonnée $t$, qui dépend de $r$\footnote{NdR : à \vlien{01:07:48}, le professeur écrit d'abord ce changement avec un signe $-$ ; il corrige lui-même en $+$ vers \vlien{01:18:50}.}. La transformation est $C^\infty$ tant que $r\neq R_s$ ; comme $r=R_s$ n'est pas dans la carte de Schwarzschild, elle est parfaitement légitime partout où celle-ci est définie. Il faut ajouter le logarithme, et non le retirer, parce qu'il tend vers $-\infty$ et compense ainsi l'infini positif.
+
+\video{01:09:04}Les géodésiques entrantes s'écrivent alors simplement
+\[
+ct'=-r+\text{c}^{\text{te}},
+\]
+aussi bien pour $r>R_s$ que pour $r<R_s$ : ce sont des droites.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=.8cm]
+  % avant
+  \begin{scope}[shift={(-4,0)}]
+    \draw[->] (0,-3)--(0,4.4) node[left]{$ct$}; \draw[->] (-.2,0)--(3,0) node[below]{$r$};
+    \draw[horizon] (1,-3)--(1,4.4); \node[below left] at (1,-2.4) {$R_s$};
+    \begin{scope}\clip (0,-3) rectangle (2.9,4.3);
+      \foreach \k in {0,1.4,2.8,4.2}{\draw[entr] plot[domain=-5:.7,samples=50,variable=\u] ({1+exp(\u)},{\k-1-exp(\u)-\u});}
+    \end{scope}
+  \end{scope}
+  \draw[->,thick] (-.95,2.5)--(-.35,2.5) node[midway,above]{$t\to t'$};
+  % après
+  \begin{scope}[shift={(.4,0)}]
+    \draw[->] (-.2,0)--(4.4,0) node[below]{$r$};
+    \draw[horizon] (1,-3.2)--(1,4.6); \node[below left] at (1,-2.6) {$R_s$};
+    \begin{scope}\clip (0,-3.2) rectangle (4.3,4.5);
+      \foreach \k in {-1,.6,2.2,3.8,5.4}{\draw[entr] (0,\k)--(4.3,\k-4.3);}
+      \foreach \k in {-6.5,-3.5,-.5}{\draw[sort] plot[domain=-4:1.3,samples=50,variable=\u] ({1+exp(\u)},{\k+1+exp(\u)+2*\u});}
+      \foreach \k in {1,3.6}{\draw[sort] plot[domain=-5:0,samples=50,variable=\u] ({1-exp(\u)},{\k+1-exp(\u)+2*\u});}
+    \end{scope}
+    \foreach \k in {.6,2.2,3.8,5.4}{\draw[entr,->] (2.9,\k-2.9)--(2.8,\k-2.8);}
+    \foreach \k in {-1,.6,2.2,3.8,5.4}{\filldraw[fill=white,draw=blue!70!black] (1,\k-1) circle(1.6pt);}
+    \draw[sing] (0,-3.2)--(0,4.5); \node[left] at (-.05,4.5) {$ct'$};
+    \conehaut{3.5}{1.9}{.5}{.278}{.5}
+    \conehaut{2}{1.8}{.5}{.167}{.5}
+    \conehaut{1.35}{2.45}{.5}{.0745}{.5}
+    \conehaut{.62}{3.18}{.4}{-.0938}{.4}
+  \end{scope}
+\end{tikzpicture}
+\caption{Passage de $t$ à $t'$. Les entrantes (bleu) deviennent des droites ; les sortantes (vert) divergent toujours en $R_s$. Les points $r=R_s$ (cercles) ne sont pas dans la carte initiale, mais rien ne s'oppose à les ajouter. Les cônes basculent quand $r$ décroît.}
+\end{figure}
+
+\video{01:10:33}Le point $r=R_s$ n'était pas dans la carte initiale, il n'est donc pas non plus dans celle-ci. Mais on voit maintenant deux morceaux de droite, tous deux trajectoires objectives d'un photon, qui se font face. Rien, dans cette carte, ne s'oppose à ce qu'il y ait un point entre les deux ; c'est même fortement suggéré. La métrique de Schwarzschild écrite dans la carte $(t',r,\theta,\varphi)$ peut très bien être étendue à $r=R_s$ : c'est un prolongement.
+
+\video{01:11:56}C'est toujours la même métrique, écrite dans une autre carte :
+\begin{align*}
+g_{\text{Schw}}={}&-\Bigl(1-\frac{R_s}{r}\Bigr)c^2\,dt'\otimes dt'+\frac{R_s}{r}\bigl(dt'\otimes dr+dr\otimes dt'\bigr)\\
+&+r^2\bigl(d\theta\otimes d\theta+\sin^2\theta\,d\varphi\otimes d\varphi\bigr) .
+\end{align*}
+Elle n'est pas diagonale, ce qui n'est pas un problème\footnote{NdR : la formule du tableau est incomplète. Il manque le terme $\bigl(1+\frac{R_s}{r}\bigr)dr\otimes dr$ et un facteur $c$ dans les termes croisés ; le changement de variable donne
+\[
+g_{\text{Schw}}=-\Bigl(1-\frac{R_s}{r}\Bigr)c^2dt'\otimes dt'+\frac{R_s}{r}\,c\,\bigl(dt'\otimes dr+dr\otimes dt'\bigr)+\Bigl(1+\frac{R_s}{r}\Bigr)dr\otimes dr+r^2\bigl(d\theta\otimes d\theta+\sin^2\theta\,d\varphi\otimes d\varphi\bigr).
+\]}. Les termes croisés sont écrits symétriquement ; ceux qui écrivent un $ds^2$ y mettent un $2R_s/r$, ce qui est contraire à l'esprit de la relativité générale.
+
+\video{01:14:42}Cette métrique vérifie les équations d'Einstein en tous les points communs aux deux cartes, puisque ces équations ne dépendent pas de la carte. La divergence en $r=R_s$ est effacée. Il reste que le coefficient de $dt'\otimes dt'$ s'y annule : selon le professeur, la métrique y est dégénérée, et le point $r=R_s$ n'appartient donc pas, strictement, à cette carte ; il suggère que ce n'est pas gênant sur une région de volume nul, tout en précisant qu'il faudrait y réfléchir pour le justifier proprement\footnote{NdR : la métrique n'est pas dégénérée en $r=R_s$. L'annulation du coefficient de $dt'\otimes dt'$ n'y suffit pas, à cause des termes croisés : dans la base $(dt',dr)$, le déterminant du bloc complet vaut $-\bigl(1-\frac{R_s^2}{r^2}\bigr)c^2-\frac{R_s^2}{r^2}c^2=-c^2$ pour tout $r>0$. Le point $r=R_s$ peut donc être ajouté directement dans cette carte.}. On voit bien, en tout cas, qu'on peut compléter l'espace-temps en ajoutant ce point : la divergence est artificielle, et la courbure (Riemann, Ricci, Kretschmann) n'y explose pas. Les géodésiques, éléments objectifs de la géométrie, parlent du monde mieux que la carte, dont les limites peuvent être purement cartographiques.
+
+\video{01:17:08}Dans cette même carte, les géodésiques sortantes deviennent
+\[
+ct'=r+2R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr|+\text{c}^{\text{te}} :
+\]
+elles divergent toujours, deux fois plus.
+
+\section*{L'horizon}
+
+\video{01:20:18}Dans la carte $(t',r)$, les cônes de lumière s'inclinent de plus en plus à mesure que $r$ décroît, et leur bord sortant devient vertical en $r=R_s$. Un photon émis vers l'extérieur juste au-delà de $R_s$ finit quand même par partir à l'infini. Mais une particule massive est toujours à l'intérieur du cône, et la lumière, au pire, longe la droite $r=R_s$ : rien ne peut retraverser cette limite vers les $r$ plus grands. C'est en ce sens que c'est un horizon.
+
+\video{01:24:09}On s'étonne souvent qu'une fois l'horizon traversé on ne puisse plus revenir en arrière. En quoi est-ce étrange ? C'est déjà le cas en physique classique, avec l'horizon de l'instant : la lumière newtonienne peut aller aussi vite qu'on veut, elle ne peut pas revenir dans le passé. Une fois qu'on a traversé la frontière du présent, on ne peut plus ressortir.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.92]
+  % Newton
+  \draw[->] (0,-1)--(0,2.8) node[left]{$t$}; \draw[->] (-1.2,0)--(4.4,0) node[below]{$x$};
+  \draw[horizon,red!75!black] (-1.2,1)--(4.4,1);
+  \fill[red!75!black] (1.8,1) circle(1.7pt);
+  \draw[red!75!black] (1.8,1)--(4.3,1.5) (1.8,1)--(-.7,1.5);
+  \draw[->] (1.2,-.8) to[bend right=12] (1.75,.93);
+  \node at (1.6,-1.6) {Newton};
+  % Schwarzschild
+  \begin{scope}[shift={(6.4,-.2)}]
+    \draw[->] (0,-.8)--(0,2.9) node[left]{$t$}; \draw[->] (-.3,.5)--(2.7,.5) node[below]{$r$};
+    \draw (1.2,-.8)--(1.2,2.8); \node[below right] at (1.15,.5) {$R_s$};
+    \draw[conecol] (.95,1.9)--(.5,2.25) (.95,1.9)--(.5,1.55) (.5,1.9) ellipse[x radius=.1,y radius=.35];
+    \draw[conecol] (.95,1.1)--(.6,1.35) (.95,1.1)--(.6,.85) (.6,1.1) ellipse[x radius=.08,y radius=.25];
+    \draw[->] (2.2,1.5)--(1.25,1.5);
+    \node at (1.2,-1.4) {carte $(r,t)$};
+  \end{scope}
+  \draw[->,thick] (9.6,1.2)--(10.5,1.2);
+  % retourné
+  \begin{scope}[shift={(11.3,2.3)}]
+    \draw[->] (0,.5)--(0,-2.9) node[below]{$r$}; \draw[->] (-.3,0)--(3,0) node[below]{$t$};
+    \draw (-.5,-1)--(3,-1) node[above left]{$R_s$};
+    \draw[thick] (1.5,-.95)--(1.05,-2); \draw[thick,->] (1.5,-.95)--(1.95,-2);
+    \node at (1.3,-3.9) {la même, retournée};
+  \end{scope}
+\end{tikzpicture}
+\caption{L'horizon de l'instant chez Newton, et l'horizon $r=R_s$ : le même schéma, une fois retourné.}
+\end{figure}
+
+\video{01:26:05}Ce qui gêne dans la carte de Schwarzschild, c'est qu'une fois passé dans la région $r<R_s$ on ne puisse plus en ressortir. Retournons le schéma\footnote{NdR : sur le schéma retourné du tableau, reproduit ici, le cône s'ouvre vers les $r$ croissants ; pour $r<R_s$, le cône futur doit s'ouvrir vers $r=0$, donc vers le haut du dessin.} : c'est la même chose que de ne pas pouvoir revenir en arrière dans le temps. Or, dans cette région, $r$ est une variable temporelle ; revenir en arrière voudrait dire aller dans le passé. En version minkowskienne, de même, on ne peut pas sortir du cône de lumière ; chez Newton, ce cône est évasé jusqu'à être un demi-plan, mais c'est le même principe.
+
+\video{01:27:08}Le mystère vient de ce qu'on raisonne en espace et en temps en leur prêtant une objectivité qu'ils n'ont pas. Pour une particule, il y a un temps objectif : son temps propre, longueur curviligne le long de sa ligne d'univers. S'accrocher à l'idée que la variable appelée $r$ est de l'espace et la variable appelée $t$ du temps rend tout bizarre. La spécificité de l'horizon n'est donc pas qu'on ne puisse plus en repartir : cela, c'est le temps, tout simplement. C'est même la relativité générale qui admet, au contraire, des solutions qui peuvent boucler dans le temps.
+
+\section*{Ce que le trou noir a de spécifique}
+
+\video{01:29:37}Dans Minkowski, d'un événement donné on ne peut envoyer de photon à aucun point hors du futur : ni dans le passé, ni dans l'ailleurs. On est condamné à ne communiquer qu'avec ce qui est dans le cône futur. Mais un observateur situé dans l'ailleurs peut, plus tard, recevoir le photon : il existe une ligne d'univers partant de lui qui intersecte la trajectoire de ce photon. Il peut aussi accélérer de telle sorte qu'il ne le reçoive jamais.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.92]
+  \draw[->] (0,-1.7)--(0,2.9);
+  \draw[gray] (-1.7,-1.7)--(0,0) (0,0)--(1.7,-1.7) (0,0)--(-2.4,2.4);
+  \draw[sort,->] (0,0)--(2.7,2.7);
+  \fill (0,0) circle(1.7pt);
+  \node[petit] at (-.75,2) {futur}; \node[petit] at (-.05,-1.95) {passé}; \node[petit] at (-1.8,.1) {ailleurs}; \node[petit] at (1.35,-.35) {ailleurs};
+  \fill[green!50!black] (2.4,.1) circle(2.2pt);
+  \draw[sort] (2.4,.1)--(2.4,2.4); \fill (2.4,2.4) circle(1.4pt);
+  \draw[sort,dashed] (2.4,.1) .. controls (2.6,1) and (3.4,1.7) .. (4.6,2.8);
+  \node at (.6,-2.5) {Minkowski};
+  \begin{scope}[shift={(7.4,-1.2)}]
+    \draw[->] (-.3,0)--(4.4,0) node[below]{$r$};
+    \draw[horizon] (1.6,-.5)--(1.6,4); \node[below right] at (1.55,0) {$R_s$};
+    \draw[sing] (0,-.5)--(0,4); \node[left] at (-.1,3.9) {$ct$};
+    \fill[green!50!black] (1.25,1.2) circle(2.2pt);
+    \draw[sort,->] (1.25,1.2)--(.08,.5); \draw[sort,->] (1.25,1.2)--(.08,1.2); \draw[sort,->] (1.25,1.2)--(.08,3); \draw[sort,->] (1.25,1.2)--(.08,2.1);
+    \fill[green!50!black] (3.1,1) circle(2.2pt);
+    \draw[sort] (3.1,1)--(3.1,3.9);
+    \draw[sort,dashed,->] (3.1,1)--(.08,3.3);
+    \node at (1.8,-1.3) {trou noir};
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, un observateur de l'ailleurs peut finir par recevoir le photon, sauf s'il accélère (tirets). À droite, tout ce qui part de l'intérieur finit sur la singularité ; l'observateur resté à l'extérieur ne reçoit jamais rien, sauf s'il plonge (tirets).}
+\end{figure}
+
+\video{01:31:57}Sous l'horizon d'un trou noir, au contraire, le futur est du côté de $r=0$ : tous les photons que l'on envoie finissent dans la singularité, et celui qui reste tranquillement à l'extérieur ne les recevra jamais, même plus tard dans son temps propre. Ce qui est spécifique n'est donc pas de ne pas pouvoir envoyer un photon hors du cône, c'est qu'aucune trajectoire restant à l'extérieur ne puisse le recevoir.
+
+\video{01:33:08}Encore faut-il nuancer. L'observateur extérieur pourrait recevoir le photon s'il plongeait lui-même, quitte à ne plus en avoir pour longtemps, sauf peut-être depuis certains endroits où il n'aurait plus le temps de le rattraper (point laissé ouvert dans le cours). S'il décide de rester dehors, il ne l'aura jamais ; mais dans Minkowski non plus, celui qui part dans la mauvaise direction n'aura jamais le photon. Méditer ces situations débarrasse de nombreuses idées fausses et aide à mettre le doigt sur ce qui est réellement pertinent, en particulier la singularité, atteinte en un temps fini quoi qu'il arrive.
+
+\section*{Coordonnées d'Eddington--Finkelstein sortantes}
+
+\video{01:34:47}Reprenons les géodésiques nulles, $ct=\pm\bigl(r+R_s\ln\bigl|\frac r{R_s}-1\bigr|\bigr)+\text{c}^{\text{te}}$. Le changement de carte précédent, qui régularise les entrantes, était
+\[
+ct'=ct+R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr|\quad\longrightarrow\quad ct=-r
+\]
+pour les géodésiques entrantes\footnote{NdR : le prime manque au tableau ; il faut lire $ct'=-r$ (à une constante près), comme le dit le professeur.}. On peut, à l'inverse, régulariser les sortantes :
+\[
+ct''=ct-R_s\ln\Bigl(\frac{r}{R_s}-1\Bigr)\quad\longrightarrow\quad ct''=r
+\]
+à une constante près\footnote{NdR : pour $r<R_s$, il faut une valeur absolue dans le logarithme, comme dans la formule de $ct'$.}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=.8cm]
+  \draw[->] (0,-3)--(0,4.9) node[left]{$ct''$}; \draw[->] (-.2,0)--(4.4,0) node[below]{$r$};
+  \draw[horizon] (1,-3)--(1,4.8); \node[below right] at (1,-2.3) {$R_s$};
+  \begin{scope}\clip (0,-3) rectangle (4.3,4.7);
+    \foreach \k in {-3.3,-1.7,-.1,1.5}{\draw[sort] (0,\k)--(4.3,\k+4.3);}
+    \foreach \k in {.8,3.6,6.4}{\draw[entr] plot[domain=-4:1.3,samples=50,variable=\u] ({1+exp(\u)},{\k-1-exp(\u)-2*\u});}
+    \foreach \k in {-2,-.4}{\draw[entr] plot[domain=-5:0,samples=50,variable=\u] ({1-exp(\u)},{\k-1+exp(\u)-2*\u});}
+  \end{scope}
+  \foreach \k in {-3.3,-1.7,-.1}{\draw[sort,->] (2.7,\k+2.7)--(2.8,\k+2.8); \draw[sort,->] (.4,\k+.4)--(.3,\k+.3);}
+  \foreach \k in {-3.3,-1.7,-.1,1.5}{\filldraw[fill=white,draw=green!50!black] (1,\k+1) circle(1.6pt);}
+  \foreach \k in {.8,3.6,6.4}{\draw[entr,->] ({1+exp(.55)},{\k-1-exp(.55)-1.1})--({1+exp(.48)},{\k-1-exp(.48)-.96});}
+  \foreach \k in {-2,-.4}{\draw[entr,->] ({1-exp(-.7)},{\k-1+exp(-.7)+1.4})--({1-exp(-.6)},{\k-1+exp(-.6)+1.2});}
+\end{tikzpicture}
+\caption{Carte $(r,ct'')$ : les sortantes (vert) sont des droites, les entrantes (bleu) divergent en $R_s$.}
+\end{figure}
+
+\video{01:37:05}Les sortantes apparaissent alors comme des rayons lumineux standard dans Minkowski, parce qu'on a effacé la divergence en les remontant d'autant plus qu'on se rapproche de $R_s$. Il n'y a toujours pas de point en $r=R_s$. À l'intérieur, $t''$ décroît quand $r$ décroît : ces droites sont donc orientées vers $r=0$. Il peut aussi y avoir l'inverse, dans une extension plus complète de la solution de Schwarzschild, que l'on verra avec Kruskal. Les entrantes, elles, divergent deux fois plus.
+
+\video{01:38:35}On peut ainsi changer les coordonnées pour que certaines géodésiques apparaissent droites dans la carte ; cela ne change rien à leur nature. Bien souvent, ce qu'on appelle coordonnées d'Eddington--Finkelstein consiste à prendre directement
+\[
+ct'=+\underbrace{\Bigl(r+R_s\ln\Bigl|\frac{r}{R_s}-1\Bigr|\Bigr)}_{r^*}+\,\text{c}^{\text{te}},\qquad\qquad ct''=-r^* ,
+\]
+c'est-à-dire à ajouter aussi $r$ à $t$, en laissant $r$ inchangé\footnote{NdR : dans ces deux formules du tableau, le terme $ct$ manque ; il faut lire $ct'=ct+r^*$ et $ct''=ct-r^*$, conformément à ce qui est dit (on \og ajoute \fg{} $r$ et le logarithme à $t$).}. La quantité $r^*$ s'appelle la \emph{coordonnée de la tortue}, parce qu'elle se traîne de plus en plus : c'est une référence à Achille et la tortue, le paradoxe de Zénon. On note en général ces nouvelles variables $u$ et $v$ : ici $u$ pour la première, $v$ pour la seconde\footnote{NdR : le professeur précise ne plus savoir laquelle est laquelle. L'usage courant est inverse : $v=ct+r^*$ (constante sur les entrantes) et $u=ct-r^*$ (constante sur les sortantes).}. Les entrantes sont alors simplement $u=\text{c}^{\text{te}}$, et les sortantes, dans l'autre carte, $v=\text{c}^{\text{te}}$ : des droites horizontales ou verticales. On donne donc aux objets la forme que l'on veut, et cette forme n'a aucun sens particulier.
+
+\section*{Coordonnées de Kruskal--Székeres}
+
+\video{01:41:44}Les transformations précédentes rendent droites les géodésiques entrantes, ou bien les sortantes, mais pas les deux. Peut-on s'arranger pour qu'elles le soient toutes les deux ? Oui, avec les coordonnées de Kruskal--Székeres\footnote{NdR : orthographe du tableau ; le nom s'écrit Szekeres, sans accent.} $T,X$ (on dit souvent simplement Kruskal, mais il s'agit de deux personnes). On ne touche pas à $\theta$ et $\varphi$, et le changement est différent de part et d'autre de $R_s$ :
+\begin{align*}
+r>R_s,\qquad & T=\sqrt{\frac{r}{R_s}-1}\;e^{\frac{r}{2R_s}}\,\operatorname{sh}\frac{t}{2R_s}, &
+X&=\sqrt{\frac{r}{R_s}-1}\;e^{\frac{r}{2R_s}}\,\operatorname{ch}\frac{t}{2R_s} ;\\[1mm]
+r<R_s,\qquad & T=\sqrt{1-\frac{r}{R_s}}\;e^{\frac{r}{2R_s}}\,\operatorname{ch}\frac{t}{2R_s}, &
+X&=\sqrt{1-\frac{r}{R_s}}\;e^{\frac{r}{2R_s}}\,\operatorname{sh}\frac{t}{2R_s} .
+\end{align*}
+Ces coordonnées sont sans dimension\footnote{NdR : avec les facteurs $c$, il faut lire $\frac{ct}{2R_s}$ au lieu de $\frac{t}{2R_s}$ dans ces formules et dans l'inversion ci-dessous.}. On retrouve toujours, d'une façon ou d'une autre, le facteur $\frac{r}{R_s}-1$.
+
+\video{01:43:40}L'horizon, en effet, n'est pas rien, et il ne faudrait pas conclure de ce qui précède qu'un trou noir n'est rien. D'abord il y a la singularité ; ensuite l'horizon veut dire quelque chose. Certes, on n'est jamais immobile dans l'espace-temps, puisqu'on avance toujours dans la direction du temps, avec $g(v_\gamma,v_\gamma)=-c^2$. Mais à l'extérieur on peut éviter de finir sur la singularité en un temps fini : il faut éventuellement pousser fort, mais l'accélération nécessaire ne diverge pas. À l'intérieur, quelle que soit l'accélération que l'on se donne, on finit sur la singularité : l'accélération nécessaire pour l'éviter diverge\footnote{NdR : à l'extérieur, l'accélération nécessaire pour rester à $r$ constant est finie en chaque point, mais elle tend vers l'infini quand $r\to R_s$. À l'intérieur, aucune ligne d'univers de genre temps n'est à $r$ constant : aucune accélération, même arbitrairement grande, ne suffit.}.
+
+\video{01:47:37}Cette carte s'inverse. Comme $\operatorname{ch}^2-\operatorname{sh}^2=1$, on retrouve $r$ comme l'unique solution de l'équation implicite
+\[
+T^2-X^2=\Bigl(1-\frac{r}{R_s}\Bigr)e^{\frac{r}{R_s}},\qquad T^2-X^2<1 ,
+\]
+qui s'exprime avec la fonction $W$ de Lambert. Quant aux deux régions et à $t$ :
+\begin{align*}
+&\text{Hors du trou noir, } r>R_s : & &(T^2-X^2<0,\ X>0), & t&=2R_s\operatorname{argth}\frac{X}{T} ;\\
+&\text{À l'intérieur} : & &(0<T^2-X^2<1,\ T>0), & &\text{idem.}
+\end{align*}
+\og Hors du trou noir \fg{} désigne ici la région qui s'écrit avec $r>R_s$ dans la carte de Schwarzschild\footnote{NdR : hors du trou noir, on a $\frac TX=\operatorname{th}\frac{t}{2R_s}$, donc $t=2R_s\operatorname{argth}\frac{T}{X}$ : le quotient est inversé au tableau. La formule avec $\frac XT$ est correcte à l'intérieur.}.
+
+\video{01:51:08}Dans cette nouvelle carte, la même métrique s'écrit
+\begin{align*}
+g_{\text{Schw}}={}&\frac{4R_s^3}{r}\,e^{-\frac{r(X,T)}{R_s}}\;\boxed{\bigl(-dT\otimes dT+dX\otimes dX\bigr)}\\
+&+r(X,T)^2\,d\theta\otimes d\theta+r(X,T)^2\sin^2\theta\,d\varphi\otimes d\varphi .
+\end{align*}
+Ici, $r$ n'est plus une coordonnée : c'est la fonction $r(X,T)$ définie par l'équation implicite. Le point clé est le terme encadré. Il ressemble à Minkowski, à un facteur d'échelle près qui dépend du point : les géodésiques radiales de genre lumière sont des droites à $45^\circ$. C'est tout l'intérêt de ces coordonnées.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-3.2,0)--(4.5,0) node[below]{$X$}; \draw[->] (0,-2.6)--(0,3.7) node[left]{$T$};
+  \begin{scope}
+    \clip (-3.2,-2.6) rectangle (4.3,3.5);
+    % géodésiques : entrantes X+T=k, sortantes T-X=k
+    \foreach \k in {1,2,3,4,5}{\draw[sort,thin] ({\k+2.6},-2.6)--({(\k*\k-1)/(2*\k)},{(\k*\k+1)/(2*\k)});}
+    \foreach \k in {-1,-2,-3,-4}{\draw[sort,thin] ({-\k/2},{\k/2})--(4.3,{4.3+\k});}
+    % intérieur
+    \foreach \a in {.84,.62,.36}{\draw[red!75!black,thick] plot[domain=-2.4:2.4,samples=60,variable=\s] ({\a*sinh(\s)},{\a*cosh(\s)});}
+    % extérieur
+    \foreach \a in {.815,1.273,1.724,2.718}{\draw[thick] plot[domain=-2.2:2.2,samples=60,variable=\s] ({\a*cosh(\s)},{\a*sinh(\s)});}
+    \draw[horizon] (-3.2,3.2)--(2.6,-2.6) (-2.6,-2.6)--(3.5,3.5);
+  \end{scope}
+  \draw[blue!70!black,sing,very thick] plot[domain=-1.87:1.87,samples=60,variable=\s] ({sinh(\s)},{cosh(\s)});
+  \draw[blue!70!black,sing,very thick] plot[domain=-1.45:1.45,samples=60,variable=\s] ({sinh(\s)},{-cosh(\s)});
+  \begin{scope}[petit]
+  \node[blue!70!black] at (.38,1.3) {$r=0$};
+  \draw[red!75!black,very thin] (-.35,.91)--(-2.75,1.5) node[left,inner sep=1pt]{$r=0{,}4$};
+  \draw[red!75!black,very thin] (-.3,.689)--(-2.75,1.1) node[left,inner sep=1pt]{$r=0{,}6$};
+  \draw[red!75!black,very thin] (-.2,.412)--(-2.75,.7) node[left,inner sep=1pt]{$r=0{,}8$};
+  \node at (3.6,3.68) {$r=1$};
+  \node[fill=white,inner sep=1pt] at (.83,-.2) {$1{,}2$};
+  \node[fill=white,inner sep=1pt] at (1.29,-.2) {$1{,}4$};
+  \node[fill=white,inner sep=1pt] at (1.75,-.2) {$1{,}6$};
+  \node[fill=white,inner sep=1pt] at (2.8,-.2) {$r=2$};
+  \end{scope}
+  \conehaut{2.5}{.5}{.28}{.28}{.28} \conehaut{3.5}{1.5}{.28}{.28}{.28} \conehaut{.3}{.6}{.16}{.16}{.16}
+  \draw[sort,->] (3.2,-1.2)--(3.1,-1.1); \draw[sort,->] (2.3,1.3)--(2.4,1.4);
+  \node at (-2.4,-1.1) {\og $r\equiv\frac{r}{R_s}$ \fg};
+\end{tikzpicture}
+\caption{La solution de Schwarzschild dans la carte de Kruskal, $r$ étant donné en unités de $R_s$. En vert, les géodésiques radiales nulles ; en rouge et noir, les courbes $r=$ constante (espacement schématique à l'intérieur). La branche d'hyperbole du bas appartient au prolongement décrit plus loin.}
+\end{figure}
+
+\video{01:53:59}L'extérieur du trou noir est le quadrant de droite ; les courbes $r=\text{c}^{\text{te}}$ y sont des hyperboles, toutes de mêmes asymptotes, et ces asymptotes sont $r=R_s$. L'intérieur, soit $t\in\,]-\infty,+\infty[$ et $r<R_s$ dans la carte de Schwarzschild, est compris entre ces asymptotes et l'hyperbole $T^2-X^2=1$, qui correspond à $r=0$. C'est la singularité, la limite du monde, là où la courbure explose. Dans la carte de Schwarzschild, c'était l'axe des ordonnées ; ici, elle se déploie comme une hyperbole. La forme d'un objet dans une carte n'a décidément pas de sens particulier.
+
+\video{01:58:59}Le long d'une géodésique entrante, $r$ décroît et traverse $r=R_s$ sans aucun problème : le $t$ qui montait à l'infini puis redescendait ne voulait rien dire. Les variables $X$ et $T$ capturent la structure causale : on voit immédiatement ce qui est en contact avec quoi. En revanche, à cause du facteur devant la métrique, les unités de longueur changent d'un point à l'autre : il ne faut pas espérer mesurer des longueurs sur ce diagramme.
+
+\video{02:01:16}Les cônes de lumière sont partout droits, comme dans Minkowski, même à l'intérieur. À l'extérieur, une particule massive peut échapper à la singularité, ou y tomber. Dès qu'elle traverse $r=R_s$, elle ne peut plus y échapper, quelle que soit sa direction. L'horizon n'est donc pas un endroit dans l'espace : c'est un endroit dans le futur, dans le temps. Un photon lancé vers les $X$ croissants depuis l'extérieur s'échappe ; lancé dans l'autre sens, il tombe. Le calcul de la chute libre (en combien de temps propre tombe un corps massif) est remis à une éventuelle vidéo ultérieure.
+
+\section*{Prolonger à travers l'horizon}
+
+\video{02:04:15}En passant aux coordonnées d'Eddington--Finkelstein, on a découvert qu'un endroit qui n'avait pas l'air d'être dans le monde n'était simplement pas dans la carte. On l'avait retiré parce qu'on avait pris des coordonnées qui divergent là ; il suffit d'en prendre qui ne divergent pas et de raccorder les deux bouts de géodésique. On a ainsi \emph{prolongé analytiquement} la solution de Schwarzschild à l'horizon.
+
+\video{02:05:03}On n'y est pas obligé : sans ce prolongement, on a encore une solution des équations d'Einstein, dans l'ouvert cartographié. Est-on sûr qu'il y a un monde au-delà de l'horizon ? Non : s'il n'y avait rien, cela ne changerait rien à tout ce qu'on sait à l'extérieur. De même, celui qui n'a jamais vu de girafe peut soutenir qu'il n'existe que des photos de girafes. Mais la représentation du monde la plus simple, celle qu'induit l'ensemble des expériences, conduit à penser qu'il y a sans doute des girafes. La modélisation par une variété différentielle de dimension 4 n'est pas le dernier mot ; néanmoins, rien dans cette modélisation ne dit que l'espace-temps devrait s'arrêter là.
+
+\video{02:08:27}Les éléments objectifs, à commencer par les géodésiques, suggèrent fortement que rien de particulier ne se passe en $r=R_s$ et que seule la carte y a une divergence, que l'on sait identifier. Et, dans la carte de Kruskal, la métrique étendue, horizon inclus, est une solution des équations d'Einstein : c'est un fait. Un point de $r=R_s$ y est un point absolument comme les autres de la variété. La solution exhibée par Schwarzschild est cette solution-là, moins une ligne. Il n'y a aucune raison de retirer cette ligne : on pourrait tout aussi bien choisir une coordonnée qui diverge ailleurs, et cela créerait seulement des géodésiques interrompues.
+
+\video{02:11:45}Mais on voit aussi, à l'extérieur, des géodésiques sortantes qui viennent d'ailleurs. Prolongeons l'une d'elles vers le passé (le passé de son paramètre affine, ou de son temps propre pour une particule massive juste à l'intérieur du cône) : on arrive au bord du quadrant pour une valeur finie du paramètre. Pourquoi commencerait-elle là ? Exactement comme précédemment, ce qui valait $t=-\infty$ dans la carte de Schwarzschild est un endroit parfaitement ordinaire. La carte de Kruskal permet d'écrire un espace-temps où ces géodésiques se prolongent, jusqu'à une autre branche d'hyperbole, sur laquelle la courbure explose elle aussi. C'est une nouvelle région de l'espace-temps, d'où l'on peut émerger et où rien ne peut entrer.
+
+\section*{L'extension maximale}
+
+\video{02:15:37}En réalité, il y a quatre régions. Ce que décrit Schwarzschild n'est qu'une partie d'une solution complète, étendue analytiquement, c'est-à-dire sans changer l'expression de la métrique. On peut montrer mathématiquement que cette extension est maximale.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \begin{scope}
+    \clip (-3.9,-3.05) rectangle (3.9,3.05);
+    \foreach \a in {.84,.64,.42}{
+      \draw[blue!55!black] plot[domain=-2.2:2.2,samples=60,variable=\s] ({\a*sinh(\s)},{\a*cosh(\s)});
+      \draw[blue!55!black] plot[domain=-2.2:2.2,samples=60,variable=\s] ({\a*sinh(\s)},{-\a*cosh(\s)});}
+    \foreach \a in {.815,1.273,1.724}{
+      \draw[blue!55!black] plot[domain=-2.4:2.4,samples=60,variable=\s] ({\a*cosh(\s)},{\a*sinh(\s)});
+      \draw[blue!55!black] plot[domain=-2.4:2.4,samples=60,variable=\s] ({-\a*cosh(\s)},{\a*sinh(\s)});}
+    \draw[horizon] (-3.05,3.05)--(3.05,-3.05) (-3.05,-3.05)--(3.05,3.05);
+  \end{scope}
+  \draw[blue!70!black,sing,very thick] plot[domain=-1.75:1.75,samples=60,variable=\s] ({sinh(\s)},{cosh(\s)});
+  \draw[blue!70!black,sing,very thick] plot[domain=-1.75:1.75,samples=60,variable=\s] ({sinh(\s)},{-cosh(\s)});
+  \fill[red!75!black] (0,0) circle(1.6pt);
+  \begin{scope}[petit]
+    \node[blue!70!black] at (0,1.25) {$r=0$}; \node[blue!70!black] at (0,-1.25) {$r=0$};
+    \node at (3.1,3.2) {$r=1$};
+    \node[fill=white,inner sep=.8pt] at (.83,0) {$1{,}2$}; \node[fill=white,inner sep=.8pt] at (1.3,0) {$1{,}4$}; \node[fill=white,inner sep=.8pt] at (1.76,0) {$1{,}6$};
+    \node[fill=white,inner sep=.8pt] at (-.83,0) {$1{,}2$}; \node[fill=white,inner sep=.8pt] at (-1.3,0) {$1{,}4$}; \node[fill=white,inner sep=.8pt] at (-1.76,0) {$1{,}6$};
+    \node[red!75!black] at (1.12,.25) {$r_1$}; \node[red!75!black] at (-1.98,.25) {$r_2$};
+    \draw[very thin] (-.45,.953)--(-3.1,2.0); \draw[very thin] (-.4,.755)--(-3.1,1.65); \draw[very thin] (-.35,.547)--(-3.1,1.3);
+    \node[left] at (-3.1,2.0) {$0{,}2$}; \node[left] at (-3.1,1.65) {$0{,}4$}; \node[left] at (-3.1,1.3) {$0{,}6$};
+  \end{scope}
+  % lumière : IV -> I
+  \draw[sort,->] (.9,-1.345)--(4.0,1.755);
+  \draw[sort,->] (1.6,-1.887)--(4.0,.513);
+  % événement de IV vers I et III, puis rencontre en II
+  \fill[green!50!black] (0,-.6) circle(1.5pt) (.75,.15) circle(1.5pt) (-.75,.15) circle(1.5pt) (0,.9) circle(1.5pt);
+  \draw[sort] (0,-.6)--(.75,.15)--(0,.9) (0,-.6)--(-.75,.15)--(0,.9);
+  % particule massive émergeant de IV
+  \draw[thick,->] (1.6,-1.887) .. controls (1.75,-1.55) and (2.55,-1.2) .. (2.65,-.3) .. controls (2.72,.3) and (2.75,.6) .. (3.0,1.4);
+  \conehaut{1.6}{-1.887}{.2}{.2}{.2}
+  \conehaut{3.2}{-2.0}{.2}{.2}{.2}
+  \begin{scope}[red!75!black]
+    \node[circle,draw,inner sep=2pt] (I) at (4.55,.1) {I}; \node[petit,align=center] at (4.6,-.5) {ext. du trou\\ noir};
+    \node[circle,draw,inner sep=1.5pt] (II) at (0,1.85) {II}; \node[petit] at (0,2.4) {int. du trou noir};
+    \node[circle,draw,inner sep=1pt] (III) at (-4.4,.1) {III}; \node[petit,align=center] at (-4.4,-.5) {autre monde\\ ext.};
+    \node[circle,draw,inner sep=1pt] (IV) at (0,-1.85) {IV}; \node[petit] at (0,-2.4) {int. du trou blanc};
+  \end{scope}
+  \node[green!50!black] at (4.6,2.3) {$-dT\otimes dT+dX\otimes dX$};
+\end{tikzpicture}
+\caption{Extension maximale de la solution de Schwarzschild dans la carte de Kruskal--Székeres ($r$ en unités de $R_s$, espacement schématique des hyperboles intérieures). En vert, des géodésiques nulles ; en noir, une particule massive issue de IV.}
+\end{figure}
+
+\video{02:19:14}La solution initialement décrite par Schwarzschild correspond aux régions I, l'extérieur du trou noir (\og notre monde \fg, entre guillemets), et II, l'intérieur du trou noir. La région III est un autre extérieur, un autre monde. Ses points ne sont pas les mêmes que ceux de I, même si l'on est tenté de leur attribuer les mêmes coordonnées de Schwarzschild : il s'agit d'un $r_1$ d'un côté et d'un $r_2$ de l'autre. Sinon, un même jeu de coordonnées correspondrait à plusieurs points, et ce ne serait pas une bonne carte. Dans l'extension maximale, la carte de Schwarzschild ne couvre donc qu'une partie du monde, et il faut une autre carte de Schwarzschild pour III.
+
+\video{02:20:40}La région IV est l'intérieur de ce qu'on appelle un \emph{trou blanc}, le contraire du trou noir. Non seulement tout peut en sortir, mais tout est obligé d'en sortir, puisqu'on ne peut qu'avancer à l'intérieur du cône de lumière ; et rien ne peut y rentrer, parce qu'il faudrait remonter dans le passé. Le point central est un peu singulier ; c'est là qu'on peut parler de \douteux{pont d'Einstein--Rosen} et de trou de ver, ce qui n'est pas développé ici.
+
+\video{02:22:53}Ces coordonnées rendent la structure causale immédiatement visible. Jamais un événement de la région III ne pourra influencer un événement de la région I, ni l'inverse. En revanche, un même événement de IV peut influencer les deux. Et deux voyageurs, l'un venant de I et l'autre de III, peuvent plonger dans le trou noir et s'y serrer la main avant la fin : matière à une nouvelle de science-fiction, avec au besoin des particules intriquées échangées entre les deux mondes.
+
+\video{02:25:14}Il s'agit de la solution de Schwarzschild étendue maximalement : à symétrie sphérique, dans le vide, statique\footnote{NdR : l'extension n'est statique que dans les régions I et III ; dans II et IV, $r$ est une variable temporelle et la métrique dépend donc du temps.}. Une particule massive peut, en un temps propre fini, émerger de $r=R_s$, monter, puis redescendre et retomber sur $r=R_s$. Est-ce le même endroit ? Non : la coordonnée $r$ de Schwarzschild a la même valeur, mais ce ne sont pas les mêmes points. Dans la carte de Kruskal, qui les distingue, les points correspondants de II et de IV peuvent avoir le même $X$ mais pas le même $T$, et ceux de I et de III le même $T$ mais pas le même $X$.
+
+\section*{Les trous noirs réels : effondrement d'une étoile}
+
+\video{02:27:41}Ce n'est pas ce qui se passe pour un trou noir stellaire : on verrait sinon émerger de la lumière en quantité. L'extension maximale est une solution figée de toute éternité. Or nous sommes dans un univers en expansion, avec une singularité initiale : $t$ ne remonte pas jusqu'à $-\infty$, et il faudrait inscrire tout cela dans la métrique de Friedmann--\douteux{Lemaître--Robertson--Walker}. De plus, les trous noirs stellaires sont formés par effondrement.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=.95cm]
+  \draw[->] (0,0)--(4.6,0) node[below]{$r$};
+  \fill[gray!18] (0,-2.8)--(2.3,-2.8) .. controls (2.3,-1.2) and (1.8,1) .. (1,2) .. controls (.7,2.4) and (.3,2.7) .. (0,2.8)--cycle;
+  \draw[->] (0,0)--(4.6,0);
+  \draw (0,-2.8)--(0,2.8); \draw (0,-2.8)--(2.3,-2.8);
+  \draw[very thick] (2.3,-2.8) .. controls (2.3,-1.2) and (1.8,1) .. (1,2) .. controls (.7,2.4) and (.3,2.7) .. (0,2.8);
+  \draw[sing] (0,2.8)--(0,6); \node[left] at (-.08,5.9) {$ct$};
+  \draw[horizon] (1,-2.1)--(1,2); \draw[very thick] (1,2)--(1,6); \node[right,petit] at (1,-1.6) {$R_s$};
+  \draw[entr] (3.7,2.1) .. controls (2,3) and (1.2,4) .. (1.09,6);
+  \draw[entr] (.93,5.9) .. controls (.85,5) and (.5,4.7) .. (.06,4.5);
+  \draw[entr] (.93,4.9) .. controls (.85,4) and (.5,3.7) .. (.06,3.5);
+  \draw (2.6,.1)--(2.6,-.1);
+  \node at (2.9,3.6) {Schw.}; \node at (3.4,-1.6) {Schw.};
+  \node[petit] at (.5,-2.4) {matière};
+  \begin{scope}[shift={(7.4,1.6)},x=1cm,y=1cm]
+    \draw[sing] plot[domain=-1.3:1.3,samples=40,variable=\s] ({.8*sinh(\s)},{.8*cosh(\s)});
+    \draw[sing] plot[domain=-1.3:1.3,samples=40,variable=\s] ({.8*sinh(\s)},{-.8*cosh(\s)});
+    \draw[horizon] (-1.6,1.6)--(1.6,-1.6) (-1.6,-1.6)--(1.6,1.6);
+    \draw[entr,->] (1.9,-1)--(.09,.81);
+    \draw[sort,->] (.2,-.82)--(2.2,1.18);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, l'effondrement d'une étoile (Oppenheimer--Snyder) : la métrique de Schwarzschild ne vaut qu'à l'extérieur de la matière. À droite, dans la solution complète, une géodésique va au-delà de $t=+\infty$ et une autre provient d'en deçà de $t=-\infty$.}
+\end{figure}
+
+\video{02:29:28}Considérons un corps sphérique, par exemple une étoile plus massive que le Soleil, qui s'effondre. La métrique de Schwarzschild n'est valable qu'au-delà de la matière. Au bout d'un moment, toute la masse est contenue à l'intérieur de son rayon de Schwarzschild ; un horizon se forme, puis tout s'effondre jusqu'à la singularité. Dans la région extérieure à la matière, on a bien la métrique étudiée plus haut, avec ses géodésiques entrantes, mais on ne peut pas l'étendre dans les antérieurs de la variable $t$, et encore moins aller y chercher un trou blanc.
+
+\video{02:31:28}Dans la solution complète, en revanche, la carte de Kruskal montre des géodésiques qui vont au-delà de $t=+\infty$ et d'autres qui proviennent d'en deçà de $t=-\infty$. Au tout début, on se demandait si les bornes de $t$ étaient de vraies limites : la réponse est non. On avait fabriqué une divergence en introduisant une tangente hyperbolique, comme avec $\tan\theta$ sur le cercle.
+
+\video{02:32:50}Mais dans le cas d'une étoile, il y avait auparavant de la matière, et ni trou noir ni trou blanc. Il y a donc bien une solution globale, Schwarzschild étendu maximalement à la Kruskal--Székeres, qui est une solution de la relativité générale ; ce n'est manifestement pas celle qui décrit notre univers. Former un trou noir, ce n'est pas former en même temps un trou blanc. L'effondrement d'une étoile qui fait apparaître un horizon des événements, décrit \douteux{(pour la première fois, semble-t-il)} par Oppenheimer--Snyder, est une solution dynamique complète, qui n'est pas l'extension maximale de Schwarzschild.
+
+\end{document}

@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/CbDjIPCUcVQ?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/CbDjIPCUcVQ}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,babel}
+% Terme barré au tableau
+\newcommand{\barre}[1]{\tikz[baseline=(n.base)]{\node[inner sep=1pt] (n) {$#1$};\draw (n.south west)--(n.north east);}}
+
+\title{Relativité Générale (2026) -- Séance 12b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Variation de \texorpdfstring{$\sqrt{-g}$}{racine de -g} (tableau présent au début de la séance)}
+
+\video{00:00:21}Le tableau porte, au début de l'enregistrement, les étapes du calcul de $\delta\sqrt{-g}$, dont le résultat sert dans toute la suite. Le point de départ, dont il reste le fragment $\simeq 1+\sum_i\varepsilon A_{ii}$, est
+\[
+\boxed{\;\delta g = g\cdot g^{\mu\nu}\,\delta g_{\mu\nu}\;}
+\]
+
+\noindent\textcircled{\small 2}\quad La variation de la matrice inverse est liée à celle de la métrique :
+\begin{align*}
+g^{\mu\rho}g_{\rho\nu} &= \delta^\mu_{\ \nu}\\
+\delta g^{\mu\rho}\,g_{\rho\nu}+g^{\mu\rho}\,\delta g_{\rho\nu} &= 0\\
+g^{\mu\rho}\,\delta g_{\rho\nu} &= -g_{\rho\nu}\,\delta g^{\mu\rho}
+\qquad (\times\, g_{\sigma\mu})\\
+\underbrace{g_{\sigma\mu}g^{\mu\rho}}_{\delta^\rho_\sigma}\,\delta g_{\rho\nu} &= -g_{\sigma\mu}g_{\rho\nu}\,\delta g^{\mu\rho}
+\quad\Longrightarrow\quad
+\boxed{\;\delta g_{\sigma\nu}=-g_{\sigma\mu}g_{\rho\nu}\,\delta g^{\mu\rho}\;}
+\end{align*}
+
+\noindent\textcircled{\small 3}\quad D'où
+\[
+\boxed{\;\delta g=-g\,g_{\rho\mu}\,\delta g^{\mu\rho}\;}
+\]
+
+\noindent\textcircled{\small 4}\quad Et enfin
+\[
+\delta\sqrt{-g}=-\frac{\delta g}{2\sqrt{-g}}=-\frac{(-g\,g_{\mu\nu}\,\delta g^{\mu\nu})}{2\sqrt{-g}},
+\qquad
+\boxed{\;\delta\sqrt{-g}=-\frac12\sqrt{-g}\;g_{\mu\nu}\,\delta g^{\mu\nu}\;}
+\]
+
+\section*{Variation de l'action de la matière (fin)}
+
+\video{00:00:50}La variation de l'action de la matière s'écrit
+\begin{align*}
+\delta(\sqrt{-g}\,\mathcal L_m)&=\delta(\sqrt{-g})\,\mathcal L_m+\sqrt{-g}\,\delta(\mathcal L_m)\\
+\delta S_m&=\int d^4x\;\delta(\sqrt{-g}\,\mathcal L_m)\\
+&=\int d^4x\,\sqrt{-g}\,\underbrace{\Big[-\frac12\,g_{\mu\nu}\,\mathcal L_{\text{mat}}+\frac{\delta\mathcal L_{\text{mat}}}{\delta g^{\mu\nu}}\Big]}_{\textstyle-\frac12\,T_{\mu\nu}}\,\delta g^{\mu\nu}
+\end{align*}
+Une correction est à apporter à ce qui avait été écrit auparavant : le crochet n'est pas $T_{\mu\nu}$, mais $-\frac12T_{\mu\nu}$. C'est avec ce facteur $-\frac12$ que l'on retrouve le tenseur énergie-impulsion auquel on est habitué, et que l'on obtient l'équation d'Einstein sous la forme $G_{\mu\nu}=8\pi G\,T_{\mu\nu}$ (avec un $c^4$ au dénominateur si l'on rétablit les $c$).
+
+L'action totale contient une partie espace-temps et une partie matière :
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=2pt}]
+\node (S) at (0,0) {$S=\displaystyle\int d^4x\,\sqrt{-g}\;\Big($};
+\node[anchor=west] (Le) at (S.east) {$\mathcal L_{\text{esp-tps}}$};
+\node[anchor=west] (p) at (Le.east) {$+$};
+\node[anchor=west] (Lm) at (p.east) {$\mathcal L_{\text{mat}}$};
+\node[anchor=west] at (Lm.east) {$\Big)$};
+\node (G) at ([yshift=1.3cm]Le.north) {$\dfrac{1}{16\pi G}\,G_{\mu\nu}$};
+\node (T) at ([xshift=1.6cm,yshift=1.3cm]Lm.north) {$-\dfrac12\,T_{\mu\nu}$};
+\node (R) at ([yshift=-.65cm]Le.south) {$R$};
+\draw[->] (Le)--(G);
+\draw[->] (Lm)--(T);
+\draw ([xshift=-1mm]Le.south west) to[bend right=22] ([xshift=1mm]Le.south east);
+\end{tikzpicture}
+\end{center}
+
+\video{00:01:37}Le rapport entre la partie espace-temps et la partie matière tient tout entier dans la constante de couplage. Il n'a pas de justification : il n'y a rien d'autre à faire que de le mesurer. On peut justifier que le lagrangien d'espace-temps soit $R$ en disant que c'est le choix le plus simple ; mais la constante de couplage, elle, est ce qu'elle est, et rien dans la théorie actuelle ne permet de dire pourquoi elle aurait telle valeur plutôt qu'une autre dans les unités naturelles.
+
+\video{00:03:22}Au bout du compte, le tenseur énergie-impulsion est
+\[
+T_{\mu\nu}=g_{\mu\nu}\,\mathcal L_{\text{mat}}-2\,\frac{\delta\mathcal L_{\text{mat}}}{\delta g^{\mu\nu}}
+\]
+et les lagrangiens de matière connus redonnent bien le $T_{\mu\nu}$ attendu.
+
+\video{00:03:53}Un exemple est celui du champ scalaire $\phi$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (L) at (0,0) {$\mathcal L_{\text{mat}}=-\dfrac12\,g^{\mu\nu}\,\partial_\mu\phi\,\partial_\nu\phi-V(\phi)$};
+\node (g) at (0,-1.7) {Si $g_{\mu\nu}=\eta_{\mu\nu}$};
+\node (T) at (0,-2.8) {$\longrightarrow\quad T_{00}=\dfrac12\,\dot\phi^2+\dfrac12\,|\vec\nabla\phi|^2+V(\phi)$};
+\draw[->] (L)--(g);
+\end{tikzpicture}
+\end{center}
+C'est bien la densité d'énergie. L'exemple montre que le tenseur obtenu en faisant varier l'action de la matière mérite son nom de tenseur énergie-impulsion. Le lagrangien standard de la mécanique est $T-V$, énergie cinétique moins énergie potentielle, et le passage d'un lagrangien à une quantité liée à l'énergie (le hamiltonien) est quelque chose de standard. Avec le lagrangien d'une particule libre, on trouve de même le tenseur énergie-impulsion de la particule libre.
+
+\section*{b) Variation de \texorpdfstring{$S_{\text{esp-tps}}$}{S esp-tps}}
+
+\video{00:05:29}L'action de l'espace-temps est l'action de Hilbert--Einstein (ou Einstein--Hilbert) : elle est surtout due à Hilbert, même si la théorie est celle d'Einstein au départ.
+\[
+\boxed{\;S_{H\text{-}E}=\frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,R\;}
+\]
+C'est simplement l'intégrale de $R$ ; le facteur de normalisation $\frac1{16\pi G}$ est une convention d'unités.
+
+\video{00:06:39}Sa variation est celle d'un produit, à laquelle on applique la règle de Leibniz :
+\[
+\delta S_{HE}=\frac1{16\pi G}\int d^4x\;\delta\big(\sqrt{-g}\,R\big),
+\qquad
+\delta(\sqrt{-g}\,R)=\underbrace{\delta(\sqrt{-g})\,R}_{\textstyle-\frac12\sqrt{-g}\,g_{\mu\nu}R\,\delta g^{\mu\nu}}+\sqrt{-g}\,\delta R
+\]
+Le premier terme vient du calcul de $\delta\sqrt{-g}$ déjà effectué. Il reste à calculer $\delta R$, la variation du scalaire de Ricci quand on varie la métrique.
+
+\video{00:09:18}Il s'agit de la variation $\delta R$ associée à $\delta g^{\mu\nu}$ : comme pour la matière, on varie par rapport à la matrice inverse, les deux variations étant liées. Le scalaire de Ricci est la contraction du tenseur de Ricci, donc
+\begin{align*}
+\delta R&=\delta\big(g^{\mu\nu}R_{\mu\nu}\big)\\
+&=R_{\mu\nu}\,\delta g^{\mu\nu}+g^{\mu\nu}\,\delta R_{\mu\nu}
+\end{align*}
+
+\video{00:10:52}Le tenseur d'Einstein est déjà visible. En regroupant le premier terme de $\delta(\sqrt{-g}R)$ et le premier terme de $\sqrt{-g}\,\delta R$, et en mettant $\sqrt{-g}\,\delta g^{\mu\nu}$ en facteur, on obtient
+\[
+\sqrt{-g}\,\underbrace{\Big(-\frac12R\,g_{\mu\nu}+R_{\mu\nu}\Big)}_{\textstyle G_{\mu\nu}}\,\delta g^{\mu\nu}
+\]
+Il y a quelque chose en plus, le terme $g^{\mu\nu}\delta R_{\mu\nu}$. On va montrer que c'est une divergence totale : intégrée, elle donne un terme de bord, nul avec les conditions aux limites standard (des champs qui tendent vers $0$ à l'infini), et elle ne contribue donc pas aux équations du mouvement.
+
+\subsection*{Identité de Palatini}
+
+\video{00:13:47}Il reste donc à calculer $\delta R_{\mu\nu}$. L'outil est l'identité de Palatini, du nom d'un mathématicien de la grande école géométrique italienne, sans doute un étudiant de Ricci et de Levi-Civita. Le tenseur de Ricci est une contraction du tenseur de courbure de Riemann, une fois contravariant et trois fois covariant :
+\[
+R_{\mu\nu}=R^\rho_{\ \mu\rho\nu}
+\]
+La contraction se fait avec l'indice du milieu ; la faire avec le dernier donnerait l'opposé, par antisymétrie. Par ailleurs, dans une carte,
+\[
+R^\rho_{\ \mu\sigma\nu}=\partial_\sigma\Gamma^\rho_{\ \mu\nu}-\partial_\nu\Gamma^\rho_{\ \mu\sigma}
++\underset{(x)}{\Gamma}\,\underset{(x)}{\Gamma}-\underset{(x)}{\Gamma}\,\underset{(x)}{\Gamma}
+\]
+Les indices des termes $\Gamma\Gamma$ ne sont pas précisés, car l'astuce qui suit les rend inutiles. Le tenseur de courbure est obtenu directement à partir des coefficients de la connexion : c'est toujours la courbure \emph{de la connexion}, même s'il se trouve ici que la connexion est tirée de la métrique.
+
+\video{00:15:58}Les $R^\rho_{\ \mu\sigma\nu}$ sont les composantes d'un tenseur dans une certaine carte : ils dépendent de la carte, de même que $R_{\mu\nu}$ et $\delta R_{\mu\nu}$. L'intégrale, elle, n'en dépend pas, puisqu'on intègre un lagrangien scalaire avec $d^4x\,\sqrt{-g}$.
+
+\video{00:17:10}L'astuce consiste à se placer en coordonnées normales. En un point donné $p$, on peut toujours choisir une carte où la métrique vaut $\eta_{\mu\nu}$ et où ses dérivées sont nulles, donc où
+\[
+\underset{(x)}{\Gamma}(p)=0
+\]
+Tous les coefficients sont nuls en ce point, mais il n'y a aucune raison qu'ils le soient à côté : s'ils étaient nuls sur un ouvert, la courbure y serait nulle.
+
+\video{00:18:33}En contractant $\rho$ et $\sigma$, et puisque la variation d'une dérivée est la dérivée de la variation, il vient
+\[
+\delta R_{\mu\nu}=\partial_\rho\big(\delta\Gamma^\rho_{\ \mu\nu}\big)-\partial_\nu\big(\delta\Gamma^\rho_{\ \mu\rho}\big)
++\barre{\delta\Gamma\,\Gamma}+\barre{\Gamma\,\delta\Gamma}-\barre{\delta\Gamma\,\Gamma}-\barre{\Gamma\,\delta\Gamma}
+\]
+Les quatre derniers termes, issus de la règle de Leibniz, contiennent chacun un facteur $\Gamma$ et sont donc nuls en coordonnées normales : c'est pourquoi leurs indices importent peu.
+
+\video{00:20:59}Les fonctions $\Gamma$ ne sont pas les composantes d'un tenseur. Dans un changement de carte,
+\[
+\underset{(y)}{\Gamma}{}^a_{\ bc}=
+\Big(\frac{\partial y^a}{\partial x^i}\Big)\Big(\frac{\partial x^j}{\partial y^b}\Big)\Big(\frac{\partial x^k}{\partial y^c}\Big)\,\Gamma^i_{\ jk}
+-\douteux{\frac{\partial\,\cdots}{\cdots}\,\frac{\partial^2\cdots}{\cdots}}
+\]
+Le premier terme est celui d'un tenseur, le second ne l'est pas. Mais $\delta\Gamma$ est la différence de deux connexions, la nouvelle moins l'ancienne. Dans cette différence, les termes non tensoriels sont les mêmes et disparaissent :
+\[
+(\delta\Gamma)^i_{\ jk}\;\longrightarrow\;\text{coefficients d'un tenseur}
+\]
+\begin{center}
+$\Gamma$ n'est pas un tenseur, mais $\delta\Gamma$ si !
+\end{center}
+
+\video{00:24:08}Dans l'expression de $\delta R_{\mu\nu}$ figurent donc les dérivées partielles des composantes d'un tenseur, en un point où $\Gamma=0$. Or, pour un vecteur, la dérivée covariante est
+\[
+(\nabla_iX)^j=\boxed{\partial_iX^j}+\barre{\Gamma\cdots}
+\]
+et de même pour un tenseur de rang quelconque, avec des termes $+\Gamma$ pour les indices en haut et $-\Gamma$ pour les indices en bas. Si $\Gamma=0$, la dérivée partielle d'une composante est la composante de la dérivée covariante de l'objet considéré, ici $\delta\Gamma$. Les deux dérivées partielles sont donc les composantes ${}^\rho_{\ \mu\nu}$ et ${}^\rho_{\ \mu\rho}$ des dérivées covariantes de $\delta\Gamma$ :
+\[
+\boxed{\;\delta R_{\mu\nu}=\big[\nabla_\rho(\delta\Gamma)\big]^\rho_{\ \mu\nu}-\big[\nabla_\nu(\delta\Gamma)\big]^\rho_{\ \mu\rho}\;}
+\qquad\text{\underline{Identité de Palatini}}
+\]
+
+\video{00:27:38}C'est maintenant une égalité entre tenseurs ; elle est donc vraie quelle que soit la carte. Dans une carte $x$, elle s'écrit avec $\nabla_{\partial/\partial x^\rho}$ et $\underset{(x)}{\delta\Gamma}$ ; dans une carte $y$, avec $\nabla_{\partial/\partial y^\rho}$ et $\underset{(y)}{\delta\Gamma}$. C'est toute la puissance de l'astuce : dans une carte où les $\Gamma$ sont nuls, $\delta R_{\mu\nu}$ s'écrit facilement avec des dérivées partielles ; comme elles portent sur un tenseur, on peut les réécrire en dérivées covariantes, et l'équation devient intrinsèque. Elle reste une équation entre composantes, mais c'est la même dans toutes les cartes.
+
+\subsection*{Conclusion du calcul}
+
+\video{00:30:16}La quantité cherchée n'est pas $\delta R_{\mu\nu}$ mais
+\[
+g^{\mu\nu}\,\delta R_{\mu\nu}=g^{\mu\nu}\big[\nabla_\rho(\delta\Gamma)\big]^\rho_{\ \mu\nu}-\cdots
+\qquad\text{Or}\quad\boxed{\nabla g=0}
+\]
+La connexion est celle de Levi-Civita, compatible avec la métrique. La dérivée covariante commute donc avec la montée et la descente des indices, et l'on peut faire entrer $g^{\mu\nu}$ sous le $\nabla$. En renommant les indices, les deux termes se regroupent en
+\[
+\boxed{\;\nabla_\rho X^\rho\;}
+\]
+pour un certain vecteur $X$.
+
+\video{00:31:53}Sous l'intégrale, on a alors, par un théorème du genre de celui de Stokes,
+\[
+\int d^4x\,\sqrt{-g}\,\nabla_\rho X^\rho=\int d^4x\;\partial_\rho\big(\sqrt{-g}\,X^\rho\big)
+\]
+C'est l'intégrale d'une divergence, donc un terme de bord, comme
+\[
+\int_a^b f'(x)\,dx=f(b)-f(a)
+\]
+Soit le bord est à l'infini et ce terme tend vers $0$ ; soit, comme on le fait pour obtenir les équations d'Euler--Lagrange, on fixe les bornes d'intégration. Il y a des subtilités sur ce terme de bord, mais il n'intervient pas dans les équations du mouvement, celles qui déterminent la relation entre $g_{\mu\nu}$ et $T_{\mu\nu}$ dans l'espace-temps.
+
+\video{00:33:50}En résumé, $\delta\sqrt{-g}$ fait sortir $-\frac12g_{\mu\nu}R$, et la variation de $R=g^{\mu\nu}R_{\mu\nu}$ fait sortir $R_{\mu\nu}$, plus un terme qui disparaît :
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=2pt}]
+\node (d) at (0,0) {$\delta\big($};
+\node[anchor=west] (g) at (d.east) {$\sqrt{-g}$};
+\node[anchor=west] (R) at (g.east) {$\,R$};
+\node[anchor=west] at (R.east) {$\big)$};
+\node (a) at (-1.6,-1.1) {$-\frac12\,g_{\mu\nu}R$};
+\node (b) at (3.2,0) {$g^{\mu\nu}$};
+\node[draw,circle,anchor=west,inner sep=1.5pt] at (b.east) {$R_{\mu\nu}$};
+\draw[->] (g.south) to[bend left=20] (a.east);
+\draw[->] (R.north) to[bend left=35] (b.north west);
+\end{tikzpicture}
+\end{center}
+\[
+\delta S_{HE}=\frac1{16\pi G}\int d^4x\,\sqrt{-g}\,\Big(R_{\mu\nu}-\frac12R\,g_{\mu\nu}\Big)\,\delta g^{\mu\nu}
+\]
+
+\video{00:35:11}Cette variation doit être nulle quel que soit $\delta g^{\mu\nu}$. S'il n'y a que l'espace-temps, le tenseur $R_{\mu\nu}-\frac12R\,g_{\mu\nu}$ est donc nul ; s'il y a de la matière, on ajoute le terme en $-\frac12T_{\mu\nu}$, ce qui donne les équations d'Einstein, à condition d'avoir mis la bonne normalisation. La constante de Newton $G$ fixe l'intensité de la gravitation, c'est-à-dire le couplage.
+
+\section*{Formalisme de Palatini}
+
+\video{00:37:10}Ce que l'on appelle le formalisme de Palatini ne doit en réalité pas grand-chose à Palatini, sinon l'emploi de son identité : c'est apparemment Einstein lui-même qui, en 1925, a compris que l'on pouvait \emph{montrer} que la connexion à l'œuvre dans l'espace-temps est celle de Levi-Civita, sans avoir à le postuler comme on l'a fait jusqu'à présent.
+
+\video{00:38:23}Il existe deux notions de géodésique : le chemin de longueur stationnaire, et le chemin qui va tout droit au sens de la connexion, par transport parallèle. Demander qu'elles coïncident caractérise entièrement la connexion, connaissant la métrique. C'est une demande naturelle, mais qui n'a rien d'obligatoire. L'intuition que la ligne droite est le chemin le plus court vient de l'espace euclidien, où la connexion est triviale. Sur une sphère, où elle ne l'est pas, on garde une notion de ligne droite comme chemin le plus court, mais pour une métrique vue de l'extérieur, \douteux{la métrique induite par le plongement}.
+
+\video{00:39:54}Connexion et métrique sont deux notions fondamentalement différentes, et c'est pourquoi le cours a introduit d'abord la connexion, qui ne nécessite aucune métrique. La connexion donne une dérivée sur la variété et une notion de transport parallèle ; la métrique donne des produits scalaires de vecteurs dans les espaces vectoriels tangents. La métrique est cependant une notion plus forte, au sens où elle détermine une connexion si l'on demande la compatibilité : il existe une unique connexion sans torsion compatible avec la métrique.
+
+\video{00:41:06}On n'est donc pas obligé de supposer que la connexion est celle de Levi-Civita associée à la métrique, $g\to{}^{LC}\nabla$. On peut la considérer elle-même comme une variable dynamique, indépendante de la métrique. L'action dépend alors de champs (les particules ponctuelles se ramènent à un champ piqué, avec un $\delta$), de la métrique et de la connexion :
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=2pt,align=center}]
+\node (lc) at (1.4,1.3) {$g\;\longrightarrow\;{}^{LC}\nabla$};
+\node (dS) at (-2.1,0) {$\delta S\,\big[$};
+\node (ch) at (0,-.12) {champs\\[-2pt]{\small var. dyn.}};
+\node at (1.15,-.05) {,};
+\node (g) at (2,0) {$g$};
+\node at (2.75,-.05) {,};
+\node (G) at (3.6,0) {$\Gamma$};
+\node at (4.4,0) {$\big]=0$};
+\node (eq) at (0,-1.75) {éq.\ de champ\\en esp-tps courbe};
+\coordinate (gb) at (2,-1.2);
+\node (ein) at (.55,-3.05) {éq.\ d'Einstein};
+\node (v) at (4.3,-2.1) {var.\\dyn.\\indép$^{\text{dte}}$};
+\draw[->] (ch)--(eq);
+\draw[->] (g)--(gb);
+\draw[->] (G)--(v);
+\draw (-1.7,-1.4)--(-1.7,-2.5)--(2.6,-2.7)--(2.6,-1.4);
+\draw[->] (-2.5,-.2) .. controls (-3.3,-3.6) and (1,-4.1) .. (3.6,-3.1);
+\end{tikzpicture}
+\end{center}
+
+\video{00:42:44}La variation par rapport aux champs donne les équations du mouvement des champs dans l'espace-temps courbe. En y ajoutant la variation par rapport à $g$, on obtient les équations d'Einstein ; mais on y suppose que $\Gamma$ est déduit de $g$. Si $\Gamma$ est une variable dynamique indépendante, la question naturelle est de savoir ce que donne la variation par rapport à $\Gamma$. La réponse est remarquable : exiger que l'action soit stationnaire par rapport à la connexion, laissée libre, impose la connexion de Levi-Civita.
+
+\video{00:44:36}Pour le montrer, on s'intéresse à la partie espace-temps de l'action, où le lagrangien est toujours $R$. Mais il faut bien voir de quoi dépend $R$ :
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=2pt}]
+\node (R) at (0,0) {$R=$};
+\node[anchor=west] (g) at (R.east) {$g^{\mu\nu}$};
+\node[anchor=west] (Ric) at (g.east) {$R_{\mu\nu}(\Gamma)$};
+\node (m) at ([xshift=-1.6cm,yshift=-1cm]g.south) {};
+\node (c) at ([xshift=1.4cm,yshift=-1cm]Ric.south) {$\partial\Gamma-\partial\Gamma+\Gamma\Gamma-\Gamma\Gamma$};
+\draw[->] (m)--(g);
+\draw (Ric.south west)--++(0,-.12)-|(Ric.south east);
+\draw[->] (c)--([yshift=-.16cm]Ric.south);
+\end{tikzpicture}
+\end{center}
+Le scalaire de Ricci contient la métrique, mais $R_{\mu\nu}$ est la courbure de la connexion : elle est définie uniquement à partir de la connexion, par la variation d'un vecteur transporté parallèlement le long d'un petit circuit infinitésimal, sans qu'il soit besoin de métrique. On écrit donc
+\[
+S[g,\Gamma]=\int d^4x\,\sqrt{-g}\;\boxed{g^{\mu\nu}\,R_{\mu\nu}(\Gamma)}
+\]
+
+\video{00:46:37}Une variation de $\Gamma$ entraîne une variation de $S$ dans laquelle $g$ ne change pas, puisque les deux variables sont indépendantes ; seule la courbure dépend de la connexion :
+\[
+\delta\Gamma\;\longrightarrow\;\delta S=\int d^4x\,\sqrt{-g}\,g^{\mu\nu}\,\delta R_{\mu\nu}
+\]
+L'identité de Palatini donne $\delta R_{\mu\nu}$, avec $\lambda$ à la place de $\rho$ :
+\[
+\delta S=\int d^4x\,\sqrt{-g}\,g^{\mu\nu}\Big[(\nabla_\lambda\,\delta\Gamma)^\lambda_{\ \mu\nu}-(\nabla_\nu\,\delta\Gamma)^\lambda_{\ \mu\lambda}\Big]
+\]
+
+\video{00:49:05}On intègre par parties, $\int u\,dv=[uv]-\int v\,du$, pour faire passer la dérivée sur l'autre facteur et libérer $\delta\Gamma$ ; le terme tout intégré ne contribue pas :
+\[
+\delta S\underset{\substack{\text{int. par}\\\text{parties}}}{=}-\int d^4x\,\Big[\big[\nabla_\lambda(\sqrt{-g}\,g)\big]^{\mu\nu}-\delta^\nu_\lambda\big[\nabla_\rho(\sqrt{-g}\,g)\big]^{\mu\rho}\Big]\,\delta\Gamma^\lambda_{\ \mu\nu}
+\]
+Le premier terme est immédiat. Dans le second, c'est $\delta\Gamma^\lambda_{\ \mu\lambda}$ qui apparaît, avec une somme sur $\lambda$ ; le facteur $\delta^\nu_\lambda$ réalise cette somme et permet de mettre $\delta\Gamma^\lambda_{\ \mu\nu}$ en facteur.
+
+\video{00:52:24}Le facteur $\nabla(\sqrt{-g}\,g)$ n'est pas nul d'avance : on ne suppose justement pas que la métrique est compatible avec la connexion. On laisse la connexion libre et l'on regarde celle que la dynamique fait naître.
+
+\video{00:52:53}Le principe d'action stationnaire demande que
+\[
+\delta S=0\qquad\forall\,\delta\Gamma^\lambda_{\ \mu\nu}
+\]
+A priori, la connexion est extrêmement libre : elle comporte $4\times4\times4=64$ fonctions\footnote{NdR : c'est le compte d'une connexion quelconque. Le professeur précise plus loin que la connexion est supposée sans torsion ; $\Gamma^\lambda_{\ \mu\nu}$ est alors symétrique en $\mu,\nu$ et il ne reste que $4\times10=40$ fonctions indépendantes.}, et des connexions différentes correspondent à des formes de variété différentes. La nature choisit celle qui rend l'action stationnaire pour toutes les variations infinitésimales autour de la solution physique. La seule façon d'y parvenir est que le crochet soit nul\footnote{NdR : pour une connexion sans torsion, $\delta\Gamma^\lambda_{\ \mu\nu}$ est symétrique en $\mu,\nu$, et seule la partie symétrique du crochet doit s'annuler : $[\nabla_\lambda(\sqrt{-g}\,g)]^{\mu\nu}-\frac12\delta^\nu_\lambda[\nabla_\rho(\sqrt{-g}\,g)]^{\mu\rho}-\frac12\delta^\mu_\lambda[\nabla_\rho(\sqrt{-g}\,g)]^{\nu\rho}=0$. La trace sur $\lambda,\nu$ donne alors un facteur $-\frac32$ au lieu de $-3$, et la conclusion est inchangée.} :
+\[
+\big[\nabla_\lambda(\sqrt{-g}\,g)\big]^{\mu\nu}-\delta^\nu_\lambda\big[\nabla_\rho(\sqrt{-g}\,g)\big]^{\mu\rho}=0
+\]
+
+\video{00:55:00}On prend la trace, par contraction de $\lambda$ et $\nu$. La trace de $\delta^\nu_\lambda$ vaut $1+1+1+1=4$, d'où
+\[
+\big(\nabla_\nu(\sqrt{-g}\,g)\big)^{\mu\nu}-4\,\big(\nabla_\rho(\sqrt{-g}\,g)\big)^{\mu\rho}=0
+\]
+Les indices $\nu$ et $\rho$ sont muets : les deux objets sont le même, et il reste
+\[
+-3\,\underbrace{\big[\nabla_\nu(\sqrt{-g}\,g)\big]^{\mu\nu}}_{\textstyle=0}=0
+\]
+
+\video{00:57:15}Or cette quantité nulle est exactement le crochet du second terme de l'équation de départ, avec $\rho$ à la place de $\nu$. Ce second terme disparaît, donc le premier est nul aussi, cette fois avec trois indices différents :
+\[
+\Longrightarrow\quad\boxed{\;\big[\nabla_\lambda(\sqrt{-g}\,g)\big]^{\mu\nu}=0\;}
+\]
+
+\video{00:59:02}On a ici la dérivée covariante de la métrique multipliée par un facteur construit sur son déterminant, qui est un nombre en chaque point, donc une fonction\footnote{NdR : $\sqrt{-g}$ n'est pas une fonction scalaire mais une densité, et $\nabla_\lambda\sqrt{-g}=\partial_\lambda\sqrt{-g}-\Gamma^\rho_{\ \lambda\rho}\sqrt{-g}$. Pour conclure, on contracte l'équation encadrée avec $g_{\mu\nu}$, ce qui donne $\nabla_\lambda\sqrt{-g}=0$, puis $(\nabla_\lambda g)^{\mu\nu}=0$.}. En appliquant de nouveau la règle de Leibniz, on montre que
+\[
+\cdots\;(\nabla_\lambda\,g)^{\mu\nu}=0\;\Longrightarrow\;\nabla_\lambda\,g=0\;\Longrightarrow\;\boxed{\;\nabla g=0\;}
+\]
+Chacune des composantes de la dérivée covariante de $g$ dans la direction $\lambda$ est nulle, donc cette dérivée est nulle, et cela pour toute direction.
+
+\video{01:00:14}On a seulement traité la connexion comme une variable indépendante, sans supposer que c'était celle de Levi-Civita. La seule hypothèse faite est qu'elle est sans torsion. A priori, la connexion sur l'espace-temps est ce qu'elle veut ; pour savoir laquelle est réalisée, on lui applique le principe de moindre action comme à toute variable dynamique, indépendamment de la métrique. Compte tenu de la forme de l'action d'Einstein--Hilbert, dont le lagrangien est $R$, la connexion que choisit la dynamique est précisément celle de Levi-Civita. Einstein s'est ainsi aperçu après coup qu'il n'était pas nécessaire de la supposer dès le départ : l'action qui donne les équations d'Einstein suffit.
+
+\section*{La Relativité Générale}
+
+\video{01:03:41}Le cours est en quelque sorte terminé : même si l'on n'a pas fait de physique, et que l'on a pu suggérer de l'intituler plutôt «~Formalisme mathématique pour la Relativité Générale~», la Relativité Générale est maintenant connue. Elle tient dans le cadre suivant.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=3pt}]
+\node (E) at (0,0) {$\big(\mathcal M,\,\mathcal O,\,\mathcal A^{\uparrow}_\infty,\,g,\,{}^{LC}\nabla,\,T\big)$};
+\node (c) at (0,-.8) {champs «~quelconques~» \underline{mat.}};
+\node (d) at (-1.8,-1.6) {$\delta S=0$};
+\node (l) at (1.9,-1.6) {$\mathcal L_{\text{esp-tps}}=R$};
+\node[draw,rounded corners,inner sep=7pt] (eq) at (0,-2.8) {$R_{\mu\nu}-\dfrac12\,g_{\mu\nu}R=8\pi G\,T_{\mu\nu}$};
+\draw[->] (-3.9,-2.8)--(eq.west);
+\draw[rounded corners=8pt] (-4.3,.6)--(-4.3,-3.7)--(4.3,-3.7)--(4.3,.6);
+\end{tikzpicture}
+\end{center}
+
+\video{01:04:51}La dynamique est donnée par $\delta S=0$. Celle de la matière n'est pas l'affaire de la Relativité Générale ; ce qui est son affaire est la dynamique de l'espace-temps, dont le lagrangien est $R$\footnote{NdR : à la normalisation près. Avec l'action $S_{H\text{-}E}$ écrite plus haut, le lagrangien qui conduit au facteur $8\pi G$ est $\frac{1}{16\pi G}R$.}, d'où les équations d'Einstein. L'atlas doit être orienté : c'est la condition pour que l'on puisse intégrer, et sans elle on ne pourrait même pas poser le principe de moindre action.
+
+\video{01:06:16}On pourrait très bien avoir, dans l'espace-temps, un champ de métriques et une connexion qui n'aurait rien à voir. En Relativité Générale, la connexion est celle de Levi-Civita associée à la métrique, et l'on vient d'en voir l'origine en la traitant comme une variable dynamique.
+
+\subsection*{Résoudre les équations d'Einstein}
+
+\video{01:07:08}Restent les conséquences : déflexion des rayons lumineux, \douteux{redshift} gravitationnel, expansion de l'univers. Il faut pour cela résoudre les équations dans des cas particuliers : on se donne des champs de matière, on en déduit la métrique $g_{\mu\nu}$, donc la connexion $\Gamma$ associée, puis les équations du mouvement.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (eq) at (0,0) {$R_{\mu\nu}-\dfrac12\,g_{\mu\nu}R=8\pi G$};
+\node[anchor=west,inner sep=2pt] (T) at (eq.east) {$T_{\mu\nu}$};
+\draw (T.south west)--++(.1,-.18)-|(T.south east);
+\node[circle,fill=gray!55,draw=gray,minimum size=5mm] (m) at ([yshift=-1.45cm]T.south) {};
+\draw[->] (m)--([yshift=-.25cm]T.south);
+\node[draw,circle,inner sep=2pt] (g) at (-1.9,-1.7) {$g_{\mu\nu}$};
+\node (G) at (-.6,-1.7) {$\Gamma$};
+\draw (g)--(G);
+\node at (1.5,-1.35) {$=0$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:08:01}Le problème est que ces équations sont très difficiles à résoudre, et même essentiellement impossibles. Une première raison est qu'elles ont énormément de solutions différentes : tous les espaces-temps possibles les vérifient, et il faut des données supplémentaires pour sélectionner le bon. Même le cas du vide, $T_{\mu\nu}=0$, a un nombre de solutions gigantesque : une onde gravitationnelle qui se propage dans une direction en est une, la même dans une autre direction en est une autre. C'est exactement comme les équations de Maxwell : si l'on change la distribution de charges et de courants, le champ électromagnétique change dans la région vide où on le regarde, mais il est toujours solution des équations de Maxwell dans le vide.
+
+\video{01:10:24}Il faut donc connaître la distribution de matière dans l'espace-temps. On voudrait se donner des conditions initiales à un instant donné, puis laisser la physique dire comment elles évoluent. Dans l'espace de Minkowski, on choisit un référentiel galiléen, donc une direction du temps, et l'on ordonne l'espace-temps par une succession de coupes spatiales ; il n'y a pas de temps absolu, mais on peut en choisir un. Dans un espace-temps courbe, comment définir un instant donné ? Le procédé, partir d'une hypersurface de genre espace, est possible de façon approchée, dans une petite région. Mais au bout d'un moment cette région est influencée par ce qui vient de plus loin, à la vitesse de la lumière, et il aurait fallu savoir ce qu'il y avait ailleurs. En présence de singularités, de trous noirs par exemple, il n'est même pas sûr que l'on puisse ordonner l'espace-temps de façon cohérente en une succession de couches spatiales.
+
+\video{01:12:53}Ainsi, pour calculer les ondes gravitationnelles issues de la fusion de deux trous noirs, quelle métrique prendre au départ ? On connaît celle d'un trou noir, mais celle de deux trous noirs n'est pas la somme des deux, car l'équation est hautement non linéaire : la courbure contient des termes $\Gamma\Gamma$, et chaque $\Gamma$ contient des $g$ multipliés par des $\partial g$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (G1) at (0,0) {$\Gamma$};
+\node (G2) at (.45,0) {$\Gamma$};
+\node (g) at (-.2,-1.2) {$g$};
+\node (dg) at (1.1,-1.2) {$\partial g\;g$};
+\draw[->] (G1)--(g);
+\draw[->] (G2)--(dg);
+\end{tikzpicture}
+\end{center}
+Poser le problème est déjà un défi.
+
+\video{01:14:11}On fait donc de la relativité générale numérique, avec des approximations. Sinon, la seule chose que l'on sache faire de façon analytique est de supposer de nombreuses symétries. Pour une distribution de masse à symétrie sphérique, seule dans tout l'univers, on sait résoudre : c'est la solution de Schwarzschild, trouvée quelques semaines après la parution des équations d'Einstein, ce qui est remarquable.
+
+\video{01:15:22}Depuis, en gros, on n'en a pas trouvé d'autres, à quelques exceptions près : le trou noir chargé et le trou noir chargé en rotation, mais toujours à symétrie sphérique\footnote{NdR : un trou noir en rotation n'est pas à symétrie sphérique ; les solutions de Kerr et de Kerr--Newman n'ont qu'une symétrie axiale. Par ailleurs, on connaît d'autres solutions exactes que celles citées ici.}, et l'espace-temps homogène et isotrope de la cosmologie (Friedmann, Lemaître, Robertson, Walker), qui convient bien puisque notre univers est à peu près homogène et isotrope à grande échelle. Dans ces quelques cas très restreints, ce sont les symétries qui éliminent les difficultés.
+
+\video{01:16:18}Reste à savoir ce qu'est une symétrie, par exemple ce que veut dire «~symétrie sphérique~». Contrairement à ce que l'on pourrait penser, ce n'est pas simple à définir : il faudra introduire le formalisme qui le permet, et c'est par là que commencera le cours suivant.
+
+\end{document}

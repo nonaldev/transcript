@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/nFqUMRow-30?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/nFqUMRow-30}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,decorations.markings}
+
+\title{Relativité Générale (2026) -- Séance 13b}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{5) Isométrie}
+
+\video{00:00:01}
+Soit $M \xrightarrow{\ \phi\ } M$ un difféomorphisme.
+
+\medskip
+\noindent\textbf{Déf. :} on dit que $\phi$ est une \emph{isométrie}, c'est-à-dire une « symétrie de la métrique », si
+\[
+\phi^{*} g = g .
+\]
+
+\section*{6) Flot d'un champ de vecteurs lisse}
+
+\subsection*{a) Courbe intégrale (ligne de champ)}
+
+\video{00:00:01}
+Soit $X\in\Gamma(TM)$. \underline{La} courbe intégrale de $X$ au point $p$ est une courbe
+\[
+\gamma : I \to M, \qquad \lambda \mapsto \gamma(\lambda),
+\]
+où $I$ peut être $\mathbb{R}=\;]-\infty,+\infty[$, telle que
+\[
+\boxed{\,v_{\gamma,\gamma(\lambda)} = X_{(\gamma(\lambda))}\,}
+\qquad (\gamma(\lambda)\in M)
+\qquad\text{et telle que}\qquad \gamma(0)=p .
+\]
+
+\video{00:00:30}
+La différence avec une ligne de champ électrique ou magnétique est que cette ligne de champ est paramétrée. Ce n'est pas seulement un ensemble de points tel que le champ soit tangent à la ligne en chaque point : la vitesse est de plus égale au champ, c'est-à-dire que le paramétrage s'ajuste pour que la vitesse soit exactement le champ. Il s'agit d'une équation différentielle du premier ordre : en partant d'un point, on peut toujours l'intégrer. En chaque point passe donc une et une seule ligne de champ, et la courbe intégrale associée au point $p$ est précisément celle qui passe par $p$ en $\lambda=0$.
+
+\subsection*{b) Flot d'un champ de vecteurs}
+
+\video{00:01:29}
+Le flot est une transformation qui suit les lignes de champ. Le long de chaque ligne de champ, le rythme auquel on progresse quand le paramètre augmente est fixé par la valeur du champ. En se déplaçant pendant un certain temps paramétrique, puis encore un autre, on obtient un ensemble continu de transformations, qui font passer d'une situation de départ à la situation un instant plus tard, puis un autre instant plus tard, etc. Le flot est l'application qui fait passer des points à ce qu'ils sont devenus après avoir descendu les lignes de champ.
+
+\video{00:03:02}
+Soit $X\in\Gamma(TM)$. Le flot de $X$ sur $M$ est la \underline{famille à un paramètre} de difféomorphismes :
+\begin{align*}
+\phi_{X,t} : M &\longrightarrow M\\
+p &\longmapsto \phi_{X,t}(p) \equiv \gamma_{X,p}(t),
+\end{align*}
+le point de la courbe intégrale associée à $p$, au paramètre $t$. Ainsi, par définition,
+\[
+\boxed{\;\phi_{X,t}(p) \equiv \gamma_{X,p}(t)\;}
+\]
+où $\gamma_{X,p}$ désigne la courbe intégrale du champ $X$ associée au point $p$, avec $p=\gamma_{X,p}(0)$.
+
+\video{00:05:01}
+Par un point $p$ passe une et une seule courbe intégrale telle que $\gamma_{X,p}(0)=p$ et dont la vitesse est, en chaque point, égale au champ de vecteurs. Si on laisse dériver le point $p$ le long du flot, il se retrouve au bout du paramètre $t$ en $\gamma_{X,p}(t)$. Le mot « instant » ne désigne ici qu'un paramètre, pas forcément le temps : sur une ligne d'univers, ce serait le temps propre, mais il n'y a ici aucune ligne d'univers, on prend juste un champ de vecteurs sur l'espace-temps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0078cm,y=-0.0078cm,
+  fl/.style={thick,postaction={decorate},decoration={markings,
+     mark=at position .33 with {\arrow{Stealth}},mark=at position .8 with {\arrow{Stealth}}}},
+  front/.style={thick,yellow!45!orange!85!black},
+  vec/.style={-{Stealth[length=3mm]},very thick,yellow!30!olive}]
+ % lignes de champ
+ \draw[thick] plot[smooth] coordinates {(240,440)(310,300)(420,140)(555,10)};
+ \draw[fl] plot[smooth] coordinates {(350,505)(405,398)(450,358)(570,250)(720,162)(960,92)};
+ \draw[fl] plot[smooth] coordinates {(385,540)(505,438)(640,365)(712,332)(840,290)(1000,270)(1250,280)};
+ \draw[fl] plot[smooth] coordinates {(430,575)(565,518)(700,485)(850,463)(1000,455)(1280,475)};
+ \draw[thick] plot[smooth] coordinates {(510,655)(700,622)(880,618)(1100,655)(1260,710)};
+ % courbe de depart et courbe entrainee
+ \draw[front] plot[smooth] coordinates {(60,345)(200,345)(405,398)(505,438)(565,518)(620,640)(655,754)};
+ \draw[front] plot[smooth] coordinates {(770,15)(720,162)(712,332)(850,463)(1000,570)(1100,680)(1150,754)};
+ \draw[vec] (505,438) -- (408,362);
+ \draw[vec] (712,332) -- (686,232);
+ % points
+ \fill[red!75] (405,398) circle[radius=2.4pt] (720,162) circle[radius=2.4pt];
+ \fill[orange] (505,438) circle[radius=2.4pt] (712,332) circle[radius=2.4pt];
+ \fill[blue!75!cyan] (565,518) circle[radius=2.4pt] (850,463) circle[radius=2.4pt];
+ % etiquettes
+ \node[red!75,left] at (388,425) {$q$};
+ \node[orange,below] at (497,447) {$p$};
+ \node[blue!75!cyan,below left] at (572,520) {$r$};
+ \node[orange,right,font=\small] at (590,425) {$\gamma_{X,p}(0)$};
+ \draw[orange,->] (596,427) -- (518,436);
+ \node[orange,right,font=\small] at (765,368) {$\gamma_{X,p}(t)$};
+ \node[red!75,right,font=\small] at (775,62) {$\gamma_{X,q}(t)$};
+ \node[blue!75!cyan,font=\small] at (850,540) {$\gamma_{X,r}(t)$};
+\end{tikzpicture}
+\caption*{Lignes de champ de $X$ (en noir). La courbe passant par $q$, $p$, $r$ est entraînée par le flot : elle se retrouve au paramètre $t$ sur la courbe passant par $\gamma_{X,q}(t)$, $\gamma_{X,p}(t)$, $\gamma_{X,r}(t)$.}
+\end{figure}
+
+\video{00:07:37}
+\underline{Pour tout $t$}, $\phi_{X,t}$ est un difféomorphisme de $M$ dans $M$. Il faudrait le démontrer, mais cela se comprend bien, puisque tout est lisse. Un point $q$ situé là où le champ est un peu plus grand s'écoule plus vite et se retrouve en $\gamma_{X,q}(t)$, un point $r$ se retrouve en $\gamma_{X,r}(t)$, et de même pour tous les points : en chaque point il y a le champ, et par chaque point passe une et une seule courbe intégrale.
+
+\video{00:09:19}
+Une courbe tracée dans la variété et entraînée par le flot se retrouve plus tard sur une autre courbe, qui reste lisse puisque tout est lisse. Le vecteur tangent à la courbe de départ et le vecteur tangent à la courbe d'arrivée sont reliés par cette application : le premier est le pullback du second par le flot.
+
+\video{00:10:26}
+On s'intéresse aux symétries, c'est-à-dire à ce qui ne change pas dans une transformation. La situation est ici plus riche qu'avec une transformation unique : un champ de vecteurs lisse engendre une famille continue, à un paramètre, de transformations, et chacune est un difféomorphisme. Si le champ est complet, $t$ peut aller jusqu'à l'infini, et l'on peut aussi remonter en amont du flot jusqu'à l'infini. S'il n'est pas complet, on peut toujours procéder localement, avec des restrictions.
+
+\video{00:13:35}
+Cette famille à un paramètre a une structure de groupe :
+\[
+\boxed{\;\phi_{X,s}\circ\phi_{X,t} = \phi_{X,t+s}\;}
+\]
+En effet, $\phi_{X,t}$ pousse tous les points en aval d'une quantité $t$. Les pousser de $t$ puis de $s$ revient à les pousser de $t+s$. Cela peut se démontrer formellement.
+
+\video{00:15:24}
+Cette famille étant donnée, on peut en faire une application qui dépend aussi du paramètre, et c'est sans doute cette application que l'on appelle précisément le flot :
+\begin{align*}
+\phi_X : \mathbb{R}\times M &\longrightarrow M\\
+t,p &\longmapsto \boxed{\;\phi_X(t,p) = \phi_{X,t}(p) = \gamma_{X,p}(t)\;}
+\end{align*}
+C'est le point atteint au paramètre $t$, sachant que l'on est au point $p$ au paramètre $0$. C'est une simple reparamétrisation, qui permet de partir de n'importe quel point et de savoir exactement où l'on se trouve.
+
+\video{00:16:48}
+L'ensemble $\mathbb{R}$ n'intervient ici que pour un champ complet, c'est-à-dire si l'on peut vraiment prendre tous les $t$ et pousser jusqu'à l'infini sans rencontrer de mur. En présence d'une singularité, il se peut que l'on ne puisse pas aller au-delà d'un certain point. On a alors un intervalle $I$, qui peut de plus dépendre du point. On peut montrer que, \douteux{pour des champs générateurs d'un groupe de Lie}, sur une variété compacte, le champ est forcément complet.
+
+\video{00:19:29}
+On cherche à savoir si ces difféomorphismes sont ou non des symétries. Pour un $\phi$ quelconque, $\phi$ est une symétrie si $\phi^*g=g$. Si maintenant, pour un certain $X$,
+\[
+\forall t\quad \boxed{\;\phi^{*}_{X,t}\, g = g\;}
+\]
+on a une famille à un paramètre de symétries, chaque élément de la famille engendrée par le flot étant lui-même une symétrie. On ne demande pas seulement si une rotation de 90 degrés laisse les choses inchangées, mais si une rotation de n'importe quel angle le fait : c'est là la symétrie de rotation. Cela concerne les symétries continues, ou infinitésimales, dont le champ de vecteurs est le générateur. Une symétrie discrète n'est pas associée à un tel champ.
+
+\video{00:20:41}
+Pour la symétrie de rotation à 3D, il n'y a pas un seul champ de vecteurs mais trois, qui commutent d'une façon qui donne exactement la structure de l'algèbre de Lie du groupe des rotations. Dire qu'il y a dans la variété une symétrie de translation, de rotation, etc., c'est dire que les champs générateurs des symétries, que l'on appellera \emph{champs de Killing}, forment l'algèbre correspondante.
+
+\subsection*{c) Symétries infinitésimales}
+
+\video{00:23:50}
+On considère $X\in\Gamma(TM)$ tel que $\phi_{X,t}$ est une isométrie $\forall t$, i.e.
+\[
+\phi^{*}_{X,t}\, g = g .
+\]
+Cela signifie que, pour des vecteurs $Y$ et $Z$ en un point $p$,
+\[
+\underset{p}{g}(Y,Z) \;=\; \underset{\gamma_{X,p}(t)}{g}\bigl(\phi_{X,t\,*}Y,\ \phi_{X,t\,*}Z\bigr).
+\]
+On dit alors que
+\[
+\longrightarrow\quad X \text{ est un \underline{champ de Killing}.}
+\]
+
+\video{00:26:20}
+Autrement dit, quand on pousse en avant des vecteurs le long du flot, le produit scalaire, donc les longueurs et les angles, sont les mêmes. La bonne notion n'est pas ici la dérivée covariante. Si l'on transporte les vecteurs parallèlement avec la connexion, le produit scalaire est conservé par définition, pour une connexion compatible avec la métrique (Levi-Civita). C'est précisément ce que dit
+\[
+\forall X \quad \nabla_X g = 0 .
+\]
+
+\video{00:27:43}
+Le transport par le flot dépend au contraire de l'ensemble du flot. Quand une courbe est poussée d'un paramètre $t$, son vecteur tangent est poussé en avant sur le vecteur tangent à la courbe d'arrivée. Ce résultat ne dépend pas seulement de la ligne de champ suivie, ni de la variation du champ le long de cette ligne, mais aussi de la variation du champ en travers de la ligne. Avec un flot qui aurait exactement la même ligne de champ centrale, mais serait un peu ralenti d'un côté et un peu accéléré de l'autre, le front se retrouverait orienté autrement, et le vecteur poussé en avant aussi.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0068cm,y=-0.0068cm,
+  front/.style={thick,yellow!45!orange!85!black}]
+ \draw[thick] plot[smooth] coordinates {(250,525)(400,330)(560,210)(720,115)(900,55)};
+ \draw[thick] plot[smooth] coordinates {(420,480)(640,310)(860,195)(1000,145)(1175,115)};
+ \draw[very thick,decoration={markings,mark=at position .3 with {\arrow{Stealth}},mark=at position .93 with {\arrow{Stealth}}},postaction={decorate}]
+   plot[smooth] coordinates {(600,650)(760,565)(940,490)(1110,440)(1250,415)(1440,410)};
+ \draw[front] plot[smooth] coordinates {(60,330)(340,410)(530,540)(600,650)(640,760)};
+ \draw[front] plot[smooth] coordinates {(525,20)(620,200)(760,370)(940,490)(1100,570)(1250,635)};
+ \draw[front,dashed] plot[smooth] coordinates {(850,60)(890,320)(940,490)(1010,625)(1110,765)};
+ \draw[-{Stealth[length=3mm]},very thick,red!75] (600,650) -- (515,520);
+ \draw[-{Stealth[length=3mm]},very thick,red!75] (940,490) -- (800,398);
+ \draw[-{Stealth[length=3mm]},very thick,red!75,densely dashed] (940,490) -- (893,335);
+ \fill (600,650) circle[radius=2.2pt] (940,490) circle[radius=2.2pt];
+\end{tikzpicture}
+\caption*{Front entraîné par le flot et vecteur tangent poussé en avant. En tirets : le même front pour un flot qui a la même ligne de champ centrale mais varie autrement sur les côtés. \douteux{Tracé reconstitué, le dessin du tableau étant surchargé.}}
+\end{figure}
+
+\video{00:29:41}
+Il n'y a pas besoin ici de transport parallèle : à aucun moment une dérivée covariante n'est intervenue. La dérivée covariante permet de prendre un vecteur en un point, de le transporter le long d'une ligne, et d'obtenir le nouveau vecteur transporté parallèlement. Cela ne dépend que de la ligne suivie, pas de ce qu'il y a ailleurs, mais nécessite une structure supplémentaire, la connexion.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.009cm,y=-0.009cm]
+ \draw[thick] plot[smooth] coordinates {(575,905)(660,848)(760,805)(850,785)(935,775)};
+ \draw[-{Stealth},thick] (575,905) -- (532,800);
+ \draw[-{Stealth},thick] (935,775) -- (946,690);
+ \fill (575,905) circle[radius=1.6pt] (935,775) circle[radius=1.6pt];
+\end{tikzpicture}
+\caption*{Transport parallèle d'un vecteur le long d'une ligne.}
+\end{figure}
+
+\video{00:30:11}
+En suivant le flot, aucune structure supplémentaire n'est requise pour établir la correspondance entre un vecteur en un point et un vecteur plus loin sur la ligne de champ. En revanche, cette correspondance dépend de la manière dont le champ varie le long de la ligne et en travers, et l'on ne peut comparer que des points situés sur une même ligne de champ. Ce concept est celui de la dérivée de Lie.
+
+\video{00:31:41}
+À l'inverse, la dérivée de Lie ne peut pas donner une notion de transport parallèle. La seule donnée d'une ligne ne suffit pas pour transporter un vecteur d'un point à un autre : le résultat dépend du flot que l'on choisit de suivre, et deux champs ayant la même ligne de champ mais différant à côté donnent des résultats différents. Il n'y a pas assez de structure pour fabriquer un transport parallèle à partir de la dérivée de Lie.
+
+\video{00:32:35}
+Le principe de la dérivée de Lie est de ramener au même point, le long du flot, l'objet transporté et l'objet de départ, d'en faire la différence et de diviser par l'intervalle de paramètre. Tout cela se définit sans structure supplémentaire : dès que l'on a une variété différentielle, on a des champs de vecteurs lisses, donc pour chacun un flot, donc une dérivée le long du flot. L'autre définition d'un champ de Killing est que la dérivée de Lie de la métrique le long de ce champ est nulle.
+
+\subsection*{d) Dérivée de Lie le long d'un champ de vecteurs}
+
+\video{00:34:39}
+La dérivée de Lie peut s'appliquer à n'importe quel tenseur de n'importe quel rang, exactement comme la dérivée covariante, mais sans ajouter de structure.
+
+\medskip
+\noindent\textbf{Déf. :} pour un champ de tenseurs $T$ de rang quelconque,
+\[
+\mathcal{L}_X T\big|_p \;=\; \lim_{\lambda\to 0}\ \frac{\phi^{*}_{X,\lambda}\,T_{\phi_{X,\lambda}(p)} - T\big|_p}{\lambda}.
+\]
+
+\video{00:36:40}
+Pour dériver un objet, il faut qu'il soit défini à plusieurs endroits : $T$ est donc un champ. On procède comme dans un espace affine : on prend la valeur en aval moins la valeur au point considéré, on divise par l'écart, et on fait tendre l'écart vers zéro. Mais ces deux valeurs n'appartiennent pas au même espace tensoriel, et on ne peut pas les soustraire directement. On ramène donc la première, située $\lambda$ en aval, par pullback le long du flot jusqu'au point $p$, où l'on peut comparer.
+
+\video{00:38:52}
+C'est la notion tout à fait naturelle de dérivée, et c'est pourquoi aucune autre structure n'est nécessaire. Le prix à payer est que le résultat dépend de ce qu'il y a à côté, et pas seulement de ce qui se passe le long de la ligne. On ne peut donc pas prendre une dérivée de Lie en un point dans la direction d'un vecteur en ce point, comme on le fait avec la dérivée covariante
+\[
+\nabla_X T \qquad
+\begin{tikzpicture}[baseline=-1mm]
+ \draw[-{Stealth},thick] (.55,-.35) -- (0,.35);
+ \fill (.55,-.35) circle[radius=1.4pt];
+\end{tikzpicture}
+\]
+Pour dériver dans une seule direction, en un point, il faut une structure supplémentaire, la connexion. Avec la dérivée de Lie, il n'y a pas de notion de parallélisme : on peut comparer deux vecteurs par pullback ou push-forward le long du flot, mais on ne peut pas transporter un vecteur le long d'une courbe, car le résultat dépend du champ de vecteurs au voisinage, et pas seulement du chemin suivi.
+
+\video{00:41:36}
+La dérivée de Lie est une dérivation en bonne et due forme : elle vérifie les règles de Leibniz. L'argument est le même que pour toute différence d'un produit, en ajoutant et en retranchant un même terme :
+\[
+\Delta fg = \bigl(f(x')\,g(x') - f(x)\,g(x')\bigr) + f(x)\,g(x') - f(x)\,g(x) .
+\]
+En divisant par $x'-x$ puis en passant à la limite, la première partie donne la dérivée de $f$ fois $g$, la seconde $f$ fois la dérivée de $g$. Pour un produit tensoriel, cela se traduit par
+\[
+\mathcal{L}_X\, T\otimes S = (\mathcal{L}_X T)\otimes S + T\otimes \mathcal{L}_X S .
+\]
+Toutes les autres règles sont les mêmes que pour la dérivée covariante. Si l'on sait dériver une fonction et un vecteur, on sait donc dériver un covecteur, puis des tenseurs de rang quelconque.
+
+\medskip
+\noindent\video{00:44:09}
+\textbf{Exemple : dérivée de Lie d'une fonction.} On applique la définition à une fonction $f$. Le pullback de $f$ par $\phi$ est $f\circ\phi$ : une fonction définie sur $N$ est ramenée par $\phi : M\to N$ en une fonction définie sur $M$.
+\begin{center}
+\begin{tikzcd}[column sep=large,row sep=large]
+M \arrow[r,bend left=35,"\phi"] \arrow[dr,no head,"f\circ\phi"'] & N \arrow[d,"f"]\\
+ & {}
+\end{tikzcd}
+\end{center}
+Le flot de paramètre $0$ étant l'identité, on peut écrire $f=f\circ\phi_{X,0}$, d'où
+\begin{align*}
+\mathcal{L}_X f &= \lim_{\lambda\to 0}\frac{\phi^{*}_{X,\lambda} f - f}{\lambda}
+ = \lim_{\lambda\to 0}\frac{f\circ\overbrace{\phi_{X,\lambda}}^{\gamma_{X,p}(\lambda)} - f\circ\phi_{X,0}}{\lambda}\\
+&= \frac{d}{d\lambda}\bigl(f\circ\underbrace{\phi_{X,\lambda}}_{\gamma_{X,p}(\lambda)}\bigr)
+ \equiv v_{\underbrace{\scriptstyle\gamma_{X,p}(0)}_{p}}(f) = X_{(p)}(f) .
+\end{align*}
+
+\video{00:46:07}
+On se déplace en effet le long de la ligne de champ, et c'est la dérivée d'une fonction de $\mathbb{R}$ dans $\mathbb{R}$. Par définition de la vitesse d'une courbe, cette dérivée est la vitesse de $\gamma_{X,p}$ au paramètre $0$, appliquée à $f$. Par définition de la ligne de champ, cette vitesse est la valeur du champ en $p$, puisque $\gamma_{X,p}(0)=p$. En conclusion,
+\[
+\boxed{\;\mathcal{L}_X f = X f = \nabla_X f\;}
+\]
+et, dans une carte,
+\[
+\boxed{\;\mathcal{L}_{X^i\frac{\partial}{\partial x^i}} f = X^i\,\frac{\partial f}{\partial x^i}\;}
+\]
+
+\video{00:49:04}
+La dérivée de Lie d'une fonction est donc l'opérateur qui, en chaque point, dérive la fonction dans la direction de la valeur du champ en ce point. Pour une fonction, cela ne dépend pas de ce qu'il y a autour, et c'est la même chose qu'avec une connexion. On retrouve la définition d'un vecteur comme dérivée directionnelle : le vecteur $X$ est la vitesse de la ligne de champ le long de laquelle on dérive, et il exprime donc comment varie $f$ quand on se déplace le long du flot.
+
+\medskip
+\noindent\video{00:52:48}
+\textbf{Ex. : dérivée de Lie d'un champ de vecteurs.} On procède de la même façon, le pullback d'un vecteur étant le push-forward par l'application inverse. Le calcul, qui est un exercice classique, simple et très instructif, donne le crochet de Lie des deux champs de vecteurs :
+\[
+\mathcal{L}_X Y = [X,Y],
+\qquad\text{avec}\qquad
+[X,Y]\,f = X(Y(f)) - Y(X(f)) .
+\]
+Le crochet de Lie est donc une dérivation : c'est la dérivée du second champ par rapport au premier, soit moins la dérivée du premier par rapport au second, puisqu'il est antisymétrique.
+
+\video{00:54:46}
+On voit explicitement en composantes que cette dérivée ne dépend pas seulement de ce qui se passe le long de la ligne :
+\[
+[X,Y]^{\mu} = X^{\nu}\,\frac{\partial Y^{\mu}}{\partial x^{\nu}} - Y^{\rho}\,\underline{\underline{\frac{\partial X^{\mu}}{\partial x^{\rho}}}} .
+\]
+Elle dépend des dérivées de $Y$ et des dérivées de $X$. La manière dont on dérive le champ $Y$ le long du flot de $X$ ne dépend donc pas seulement de la valeur de $X$ au point considéré, mais aussi de la façon dont $X$ varie dans toutes les directions. C'est pour cela que cette dérivée existe sur la variété différentielle sans structure supplémentaire, mais qu'elle ne permet pas de dériver dans une seule direction. On peut ensuite calculer la dérivée d'un tenseur de rang 2, 3, etc.
+
+\subsection*{Champ de Killing}
+
+\video{00:56:57}
+Un champ de Killing, souvent noté $K$, est un champ tel que la dérivée de Lie de la métrique dans la direction $K$ est nulle :
+\[
+\mathcal{L}_K\, g = 0 .
+\]
+
+\video{00:57:51}
+En effet, pour un champ $X$,
+\[
+\mathcal{L}_X g = \lim_{\lambda\to 0}\frac{\phi^{*}_{X,\lambda}\,g - g}{\lambda} ,
+\]
+et si $\phi^{*}_{X,\lambda}\,g=g$ quel que soit $\lambda$, le numérateur est identiquement nul, donc
+\[
+\mathcal{L}_X g = 0 .
+\]
+C'est en fait équivalent, parce qu'on le fait en chaque point.
+
+\video{00:59:40}
+Un tel champ donne tout un continuum de symétries formant un groupe à un paramètre, par exemple une translation dans une direction. On peut avoir ensuite une translation dans une autre direction. La symétrie de translation dans un espace à 3D correspond ainsi à une algèbre de champs de Killing, qui a une certaine structure. Dans un cadre euclidien :
+\[
+\mathcal{L}_X g = 0 \;\longrightarrow\; \text{algèbre de Lie de dim } 3
+\qquad
+\left.\left|\begin{aligned}
+X &= \frac{\partial}{\partial x}\\
+Y &= \frac{\partial}{\partial y}\\
+Z &= \frac{\partial}{\partial z}
+\end{aligned}\right.\ \right\}
+\quad
+\begin{aligned}
+[X,Y] &= 0\\ [Y,Z] &= 0\\ [Z,X] &= 0
+\end{aligned}
+\]
+Chaque crochet est un champ de vecteurs qui, appliqué à n'importe quelle fonction, donne $0$ en chaque point : c'est le champ de vecteurs nul. Dire qu'un espace a une symétrie de translation à 3D, c'est dire qu'il existe trois champs de Killing, $\mathcal{L}_X g=0$, $\mathcal{L}_Y g=0$, $\mathcal{L}_Z g=0$, linéairement indépendants, qui forment une algèbre de Lie de dimension 3 vérifiant ces relations.
+
+\medskip
+\noindent\video{01:02:36}
+\textbf{Algèbre de Lie :} $\mathbb{R}$-espace vectoriel avec un crochet $[\,\cdot\,,\cdot\,]$ (\emph{crochet de Lie}), antisymétrique, qui vérifie l'identité de Bianchi\footnote{NdR : l'identité énoncée est l'identité de Jacobi ; « Bianchi » est un lapsus.}
+\[
+[X,[Y,Z]] + [Z,[X,Y]] + [Y,[Z,X]] = 0 .
+\]
+Le crochet combine deux éléments de l'espace vectoriel et en fait un autre. Il est $\mathbb{R}$-bilinéaire, mais pas $C^\infty(M)$-bilinéaire, car il contient des dérivations.
+
+\video{01:06:07}
+Dès lors que l'on a une variété différentielle, on a donc une algèbre de Lie : l'ensemble de tous les champs de vecteurs, muni du crochet de Lie défini plus haut,
+\[
+\bigl(\Gamma(TM),\,[\ ,\ ]\bigr).
+\]
+
+\medskip
+\noindent\video{01:06:44}
+\textbf{Groupe de symétrie :} sous-algèbre de Lie de dimension $r$, engendrée par $r$ champs de vecteurs de Killing $X_{(1)},\dots,X_{(r)}$ (isométries infinitésimales, continues), telle que
+\[
+\exists\, C^{k}{}_{ij}\in\mathbb{R} :\qquad
+[X_{(i)},X_{(j)}] = \underset{\substack{\downarrow\\ \text{structure}}}{C^{k}{}_{ij}}\ X_{(k)} .
+\]
+Les \emph{constantes de structure} $C^{k}{}_{ij}$ sont des nombres, pas des fonctions. Plus simplement, la sous-algèbre est stable par le crochet de Lie : le crochet de deux champs de vecteurs de l'ensemble est encore un champ de vecteurs de l'ensemble.
+
+\video{01:08:58}
+La propriété clé sous-jacente, qui fait l'objet d'un exercice de la feuille d'exercices, est la suivante. Si $X$ est de Killing et $Y$ est de Killing, alors $[X,Y]$ est de Killing :
+\[
+\left.\begin{aligned}
+\mathcal{L}_X\, g &= 0\\
+\mathcal{L}_Y\, g &= 0
+\end{aligned}\ \right|
+\ \Longrightarrow\
+\mathcal{L}_{[X,Y]}\, g = 0 .
+\]
+Le crochet de Lie de deux symétries est encore une symétrie : les champs de Killing forment donc une sous-algèbre de Lie.
+
+\medskip
+\noindent\video{01:10:10}
+\textbf{Ex. : rotation, « SO(3) ».} Dire qu'il y a une symétrie de rotation, c'est dire qu'il y a une sous-algèbre de Lie qui est l'algèbre des rotations, c'est-à-dire dont les constantes de structure sont
+\begin{align*}
+[X_1,X_2] &= X_3\\
+[X_3,X_1] &= X_2\\
+[X_2,X_3] &= X_1
+\end{align*}
+ou encore
+\[
+[X_i,X_j] = \varepsilon_{ijk}\,X_k .
+\]
+La manière dont deux symétries se combinent pour en donner une autre, ou une combinaison d'autres, définit la structure de l'algèbre de Lie, d'où le nom de constantes, ou coefficients, de structure.
+
+\video{01:12:09}
+Cette algèbre de Lie est reliée à l'algèbre SU(2) des spins,
+\[
+\text{SU(2)}\qquad \left[\frac{\sigma_1}{2},\frac{\sigma_2}{2}\right] = i\,\frac{\sigma_3}{2} .
+\]
+C'est l'algèbre des spins $1/2$, liée à la même invariance par rotation : la symétrie sous-jacente est la même. Le facteur $i$ provient de la définition des générateurs avec un facteur $1/i$, et suppose que l'on dispose d'une multiplication par $i$. Dans $\mathbb{R}^3$, il n'y a pas de complexes, et l'on n'est pas obligé d'introduire ce facteur.
+
+\video{01:13:56}
+Les relations ci-dessus définissent l'algèbre abstraite. On en connaît une réalisation dans $\mathbb{R}^3$, sans $i$\footnote{NdR : le second terme de $J_x$ est erroné au tableau ; il faut lire $J_x = y\,\frac{\partial}{\partial z} - z\,\frac{\partial}{\partial y}$.} :
+\begin{align*}
+J_x &= y\,\frac{\partial}{\partial z} - z\,\frac{\partial}{\partial x}\\
+J_y &= z\,\frac{\partial}{\partial x} - x\,\frac{\partial}{\partial z}\\
+J_z &= x\,\frac{\partial}{\partial y} - y\,\frac{\partial}{\partial x}
+\end{align*}
+Ce sont des champs de vecteurs, écrits ici dans la carte euclidienne $x,y,z$, qui n'est qu'une carte parmi d'autres. Le calcul explicite de $J_x(J_y(f)) - J_y(J_x(f))$, où les dérivées croisées s'annulent, donne\footnote{NdR : avec ces champs ($J_x$ étant corrigé), le calcul donne $[J_x,J_y] = -J_z$. La relation du tableau s'obtient avec les champs de signes opposés, $J_i \to -J_i$.}
+\[
+[J_x,J_y] = J_z .
+\]
+
+\video{01:15:54}
+Dans $\mathbb{R}^3$, on peut voir la symétrie de rotation comme une transformation des vecteurs d'espace par une matrice orthogonale, dont le produit par sa transposée est l'identité. Plus profondément, elle signifie qu'il existe un groupe de transformations infinitésimales vérifiant ces relations de structure. L'avantage est que cela fonctionne même si l'on ne peut pas définir de vecteurs d'espace. La même structure d'algèbre peut être représentée dans différents espaces : l'espace euclidien à 3D, mais aussi l'espace des spins, avec cette histoire de double recouvrement.
+
+\video{01:17:25}
+Cela vaut pour les symétries continues. Il peut aussi y avoir des symétries discrètes, par exemple une inversion. L'ensemble des isométries est un groupe de Lie, et l'algèbre de Lie donne les générateurs de la partie connexe de l'identité : avec des rotations et une inversion, on a deux parties déconnectées.
+
+\video{01:18:14}
+Grâce au flot et à la dérivée de Lie, on a ainsi réussi à définir une rotation ou une translation sur une variété quelconque, sans structure affine, et sans avoir à dire dans une carte ce que signifie « tourner », ce qui dépendrait de la carte. Le point clé est
+\[
+\mathcal{L}_X\,g = 0 ,
+\]
+car il s'agit d'une symétrie de l'espace-temps, dont la géométrie est caractérisée par la métrique. Celle-ci définit les normes et les angles, puis par Levi-Civita une connexion, donc un transport parallèle, une notion de géodésique, et toute la dynamique d'une particule libre. La relativité générale est une théorie de la géométrie de l'espace-temps.
+
+\video{01:20:49}
+Maintenant que l'on sait ce qu'est une symétrie, il y a un sens à chercher une métrique à symétrie sphérique dans le vide :
+\[
+\boxed{\;R_{\mu\nu} - \tfrac12\, g_{\mu\nu} R = 0\;} \;\longrightarrow\; \text{\underline{Schwarzschild}}
+\]
+On peut alors en étudier les conséquences : le redshift gravitationnel, la déflexion des rayons lumineux.
+
+\medskip
+\noindent\video{01:21:39}
+\textbf{Quantité conservée.} De même que, par le théorème de Noether, une symétrie est associée à une quantité conservée, un champ de Killing donne une grandeur conservée. Le long d'une géodésique,
+\[
+g(K, v_\gamma) = \text{c}^{\text{te}} ,
+\]
+où $v_\gamma$ est le vecteur vitesse de la géodésique. C'est la même chose que Noether, traduite de façon géométrique et directe.
+
+\video{01:23:18}
+Cette propriété permet par exemple de comparer, dans la métrique de Schwarzschild, la fréquence d'un photon émis à une certaine profondeur à la fréquence reçue ailleurs. La ligne d'univers du photon est une géodésique, $v_\gamma$ est sa vitesse, et le champ de Killing est $\partial/\partial t$, dans la direction de la variable $t$ de cette métrique. La quantité conservée est alors l'énergie du photon, relative à $t$ et non au temps propre, et sa conservation donne le redshift gravitationnel en une ligne.
+
+\video{01:24:34}
+Les champs de Killing donnent accès à des intégrales premières, qui permettent d'obtenir des résultats sans tout résoudre. De la même façon, pour trouver la vitesse en bas d'un objet lâché d'une certaine hauteur, on n'a pas besoin d'intégrer les équations du mouvement : on égale l'énergie en haut, $mgh$, à l'énergie en bas, $\frac12 mv^2$.
+
+\subsection*{Équation de Killing}
+
+\video{01:25:44}
+L'équation de Killing dit essentiellement que la dérivée covariante d'un champ de Killing est antisymétrique :
+\[
+\boxed{\;\mathcal{L}_K\, g = 0\;}
+\;\Longleftrightarrow\;
+\boxed{\;\bigl({}^{LC}\nabla_{\mu} K\bigr)_{\nu} + \bigl({}^{LC}\nabla_{\nu} K\bigr)_{\mu} = 0\;}
+\]
+C'est une conséquence directe de $\mathcal{L}_K g=0$, qui se démontre en quelques lignes. L'équation est en fait équivalente à cette condition : elle donne une façon de caractériser opérationnellement un champ de Killing, et l'on a alors la quantité conservée correspondante.
+
+\video{01:27:06}
+La dérivée de Lie n'a pas besoin de $g$. Mais un champ de Killing est par définition un champ le long du flot duquel $g$ est préservée : la métrique est donc donnée, et avec elle une dérivée covariante.
+
+\medskip
+\noindent\video{01:27:56}
+\textbf{Nombre maximal de symétries.} Dans une variété de dimension $n$, il y a au maximum
+\[
+\frac{n(n+1)}{2}\ \text{ champs de Killing (max.)}.
+\]
+Il s'agit des symétries associées à des champs de Killing, pas des symétries discrètes.
+
+\video{01:28:43}
+Un champ de Killing est en effet entièrement caractérisé par sa valeur en un point et ses dérivées en ce point, car on peut montrer que les dérivées secondes sont contraintes par celles-ci :
+\begin{align*}
+K^{\mu} &\longrightarrow n\\
+\nabla_{\mu} K^{\nu} &\longrightarrow \frac{n(n-1)}{2}
+\end{align*}
+La valeur du vecteur en un point donne $n$ possibilités. Les dérivées en donneraient a priori $n^2$, mais l'équation de Killing impose l'antisymétrie\footnote{NdR : l'antisymétrie porte sur les composantes covariantes, $\nabla_\mu K_\nu = -\nabla_\nu K_\mu$, et non sur $\nabla_\mu K^\nu$ tel qu'écrit au tableau ; le décompte est inchangé.}, ce qui n'en laisse que $\frac{n(n-1)}{2}$. Le nombre maximal de quantités que l'on peut fixer librement est donc
+\[
+n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} .
+\]
+
+\video{01:30:30}
+Pour une variété quelconque de dimension 3 ou 4, cela donne :
+\begin{itemize}
+\item \textbf{3D : 6 max.} Un espace maximalement symétrique à 3D a 6 champs de Killing : 3 translations et 3 rotations. $\mathbb{R}^3$ est maximalement symétrique.
+\item \textbf{4D : 10 max.} Pour l'espace-temps : 4 translations (3 dans l'espace et 1 dans le temps, associées à la conservation de la quantité de mouvement et de l'énergie), 3 rotations d'espace et 3 rotations hyperboliques de l'espace et du temps, les boosts. Minkowski est maximalement symétrique.
+\end{itemize}
+
+\end{document}

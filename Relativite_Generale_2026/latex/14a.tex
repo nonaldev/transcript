@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/JbVAonPfi_I?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/JbVAonPfi_I}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts au préambule
+\usepackage{tikz}
+\usetikzlibrary{babel,positioning}
+% terme barré au tableau
+\newcommand{\barre}[1]{\tikz[baseline=(n.base)]{\node[inner sep=1pt] (n) {$\displaystyle #1$};\draw (n.south west)--(n.north east);}}
+% quadrivecteur (double flèche au tableau)
+\newcommand{\quadri}[1]{\overset{\Rightarrow}{#1}}
+\newcommand{\grad}{\overrightarrow{\mathrm{grad}}}
+
+\title{Relativité Générale (2026) -- Séance 14a}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{R.G. : exemples d'applications}
+
+\video{00:00:30} Les équations de la relativité générale sont si compliquées qu'il n'en existe quasiment pas de solution exacte. La plus connue est la solution de Schwarzschild :
+\[
+\text{Schwarzschild : sym. sphérique dans le vide.}
+\]
+On dit souvent qu'elle décrit les trous noirs, mais elle décrit aussi, en première approximation, l'espace-temps autour du Soleil ou autour de la Terre : l'espace autour du Soleil est grosso modo vide (ce qui s'y trouve est négligeable par rapport au Soleil), et le Soleil n'est pas loin d'être à symétrie sphérique. C'est la première solution connue des équations d'Einstein, obtenue quelques semaines après leur publication (fin 1915, début 1916).
+
+\video{00:02:14} Rappelons d'abord le contexte. L'espace-temps est la donnée de
+\[
+\bigl(\mathcal M,\ \mathcal O,\ \mathcal A^{\uparrow}_{\infty},\ \overset{\text{LC}}{\nabla},\ g,\ T\bigr),
+\]
+c'est-à-dire une variété topologique, différentielle, orientée, avec une métrique lorentzienne $g$, la connexion de Levi-Civita $\nabla$ et une orientation temporelle $T$, sélectionnée dans les cônes de lumière. Ces cônes ne sont pas dans l'espace-temps, mais dans les espaces vectoriels tangents $T_p\mathcal M$ : la métrique étant lorentzienne, il existe des vecteurs de pseudo-norme nulle, $g(V,V)=0$, et ce sont les directions des trajectoires que suivent les particules de masse nulle, en particulier la lumière.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,1.5) ellipse (0.5 and 0.16);
+  \draw (-0.5,1.5) -- (0.5,-1.5);
+  \draw (0.5,1.5) -- (-0.5,-1.5);
+  \draw (-0.5,-1.5) arc (180:360:0.5 and 0.16);
+  \draw[dashed] (-0.5,-1.5) arc (180:0:0.5 and 0.16);
+  \node at (-1.3,1.3) {$T_p\mathcal M$};
+  \node[right] at (0.9,0.4) {$g(V,V)=0$};
+\end{tikzpicture}
+\caption*{Cône de lumière dans l'espace tangent $T_p\mathcal M$.}
+\end{figure}
+
+\video{00:03:33} Tel est le cadre géométrique. Le cadre physique est donné par les équations d'Einstein, qui relient la géométrie à la matière. La métrique $g$ n'y est pas le champ gravitationnel : c'est l'équivalent du \emph{potentiel gravitationnel} de la théorie newtonienne. Ce qui porte réellement les effets physiques de la gravitation, donc le champ gravitationnel lui-même, c'est la courbure de Riemann $R^i{}_{jkl}$ : l'espace-temps est courbe, et ce sont ces effets de courbure que l'on appelle effets gravitationnels.
+
+\video{00:04:48} Il en va de même en théorie newtonienne : le potentiel gravitationnel $\phi$, dont on tire le champ, vérifie l'équation de Poisson
+\[
+\phi\ \longrightarrow\ \boxed{\Delta\phi=4\pi G\rho}\ \longrightarrow\ \vec g=-\grad\,\phi ,
+\]
+où $\rho$, la densité de masse, est la source du champ gravitationnel, et où $\vec g$ (à ne pas confondre avec la métrique) est défini par $\vec P=m\vec g$. Au sens géométrique, le gradient est un covecteur ; on peut le voir ici comme un vecteur parce que la physique newtonienne dispose d'un produit scalaire, le produit scalaire euclidien.
+
+\video{00:06:09} C'est de là qu'était partie, plus tôt dans le cours, la recherche inductive d'une généralisation. Dès que l'on découvre la relativité restreinte, la masse est de l'énergie ; si la masse est source de gravitation, l'énergie, et toute forme d'énergie, doit l'être aussi. Or l'énergie n'est que la composante temporelle d'un quadrivecteur énergie-impulsion,
+\[
+\quadri p=\begin{pmatrix}E/c\\ \vec p\end{pmatrix},\qquad E=\gamma mc^2,
+\]
+et elle prend un facteur $\gamma$ quand on change de référentiel ($mc^2$ dans le référentiel de repos, $\gamma mc^2$ dans un autre). De plus, $\rho$ est une \emph{densité}, qui prend un facteur $\gamma$ supplémentaire du fait de la contraction des longueurs. La source $\rho$ est donc multipliée par $\gamma^2$ dans un changement de référentiel : ce n'est que la composante temporelle-temporelle de la source, et les équations doivent être écrites en termes d'un tenseur de rang~2.
+
+\video{00:08:31} Einstein avait ainsi commencé par intuiter une équation du type
+\[
+R_{\mu\nu}=4\pi G\,T_{\mu\nu}.
+\]
+Elle fonctionne pour la composante $T_{00}$ : on peut décrire la gravitation newtonienne comme un espace-temps courbe, les trajectoires newtoniennes étant les géodésiques d'un espace-temps dont la composante $g_{00}$ est modifiée. Mais elle est fausse : la conservation de l'énergie, $\nabla^\mu T_{\mu\nu}=0$, devrait entraîner $\nabla^\mu R_{\mu\nu}=0$, ce qui n'est pas le cas. Ce qui est toujours vrai géométriquement, quelle que soit la métrique, par l'identité de Bianchi contractée deux fois, c'est
+\[
+\nabla^\mu\Bigl(\underbrace{R_{\mu\nu}-\tfrac12\,g_{\mu\nu}R}_{G_{\mu\nu}}\Bigr)=0 .
+\]
+
+\video{00:10:15} Einstein a donc corrigé ses équations. On a vu qu'elles s'obtiennent directement à partir du principe de moindre action, avec une action qui est la somme d'un lagrangien de la matière ordinaire et du lagrangien de l'espace-temps, multipliée dans une carte par l'élément de volume invariant.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth, every node/.style={inner sep=2pt}]
+  \node (S) at (0,0) {$S=\displaystyle\int\Bigl($};
+  \node[right=0pt of S] (Lm) {$\mathcal L_{\text{mat}}$};
+  \node[right=0pt of Lm] (pl) {$+$};
+  \node[right=1pt of pl, draw] (K) {$K$};
+  \node[right=2pt of K] (Le) {$\mathcal L_{\text{esp-tps}}$};
+  \node[right=0pt of Le] (fin) {$\Bigr)\sqrt{-g}\;dx^4$};
+  \node (R) at (4.8,1.5) {$R=g^{\mu\nu}R_{\mu\nu}\ \longrightarrow\ R^i{}_{\mu i\nu}$};
+  \draw[->] (Le.north) -- (R.south -| Le.north);
+  \node (dS) at (0,-1.8) {$\delta S=0\ \Longrightarrow$};
+  \node (T) at (2.4,-1.8) {$-\,T_{\mu\nu}$};
+  \node (p2) at (3.2,-1.8) {$+$};
+  \node (G) at (4.0,-1.8) {$G_{\mu\nu}$};
+  \node[right=2pt of G] {$=0$};
+  \draw[->] (Lm.south) -- (T.north);
+  \draw[->] (Le.south) -- (G.north);
+\end{tikzpicture}
+\end{figure}
+
+\noindent Le terme de matière donne $T_{\mu\nu}$, avec un signe moins, et le terme d'espace-temps donne le tenseur d'Einstein $G_{\mu\nu}$.
+
+\video{00:11:19} Tout dépend cependant du couplage entre les deux, c'est-à-dire du poids relatif de l'action de la matière et de celle de l'espace-temps : à quel point la matière est-elle couplée à la gravité ? Il y a donc une constante dans l'action (notée $K$) et une constante correspondante dans les équations,
+\[
+G_{\mu\nu}=\kappa\,T_{\mu\nu}.
+\]
+Les constantes $K$ et $\kappa$ ne sont pas les mêmes ; \douteux{$K$ doit valoir $\frac{1}{2\kappa}$, à des facteurs $c$ près}.
+
+\video{00:12:10} Cette constante n'est pas fixée par la théorie. La théorie dit que l'espace-temps est décrit comme ci-dessus et que les équations dynamiques, y compris celles de la métrique, sont tirées d'un principe de moindre action, avec le lagrangien le plus simple formé à partir de la métrique : le scalaire de Ricci $R=g^{\mu\nu}R_{\mu\nu}$, où $R_{\mu\nu}$ est lui-même la contraction du tenseur de Riemann. Il y a pour cela des arguments physiques forts : si l'on veut des équations du deuxième ordre, avec seulement des dérivées secondes de la métrique, on montre qu'il n'y a pas d'autre choix.\footnote{NdR : à une constante additive près dans le lagrangien (terme de constante cosmologique), également compatible avec des équations du deuxième ordre.} Le poids relatif, en revanche, peut être n'importe quoi.
+
+\video{00:13:37} On l'ajuste de façon à retrouver la loi de Newton, loi approchée en champ faible,
+\[
+\vec f=-\frac{G\,m_1m_2}{r^2}\,\vec u ,
+\]
+qui contient elle aussi une constante, $G$, donnant l'intensité de la force. On peut toujours changer sa valeur numérique en changeant d'unités ; il n'empêche que deux masses données ont une certaine attraction gravitationnelle, et que rien dans la physique n'interdirait qu'elle soit cinq fois plus grande. C'est une donnée du monde, qu'il faut déterminer.
+
+\video{00:14:44} La valeur donnée lors de l'écriture des équations d'Einstein,
+\[
+\kappa=\frac{8\pi G}{c^4},
+\]
+avait été affirmée sans démonstration. Il s'agit maintenant de l'établir. C'est une première application de la relativité générale, la gravitation en champ faible : on dérive la théorie de Newton de la relativité générale, et l'on constate que pour la retrouver, ce nombre a priori quelconque doit valoir $8\pi G/c^4$. Cela permettra ensuite d'interpréter proprement la solution de Schwarzschild.
+
+\section*{1) Limite newtonienne}
+
+\video{00:16:02} On se place dans la limite
+\[
+\text{non relativiste } (v\ll c),\qquad \text{stationnaire},\qquad \text{champ faible}.
+\]
+On ne regarde donc pas seulement le champ faible, mais le champ faible \emph{et} des particules non relativistes : limite non relativiste au sens de la relativité restreinte et de la relativité générale.
+
+\video{00:17:25} On travaille dans une carte naturelle, qui respecte les symétries, et qui ressemble à la carte minkowskienne : la métrique est une perturbation de la métrique minkowskienne
+\[
+g=-c^2\,dt\otimes dt+dx\otimes dx+dy\otimes dy+dz\otimes dz .
+\]
+
+\video{00:18:07} Il est vivement déconseillé d'écrire, comme on le trouve pourtant partout, «~$ds^2=-c^2dt^2+\dots$~». L'objet $dt$, ou $dx$, est le gradient d'une fonction coordonnée ; son «~carré~» serait un vecteur multiplié par lui-même, ce qui n'a pas de sens. L'erreur est de se dire qu'il s'agit de l'intervalle au carré, la norme au carré d'un petit vecteur d'espace : il n'y a pas de tel vecteur, et il ne faut pas penser que la métrique est donnée par un élément de longueur dans l'espace-temps. On peut certes regarder les variations des coordonnées, qui sont des nombres réels, mais cela dépend de la carte.
+
+\video{00:19:39} La carte est notée
+\[
+x=(ct,\,x,\,y,\,z)
+\]
+(avec un conflit de notation entre la carte $x$ et la coordonnée $x$), telle que, s'il n'y avait pas de champ du tout, la métrique serait celle ci-dessus. L'hypothèse \emph{non relativiste}, $v\ll c$, signifie
+\[
+\underline{\dot x^1,\ \dot x^2,\ \dot x^3}\ \ll\ \dot x^0=\frac{d(ct)}{d\tau}\simeq c ,
+\]
+où $\tau$ est le temps propre au sens de la relativité générale, c'est-à-dire le paramètre de la ligne d'univers $\gamma$ tel que
+\[
+g(v_\gamma,v_\gamma)=-c^2 .
+\]
+De toutes les composantes de la vitesse, il ne reste que $\dot x^0$. Sans l'hypothèse non relativiste, il y aurait un facteur $\gamma$ dans $\dot x^0$ ; ici, il y a une espèce de temps universel, et le temps propre se distingue très peu du paramètre $t$.
+
+% saut forcé : sinon l'appel de marge en bas de page repousse la note de bas de page
+\newpage
+\video{00:21:47} L'hypothèse de \emph{champ faible} dit qu'en chaque point $p$ de la variété, la métrique est donnée par les valeurs minkowskiennes plus une petite variation :
+\[
+g_{\mu\nu}(p)=\eta_{\mu\nu}(p)+h_{\mu\nu}(p),\qquad |h_{\mu\nu}(p)|\ll 1 .
+\]
+L'hypothèse \emph{stationnaire} dit que rien ne varie dans le temps, pour les composantes de $g$ et pour tout ce qui en est tiré, comme la courbure :
+\[
+\frac{\partial g}{\partial x^0}=0 .
+\]
+C'est l'arrière-plan (le \emph{background}), dans lequel se déplacent les particules test, qui est stationnaire. En particulier, il n'y a pas d'ondes gravitationnelles qui se propagent : en physique newtonienne, si quelque chose change, tout s'ajuste instantanément.
+
+\video{00:24:00} On écrit maintenant l'équation du mouvement d'une particule libre au sens de la relativité, c'est-à-dire soumise uniquement à la gravitation : c'est l'équation de la géodésique. Comme seul $\dot x^0$ n'est pas négligeable, elle se réduit au terme $\nu=\rho=0$ :
+\[
+\ddot x^\mu+\Gamma^\mu{}_{\nu\rho}\,\dot x^\nu\dot x^\rho=0
+\quad\longrightarrow\quad
+\boxed{\ddot x^\mu+\Gamma^\mu{}_{00}\,(\dot x^0)^2=0}
+\]
+
+\video{00:25:34} Les coefficients sont ceux de la connexion de Levi-Civita :
+\[
+\Gamma^i{}_{jk}=\frac12\,g^{ia}\left(\frac{\partial}{\partial x^j}g_{ak}+\frac{\partial}{\partial x^k}g_{ja}-\frac{\partial}{\partial x^a}g_{jk}\right).
+\]
+Pour $\mu=0$, le facteur est $g^{0a}$ ; la métrique étant diagonale, seul $a=0$ contribue,\footnote{NdR : c'est $\eta$ qui est diagonale, et non nécessairement $g=\eta+h$ ; l'argument vaut au premier ordre en $h$, où $g^{0a}$ peut être remplacé par $\eta^{0a}$.} et il ne reste que des dérivées par rapport à $x^0$, nulles puisque le champ est stationnaire. Il n'y a donc pas de dynamique : $\ddot x^0=0$, et $t$ est une fonction linéaire du temps propre. À un changement d'unités près (paramètre affine), $t$ est le temps propre. Pour les autres composantes, avec $(\dot x^0)^2=c^2$,
+\[
+i=1,2,3:\qquad \boxed{\ddot x^i=-\Gamma^i{}_{00}\,c^2}
+\]
+
+\video{00:28:56} Ces équations seront à comparer avec celles de Newton ; mais on peut faire, pour l'instant, comme si l'on ne savait même pas que l'on doit trouver Newton. Il reste à connaître $\Gamma^i{}_{00}$. Les dérivées par rapport à $x^0$ disparaissent, puisque le champ est stationnaire :
+\[
+\Gamma^i{}_{00}=\frac12\,g^{ia}\left(\barre{\frac{\partial}{\partial x^0}g_{a0}}+\barre{\frac{\partial}{\partial x^0}g_{0a}}-\frac{\partial}{\partial x^a}g_{00}\right),
+\qquad
+\Gamma^i{}_{00}=-\frac12\,g^{ia}\,\frac{\partial}{\partial x^a}g_{00}.
+\]
+
+\video{00:30:34} On utilise ensuite l'hypothèse de champ faible, $\boxed{g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}}$. Attention : c'est la matrice inverse $g^{ia}$ qui intervient ici. Au premier ordre (comme $1/(1+x)\simeq 1-x$),
+\[
+g^{\mu\nu}=\eta^{\mu\nu}-h^{\mu\nu}+\text{ordre 2},\qquad
+h^{\mu\nu}=\eta^{\mu a}\eta^{\nu b}h_{ab}.
+\]
+Les indices de $h$ sont montés avec la métrique minkowskienne, non corrigée : la métrique complète en diffère par un terme du premier ordre, et l'utiliser n'apporterait qu'une correction du deuxième ordre.
+
+\video{00:33:13} Comme $\eta_{00}$ est une constante, seule la dérivée de $h_{00}$ subsiste dans $\partial g_{00}/\partial x^a$, et le terme correctif de $g^{ia}$ serait d'ordre supérieur. Au premier ordre, c'est-à-dire en ne gardant que le premier terme correctif à «~il n'y a pas de champ~» ($g_{\mu\nu}=\eta_{\mu\nu}$), on a
+\[
+\boxed{\Gamma^i{}_{00}=-\frac12\,\eta^{ia}\,\frac{\partial}{\partial x^a}h_{00}=-\frac12\,\frac{\partial}{\partial x^i}h_{00}}
+\]
+Dans la somme sur $a$, le terme $a=0$ est nul par stationnarité ; et comme $\eta$ est diagonale, il ne reste que $a=i$, avec $\eta^{ii}=+1$ pour la partie spatiale.
+
+% saut forcé : sinon l'appel de marge en bas de page repousse la note de bas de page
+\newpage
+\video{00:36:14} En reportant dans $\ddot x^i=-\Gamma^i{}_{00}c^2$, on obtient les équations du mouvement d'une particule libre dans l'espace-temps courbé au premier ordre par un champ faible, quel que soit ce champ :
+\[
+\boxed{\ddot x^i=\frac12\,\frac{\partial}{\partial x^i}h_{00}\,c^2}
+\qquad\text{soit}\qquad
+\vec a=\grad\Bigl(\frac12\,h_{00}\,c^2\Bigr).
+\]
+Le membre de gauche est l'accélération, et le membre de droite, dont chaque composante est une dérivée $\partial/\partial x^i$, est un gradient au sens ordinaire. En mettant le signe moins en facteur,
+\[
+\vec a=-\grad\,\phi\qquad\text{avec}\qquad \phi=-\frac12\,h_{00}\,c^2,
+\]
+donc
+\[
+h_{00}=-\frac{2\phi}{c^2},\qquad \boxed{g_{00}=-\Bigl(1+\frac{2\phi}{c^2}\Bigr)}
+\]
+puisque $g_{00}=\eta_{00}+h_{00}$ et $\eta_{00}=-1$.
+
+\video{00:40:39} L'équation du mouvement de la relativité générale dans la limite newtonienne, c'est-à-dire en champ faible et avec des vitesses non relativistes, est donc bien l'équation de Newton, avec un $g_{00}$ relié au potentiel newtonien par la formule encadrée.
+
+\video{00:41:06} On n'a écrit là que la cinématique d'une particule en champ faible. Pour faire le lien avec la densité de masse et l'équation de Poisson, il faut regarder les équations d'Einstein, car $g_{00}$ ne sort pas du ciel : il est déterminé par
+\[
+G_{\mu\nu}=\kappa\,T_{\mu\nu}.
+\]
+La théorie de la relativité générale, c'est en effet deux choses. Un : les particules soumises uniquement à la gravitation vont tout droit, dans une métrique courbe ; c'est ce que l'on vient d'exploiter. Deux : la forme de la métrique est donnée par le lien entre la géométrie et le tenseur énergie-impulsion. On va donc tirer $h_{00}$, que l'on sait relier au potentiel newtonien, de la distribution de matière.
+
+\video{00:42:46} Le champ est produit par des particules à petite vitesse, et la pression est elle aussi petite :
+\[
+v\ll c,\qquad p\ll\rho c^2 .
+\]
+Le tenseur $T^{\mu\nu}$ dépend des champs que l'on y met et se tire du lagrangien de la matière. Pour un fluide parfait,
+\[
+\boxed{T^{\mu\nu}=\Bigl(\rho+\frac{p}{c^2}\Bigr)u^\mu u^\nu+p\,g^{\mu\nu}}
+\qquad u^\mu\simeq\begin{pmatrix}c\\0\\0\\0\end{pmatrix},
+\]
+où $u^\mu$ est la vitesse du fluide. En limite non relativiste, $T^{\mu\nu}$ est dominé par sa seule composante non négligeable,
+\[
+\boxed{T^{00}=\rho c^2}
+\]
+où $\rho$ est la densité de matière (et non la densité d'énergie), puisque l'on veut relier le champ gravitationnel à la masse.
+
+\video{00:45:05} Physiquement, une particule au repos se déplace quand même dans l'espace-temps : si elle est libre, sa trajectoire est une géodésique, orientée dans la direction du temps. En limite non relativiste, les vitesses relatives sont essentiellement nulles, et la direction du temps est la même pour tout le monde.
+
+\video{00:46:26} La signification du tenseur énergie-impulsion se lit sur ses composantes, qui sont des flux de celles du quadrivecteur impulsion $\quadri p=\begin{pmatrix}E/c\\ \vec p\end{pmatrix}$ :
+\[
+T^{\mu\nu}=\begin{pmatrix}\rho c^2&0&0&0\\0&p&0&0\\0&0&p&0\\0&0&0&p\end{pmatrix}^{\mu\nu}
+\]
+(cas du fluide parfait).\footnote{NdR : au tableau, la dernière ligne comporte un zéro de trop après le dernier $p$.} La composante $00$ est la densité d'énergie, c'est-à-dire le flux de la première composante (l'énergie) dans la direction du temps : au repos, on a de l'énergie $mc^2$, qui avance dans la direction du temps. Les autres termes de bord sont le flux de $p^x$ (ou des autres composantes) dans la direction du temps, essentiellement nul quand $p^x$ est très faible devant $p^t$, et le flux de la première composante, donc de la masse, dans la direction $x$, nul de même. Le flux de la quantité de mouvement selon $x$ dans la direction $x$ est la pression ; son flux dans la direction $y$ donne le cisaillement (\emph{shear}) : toute la viscosité se trouve là. Un fluide parfait étant sans viscosité, ces termes sont nuls. Enfin, dans la limite considérée, $p$ est essentiellement nul.
+
+\video{00:48:38} Cette matrice est l'écriture de $T^{\mu\nu}$ dans le référentiel propre du fluide. En lui appliquant un changement de référentiel de relativité restreinte, une transformation de Lorentz, on retombe sur la formule générale du fluide parfait. Ce n'est pas le langage à utiliser en relativité générale, mais on regarde précisément ici la limite newtonienne, un cadre où ces notions ont un sens.
+
+\video{00:49:24} La justification complète n'est pas si simple. Pour une particule libre, on part de l'action de la matière, donnée par la longueur le long de la trajectoire,
+\[
+S=mc\int d\tau\,\sqrt{-g(\douteux{\dot\gamma,\dot\gamma})}\,,
+\]
+que l'on transforme en une intégrale sur la variété $\mathcal M$ en y insérant $\delta^{(4)}\bigl(x-x_\gamma(\lambda)\bigr)$, distribution à quatre dimensions où $x$ est la carte et $x_\gamma(\lambda)$ la position de la particule sur sa trajectoire.\footnote{NdR : avec la signature $(-,+,+,+)$ et les conventions de signe adoptées plus haut pour $S$, l'action de la particule libre est $S=-mc\int d\tau\sqrt{-g(\dot\gamma,\dot\gamma)}$ ; le signe moins manque au tableau.} En faisant la variation, on avait trouvé le $T^{\mu\nu}$ d'une particule libre. On peut ensuite en mettre plusieurs, sans interaction entre elles et toutes dans le même référentiel, ce qui donne la forme ci-dessus. Il y aurait du travail à faire pour l'établir proprement.
+
+\video{00:51:58} Il reste à déduire $R_{\mu\nu}$ de $T_{\mu\nu}$ par l'équation d'Einstein. On prend pour cela la trace de l'équation $R_{\mu\nu}-\frac12g_{\mu\nu}R=\kappa T_{\mu\nu}$, en la multipliant par $g^{\mu\nu}$ :
+\[
+\underbrace{\underbrace{g^{\mu\nu}R_{\mu\nu}}_{R}-\frac12\,\underbrace{g^{\mu\nu}g_{\mu\nu}}_{4}\,R}_{-R}=\kappa\,\overbrace{g^{\mu\nu}T_{\mu\nu}}^{T}.
+\]
+Par définition, $g^{\mu\nu}R_{\mu\nu}=R$, et l'on note de même $T$ la trace de $T_{\mu\nu}$. Le membre de gauche vaut $R-2R=-R$, donc $R=-\kappa T$. En reportant, on obtient la même équation d'Einstein, écrite avec la trace de $T$ au lieu de la trace de $R$ :
+\[
+R_{\mu\nu}=\kappa\Bigl(T_{\mu\nu}-\frac12\,g_{\mu\nu}T\Bigr).
+\]
+
+\video{00:55:17} Seul $T_{00}$ compte ; la trace vaut $T=-\rho c^2$, à cause de $g_{00}\simeq-1$. On obtient
+\[
+R_{00}=\frac{\kappa}{2}\,\rho c^2 .
+\]
+
+\video{00:56:25} D'autre part, le tenseur de Ricci est la contraction du tenseur de courbure, qui est la courbure de la connexion et s'exprime par les coefficients de Christoffel :
+\[
+R_{00}=R^\mu{}_{0\mu0}=\partial_\mu\Gamma^\mu{}_{00}-\barre{\partial_0\Gamma^\mu{}_{0\mu}}+\Gamma\Gamma-\Gamma\Gamma .
+\]
+Les $\Gamma$ sont nuls dans l'espace-temps non perturbé, donc d'ordre~1 dans l'espace-temps perturbé : les termes $\Gamma\Gamma$ sont d'ordre~2 et on les oublie. La dérivée $\partial_0$ est nulle par stationnarité. Il reste, à l'ordre~1,
+\[
+\boxed{R_{00}^{(1)}=\partial_\mu\Gamma^\mu{}_{00}}
+\]
+
+\video{00:59:16} Il n'y a plus qu'à mettre les deux ensemble. Avec l'expression de $\Gamma^\mu{}_{00}$ trouvée plus haut, et puisqu'il ne reste, par stationnarité, que les dérivées par rapport à $x^i$, $i=1,2,3$, pour lesquelles la métrique de Minkowski est l'identité,
+\begin{align*}
+R_{00}^{(1)}&=\partial_\mu\Bigl(-\frac12\,\overbrace{\eta^{\mu a}}^{\delta^{\mu a}}\,\frac{\partial}{\partial x^a}h_{00}\Bigr)\qquad(i=1,2,3)\\
+&=-\frac12\sum_{i=1}^3\frac{\partial}{\partial x^i}\Bigl(\frac{\partial}{\partial x^i}h_{00}\Bigr)=-\frac12\,\underset{\substack{\downarrow\\ \text{laplacien spatial}}}{\Delta}h_{00}.
+\end{align*}
+La somme est écrite explicitement ; sinon, il faudrait monter un indice et écrire $\partial^a\partial_ah_{00}$.
+
+\video{01:01:57} Or on a obtenu $h_{00}=-\dfrac{2\phi}{c^2}$ et $R_{00}=\dfrac{\kappa}{2}\rho c^2$. Donc
+\[
+\Delta h_{00}=-\kappa\rho c^2=-\frac{2}{c^2}\,\Delta\phi ,
+\]
+d'où
+\[
+\Delta\phi=\frac{\kappa\rho c^4}{2}=4\pi G\rho
+\qquad\Longrightarrow\qquad
+\boxed{\kappa=\frac{8\pi G}{c^4}}
+\]
+
+\video{01:05:34} On n'a pas supposé la gravitation de Newton. On est parti de la relativité générale, c'est-à-dire d'un espace-temps de dimension~4 avec une métrique lorentzienne et une connexion de Levi-Civita, dont la dynamique est tirée d'un principe de moindre action avec l'action la plus simple, le scalaire de Ricci, et l'on en a déduit la loi de Newton en champ faible. Le paramètre libre $\kappa$ est relié par la formule ci-dessus à $G$, le paramètre libre qu'avait introduit Newton.
+
+\paragraph{Remarque.} \video{01:06:44} Cette remarque permet d'introduire un peu de physique, y compris, potentiellement, au-delà de Newton et peut-être au-delà de la relativité générale. On garde de côté la valeur
+\[
+h_{00}=-\frac{2\phi}{c^2},
+\]
+qui servira pour Schwarzschild. C'est le seul terme de la perturbation qui intervienne explicitement dans la dynamique des particules non relativistes, donnée par l'équation géodésique
+\[
+\ddot x^i+\Gamma^i{}_{jk}\,\dot x^j\dot x^k=0 .
+\]
+
+\video{01:08:05} Mais $g_{00}$ n'est pas le seul terme perturbé de la métrique. On n'a pas regardé les autres termes, parce que la dynamique des particules n'y est pas sensible au premier ordre. Si l'on fait la même chose pour la partie spatiale (résultat admis), on obtient en champ faible, toujours au premier ordre,
+\[
+g=-\Bigl(1+\frac{2\phi}{c^2}\Bigr)c^2\,dt\otimes dt+\Bigl(1-\gamma\,\frac{2\phi}{c^2}\Bigr)\bigl[dx\otimes dx+dy\otimes dy+dz\otimes dz\bigr],
+\qquad \text{RG : }\gamma=1 .
+\]
+
+\video{01:09:51} La relativité générale prédit ainsi une modification de la partie spatiale liée à celle de la partie temporelle : c'est la correction opposée. Dans un cadre plus général, celui des gravités alternatives, la modification de la partie spatiale pourrait être un peu différente. On quantifie le lien entre les deux par le paramètre $\gamma$, qui n'a rien à voir avec le facteur de Lorentz, en $\sqrt{1-v^2/c^2}$ ; la relativité générale dit $\gamma=1$. On peut donc paramétrer des modifications de la gravité en changeant $\gamma$, et regarder ce qui se passe.
+
+\video{01:11:39} Cette modification de la métrique a en effet des conséquences observationnelles. La première, déjà vue, est que les corps chutent les uns sur les autres, au premier ordre, à la façon dont Newton l'avait dit. Une autre est la déflexion des rayons lumineux au voisinage d'une masse. Le terme «~déflexion~» est délicat : les rayons suivent une géodésique, donc, par définition, ils vont tout droit ; mais ils tournent néanmoins en un certain sens. Le principe d'équivalence permet de prédire un tel effet, comme on l'a vu au tout premier cours : par rapport à un ascenseur qui accélère, un rayon qui va tout droit a l'air dévié ; l'accélération étant équivalente à la gravité, la trajectoire doit aussi être déviée, en ce sens, dans un champ gravitationnel.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) .. controls (1.6,-0.25) and (2.2,-0.45) .. (2.9,-0.95) -- (4.6,-2.7);
+  \draw[dashed] (1.7,-0.24) -- (6.2,-0.88);
+  \fill (2.3,-1.15) circle (0.15);
+  \draw (2.36,-0.335) -- (2.3,-1.0);
+  \node at (2.62,-0.58) {$b$};
+\end{tikzpicture}
+\caption*{Déflexion d'un rayon lumineux au voisinage d'un corps massif ; $b$ est le paramètre d'impact.}
+\end{figure}
+
+\video{01:13:14} Le calcul de la trajectoire d'un rayon lumineux, qui est une géodésique nulle, dans la métrique de Schwarzschild autour du Soleil n'est pas compliqué, surtout au premier ordre (il a été fait en vidéo l'année dernière). On trouve une déflexion angulaire, notée $\delta\varphi$ (sans rapport avec le potentiel gravitationnel),
+\[
+\delta\varphi=\frac{4GM}{c^2\,b},\qquad b:\ \text{param. d'impact},
+\]
+où $b$ serait la distance de plus proche approche du corps massif si la trajectoire était toute droite dans la carte considérée.
+
+\video{01:14:54} C'est deux fois ce que l'on peut prédire dans la physique purement newtonienne. Tous les corps y chutent de la même façon, comme l'a appris Galilée, et cela s'applique aussi à une particule de masse nulle. Celle-ci ne subit certes pas de force en théorie newtonienne, mais on peut lancer à la vitesse $c$ un corps de masse $m$ très petite et faire tendre $m$ vers zéro : la déflexion obtenue est exactement la moitié de la précédente. C'est pourquoi Eddington, en vérifiant la déflexion des étoiles au voisinage du Soleil pendant l'éclipse de 1919, a pu confirmer que ce n'était pas Newton qui avait raison.
+
+\video{01:16:00} Quand on fait le calcul, on voit que ce facteur deux vient des deux parties de la métrique, qui contribuent chacune pour moitié :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node (t) at (0,0) {$g=-\Bigl(1+\dfrac{2\phi}{c^2}\Bigr)$};
+  \node[right=0pt of t] (m) {$c^2\,dt\otimes dt\;+$};
+  \node[right=0pt of m] (s) {$\Bigl(1-\gamma\,\dfrac{2\phi}{c^2}\Bigr)$};
+  \node[right=0pt of s] {$\bigl[dx\otimes dx+dy\otimes dy+dz\otimes dz\bigr]$};
+  \node (a) at (0.4,-1.9) {$\dfrac{2GM}{c^2\,b}$};
+  \node (b) at (s |- a) {$\dfrac{2GM}{c^2\,b}$};
+  \draw[->] (0.4,-0.55) -- (a);
+  \draw[->] (s.south) -- (b);
+\end{tikzpicture}
+\end{figure}
+
+\noindent Il n'est pas étonnant que Newton donne la moitié temporelle, puisque l'on a retrouvé Newton avec la seule variation temporelle ; la variation spatiale vient en plus. Une gravité modifiée de paramètre $\gamma$ prédit donc
+\[
+\boxed{\delta\varphi=\frac{2GM}{c^2\,b}\,(1+\gamma)}
+\]
+et l'on retrouve $4GM/(c^2b)$ pour $\gamma=1$, valeur de la relativité générale.
+
+\video{01:17:22} On peut alors se demander si la relativité générale a tort, et chercher des traces d'une gravité alternative, modifiée ou post-einsteinienne : en regardant précisément la déflexion des étoiles, un petit peu plus ou un petit peu moins que $4GM/(c^2b)$, on mesure $\gamma$. On trouve $\gamma=1$, aux incertitudes près.
+
+\subsection*{Effet Shapiro}
+
+\video{01:17:58} Un autre effet permet de tester $\gamma$ : l'effet Shapiro. Si l'on envoie un signal de la Terre vers une sonde interplanétaire dont la direction passe près du Soleil, la déflexion est très faible, mais la modification de l'espace-temps au voisinage du Soleil introduit aussi un \emph{retard} (on le verra avec la métrique de Schwarzschild). Les photons associés au signal radar suivent une géodésique, et l'on peut montrer qu'ils accumulent un certain retard par rapport au cas où le Soleil ne serait pas là.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (T) at (0,0);
+  \fill (T) circle (0.06) node[above=3pt] {$T$};
+  \draw (T) .. controls (2.5,0.1) and (4,0.05) .. (6.4,-0.18);
+  \draw (T) -- (6.4,-0.85);
+  \fill (6.4,-0.18) circle (0.06);
+  \fill (6.4,-0.85) circle (0.06);
+  \draw[thick] (4.1,-1.08) circle (0.36);
+  \begin{scope}
+    \clip (4.1,-1.08) circle (0.36);
+    \foreach \d in {-0.45,-0.27,...,0.5} \draw (3.6+\d,-1.5) -- (4.4+\d,-0.6);
+  \end{scope}
+  \draw[gray] (4.1,-1.08) circle (0.56);
+  \draw[gray] (4.1,-1.08) circle (0.9);
+  \draw (4.1,-0.95) -- (4.1,-0.545);
+\end{tikzpicture}
+\caption*{Effet Shapiro : signal échangé entre la Terre ($T$) et une sonde, passant au voisinage du Soleil.}
+\end{figure}
+
+\video{01:19:26} Ce retard mesure donc la modification de la gravité. La mesure la plus précise a été faite avec la sonde Cassini, en 2003 :
+\[
+\text{2003, Cassini :}\qquad (\gamma-1)=(2{,}1\pm2{,}3)\,10^{-5}.
+\]
+Le paramètre $\gamma$ vaut donc 1 à environ $2\cdot10^{-5}$ près, et la valeur $\gamma=1$ exactement est parfaitement autorisée : l'écart n'est même pas de $1\,\sigma$. La relativité générale tient sérieusement le coup sur cet aspect-là, et avec une plus grande précision encore sur d'autres : le principe d'équivalence est mesuré \douteux{à $10^{-15}$ près}.
+
+\video{01:20:45} À cette précision, le développement à l'ordre~1 reste justifié. La quantité $2GM/c^2$ est, comme on le verra, le rayon de Schwarzschild $R_s$, et les corrections sont en $R_s/b$. Or, même pour un rayon qui rase le Soleil, $b$ vaut le rayon du Soleil, $700\,000$~km, alors que le rayon de Schwarzschild du Soleil est de 3~km : l'ordre~2 est complètement négligeable, bien en deçà des incertitudes de mesure.
+
+\bigskip
+\begin{center}$*\quad*\quad*$\end{center}
+\bigskip
+
+\video{01:22:25} On dit tantôt «~les équations d'Einstein~», tantôt «~l'équation d'Einstein~». Dans une carte, il y en a une pour chaque $\mu$ et chaque $\nu$ :
+\[
+\boxed{\underbrace{R_{\mu\nu}-\frac12\,g_{\mu\nu}R}_{G_{\mu\nu}}=\kappa\,T_{\mu\nu}}
+\qquad \forall\mu,\ \forall\nu ,
+\]
+soit quatre valeurs de $\mu$ et quatre valeurs de $\nu$, donc seize équations. Mais plusieurs sont les mêmes, car $T_{\mu\nu}$, $g_{\mu\nu}$ et $R_{\mu\nu}$ sont symétriques : dans une matrice $4\times4$ symétrique, les seuls coefficients indépendants sont ceux de la «~demi-diagonale~».
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw (0.15,2) -- (0,2) -- (0,0) -- (0.15,0);
+  \draw (1.85,2) -- (2,2) -- (2,0) -- (1.85,0);
+  \draw[thick] (0.2,1.8) -- (1.8,0.2);
+  \foreach \x/\y in {0.75,1.15,1.6} \fill (\x,1.75) circle (0.03);
+  \foreach \x/\y in {1.2/1.35,1.6/1.4,1.6/0.95} \fill (\x,\y) circle (0.03);
+  \node at (3.2,1) {sym.};
+  \draw[->] (3.8,1) -- (4.8,1);
+  \node[right] at (4.9,1) {10 équations};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:23:57} Ces dix équations ne sont pas toutes indépendantes, parce que
+\[
+\boxed{\nabla^\mu G_{\mu\nu}=0}
+\]
+C'est une propriété de la courbure, conséquence de l'identité de Bianchi
+\[
+\nabla_aR_{ijbc}+\nabla_bR_{ijca}+\nabla_c\cdots=0
+\]
+(permutation circulaire sur $a,b,c$), contractée deux fois. La manière dont la courbure est définie à partir de la connexion, elle-même définie à partir de la métrique puisque c'est la connexion de Levi-Civita, impose cette contrainte interne. C'est une bonne chose, puisque l'on a par ailleurs l'équivalent de la conservation de l'énergie, $\nabla^\mu T_{\mu\nu}=0$. Il y a donc quatre relations constitutives entre les dix équations, d'où
+\[
+\longrightarrow\ \underline{\text{6 équations}}.
+\]
+
+\video{01:25:50} Les inconnues sont les composantes $g_{\mu\nu}$ de la métrique, le potentiel gravitationnel. Comme $g$ est symétrique,
+\[
+\text{inconnues } g_{\mu\nu}\ \longrightarrow\ \text{10 inconnues}.
+\]
+Six équations pour dix inconnues : ce n'est pas un problème, c'est même normal. Les $g_{\mu\nu}$ sont les coefficients de la métrique \emph{dans une carte}, et l'on peut changer de carte ; d'une carte $x$ à une carte $y$,
+\[
+g_{ab}^{(y)}=\Bigl(\frac{\partial x^i}{\partial y^a}\Bigr)\Bigl(\frac{\partial x^j}{\partial y^b}\Bigr)g_{ij}^{(x)} .
+\]
+Les équations d'Einstein ne peuvent donc pas dire «~voilà ce que valent les $g_{\mu\nu}$~», puisque cela dépend de la carte choisie.
+
+\video{01:27:39} En réalité, l'équation d'Einstein est abstraite : c'est \emph{une} équation entre deux tenseurs de rang $(0,2)$,
+\[
+\boxed{G=\kappa\,T}\qquad\text{ou, plus explicitement,}\qquad
+\boxed{R_{\text{icci}}-\frac12\,\underset{\substack{\downarrow\\ \text{scal}}}{R}\,g=\kappa\,T}
+\]
+C'est cela, l'équation fondamentale. Quand on la met dans une carte, on dispose d'une liberté de choix qui correspond à quatre fonctions quelconques, celles du passage d'une carte à une autre :
+\[
+\begin{tikzcd}[row sep=small]
+(x^0,\,x^1,\,x^2,\,x^3)\arrow[d]\\
+(y^0,\,y^1,\,y^2,\,y^3)
+\end{tikzcd}
+\]
+Voilà pourquoi les équations d'Einstein sous-déterminent les $g_{\mu\nu}$ : les quatre équations qui manquent sont exactement celles qui doivent manquer.
+
+\video{01:29:28} Cela permet aussi d'imposer des conditions supplémentaires sur les $g_{\mu\nu}$ : c'est ce que l'on appelle se placer dans une \emph{jauge}. On peut décider que les coefficients de la métrique vérifient telle propriété générale, parce que l'on a la liberté de le faire (mais pas d'imposer n'importe quelle condition), de même que l'on se place dans la jauge de Lorenz ou dans la jauge de Coulomb. Cette liberté ne change pas le vrai champ, qui n'est pas $g_{\mu\nu}$, le potentiel, mais la courbure complète, la courbure de Riemann $R^i{}_{jkl}$ : c'est toujours la même métrique et la courbure de la même connexion de Levi-Civita.
+
+\video{01:30:37} La forme $G=\kappa T$ paraît très simple. Mais quand on résout les équations d'Einstein, on cherche les $g_{\mu\nu}$ dans une carte donnée, et ce sont alors des équations du
+\[
+\text{2\textsuperscript{e} ordre}\quad(\partial g,\ \partial^2g),\qquad \textbf{non linéaires !!!}
+\]
+En effet, les coefficients de Christoffel sont déjà de la forme
+\[
+\Gamma^i{}_{jk}=g^{\bullet\bullet}(\partial_{\bullet}\,g_{\bullet\bullet}),
+\]
+où les $g$ à indices en haut forment la matrice inverse, obtenue par transformation non linéaire des $g_{\mu\nu}$ ; puis
+\[
+R^i{}_{jkl}=\partial\Gamma-\partial\Gamma+\Gamma\Gamma-\Gamma\Gamma,\qquad
+R_{\mu\nu}=R^i{}_{\mu i\nu},
+\]
+où apparaissent des dérivées premières au carré, chaque $R_{\mu\nu}$ étant de plus une somme de tels termes.
+
+\video{01:32:35} Une feuille distribuée en cours donne les équations d'Einstein complètement développées en termes des $g_{\mu\nu}$ et de leurs dérivées (développement demandé à ChatGPT). On y trouve \douteux{sept} termes avec des dérivées secondes de la métrique, puis des termes en dérivées premières au carré, avec des facteurs supplémentaires. Il y a au total
+\[
+\boxed{53}\ \text{termes},
+\]
+et encore la convention d'Einstein y est-elle utilisée. Certains termes, en \douteux{$\frac18\,g_{\mu\nu}\,g^{pq}g^{\lambda\sigma}g^{\rho\tau}\,\partial\dots$}, comportent jusqu'à six indices sommés, chacun prenant quatre valeurs :
+\[
+\text{6 indices}:\qquad 4^6=4096 .
+\]
+Un seul terme écrit sur la feuille en représente donc en fait 4096.
+
+\video{01:35:07} Il faut en retenir, d'une part, qu'il est difficile de résoudre les équations d'Einstein : elles sont toutes couplées les unes aux autres, et non linéaires. D'autre part, on mesure la puissance de la description mathématique : il ne s'agit que d'un tenseur égal à un autre tenseur, et ce n'est qu'en regardant les composantes que l'enfer commence. Mieux vaut faire de la physique abstraite, en termes des vraies grandeurs pertinentes. Mais pour faire un calcul, il faut entrer dans les composantes, puisqu'une mesure est toujours relative à un système de coordonnées. Schwarzschild a néanmoins donné une solution quelques semaines après la publication des équations ; c'est l'objet de la suite, après la pause.
+
+\end{document}
