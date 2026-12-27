@@ -19,7 +19,7 @@ README.md
 <Cours>/
   README.md          liste des séances
   pdf/               notes
-  latex/<séance>/    source LaTeX et figures
+  latex/<séance>/    source LaTeX
 ```
 
 _Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._

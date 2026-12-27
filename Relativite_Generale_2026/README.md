@@ -35,6 +35,6 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Séance 11b | 01/04/2026 | [vidéo](https://www.youtube.com/watch?v=fHb_C2N0AWc) | [PDF](pdf/11b.pdf) | [LaTeX](latex/11b/notes.tex) |
 | Séance 12a | 14/04/2026 | [vidéo](https://www.youtube.com/watch?v=4TOasTanQtg) | [PDF](pdf/12a.pdf) | [LaTeX](latex/12a/notes.tex) |
 
-Source LaTeX : `notes.tex` et ses figures ; `latexmk -pdf notes.tex` dans le dossier.
+Source LaTeX : `notes.tex` (et ses figures s'il en appelle) ; `latexmk -pdf notes.tex` dans le dossier.
 
 _Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._
