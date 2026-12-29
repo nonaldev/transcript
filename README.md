@@ -4,6 +4,7 @@ Ce dépôt rassemble des notes rédigées à partir des vidéos des cours du pro
 
 ## Cours
 
+- [Initiation à l'Astrophysique (2026)](Initiation_a_l_Astrophysique_2026/) — 3 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlyyxIHMcNtdZjTJLwZUgYGn))
 - [Relativité Générale (2026)](Relativite_Generale_2026/) — 34 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlygw515oRvc-vLi1ssrqGkj))
 
 ## À lire avant d'utiliser ces notes

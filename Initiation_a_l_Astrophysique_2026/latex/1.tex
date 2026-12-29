@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/QJNpVszVPco?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/QJNpVszVPco}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric}
+\tikzset{cadre/.style={draw,rounded corners=2pt,inner sep=5pt},fl/.style={->,>=Stealth}}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 1}
+\author{Étienne Parizot\\[2pt] \normalsize Condorcet, 592A ou 413A}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Introduction}
+
+\video{00:00:17}L'astrophysique est un sujet extrêmement vaste, au point qu'il est impossible de la connaître tout entière : un astrophysicien n'en maîtrise pas plus la totalité qu'un médecin ne maîtrise toute la médecine. Le cours balaie donc différents sujets, et il n'est pas question d'en retenir tous les détails. Ce qu'il faut retenir, ce sont les idées générales : la structure et l'architecture de l'univers, les principaux mécanismes à l'œuvre, les grands résultats établis (qui peuvent toujours être affinés), et aussi la façon dont on les a établis. L'objectif est une vue d'ensemble, qui permette de relier les différents aspects et de comprendre comment se fait la recherche en astrophysique.
+
+\section*{Cosmologie}
+
+\video{00:04:05}L'expansion de l'univers, le multivers, le début et le futur de l'univers relèvent d'une même sous-discipline de l'astrophysique : la cosmologie.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[anchor=west] (a) at (0,0) {expansion};
+  \node[anchor=west] at (0,-0.6) {multivers};
+  \node[anchor=west] at (0,-1.2) {début de l'univers};
+  \node[anchor=west] (d) at (0,-1.8) {futur};
+  \draw (d.east) ++(0.1,0) -- ++(1.6,0);
+  \node[cadre] (c) at (4.2,0) {cosmologie};
+  \draw[fl] (a.east) -- (c.west);
+\end{tikzpicture}
+\end{center}
+
+\video{00:04:34}Le multivers est un sujet à la fois très avancé, car il fait appel à des réflexions qui demandent beaucoup de préalables, et très peu avancé, car on n'en sait en réalité rien : il n'existe que des hypothèses, et différentes façons de concevoir ce qu'on appelle aujourd'hui le multivers. Ces questions modifient la façon dont on conçoit le monde, avec des implications philosophiques, presque métaphysiques. Plus elles sont vastes et vertigineuses, moins, en général, les réponses sont bien établies, mais ce n'est pas toujours le cas ; il faut faire la part de ce qu'on peut dire et de ce qu'on ne peut pas dire. Que l'univers ait un début semble presque aller de soi aujourd'hui : encore faut-il se demander ce que ce «~début~» veut dire, et ce que signifierait une fin.
+
+\section*{Les grands domaines de l'astrophysique : premier inventaire}
+
+\video{00:07:05}L'astrophysique est l'étude de la physique de tout. On peut la voir comme une partie de la physique, mais on peut aussi voir la physique comme une partie de l'astrophysique, puisque celle-ci est la physique de l'univers entier. À côté de la cosmologie, qui y occupe une place particulière, on y distingue plusieurs grands domaines, tous liés entre eux :
+\begin{itemize}
+  \item la \textbf{planétologie}, domaine charnière : une partie relève de l'astrophysique, une autre de la géophysique, par extrapolation de l'étude de la Terre, du moins pour les planètes telluriques. Dans les universités, elle est d'ailleurs plus souvent rattachée à la géophysique ;
+  \item le \textbf{milieu interstellaire} ;
+  \item l'\textbf{astrophysique des hautes énergies}, qui implique la physique des hautes énergies et dont relèvent les rayons cosmiques.
+\end{itemize}
+
+\video{00:09:17}La relativité est plutôt un champ de la physique dont on se sert en astrophysique. L'astrophysique se sert en fait d'essentiellement tous les domaines de la physique, ce qui contribue à son étendue :
+
+\begin{center}
+\begin{tikzpicture}
+  \node[draw,inner sep=6pt] {\begin{tabular}{l}
+    Relativité\\ \hline
+    Quantique\\ Thermodyn.\\ Plasma\\ Électromagnétique
+  \end{tabular}};
+\end{tikzpicture}
+\end{center}
+
+\noindent La physique des plasmas est extrêmement importante : la plupart des plasmas de l'univers ne sont pas sur Terre, mais dans le cosmos, où ils sont très communs et se trouvent dans des conditions extrêmes de champ magnétique ou de densité.
+
+\section*{Une science observationnelle}
+
+\video{00:10:26}L'électromagnétisme joue un rôle à part, car tout ce qu'on sait du cosmos, ou essentiellement, et l'on en sait beaucoup, on le sait par la lumière qui nous en provient. L'astrophysique est une \textbf{science observationnelle}, et non une science expérimentale, ou très peu. Dans une expérience de physique, on fixe des conditions, on applique un champ magnétique, on le modifie, on ajoute de la masse, et l'on regarde ce qui change. Rien de tel avec une étoile : on ne touche pas au ciel. On est allé un peu dans l'espace, mais pas très loin. Tout ce qu'on peut faire est de rester là où l'on est, de regarder les photons qui arrivent et d'essayer de comprendre ce qu'on voit.
+
+\video{00:12:09}Et pourtant, on connaît ainsi la masse des étoiles, la température du gaz dans une galaxie, l'âge de la nôtre, le champ magnétique du milieu interstellaire. Cela peut rendre dubitatif, mais beaucoup de ces informations sont très bien établies. On connaît la masse du Soleil sans l'avoir mis sur une balance, et sa température sans y avoir plongé un thermomètre, qui fondrait immédiatement. Un des buts du cours est de comprendre comment on sait tout cela en ne faisant que regarder.
+
+\video{00:14:04}Cette contrainte donne à l'observation une valeur particulière : puisqu'on n'a que cela, on cherche à développer des instruments d'observation de plus en plus performants et de plus en plus minutieux.
+
+\section*{Nouveaux messagers}
+
+\video{00:14:32}La lumière, c'est-à-dire les ondes électromagnétiques, est le messager cosmique par excellence. Mais on a découvert, il y a à peine plus d'un siècle, que les photons ne sont pas les seuls à nous venir du cosmos. L'existence de ces \textbf{nouveaux messagers} conduit à développer l'\textbf{astronomie multimessagers}, qui utilise, comme son nom l'indique, plusieurs messagers.
+
+\begin{center}
+\begin{tikzpicture}
+  \node (n) at (0,0) {nouveaux messagers};
+  \node[cadre,rounded corners=8pt] (m) at (3.6,-1) {\underline{astro}nomie multimessagers};
+  \draw[fl] (-1.2,-0.3) |- (m.west);
+  \node[draw,ellipse,inner sep=2pt] at (6.9,-1) {21\textsuperscript{e}};
+  \node[draw,ellipse,inner sep=3pt] (s) at (1.2,-2.2) {\underline{Spectre EM}};
+  \node (r) at (4.6,-2.2) {\underline{ondes radio}};
+  \draw[fl] (s) -- (r);
+  \node[draw,anchor=west] (a) at (0,-3.2) {neutrinos};
+  \node[draw,anchor=west] (b) at (0,-3.95) {Ondes grav.};
+  \node[draw,anchor=west] (c) at (0,-4.7) {Rayons cosmiques};
+  \node[anchor=west] at (3.5,-3.95) {2015};
+  \node[anchor=west] at (3.5,-4.7) {1912};
+  \foreach \x in {a,b,c} \draw[fl] (\x.west) ++(-0.9,0) -- (\x.west);
+\end{tikzpicture}
+\end{center}
+
+\video{00:15:42}Les météorites, et plus largement les petits corps du système solaire, constituent un cas à part, lié à la planétologie.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[cadre] (p) at (0,0) {planétologie};
+  \draw (1.5,-0.9) -- (1.3,-0.9) -- (1.3,-2.1) -- (1.5,-2.1);
+  \node[anchor=west] at (1.5,-1.2) {météorites};
+  \node[anchor=west] at (1.5,-1.8) {petits corps du syst. solaire};
+  \draw[fl] (p.south) to[bend right=30] (1.3,-1.1);
+\end{tikzpicture}
+\end{center}
+
+\noindent Un météore (une étoile filante) est un phénomène atmosphérique, comme l'indique la parenté avec le mot «~météorologie~» ; une météorite est une pièce de matière qu'on ramasse par terre. La plupart des météores ne donnent pas de météorite, car tout est vaporisé dans l'air. Celles qu'on récupère peuvent être analysées : c'est réellement de la matière venue du cosmos, mais de tout près, essentiellement du système solaire (ceinture d'astéroïdes, transneptuniens, etc.). Elle renseigne sur la formation et l'évolution du système solaire.
+
+\video{00:18:10}Les \textbf{trous noirs}, eux, ne sont pas des messagers mais un des objets qu'étudie l'astrophysique. On dit qu'on ne peut pas les observer, parce qu'aucune lumière n'en sort ; il faut toutefois réfléchir à ce que veut dire «~observer~». De la lumière peut venir de la périphérie du trou noir, et l'on peut aussi inférer la présence d'un trou noir par ses effets gravitationnels.
+
+\section*{Spectre EM : l'astronomie multilongueur d'onde}
+
+\video{00:19:13}Parmi les photons, il n'y a pas que les photons visibles, c'est-à-dire ceux auxquels notre rétine est sensible. Ces derniers occupent une bande de longueurs d'onde extrêmement réduite, 380--780\footnote{NdR : l'unité manque au tableau ; il s'agit de nanomètres.}, du violet (petites longueurs d'onde) au rouge (grandes longueurs d'onde), en passant par toutes les couleurs de l'arc-en-ciel. Mais les ondes électromagnétiques peuvent exister à n'importe quelle longueur d'onde.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+  \node (tev) at (-0.9,0.55) {TeV};
+  \coordinate (g0) at (-0.7,0);
+  \node[draw,circle] (g) at (0.4,0) {$\gamma$};
+  \node[draw,circle] (x) at (1.7,0) {X};
+  \node (uv) at (2.9,0) {UV};
+  \node (v) at (4.1,0) {V};
+  \node (r) at (6.3,0) {R};
+  \node (ir) at (7.6,0) {IR};
+  \node (mm) at (8.9,0) {mm};
+  \node (ra) at (10.4,0) {radio};
+  \node at (5.2,0.55) {380--780};
+  \draw[fl] (g)--(g0); \draw[fl] (x)--(g); \draw[fl] (uv)--(x); \draw[fl] (v)--(uv);
+  \draw[fl] (r)--(ir); \draw[fl] (ir)--(mm); \draw[fl] (mm)--(ra);
+  \draw[rounded corners=14pt] (-1.6,-0.6) rectangle (11.2,1);
+  \node at (4.8,-1) {astronomie multilong. d'onde};
+  \node[draw,ellipse] at (8.4,-1.05) {20\textsuperscript{e} s};
+\end{tikzpicture}
+\end{center}
+
+\video{00:20:41}Du côté des grandes longueurs d'onde viennent l'infrarouge, l'infrarouge lointain, le millimétrique, puis les ondes radio en général, avec des longueurs d'onde qui peuvent atteindre des kilomètres. L'astronomie radio est une part importante de l'astrophysique : elle détecte des choses qui ne rayonnent pas en visible, et qu'on ne voit donc ni à l'œil nu, ni avec un télescope, lequel ne fait que collecter plus de lumière sans en modifier la nature. De l'autre côté viennent l'ultraviolet, l'ultraviolet lointain, les rayons X, puis les rayons gamma, jusqu'au téraélectronvolt. On fait aujourd'hui couramment de l'astronomie à ces énergies colossales.
+
+\subsection*{Ondes ou photons}
+
+\video{00:21:57}L'énergie d'un quantum du champ électromagnétique de fréquence $\nu$, ou de longueur d'onde $\lambda$, s'écrit
+\[
+  \boxed{E = h\nu = h\,\frac{c}{\lambda}}
+\]
+où $c$ est la vitesse de la lumière et $h$ la constante de Planck. Plus la longueur d'onde est petite, donc la fréquence élevée, plus l'énergie d'un quantum est grande, et au bout d'un moment il n'est plus pertinent de raisonner en termes d'onde. Dans une onde radio détectable, il y a des milliards de photons à chaque microseconde : on ne les compte pas, on mesure un champ électrique qui oscille. Aux hautes énergies, au contraire, chaque photon porte déjà beaucoup d'énergie, et l'on détecte les photons un par un.
+
+\video{00:23:25}On peut parler d'ondes classiquement lorsque les photons sont assez nombreux pour que le champ puisse être considéré d'un point de vue classique. On sait alors déformer un front d'onde, comme dans une lunette ou un télescope. La lumière d'une étoile très lointaine arrive avec un front d'onde droit. Une lentille convergente est plus épaisse au centre que sur les bords, et la lumière se propage moins vite dans le verre : le front d'onde est donc beaucoup ralenti au centre et peu sur les bords. Il se courbe et devient une onde convergente, au foyer de laquelle on place le détecteur.
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \y in {-0.8,0,0.8} \draw[fl] (-3.6,\y) -- (-1,\y);
+  \draw[dashed] (-2.3,-1.2) -- (-2.3,1.2);
+  \draw (0,0) ellipse (0.25 and 1.15);
+  \draw[thick] (-0.25,0) -- (0.25,0);
+  \coordinate (F) at (3.2,0);
+  \fill (F) circle (1.8pt);
+  \draw (0.9,1.1) -- (F) (0.9,-1.1) -- (F);
+  \foreach \r in {2.6,1.9,1.2,0.6} \draw[dashed] (F) ++(154.5:\r) arc (154.5:205.5:\r);
+\end{tikzpicture}
+\end{center}
+
+\video{00:24:59}Aux énergies trop élevées, cette approche n'est plus pertinente, à cause de la quantification du champ électromagnétique : on ne peut pas faire de lentille en rayons gamma, où l'on raisonne vraiment en termes de particules, même si ce sont toujours des photons. Les rayons X sont un cas intermédiaire : c'est délicat, mais on peut encore, dans certaines conditions, faire des lentilles, avec des cristaux utilisés sous incidence rasante.
+
+\subsection*{La révolution du 20\textsuperscript{e} siècle}
+
+\video{00:26:23}Pendant des millénaires, on a fait de l'astronomie avec des photons visibles. La lunette, avec Galilée, puis le télescope ont accru notre capacité à les voir, mais c'étaient toujours des photons visibles ; on a déjà appris ainsi énormément de choses. L'\textbf{astronomie multilongueur d'onde} consiste à observer, par exemple, un même objet céleste à différentes longueurs d'onde, afin de recouper les informations et d'en tirer des contraintes nouvelles sur sa physique. C'est comme ouvrir une nouvelle fenêtre sur le cosmos : les ondes radio et les rayons gamma émis par une source n'apportent pas les mêmes informations, et certaines sources émettent en radio sans émettre ni en visible ni à haute énergie, et réciproquement. Il ne s'agit pas d'un domaine de l'astrophysique, mais d'un mode d'observation, d'un outil.
+
+\video{00:28:31}C'est la révolution du 20\textsuperscript{e} siècle. Elle commence assez tôt par la radio, avec le développement des radars : on s'aperçoit que la galaxie contient des sources radio, ce qu'on ignorait totalement. À partir du spectre radio, on peut reconnaître une physique connue et en déduire ce qui se passe ailleurs. L'astronomie X ne date que du dernier quart du siècle, et l'astronomie gamma est plus tardive encore. Dans tous les cas, le messager reste le même, l'onde électromagnétique ; on a seulement étendu l'observation à tout le spectre.
+
+\section*{Astronomie multimessagers}
+
+\subsection*{Neutrinos}
+
+\video{00:30:10}Avec les autres messagers, on quitte les ondes électromagnétiques. Les neutrinos sont des particules, élémentaires dans la physique actuelle, qui sont très difficiles à observer parce qu'elles interagissent très, très fortement\footnote{NdR : lapsus ; les neutrinos interagissent extrêmement \emph{faiblement}, comme le dit la suite.}. Des milliards de neutrinos nous traversent chaque seconde sans qu'on s'en aperçoive ; ils traversent aussi la Terre. Leur probabilité d'interaction étant extrêmement faible, il faut de très grands volumes de détection.
+
+\video{00:31:07}Cette difficulté fait aussi leur intérêt. Puisque presque rien ne les arrête, les neutrinos peuvent provenir de très loin, même si leur flux se dilue alors dans un volume colossal. Ils permettent aussi de sonder des phénomènes qui ont lieu au cœur des objets. C'est ainsi qu'a commencé l'astronomie neutrinos : des neutrinos sont produits en quantité colossale au cœur du Soleil et le traversent comme s'il n'était pas là. Le Soleil est au contraire complètement opaque aux photons : un photon émis en son centre met un million d'années à sortir, et encore n'est-ce pas vraiment lui qui sort, à cause des interactions. En lumière, on ne voit que la couche externe du Soleil, comme pour n'importe quel objet.
+
+\subsection*{Ondes gravitationnelles}
+
+\video{00:33:00}Les premières ondes gravitationnelles ont été détectées en \textbf{2015}, un accomplissement majeur de l'humanité. C'est d'abord une confirmation importante de la relativité générale, qui décrit le lien entre la gravitation et la géométrie de l'espace-temps, et qu'on peut ainsi vérifier dans des aspects inaccessibles auparavant. Ne pas en voir aurait été un coup de théâtre magistral : on apprend toujours plus d'une observation inattendue, ou de l'absence d'un phénomène attendu, que de la confirmation d'une prédiction.
+
+\video{00:35:05}Ces ondes, qu'on détecte maintenant couramment, servent en outre de messager cosmique. Il faut des phénomènes très puissants pour les produire, et leur analyse détaillée renseigne sur leurs sources. On peut ainsi affirmer que deux trous noirs, par exemple de 32 et de 17 masses solaires, ont fusionné à l'autre bout de l'univers. La masse du nouveau trou noir est plus petite que la somme des deux masses initiales : la différence d'énergie est partie dans les ondes gravitationnelles. L'onde se propage de façon sphérique sur des centaines de millions, voire des milliards d'années-lumière ; on n'en récupère qu'un tout petit bout, et l'on arrive néanmoins à la détecter.
+
+\begin{center}
+\begin{tikzpicture}
+  \node at (0,0) {$\ast$};
+  \draw[dashed] (0,0) circle (0.45);
+  \draw[dash pattern=on 12pt off 14pt] (0,0) circle (1.5);
+  \fill (1.5,-0.3) circle (1.5pt) node[right] {nous};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Rayons cosmiques}
+
+\video{00:37:09}Après les photons, les neutrinos et les ondes gravitationnelles, et en mettant à part les météorites, utiles seulement pour le système solaire, il existe un quatrième messager : les rayons cosmiques. Ils ont été découverts avant les autres nouveaux messagers, en \textbf{1912}, par Victor Hess, prix Nobel. Ce sont des particules de matière, des noyaux d'atomes : protons, carbone, oxygène, fer, etc. Cette matière extraterrestre vient de toute la galaxie et même, pour les plus énergétiques, d'autres galaxies : de la matière extragalactique arrive en permanence sur Terre. Les rayons cosmiques renseignent notamment sur ce qu'on peut appeler l'\emph{écologie galactique}, c'est-à-dire l'ensemble des processus à l'œuvre au sein de la galaxie, en particulier dans le milieu interstellaire.
+
+\video{00:39:14}Ces noyaux ont une très haute énergie et vont quasiment à la vitesse de la lumière. Comme les photons, ils ont un spectre en énergie. Les moins énergétiques ont déjà une énergie supérieure à leur énergie de masse ; les plus énergétiques, très rares, atteignent des valeurs colossales. Le rayon cosmique d'énergie maximale observé à ce jour, un simple noyau d'atome, a à peu près l'énergie d'une balle de tennis à 150~km/h.
+
+\video{00:40:22}L'astronomie multilongueur d'onde était la révolution du 20\textsuperscript{e} siècle ; l'astronomie multimessagers est celle du 21\textsuperscript{e}. Les nouveaux moyens d'observation sont liés à des particules très énergétiques, dont certaines dépassent de loin ce que produisent les accélérateurs les plus performants.
+
+\section*{Quelques ordres de grandeur}
+
+\video{00:42:06}Il ne sert à rien de vouloir tout savoir, mais il est utile d'avoir en tête quelques ordres de grandeur, car l'intuition devient complètement inopérante dès qu'on sort des domaines qu'on a vraiment étudiés. On peut estimer la masse d'un arbre à un facteur 10 près ; pour la masse du Soleil, on peut se tromper d'un facteur 100 milliards. Suivant le domaine de l'astrophysique, un ordre de grandeur s'entend à un facteur 2 ou 3 près, parfois à un facteur 10 près. Une grandeur ne doit être connue précisément que si elle sert d'outil pour découvrir autre chose, même si l'on dispose dans certains cas de mesures très fines.
+
+\subsection*{Masses de la Terre et du Soleil}
+
+\video{00:43:35}Pour la masse de la Terre, une première estimation lancée au hasard, $M_T \sim 10^{31}$~kg\footnote{NdR : cette valeur, écrite au tableau, est fausse ; elle dépasse même la masse du Soleil. La bonne valeur est celle donnée juste après.}, illustre ce défaut d'intuition. Les valeurs à retenir sont
+\[
+  \text{Terre : } 6\cdot 10^{24}~\text{kg}, \qquad \text{Soleil : } 2\cdot 10^{30}~\text{kg} = 2\cdot 10^{33}~\text{g}.
+\]
+En astrophysique, on compte en effet souvent en grammes. Ce qui a surtout un sens, c'est le rapport entre les deux, qui dit si la Terre compte ou non dans l'attraction des autres planètes : elle représente 3 millionièmes de la masse du Soleil.
+
+\subsection*{Énergies}
+
+\video{00:48:00}L'unité du système international est le joule, mais en physique des particules et des hautes énergies on compte plutôt en électronvolts. Un électronvolt est l'énergie qu'acquiert une charge élémentaire, proton ou électron, accélérée par une différence de potentiel de 1~volt. C'est typiquement l'énergie d'un photon visible : avec $h \simeq 6\cdot 10^{-34}$, $c = 3\cdot 10^{8}$ et $\lambda = 0{,}6$~micromètre, la formule $E = hc/\lambda$ donne environ 3~électronvolts\footnote{NdR : le calcul donne $3\cdot 10^{-19}$~J, soit environ 2~eV.}, avec un facteur 2 entre les deux extrémités du spectre visible.
+
+\video{00:49:25}L'énergie de masse d'un proton au repos, donnée par $E = mc^2$, est un milliard de fois plus grande, de l'ordre de \fbox{1~GeV}. Pour une particule en mouvement,
+\[
+  \boxed{E = \gamma m c^2}
+\]
+où $\gamma = \douteux{1/\sqrt{1 - v^2/c^2}}$ est le facteur de Lorentz, qui donne l'intensité des effets relativistes (dilatation des temps, contraction des longueurs). En physique newtonienne, l'énergie croît déjà avec la vitesse, comme $\frac12 mv^2$. Cette loi reste quasiment exacte au début, mais elle est modifiée quand la vitesse augmente, et l'énergie diverge quand on s'approche de $c$. C'est pourquoi on ne peut ni dépasser ni même atteindre $c$ : il faudrait une énergie infinie.
+
+\video{00:51:33}Au CERN, le LHC atteint à peu près $10^{13}$~eV (13~TeV), soit 10\,000 fois l'énergie de masse du proton. Celle-ci est déjà colossale à l'échelle d'une particule, même si elle est minuscule à notre échelle, où un centimètre cube de matière contient de l'ordre de $10^{23}$ particules. Mais cela reste très faible devant l'énergie des rayons cosmiques les plus énergétiques :
+\[
+  10^{13}~\text{eV} \ll 10^{20}~\text{eV}.
+\]
+L'univers accélère donc des particules à des énergies 10 millions de fois plus grandes que ce qu'on sait faire sur Terre. Ce n'est pas si simple à expliquer, car de nombreux phénomènes s'y opposent.
+
+\video{00:53:38}Le cosmos donne ainsi potentiellement accès à une physique qu'on serait incapable d'explorer sur Terre. Contrairement à ce qui se passe au CERN, on ne choisit pas ce qu'on envoie sur le détecteur : on ne peut que regarder ce qui arrive et essayer d'en déduire quelque chose. Mais le cosmos devient alors une source d'informations non seulement sur lui-même, mais aussi sur la physique.
+
+\section*{Astroparticules}
+
+\video{00:55:37}Le domaine des \textbf{astroparticules}, qui se développe depuis assez peu de temps, est né de l'observation et se prolonge par la théorie. Il comporte deux aspects. Le premier est l'utilisation des techniques de la physique des particules pour observer le cosmos. Les détecteurs capables de voir des particules individuelles, développés pour les accélérateurs, ont commencé à servir à l'astronomie vers la fin du 20\textsuperscript{e} siècle et le début du 21\textsuperscript{e}, pour les photons gamma et les rayons cosmiques. C'est une astronomie complètement différente de celle du télescope, où l'on fait converger des fronts d'onde pour en faire l'analyse spectrale.
+
+\video{00:57:24}Le second aspect consiste à se servir du cosmos comme laboratoire de physique. On y trouve des conditions extrêmes, impossibles à reproduire sur Terre : très hautes énergies, très grands champs gravitationnels ou magnétiques, plasmas extrêmement chauds et denses, ou au contraire extrêmement dilués. On ne peut toujours pas y faire d'expérience, mais on peut y tester des lois physiques ou en découvrir de nouvelles. C'est le cas pour la relativité générale : la gravitation étant une force extrêmement faible, il faut beaucoup de masse pour en voir les effets, et l'on ne fait guère d'expérience de relativité générale en laboratoire. On peut toutefois en tester certains effets, comme le redshift gravitationnel, et le GPS les utilise en permanence.
+
+\section*{Retour sur les domaines de l'astrophysique}
+
+\video{00:59:36}La planétologie, autrefois limitée au système solaire, s'étend maintenant aux exoplanètes, au moins dans le voisinage galactique. On sait détecter des planètes autour d'autres étoiles, lorsqu'elles sont assez grandes et pas trop lointaines, mais on n'en est pas encore à déterminer leur structure\footnote{NdR : à nuancer ; pour un certain nombre d'exoplanètes, on mesure déjà la densité moyenne et on étudie la composition de l'atmosphère par spectroscopie.}. Quant à l'astrophysique des hautes énergies, elle étudie des phénomènes souvent qualifiés de «~violents~» ; il vaudrait mieux dire puissants, ou énergétiques.
+
+\subsection*{Physique stellaire}
+
+\video{01:00:56}Il y a cent ans, l'astrophysique aurait évoqué avant tout les étoiles, et beaucoup de gens ignorent encore l'existence d'un milieu interstellaire. La \textbf{physique stellaire} reste un domaine important, mais les étoiles ne sont pas les seules composantes du cosmos.
+
+\video{01:02:23}Pendant des millénaires, une étoile n'a été qu'un point brillant dans le ciel. On a reconnu des formes et des constellations dans la distribution des étoiles, et cherché un sens à tout cela. Il a fallu beaucoup de temps pour comprendre que les étoiles sont des soleils, ou que le Soleil est une étoile. On a découvert progressivement qu'il en existe de nombreux types, de couleurs (plus bleues ou plus rouges), de masses et de températures différentes, toutes ces propriétés étant liées.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[cadre,rounded corners=8pt] (p) at (0,0) {Physique stellaire};
+  \node[cadre] (e) at (-1,-1.4) {1 eV/cm$^3$};
+  \node[cadre] (n) at (2.6,-1.4) {nucléosynthèse};
+  \draw (-1,-0.28) -- (e.north);
+  \draw[fl] (p.south east) -- (n.north);
+\end{tikzpicture}
+\end{center}
+
+\video{01:04:05}Les étoiles jouent d'abord le rôle de source d'énergie de la galaxie. L'énergie vient des réactions nucléaires en leur cœur et se manifeste par leur rayonnement ; il suffit de se mettre au soleil, pourtant à 150 millions de kilomètres, pour en sentir l'effet. L'astrophysique utilise les unités \textbf{c.g.s.} (centimètre, gramme, seconde), pour des raisons historiques. La densité d'énergie de la lumière stellaire dans la galaxie est, à un facteur 3 ou 4 près, de
+\[
+  \boxed{1~\text{eV/cm}^3}
+\]
+
+\video{01:06:59}Cette énergie influe sur tout ce qui se passe dans le milieu interstellaire, notamment à travers le rayonnement UV. Plus une étoile est massive, plus elle est chaude et plus elle rayonne à haute énergie, c'est-à-dire à petite longueur d'onde. Or les UV peuvent ioniser la matière : l'irradiation du milieu interstellaire a donc des effets chimiques et physiques, et crée des plasmas. Les étoiles prennent ainsi part à l'écologie galactique.
+
+\subsection*{Nucléosynthèse}
+
+\video{01:08:16}Les étoiles ont un autre rôle très important, découvert au siècle dernier : elles contribuent de façon majeure, voire exclusive pour certains domaines de masse, à la \textbf{nucléosynthèse}, c'est-à-dire à la fabrication des noyaux. En extrapolant vers le passé, on rencontre une limite, une singularité primordiale, dont l'étude demanderait des théories physiques qu'on n'a pas encore. Quinze à vingt minutes après cet instant zéro, l'univers a fini de produire les noyaux qu'il pouvait produire dans cette phase et ne contient essentiellement que de l'hydrogène et de l'hélium. Le carbone, l'oxygène, l'azote, le calcium ou le potassium de nos corps n'existaient pas il y a 13 milliards d'années. Où, comment, à quel rythme et en quelles quantités ont-ils été produits ? C'est l'objet de ce domaine. Une partie de la nucléosynthèse a lieu dans l'univers primordial, mais une grande partie a lieu dans les étoiles, qui sont techniquement des réacteurs thermonucléaires à confinement gravitationnel.
+
+\section*{Des \emph{astres} immuables aux phénomènes du cosmos}
+
+\video{01:10:51}Les étoiles évoluent. Ce simple fait est une révolution majeure par rapport à la conception antique d'un cosmos immuable. D'une nuit à l'autre, d'une année à l'autre et même mille ans plus tard, on retrouve les mêmes étoiles dans la même configuration ; les tables astronomiques des Babyloniens permettent de le vérifier sur des milliers d'années. D'où l'idée d'un monde \emph{supralunaire}, au-delà de la Lune, permanent, divin, soustrait aux lois de la nature, opposé au monde \emph{sublunaire}, celui de la Terre et de l'atmosphère, où tout naît, croît, décline et meurt.
+
+\video{01:12:50}Le mot «~astrophysique~» est donc en quelque sorte un paradoxe : la physique, c'est la nature, où les choses évoluent et interagissent, tandis que le monde des \textbf{astres} est en principe ce qui est immuable. C'est une conquête incroyable d'avoir compris qu'il se passe des choses dans le cosmos. Auparavant, on parlait d'astronomie : on repère ce qu'il y a, le \emph{nomos} étant la position, le positionnement\footnote{NdR : le grec \emph{nomos} signifie «~loi~», «~règle~», et non «~position~».}.
+
+\video{01:13:56}On peut toujours se demander pourquoi les étoiles sont disposées ainsi, par exemple celles de la constellation d'Orion : trois étoiles alignées, deux d'un côté, deux de l'autre, et quelque chose de nébuleux. Il est naturel d'écrire une histoire à partir de ces dispositions : Orion est le guerrier mythique, à l'opposé dans le ciel du Scorpion qui l'a piqué et tué ; d'autres étoiles forment la chevelure de Bérénice.
+
+\begin{center}
+\begin{tikzpicture}[x=0.008cm,y=-0.008cm]
+  \foreach \p in {(17,120),(116,374),(186,354),(262,323),(283,102),(346,570)} \fill \p circle (1.4pt);
+  \fill (174,420) circle (0.8pt);
+  \draw (186,437) circle (2.2pt);
+  \foreach \p in {(641,649),(698,631),(638,712),(641,757),(734,685),(768,711),(845,746)} \fill \p circle (1.4pt);
+  \foreach \p in {(858,742),(838,778),(825,793)} \fill \p circle (0.6pt);
+\end{tikzpicture}
+\end{center}
+
+\noindent Mais on n'attend pas d'explication en termes de causes et d'effets : dans cette vision, il en a toujours été ainsi et il en sera toujours ainsi. Pour parler d'astrophysique, il faut d'abord reconnaître qu'il y a des phénomènes.
+
+\subsection*{Les planètes et la Lune}
+
+\video{01:15:58}Les étoiles ont bien des micromouvements et, pour certaines, un éclat qui varie un peu, mais ces effets sont difficiles à établir : on pouvait toujours les attribuer à une imprécision des anciens catalogues. La rotation du ciel entier, régulière, qu'on l'attribue à la voûte céleste ou à la Terre, ne remet pas non plus en cause l'immuabilité du cosmos. Les planètes, elles, se déplacent par rapport aux étoiles. Il est naturel de leur attribuer une volonté propre, d'en faire les dieux Mars ou Jupiter. Au fil des mois, certaines avancent, reviennent en arrière, puis repartent ; c'est en cherchant à comprendre ces mouvements qu'on développe les premiers modèles d'astronomie.
+
+\video{01:18:05}Avant elles, il y a la Lune, interface entre le monde supralunaire et le monde sublunaire : elle est toujours là, mais elle a des phases, dont on comprend vite qu'elles sont liées au Soleil. On reste toutefois dans le domaine du cyclique, qui est une forme d'immuabilité d'ordre un peu plus faible.
+
+\subsection*{Les supernovae}
+
+\video{01:19:05}L'observation de novae ou de supernovae a été beaucoup plus bouleversante : en de rares occasions, une «~nouvelle~» étoile apparaît là où il n'y avait rien. C'est l'explosion d'une étoile. On en observe aujourd'hui tous les jours, mais dans des galaxies très lointaines ; il est rare qu'une supernova soit visible à l'œil nu. Les cas marquants sont :
+\begin{itemize}
+  \item \textbf{1054} : notée par les astronomes chinois, qui l'ont très bien localisée. On voit aujourd'hui à cet endroit la nébuleuse du Crabe, un reste de supernova avec une onde de choc et du gaz chaud ;
+  \item \textbf{1572} : Tycho Brahé ;
+  \item \textbf{1609}\footnote{NdR : la supernova de Kepler est apparue en 1604.} : Kepler ;
+  \item \textbf{1987} : visible à l'œil nu dans l'hémisphère sud, dans l'un des deux nuages de Magellan (le Grand, sauf erreur).
+\end{itemize}
+
+\video{01:22:07}C'est une vraie révolution, car il se passe bien quelque chose dans le cosmos. L'astrophysique est précisément l'étude des phénomènes physiques qui ont lieu dans le cosmos.
+
+\section*{Milieu interstellaire}
+
+\subsection*{Fluides}
+
+\video{01:23:15}À la liste des domaines de la physique impliqués s'ajoutent la mécanique des \textbf{fluides} et la \textbf{chimie}. La première a un rôle moins important : il n'y a pas d'eau liquide dans le milieu interstellaire, faute de pression suffisante, bien qu'on y trouve des molécules d'eau partout. Mais il y a du gaz et des plasmas, qui sont aussi des fluides, et l'on peut y parler de pression ou d'ondes de choc.
+
+\subsection*{Astrochimie}
+
+\video{01:24:35}L'\textbf{astrochimie} peut être considérée comme un domaine de l'astrophysique, directement lié à l'étude du milieu interstellaire.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[cadre] (a) at (0,0) {Astrochimie};
+  \node[cadre,rounded corners=8pt] (m) at (2.4,1.4) {Milieu interstellaire};
+  \draw[fl] (a.east) to[bend right=30] (m.south);
+\end{tikzpicture}
+\end{center}
+
+\noindent On trouve dans ce milieu des molécules complexes, y compris des acides aminés. On dit souvent que les briques de la vie sont fabriquées dans le cosmos ; c'est vrai, même si l'on ne sait pas exactement ce qu'est la vie ni comment tout cela se met en place. On y trouve aussi des molécules absentes sur Terre, car les conditions des réactions chimiques diffèrent beaucoup de celles du laboratoire.
+
+\subsection*{Densité}
+
+\video{01:26:11}La densité typique du milieu interstellaire est facile à retenir :
+\[
+  \boxed{1~\text{p/cm}^3}
+\]
+soit une particule par centimètre cube. C'est beaucoup moins que dans le meilleur vide qu'on sache faire sur Terre, qui contient au moins des milliards de fois plus de particules\footnote{NdR : l'écart est surestimé (la valeur est donnée de mémoire). Les ultravides les plus poussés à température ambiante descendent vers $10^4$ à $10^5$ particules par cm$^3$, et certaines enceintes cryogéniques bien plus bas encore.}. Lorsqu'on abaisse très fortement la pression, les liquides s'évaporent et les matériaux de l'enceinte dégazent : le vide se remplit de ce qui sort des parois, ce qui impose des limites très difficiles à dépasser.
+
+\video{01:28:14}Il y a donc de la matière partout dans le cosmos, mais extraordinairement diluée : ce qu'on appelle matière autour de nous, ce sont $10^{23}$ particules, c'est-à-dire 100\,000 milliards de milliards (12~grammes de carbone en contiennent $6\cdot 10^{23}$, le nombre d'Avogadro). Néanmoins, les centimètres cubes sont nombreux dans la galaxie, et le gaz représente une fraction importante de sa masse.
+
+\subsection*{Trois densités d'énergie comparables}
+
+\video{01:29:59}La densité d'énergie des rayons cosmiques dans la galaxie est, en gros, la même que celle de la lumière stellaire, et celle du champ magnétique interstellaire également :
+\begin{center}
+\begin{tabular}{ll}
+  lumière des étoiles & 1 eV/cm$^3$\\
+  rayons cosmiques & 1 eV/cm$^3$\\
+  champ magnétique & 1 eV/cm$^3$
+\end{tabular}
+\end{center}
+Cette égalité approximative n'est pas due au hasard. La lumière stellaire contrôle l'équilibre entre les différentes phases du gaz interstellaire et pilote toute l'astrochimie.
+
+\subsection*{Une chimie très particulière}
+
+\video{01:30:54}L'astrochimie est un domaine à part entière. C'est d'abord une chimie qui se fait dans un vide inconnu ailleurs, avec des cinétiques beaucoup plus lentes. Si une molécule met un million d'années à se former, ce n'est pas un obstacle : la galaxie a 10~milliards d'années, soit 10\,000 fois un million d'années (chiffre à retenir). Ensuite, il n'y a pas partout de l'oxygène qui, comme sur Terre, oxyde certains réactifs et empêche des réactions. Enfin, le milieu est irradié en permanence, en particulier par les UV des étoiles, et le champ magnétique peut aussi intervenir. Comprendre l'évolution chimique du milieu interstellaire demande donc de connaître les conditions physiques qui y règnent : température, densité, rayonnement.
+
+\section*{Les lois de la physique s'appliquent au cosmos}
+
+\video{01:34:39}Celui qui ne connaît pas la masse du Soleil ne peut pas la deviner, mais il peut la déduire de la constante de gravitation, de la distance de la Terre au Soleil (150 millions de kilomètres), de la durée de la révolution de la Terre (365,25 jours) et de la loi de la gravitation universelle. C'est ainsi qu'on a procédé. Si l'on sait tant de choses sur le cosmos sans être allé sur place, c'est donc parce qu'on connaît les lois de la physique et parce que ces lois s'appliquent à l'univers.
+
+\video{01:36:31}Pour autant qu'on sache, les lois de la physique sont universelles. Ce n'est pas un postulat : c'est même une énorme surprise, puisqu'on pensait que le cosmos relevait de lois propres, divines, au sens propre surnaturelles. Ce sont les observations qui l'ont imposé.
+
+\subsection*{Galilée et la Lune}
+
+\video{01:37:19}La première de ces observations est due à Galilée. En pointant sa lunette vers la Lune, il voit des cratères et des montagnes et s'écrie que «~la Lune est terreuse~». Une montagne doit reposer sur quelque chose : la Lune n'est donc ni une boule lisse et parfaite d'une matière éthérée, ni une pure lumière. Les taches solaires ont surpris de la même façon. On peut inverser la formule et dire que la Terre est cosmique : c'est la même matière ici et là-bas. On est depuis allé sur la Lune et on en a rapporté des morceaux ; en laboratoire, l'atome de carbone y est le même. Les météorites qui tombent sur Terre le montrent également. La Lune, enfin, attirée par la Terre, chute comme n'importe quel corps : même matière, même physique.
+
+\subsection*{Les raies spectrales}
+
+\video{01:39:58}La spectroscopie apporte un argument plus fort encore. Du sodium placé dans une flamme donne deux raies jaunes, le doublet du sodium, à des longueurs d'onde bien particulières, en émission comme en absorption. Chaque élément a ainsi sa signature spectrale. Or on retrouve les mêmes raies dans le spectre du Soleil et dans celui de n'importe quelle galaxie, où l'on reconnaît le calcium ou le fer. Ce sont donc les mêmes transitions atomiques, avec les mêmes valeurs, ce qui exige que la constante de Planck, la charge de l'électron, etc., soient aussi les mêmes.
+
+\subsection*{Du cosmos à la physique, et inversement}
+
+\video{01:41:40}On peut faire naître l'astrophysique au moment où l'on applique les lois de la physique à l'observation du cosmos, voire où on les en déduit. Après la Lune, on observe les satellites de Jupiter, dont les périodes obéissent aux mêmes lois de la gravitation que la chute des corps sur Terre. C'est en observant leur rotation que Rømer, à l'Observatoire de Paris, sous la direction de Cassini (lequel n'y croyait pas trop), a découvert que la vitesse de la lumière est finie. On l'a aussi mesurée grâce à l'aberration des étoiles, avec Bradley. Mesurer une vitesse demande normalement de connaître une distance, un instant de départ et un instant d'arrivée ; il est remarquable qu'on y parvienne en regardant le cosmos. C'est déjà, en quelque sorte, utiliser le cosmos comme laboratoire.
+
+\video{01:44:26}Inversement, la physique découverte en laboratoire permet de comprendre le cosmos. La température de l'étoile Véga, par exemple, se déduit de sa couleur, par le rayonnement du corps noir : un corps chaud rayonne du simple fait de sa température, et plus il est chaud, plus il émet de photons et plus il émet à grande énergie. C'est en modélisant ce rayonnement que Planck a fait naître la physique quantique.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[->] (0,-0.1) -- (0,3.2);
+  \draw (-0.4,0) -- (5,0);
+  \draw plot[smooth] coordinates {(0.45,0.1) (0.75,1.2) (1.1,1.85) (1.5,2.1) (1.85,1.85) (2.2,1.2) (2.7,0.5) (3.2,0.15) (3.7,0)};
+  \draw plot[smooth] coordinates {(0.4,0.35) (0.8,1.7) (1.35,2.7) (1.95,3.1) (2.45,2.75) (3,1.9) (3.7,1.0) (4.4,0.5) (5.1,0.15)};
+\end{tikzpicture}
+\end{center}
+
+\video{01:45:45}Le spectre d'une étoile donne donc directement sa température : le thermomètre, c'est la lumière qu'elle émet. Les appareils qui mesurent la fièvre en visant le front fonctionnent de la même façon, à partir du rayonnement infrarouge. Ce qui semblait impossible, et n'avait même pas de sens avant qu'on sache que les étoiles sont faites de matière, devient trivial dès qu'on connaît le langage de la lumière, c'est-à-dire la physique sous-jacente.
+
+\subsection*{Auguste Comte et la composition du Soleil}
+
+\video{01:47:22}Dans les années 1830, Auguste Comte, réfléchissant à ce qui est connaissable, donnait la composition du Soleil comme exemple d'inconnaissable absolu. Vu ce qu'on savait à l'époque, l'exemple était bon : on ne peut pas aller sur place prélever un échantillon, et le rayonnement thermique ne dépend que de la température du corps, non de sa matière. Mais la spectroscopie permet d'aller un cran plus loin : en associant sur Terre des raies à des éléments, on peut reconnaître ces éléments dans le Soleil.
+
+\video{01:49:31}Peut-être quarante ans plus tard, on a même découvert dans le Soleil un élément nouveau. Après les travaux de spectroscopie du Soleil (Fraunhofer, etc.), on y a remarqué des raies qui ne correspondaient à aucun élément connu sur Terre. On a appelé cet élément hélium, de \emph{Hélios}, le Soleil, et on a fini par le trouver sur Terre une douzaine d'années après\footnote{NdR : la durée, donnée de mémoire («~12 ans, ou 11 ans, ou 17 ans~»), est trop courte ; la raie de l'hélium a été observée dans le Soleil en 1868 et l'élément isolé sur Terre en 1895, soit 27 ans après.}.
+
+\section*{19\textsuperscript{e}, 20\textsuperscript{e}, 21\textsuperscript{e} siècles}
+
+\video{01:50:54}La révolution majeure du 19\textsuperscript{e} siècle est la spectroscopie, et c'est en général là qu'on situe la véritable naissance de l'astrophysique, même si l'on peut la faire remonter un peu plus haut. Outre la composition et la température des corps, la spectroscopie donne accès à leur vitesse, par l'effet Doppler : lorsqu'un objet se rapproche, les longueurs d'onde perçues sont plus petites et les fréquences plus grandes ; lorsqu'il s'éloigne, les fréquences sont plus faibles. On connaît ainsi la vitesse d'un corps dont on ne voit pas le déplacement. On peut alors étudier la distribution des vitesses dans la galaxie : plus on s'éloigne du centre, moins on tourne vite, mais à partir d'une certaine vitesse on conclut qu'il doit y avoir de la matière noire\footnote{NdR : formulation inexacte. La décroissance de la vitesse avec la distance est ce qu'on \emph{attendrait} de la seule matière visible ; on observe au contraire que la vitesse reste à peu près constante loin du centre, d'où l'hypothèse de la matière noire.}.
+
+\video{01:52:22}Trois révolutions se succèdent donc :
+\begin{itemize}
+  \item 19\textsuperscript{e} siècle : la spectroscopie ;
+  \item 20\textsuperscript{e} siècle : l'élargissement du spectre (ondes radio, rayons X, rayons gamma) ;
+  \item 21\textsuperscript{e} siècle : l'élargissement à tous les messagers. On en cherche d'ailleurs d'autres, comme d'éventuelles particules de matière noire, dont plusieurs types sont envisagés sans que rien ne soit assuré.
+\end{itemize}
+
+\video{01:53:08}L'astrophysique est ainsi une science observationnelle, mais qui s'appuie sur l'expérimental : la physique est une science expérimentale, on en déduit des lois, et ces lois s'appliquent au cosmos. La séance suivante commence par le système solaire, avec notamment la distance de la Lune.
+
+\end{document}

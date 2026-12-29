@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/My-pJOiKmfQ?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/My-pJOiKmfQ}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,babel}
+% Astre éclairé par la droite : \astre{(x,y)}{rayon}
+\newcommand{\astre}[2]{%
+  \fill[white] #1 circle (#2);
+  \begin{scope}\clip #1 circle (#2);
+    \fill[red!45] #1 ++(0,-#2) rectangle ++(#2,2*#2);\end{scope}
+  \draw #1 circle (#2);}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 2}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Observations astronomiques élémentaires}
+
+\video{00:00:18} On commence par dresser la liste des observations astronomiques faites depuis toujours : non pas des observations savantes, mais des choses élémentaires et millénaires, que chacun peut constater.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={anchor=base west,inner sep=1pt},y=0.58cm]
+  \node at (0,0) {(céphéides)};
+  \node at (0,-1) {voie lactée};
+  \node at (0,-2) {étoiles};
+  \node at (0,-3) {comètes};
+  \node[anchor=base east] at (-0.1,-4) {planètes,};
+  \node at (0,-4) {Lune};   \draw[->] (1.2,-3.8) -- (2.3,-3.8); \node at (2.5,-4) {phases};
+  \node at (0,-5) {Soleil}; \draw[->] (1.2,-4.8) -- (2.3,-4.8); \node at (2.5,-5) {déplacement};
+  \node at (0,-6) {aurores boréales};
+  \node at (0,-7) {mouvement diurne}; \node at (3.6,-7) {ciel tourne};
+  \node at (0,-8) {éclipses};
+  \node at (0,-9) {marée}; \node at (3.6,-9) {amplitudes, Lune, Soleil};
+  \node at (0,-10) {saison, durée des jours};
+  \draw (-1.6,-3.3) to[out=180,in=180,looseness=0.6] (-1.6,-5.2);
+  \node[anchor=east,align=right] at (-2.2,-4.25) {plan\\de l'écliptique};
+  \draw (-0.35,-5.5) -- (-0.35,-8.2) (-0.25,-5.5) -- (-0.25,-8.2);
+  \node[anchor=base east] at (-0.6,-7) {élévation maximale};
+\end{tikzpicture}
+\caption*{Liste des observations dressée au tableau.}
+\end{figure}
+
+Les \emph{céphéides} sont mises entre parenthèses : ce n'est pas une observation courante. Leur étude véritable est récente ; la percée décisive est due à Henrietta Leavitt, autour de 1908--1912.
+
+\video{00:01:35} \emph{La voie lactée et les étoiles.} À l'œil nu, on distingue quelques milliers d'étoiles, de l'ordre de 4\,000 selon la qualité du ciel (beaucoup moins à Paris). Notre galaxie en compte 100 à 200 milliards : on ne voit donc une par une que les toutes proches, une infime fraction. La Voie lactée est la lumière cumulée d'étoiles beaucoup plus lointaines, que l'œil ne sait pas résoudre et qui forment un ruban continu ; dès qu'on y pointe une lunette, on voit qu'elle est faite d'une multitude de petits points brillants. Comprendre qu'il existe d'autres galaxies a pris bien plus de temps : on ne le sait que depuis les années 1920, soit une centaine d'années.
+
+Certaines choses qui nous paraissent communes ne sont ainsi connues que depuis peu. À l'inverse, des choses étonnantes sont sues depuis très longtemps, et l'on peut se demander comment on a pu les savoir. L'objet de la séance est de montrer la puissance du raisonnement géométrique et scientifique pour aborder les problèmes cosmiques.
+
+\video{00:05:04} \emph{Comètes, Lune, aurores.} L'origine et la nature des comètes ne sont comprises que depuis très peu de temps. La Lune présente des phases, cycliques : pleine lune, nouvelle lune, croissants ; elle croît et décroît. Les aurores boréales, connues depuis toujours, se produisent dans l'atmosphère terrestre, mais relèvent bien du cosmos : les particules en cause sont des particules cosmiques, venues essentiellement du Soleil et guidées vers les pôles par le champ magnétique terrestre.
+
+\video{00:07:00} \emph{Mouvement diurne et déplacements.} Le Soleil se lève et se couche, le jour et la nuit alternent, et le ciel entier tourne d'un bloc en une journée. Ce mouvement n'est pourtant pas entièrement rigide : par rapport aux étoiles fixes, un certain nombre de corps se déplacent, à savoir la Lune, le Soleil et les planètes, plus les comètes qui apparaissent de temps en temps. C'est donc manifestement autre chose que des étoiles.
+
+\emph{Marées.} Leur caractère astronomique n'est pas évident d'emblée, mais on constate très vite qu'elles sont liées aux phases de la Lune. L'examen des amplitudes, qui varient avec des cycles (marées d'équinoxe), montre aussi un lien, moins immédiat, avec le Soleil.
+
+\emph{Saisons.} Avec les saisons varie la durée du jour : les jours rallongent puis raccourcissent, alors que la durée totale jour + nuit reste la même. Les saisons sont très marquées quand on s'éloigne de l'équateur, moins quand on s'en rapproche.
+
+\video{00:11:05} \emph{Plan de l'écliptique.} D'un point de vue observationnel, une planète est un objet lumineux qui se déplace par rapport aux étoiles fixes. Ce déplacement n'est pas quelconque : il a toujours lieu dans le même plan, à quelques degrés près. On ne verra ainsi jamais Vénus ni Jupiter en direction du nord ; une photographie du ciel où figure l'une d'elles n'a pas été prise en regardant vers le nord.
+
+\video{00:12:44} \emph{Position de la Lune.} La phase de la Lune renseigne sur sa position. À midi solaire, le Soleil est au sud ; si la Lune est au premier quartier, elle est alors en train de se lever. De même, un croissant de Lune se voit forcément près de l'horizon, jamais au milieu de la nuit. Ces observations ont permis de comprendre très tôt que ce qu'on voit de la Lune est la lumière du Soleil, et que la partie éclairée visible dépend des positions relatives du Soleil, de la Lune et de nous.
+
+\video{00:15:00} \emph{Élévation maximale.} Dans son mouvement diurne, chaque astre atteint une élévation maximale. À Paris, le Soleil n'est jamais au zénith. En hiver, il se lève vers le sud-est, monte peu et se couche au sud-ouest ; aux équinoxes, il se lève exactement à l'est, monte assez haut et se couche exactement à l'ouest ; en été, il se lève au nord-est, monte plus haut et se couche au nord-ouest. C'est pour cela que les jours d'été sont plus longs : le Soleil reste plus longtemps dans le ciel.
+
+\video{00:17:00} Une observation majeure, notée très clairement par Aristote, est que plus on va vers le sud, plus les étoiles montent haut dans le ciel. Cela indique immédiatement que la Terre est ronde. D'un point donné, on ne voit que la moitié du ciel située au-dessus de l'horizon. La rotation de la Terre fait tourner ce demi-ciel autour de l'axe des pôles, et la période de l'année détermine les étoiles visibles de nuit ; mais toute une partie du ciel reste en permanence sous l'horizon, donc invisible.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (P) at (35:1.1); \coordinate (Q) at (145:1.1); \coordinate (R) at (-3:1.1);
+  \fill[gray!18] (P) -- ($(P)+(-55:3.6)$) -- ($(Q)+(-125:3.6)$) -- (Q) -- cycle;
+  \fill[white] (0,0) circle (1.1);
+  \draw[thick] (0,0) circle (1.1);
+  \draw (0.12,1.9) -- (-0.11,-1.7);
+  \draw[dashed] (Q) to[bend right=12] (P);
+  \fill (P) circle (2pt); \fill (R) circle (1.5pt);
+  \draw[thick] ($(P)+(125:2.4)$) -- ($(P)+(-55:3.6)$);
+  \draw[thick] ($(Q)+(55:2.4)$) -- ($(Q)+(-125:3.6)$);
+  \draw ($(R)+(87:2.3)$) -- ($(R)+(-93:3)$);
+  \foreach \x/\y in {-1.6/2.4,-0.6/2.7,0.7/2.6,1.7/2.0,2.4/1.2,2.6/0.2}
+    \draw[gray] (\x,\y) -- ++(75:0.7);
+  \draw[thick] (3.6,2.4) arc (110:250:0.55);
+  \draw[thick] (3.6,2.4) to[bend right=38] (3.6,1.37);
+  \node[right,font=\small] at (3.7,1.88) {croissant de Lune};
+  \node[font=\small] at (-0.3,-2.05) {jamais visible};
+  \draw[<-,gray] (1.22,0.72) -- (3.2,0.4) node[right,black,font=\small] {observateur};
+  \draw[<-,gray] (1.2,-0.1) -- (3.2,-0.5) node[right,black,font=\small] {observateur plus au sud};
+\end{tikzpicture}
+\caption*{Horizon d'un observateur (et le même horizon après rotation de la Terre) ; en allant vers le sud, l'horizon bascule et de nouvelles étoiles deviennent visibles.}
+\end{figure}
+
+Aristote note justement qu'en allant vers le sud on commence à voir de nouvelles étoiles. Le rythme auquel elles apparaissent, à mesure qu'on se déplace, permet même d'accéder à la taille de la Terre.
+
+\video{00:19:31} Il existe enfin des effets plus optiques : le Soleil paraît aplati à l'horizon, par un effet de réfraction. Ce sont des choses à garder en tête quand on fait de l'astronomie.
+
+\subsection*{Les phases de la Lune}
+
+\video{00:21:54} Le Soleil et la Lune ont à peu près la même taille apparente dans le ciel, environ un demi-degré de diamètre, ce qui explique que les éclipses totales existent mais soient si rares. Cela ne dit rien, à soi seul, de leurs tailles ni de leurs distances, qui sont en réalité complètement différentes. On verra que le Soleil est très loin par rapport à la Lune : on peut donc considérer qu'il en arrive un flux parallèle. Il éclaire une moitié de la Lune, et l'on en voit une part qui dépend de la position de la Lune sur son orbite.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[gray] (0,0) circle (2.5);
+  \draw[gray,dashed] (0,-3) -- (0,3);
+  \foreach \a in {0,45,...,315} {\astre{(\a:2.5)}{0.27}}
+  \astre{(0,0)}{0.45}
+  \node[font=\small] at (-0.85,-0.35) {Terre};
+  \foreach \y in {-2,-1.2,-0.4,0.4,1.2,2} \draw[->] (6.9,\y) -- (5.5,\y);
+  \node[right,font=\small] at (7,0) {Soleil};
+  \draw[->,thick] (8:3.35) arc (8:48:3.35);
+  \node[right,font=\small] at (0:2.8) {nouvelle lune};
+  \node[right,font=\small] at (47:3.45) {croissant};
+  \node[above,font=\small] at (0,3) {premier quartier};
+  \node[left,font=\small] at (180:2.8) {pleine lune};
+  \node[below,font=\small] at (0,-3) {dernier quartier};
+\end{tikzpicture}
+\caption*{Phases de la Lune ; en rouge, la moitié éclairée.}
+\end{figure}
+
+À la nouvelle lune, c'est l'autre face qui est éclairée et l'on ne voit rien ; puis on voit un fin croissant, une partie plus grande, la moitié (premier quartier), une Lune dite \emph{gibbeuse}, la pleine lune, et enfin le dernier quartier. La Lune tourne autour de la Terre dans le même sens que la Terre tourne sur elle-même.
+
+\video{00:25:33} La Terre est elle aussi éclairée à moitié : d'un côté il fait jour, de l'autre nuit. Le premier croissant est, grosso modo, dans la direction du Soleil, et la Lune se couche juste après lui : on le voit forcément à la tombée de la nuit et vers l'ouest, jamais à l'est. Une photographie (prise dans l'hémisphère nord) d'un croissant éclairé sur la droite est donc prise en regardant vers l'ouest. Inversement, le dernier croissant ne se voit que juste avant le lever du Soleil.
+
+\video{00:27:46} On comprend ainsi très rapidement que ce qu'on voit de la Lune est ce qui est éclairé par le Soleil, et que la Lune tourne autour de la Terre. Cela vaut même si l'on croit la Terre immobile au centre : on voit alors la Lune tourner plus vite que le Soleil, lequel fait le tour des étoiles en un an. Dire que le Soleil fait le tour de la Terre en un an ou l'inverse revient d'ailleurs au même à ce stade, à des différences plus subtiles près. Rapporter ce qu'on observe à nous comme référentiel n'est pas illégitime ; on verra simplement qu'au bout d'un moment ce n'est plus tenable.
+
+\section*{Éclipse}
+
+\video{00:29:14} Il y a des éclipses de Lune et des éclipses de Soleil. Les éclipses de Lune ont toujours lieu à la pleine lune, jamais au premier quartier ni à une autre phase : c'est un fait observationnel, et il montre qu'elles se produisent quand la Lune passe dans l'ombre de la Terre. Elles sont très courantes, pas loin d'une tous les six mois, avec des cycles (cycle de Saros).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[gray!20] (-5.5,-0.6) rectangle (0,0.6);
+  \draw (-5.5,0.6) -- (0,0.6) (-5.5,-0.6) -- (0,-0.6);
+  \fill[green!30!gray!35] (4,0.95) -- (0.55,0.33) -- (0.58,0.2) -- (4,0.41) -- cycle;
+  \fill[gray!60] (4,0.27) -- (0.6,0.05) -- (0.6,-0.05) -- (4,-0.27) -- cycle;
+  \astre{(0,0)}{0.6}
+  \draw[fill=gray!50] (-3.8,0) circle (0.27);
+  \astre{(-3.8,0.95)}{0.27}
+  \astre{(-3.8,1.5)}{0.27}
+  \astre{(4,0)}{0.27}
+  \draw[green!50!black,fill=white] (4,0.68) circle (0.27);
+  \draw[->] (4.6,-0.1) to[bend right=15] (4.55,0.95);
+  \foreach \y in {-1.2,-0.6,0,0.6,1.2} \draw[->] (6.8,\y) -- (5.4,\y);
+  \node[right,font=\small] at (6.9,0) {Soleil};
+  \node[below,font=\small] at (0,-0.65) {Terre};
+  \node[below,font=\small,align=center] at (-3.8,-0.65) {éclipse de Lune\\(pleine lune)};
+  \node[below,font=\small,align=center] at (3.3,-0.65) {éclipse de Soleil\\(nouvelle lune)};
+\end{tikzpicture}
+\caption*{Ombre de la Terre et ombre de la Lune (pas à l'échelle).}
+\end{figure}
+
+\video{00:31:22} Pour que la Lune soit parfaitement pleine, il faudrait être exactement dans l'axe ; mais on masque alors soi-même la lumière du Soleil. On ne voit donc jamais la pleine lune absolument complète.
+
+L'ombre de la Terre existe en permanence : c'est la nuit. Quand la Lune y pénètre, elle est occultée, et l'éclipse est visible par quiconque est en mesure de voir la Lune. L'éclipse de Lune dure tout le temps nécessaire à la Lune pour traverser cette ombre.
+
+\video{00:32:56} Une éclipse de Soleil se produit au contraire exclusivement à la nouvelle lune : c'est l'ombre de la Lune qui se projette sur la Terre. Le Soleil étant plus grand, cette ombre est légèrement convergente, quoique quasiment parallèle, et comme la Lune est petite, elle n'atteint qu'une petite partie de la Terre. Il faut donc être au bon endroit, et cela ne dure pas longtemps, puisque la Lune se déplace.
+
+\video{00:35:41} Pourquoi n'y a-t-il pas une éclipse de Lune chaque mois ? Le plan défini par l'orbite de la Terre autour du Soleil s'appelle le plan de l'écliptique, justement parce que c'est là que se produisent les éclipses. La Lune ne tourne pas exactement dans ce plan, mais dans un plan légèrement incliné, d'à peu près $5$ degrés. Cela suffit largement pour qu'elle sorte de l'ombre de la Terre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % vue de profil
+  \fill[gray!18] (-2.6,-0.42) rectangle (0,0.42);
+  \draw (-2.6,0.42) -- (0,0.42) (-2.6,-0.42) -- (0,-0.42);
+  \draw[fill=white] (0,0) circle (0.42);
+  \draw (-2,0) -- (2.6,0);
+  \draw[red!70!black] (152:2.4) -- (-28:1.6);
+  \astre{(152:1.75)}{0.2}
+  \node[below,font=\small] at (0,-0.5) {Terre};
+  \node[left,font=\small] at (152:2.45) {Lune};
+  % perspective
+  \begin{scope}[xshift=5.2cm]
+    \draw (-1.2,1.5) -- (0.9,1.4) -- (1.5,-1.6) -- (-0.6,-1.2) -- cycle;
+    \draw[rotate=8] (0.1,0) ellipse (0.42 and 1);
+    \fill (0.1,0) circle (1.6pt);
+    \draw (-2,0) -- (0.1,0); \draw[dashed] (0.1,0) -- (1.2,0); \draw (1.2,0) -- (4.6,0);
+    \fill (4.6,0) circle (2pt) node[above right] {$S$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche : plan de l'orbite de la Lune, incliné sur l'écliptique ; la Lune pleine passe au-dessus de l'ombre de la Terre. À droite : le plan de l'orbite vu en perspective, avec la direction du Soleil $S$.}
+\end{figure}
+
+Si la Lune est légèrement au-dessus ou au-dessous de l'ombre, elle est éclairée et on la voit pleine ; de même, à la nouvelle lune, son ombre passe au-dessus ou au-dessous de la Terre. Si les deux plans coïncidaient, il y aurait tous les mois une éclipse de Lune et, quinze jours plus tard, une éclipse de Soleil.
+
+\video{00:38:07} La Lune passe un peu au-dessus de l'écliptique, puis un peu au-dessous. Il n'y a éclipse de Lune que si elle traverse ce plan au moment précis où elle est pleine, et éclipse de Soleil si elle le traverse lorsqu'elle est face au Soleil. Sur une même orbite, si elle a traversé l'écliptique en montant, elle le traverse de nouveau en descendant, les choses s'étant à peine déplacées entre-temps : une éclipse de Soleil peut donc s'accompagner d'une éclipse de Lune quinze jours avant, quinze jours après, ou les deux.
+
+\video{00:41:54} L'ombre de la Lune sur la Terre est plus petite que l'ombre de la Terre à la distance de la Lune. Il est donc un peu plus difficile d'avoir une éclipse de Soleil qu'une éclipse de Lune\footnote{NdR : à l'échelle du globe, c'est l'inverse. Il y a au moins deux éclipses de Soleil par an, alors qu'une année peut se passer sans que la Lune entre dans l'ombre de la Terre. C'est en un lieu donné que les éclipses de Soleil sont plus rares.}. Si l'ombre vient seulement raser l'astre, l'éclipse est partielle.
+
+\subsection*{Aristarque ($-310/{-230}$) : le rapport des rayons de la Lune et de la Terre}
+
+\video{00:42:39} Une fois compris qu'une éclipse de Lune est le passage de la Lune dans l'ombre de la Terre, on peut en tirer beaucoup, et les Grecs l'ont fait, notamment Aristarque de Samos. Ce qu'on voit sur la Lune éclipsée est l'ombre de la Terre. Au début, la Lune est hors de l'ombre ; puis elle commence à être grignotée par la gauche, l'ombre croît, l'éclipse devient complète ; enfin la Lune ressort de l'autre côté et redevient progressivement éclairée. Le phénomène est de l'ordre de \douteux{deux heures}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}\clip (2.75,0.2) circle (0.85); \fill[gray!45] (0,0) circle (2.8);\end{scope}
+  \draw[dashed] (0,0) circle (2.8);
+  \draw (2.75,0.2) circle (0.85);
+  \begin{scope}\clip (2.75,0.2) circle (0.87); \draw[very thick] (0,0) circle (2.8);\end{scope}
+  \draw[dashed,gray] (-3.3,-0.24) -- (4.3,0.31);
+  \node[font=\small] at (0,0.6) {ombre de la Terre};
+  \node[right,font=\small] at (3.65,-0.1) {Lune};
+  \begin{scope}[xshift=7.4cm]
+    \begin{scope}\clip (0.95,0.25) circle (0.6); \fill[gray!45] (0,0) circle (0.65);\end{scope}
+    \draw (0,0) circle (0.65); \draw (0.95,0.25) circle (0.6);
+  \end{scope}
+\end{tikzpicture}
+\caption*{La Lune entre dans l'ombre de la Terre : le bord de l'ombre projetée, complété en pointillés, donne le rapport des rayons. À droite, un second croquis de l'entrée dans l'ombre.}
+\end{figure}
+
+\video{00:46:12} Même sur une éclipse partielle, il suffit de comparer la courbure de l'ombre à celle du bord de la Lune : on voit à la fois le rayon angulaire de la Terre, projeté à la distance de la Lune, et le rayon angulaire de la Lune, donc leur rapport. À l'œil nu, on estime un facteur 4 environ, plus précisément :
+\[
+\boxed{\frac{R_L}{R_T}\sim 3{,}7}
+\]
+Ce rapport\footnote{NdR : la fraction est inversée au tableau. C'est $R_T/R_L\simeq 3{,}7$ : la Terre est plus grande que la Lune.} s'obtient aussi par une mesure de durées.
+
+\video{00:48:00} On compare pour cela le temps que met la Lune à parcourir son propre diamètre et le temps qu'elle met à traverser l'ombre. Le premier s'obtient en repérant l'arrivée de la Lune derrière un poteau ou un arbre, puis le moment où elle s'est décalée exactement de son diamètre\footnote{NdR : ce repérage par rapport à un objet terrestre mesure la rotation de la Terre (environ 2 minutes pour un diamètre lunaire), et non le mouvement orbital de la Lune qui lui fait traverser l'ombre. Il faut repérer la Lune par rapport aux étoiles : elle parcourt alors son diamètre en une heure environ.}. Le rapport des deux durées est celui des diamètres. La Lune fait par ailleurs un tour complet en un mois, 27 ou 29 jours selon la période considérée.
+
+Des observations tout à fait banales donnent donc très tôt le rapport du rayon de la Lune à celui de la Terre, mais non le rayon de la Lune lui-même, sauf à connaître par ailleurs celui de la Terre.
+
+\subsection*{Érathostène ($-230$) : le rayon de la Terre}
+
+\video{00:50:37} Des estimations du rayon de la Terre existaient déjà, fondées sur l'élévation maximale des étoiles. Érathostène\footnote{NdR : graphie du tableau ; l'usage est «~Ératosthène~».} le mesure en Égypte, entre Syène et un lieu situé plus bas dans la vallée du Nil, en se rapprochant de l'équateur\footnote{NdR : c'est l'inverse. Syène (Assouan) est le lieu le plus proche de l'équateur, où le Soleil est au zénith au solstice d'été ; l'autre lieu, Alexandrie, est au nord, en aval du Nil.}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (O) at (0,0); \coordinate (A) at (30:1.9); \coordinate (B) at (4:1.9);
+  \draw (O) circle (1.9);
+  \draw (O) -- (A) node[midway,above left=-1pt] {$R$};
+  \draw (O) -- (B);
+  \draw (4:0.7) arc (4:30:0.7); \node at (17:0.95) {$\alpha$};
+  \draw[very thick] (B) arc (4:30:1.9); \node at (15:1.68) {$L$};
+  \draw ($(A)+(120:1.2)$) -- ($(A)+(-60:1.2)$);
+  \draw ($(B)+(94:0.7)$) -- ($(B)+(-86:1.5)$);
+  \draw[<-] (A) -- ++(30:3.2);
+  \draw[<-] (B) -- ++(30:3.6);
+  \draw[dashed] (B) -- ++(4:1.5);
+  \draw ($(B)+(4:1.1)$) arc (4:30:1.1); \node at ($(B)+(17:1.35)$) {$\alpha$};
+  \node[right,font=\small] at (4.9,2) {vers le Soleil};
+  \fill (A) circle (1.6pt) (B) circle (1.6pt);
+  % puits
+  \begin{scope}[xshift=7.6cm,yshift=-1.4cm]
+    \draw[thick] (-0.2,1.7) -- (0,1.7) -- (0,0) -- (0.8,0) -- (0.8,1.7) -- (1,1.7);
+    \node[below,font=\small] at (0.4,-0.05) {puits};
+  \end{scope}
+  % bâton
+  \begin{scope}[xshift=10cm,yshift=-1.4cm]
+    \draw[thick] (0,0) -- (0,1.7); \draw (0,1.7) -- (0.75,0);
+    \draw (-0.4,0) -- (1.4,0); \draw[very thick] (0,0) -- (0.75,0);
+    \node[below,font=\small] at (0.5,-0.05) {bâton et son ombre};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Mesure du rayon de la Terre : les deux plans horizontaux font entre eux l'angle $\alpha$.}
+\end{figure}
+
+On se place au solstice d'été. Le Soleil est exactement au zénith lorsqu'il n'y a plus d'ombre, ou lorsque le fond d'un puits profond est éclairé : on connaît alors précisément sa direction.
+
+\video{00:52:33} Dans l'autre lieu, à 1\,000~km de là, on plante un bâton vertical. Si la Terre était plate, le Soleil y serait aussi à la verticale ; comme elle ne l'est pas, le bâton fait une petite ombre. De la longueur du bâton et de celle de son ombre, on déduit l'angle du Soleil avec la verticale. Cet angle est celui que font entre eux les deux plans horizontaux, donc aussi l'angle $\alpha$ entre les deux rayons, puisque le rayon est orthogonal au plan horizontal. Par définition de l'angle, exprimé en radians,
+\[
+\alpha=\frac{L}{R},
+\]
+où $L$ est la distance entre les deux lieux. Il suffit donc de regarder la taille de l'ombre d'un bâton planté dans le sol pour déduire le rayon de la Terre, sans avoir à en faire le tour.
+
+\video{00:55:07} Érathostène obtient une valeur très proche de la bonne. Mesurer un angle n'est pas compliqué ; le plus difficile est d'estimer la distance $L$. Le point clé n'est d'ailleurs pas la valeur exacte (6\,370~km, la Terre n'étant pas parfaitement sphérique), mais d'avoir compris qu'une telle mesure est possible et d'en obtenir une valeur raisonnable.
+
+\subsection*{Hipparque ($-190$, $-120$) : la distance de la Lune}
+
+\video{00:56:47} Hipparque mesure proprement le rapport du rayon de la Lune à celui de la Terre. Le rayon de la Terre étant connu depuis Érathostène, il en déduit celui de la Lune, et par suite sa distance.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (O) at (0,0);
+  \draw (O) -- (6,0.45) (O) -- (6,-0.45);
+  \draw[red!70!black,fill=red!15] (6,0) circle (0.45);
+  \node[right] at (6.5,0) {$L$};
+  \draw (2.2,-0.165) arc (-4.3:4.3:2.2); \node[font=\small] at (2.75,0) {$0{,}5^\circ$};
+\end{tikzpicture}
+\end{figure}
+
+On voit en effet la Lune sous un angle d'environ $0{,}5^\circ$ ; sa taille physique $L$ étant désormais connue, la même formule donne la distance $D$ :
+\[
+\alpha=\frac{L}{D}.
+\]
+On trouve environ 400\,000~km (380\,000~km). Cette distance varie, puisque l'orbite est elliptique, mais ce détail importe peu ici.
+
+En résumé, un bâton planté donne le rayon de la Terre, une éclipse donne le rayon de la Lune, et l'angle sous lequel on voit la Lune donne sa distance : le système Terre-Lune est connu par de la géométrie élémentaire.
+
+\subsection*{La distance du Soleil}
+
+\video{00:59:23} La question suivante est celle de la taille du système solaire, à commencer par la distance du Soleil. C'est beaucoup plus difficile ; les Grecs l'ont fait aussi, en se trompant beaucoup plus. L'idée, toujours géométrique, est d'Aristarque.
+
+\video{01:00:41} Le moment où l'on voit exactement une demi-lune est celui où l'axe Terre-Lune forme un angle droit parfait avec l'axe Lune-Soleil. Si l'angle est plus aigu, on voit un peu plus que la moitié ; s'il est plus obtus, un peu moins.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (T) at (0,0); \coordinate (S) at (6,0);
+  \coordinate (L) at (66:2.44);
+  \draw[thick] (T) -- (S); \draw[dashed] (T) -- (L) -- (S);
+  \draw ($(L)!0.35cm!(T)$) -- ($($(L)!0.35cm!(T)$)+($(L)!0.35cm!(S)$)-(L)$) -- ($(L)!0.35cm!(S)$);
+  \astre{(L)}{0.2}
+  \fill[black!70] (T) circle (0.17); \fill (S) circle (2pt);
+  \node[below left] at (T) {Terre}; \node[above] at ($(L)+(0,0.2)$) {$L$}; \node[above right] at (S) {$S$};
+  \draw (0.7,0) arc (0:66:0.7); \node at (33:1) {$\theta$};
+  \node[draw,ellipse,inner sep=2pt] at (4.6,-0.65) {$87^\circ$};
+  \node at (4.6,-1.3) {$89{,}85^\circ$};
+\end{tikzpicture}
+\end{figure}
+
+À cet instant, on mesure l'angle $\theta$ entre la direction de la Lune et celle du Soleil. Le rapport de la distance Terre-Lune à la distance Terre-Soleil est exactement $\cos\theta$. Au temps d'Aristarque, la distance de la Lune n'était pas encore connue, mais on obtenait au moins ce rapport.
+
+\video{01:03:00} L'observation se refait aisément : à l'équinoxe, quand la demi-lune est plein sud, le Soleil est en train de se coucher plein ouest, et l'angle entre les deux est quasiment de $90^\circ$. Si l'angle valait vraiment $90^\circ$, les deux droites seraient parallèles et le Soleil serait rejeté à l'infini. On voit donc très facilement que le Soleil est beaucoup plus loin que la Lune.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[red!70!black] (0,1.5) -- (7,1.05) (0,0) -- (7,-0.05);
+  \draw (0,0) -- (0,1.5);
+  \astre{(0,1.5)}{0.22}
+  \astre{(0,0)}{0.27}
+  \node[left,font=\small] at (-0.3,1.5) {Lune}; \node[left,font=\small] at (-0.35,0) {Terre};
+  \node[right,font=\small] at (7.1,0.5) {vers le Soleil};
+\end{tikzpicture}
+\caption*{Si le Soleil est très loin, les deux directions sont presque parallèles.}
+\end{figure}
+
+\video{01:04:37} Trouver \emph{de combien} il est plus loin exige en revanche une mesure extrêmement précise. Aristarque donne $87^\circ$ ; la valeur est en fait $89{,}85^\circ$. L'écart n'est que de 2 degrés environ, mais cela change tout, car le cosinus varie beaucoup de l'un à l'autre. Pour une erreur de 20\,\% sur le rapport des distances, il faudrait repérer l'instant exact de la demi-lune à 2 minutes près. C'est impossible à l'œil nu : la Lune n'est pas tout à fait sphérique, elle a des cratères, le terminateur est irrégulier, et la réfraction atmosphérique fausse les angles. Tout porte à croire qu'Aristarque ne prétendait pas que $87^\circ$ fût le véritable angle : 3 degrés représentent $1/120$ du tour complet, valeur arrondie signifiant que le Soleil est beaucoup plus loin.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \fill[gray!20] (-3,0.28) -- (0,0.42) -- (0,-0.42) -- (-3,-0.28) -- cycle;
+  \draw (-3.6,0.42) -- (1.6,0.42) (-3.6,-0.42) -- (1.6,-0.42);
+  \draw (0,0.42) -- (-3,0.28) -- (-3,-0.28) -- (0,-0.42);
+  \draw[fill=white] (0,0) circle (0.42);
+  \node[right,font=\small] at (1.7,0) {Terre};
+\end{tikzpicture}
+\caption*{Ombre de la Terre : presque un cylindre, en réalité légèrement convergente.}
+\end{figure}
+
+\video{01:06:50} Le Soleil étant très loin, l'ombre de la Terre est quasiment un cylindre. Elle est en réalité légèrement convergente, donc un peu plus petite à la distance de la Lune que la Terre elle-même\footnote{NdR : l'effet n'est pas négligeable. À la distance de la Lune, l'ombre n'a plus qu'environ 2,7 fois le diamètre lunaire ; c'est cette valeur, et non 3,7, que donne la lecture directe d'une éclipse, avant correction de la convergence.} : c'est une source d'imprécision sur le rapport $R_L/R_T$, que l'on peut raffiner au prix d'une plus grande complexité. Pour le Soleil, la méthode donne des résultats peu satisfaisants : on s'est longtemps trompé sur la taille du système solaire, jusqu'à un facteur 20.
+
+\video{01:08:15} Une autre idée utilise les durées entre les phases de la Lune, dont l'orbite est supposée circulaire en première approximation. Si le Soleil était à l'infini, les quartiers auraient lieu exactement à l'orthogonale de la direction du Soleil. Comme il ne l'est pas, le premier quartier a lieu un peu avant et le dernier un peu après.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0) circle (2.2);
+  \coordinate (A) at (73:2.2); \coordinate (B) at (-73:2.2);
+  \draw (0,0) -- (A) -- ($(A)!0.82!(7.5,0)$) (0,0) -- (B) -- ($(B)!0.82!(7.5,0)$);
+  \draw[dashed] (0,-2.3) -- (0,2.3);
+  \draw[dashed,gray] (0,0) -- (107:2.2) (0,0) -- (-107:2.2);
+  \draw[dashed] (0,0) -- (6.4,0);
+  \fill[black!70] (0,0) circle (0.13);
+  \astre{(A)}{0.2} \astre{(B)}{0.2}
+  \draw[red!70!black,thick] (107:2.5) arc (107:90:2.5) node[midway,above] {$\ell$};
+  \draw[red!70!black,thick] (90:2.5) arc (90:73:2.5) node[midway,above] {$\ell$};
+  \draw[red!70!black,thick] (-107:2.5) arc (-107:-90:2.5) node[midway,below] {$\ell$};
+  \draw[red!70!black,thick] (-90:2.5) arc (-90:-73:2.5) node[midway,below] {$\ell$};
+  \draw[thick] (-64:2.4) arc (-64:64:2.4);
+  \node[right] at (2,-2.35) {\underline{1 jour de moins}};
+  \node[right,font=\small] at (6.5,0) {Soleil};
+  \node[left,font=\small] at (-0.1,0) {Terre};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:09:35} L'instant exact de chaque quartier est difficile à repérer, mais on peut compter les durées qui les séparent. Du dernier quartier au premier, le trajet est plus court que du premier au dernier : le grand parcours compte quatre fois la longueur $\ell$ de plus que le petit, et ce qui est noté est à peu près \underline{1 jour de moins}\footnote{NdR : un jour d'écart correspond aux $87^\circ$ d'Aristarque. Avec $89{,}85^\circ$, l'écart géométrique n'est que d'un peu plus d'une heure, et il est masqué par l'ellipticité de l'orbite lunaire. La méthode ne donne donc pas mieux que l'ordre de grandeur d'Aristarque.}. Les $4\ell$ correspondent ainsi à un jour, le périmètre au mois lunaire ; on en déduit l'angle, donc la distance du Soleil.
+
+La méthode est plus forte que la précédente : on peut la répéter plusieurs mois de suite, et elle s'affranchit du repérage exact de la demi-lune et des problèmes de réfraction. Ce n'est pas exactement un jour, mais c'est l'ordre de grandeur.
+
+\video{01:11:33} On sait donc que le Soleil est bien plus loin que la Lune. Comme leurs tailles apparentes sont à peu près égales, il est aussi bien plus grand, et donc beaucoup plus grand que la Terre, qui n'a que quatre fois la taille de la Lune. On s'approche ainsi de l'héliocentrisme, et ce n'est pas un hasard si Aristarque en était partisan.
+
+\subsection*{Les planètes intérieures}
+
+\video{01:12:39} Qu'en est-il de la distance des planètes ? On observe que Vénus n'est jamais visible à minuit : on ne la voit qu'au coucher ou au lever du Soleil. On parlait autrefois de l'étoile du matin et de l'étoile du soir, avant de comprendre assez rapidement que c'est le même astre qui reparaît de l'autre côté.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (S) at (0,0); \coordinate (T) at (-4.6,0);
+  \pgfmathsetmacro{\b}{acos(3.3/4.6)}
+  \coordinate (V) at (180+\b:3.3);
+  \draw (S) circle (1.3); \draw (S) circle (3.3);
+  \draw[gray] (150:4.6) arc (150:215:4.6);
+  \draw[gray] (162:6.3) arc (162:198:6.3); \node[left] at (166:6.3) {$J$};
+  \draw[blue!70!black,very thick] (T) -- (S) -- (V) -- cycle;
+  \draw[blue!70!black] ($(V)!0.3cm!(S)$) -- ($($(V)!0.3cm!(S)$)+($(V)!0.3cm!(T)$)-(V)$) -- ($(V)!0.3cm!(T)$);
+  \fill[blue!70!black] (T) circle (3pt) (S) circle (3pt) (V) circle (2pt);
+  \node[above left] at (T) {$T$}; \node[above right] at (S) {$S$};
+  \draw ($(T)+(1,0)$) arc (0:-45.8:1); \node[fill=white,inner sep=1pt] at ($(T)+(-17:1.6)$) {$\theta_{\max}$};
+  \node at (-50:1.6) {$M$}; \node at (-40:3.65) {$V$};
+\end{tikzpicture}
+\caption*{Orbites de Mercure ($M$), de Vénus ($V$), de la Terre ($T$) et de Jupiter ($J$) autour du Soleil $S$ (pas à l'échelle).}
+\end{figure}
+
+\video{01:13:35} Vénus parcourt une orbite intérieure à celle de la Terre, avec une période plus courte : plus on est proche du Soleil, plus il faut tourner vite pour que la force centrifuge compense la gravitation. Au bout de plusieurs années, toutes les positions relatives ont été occupées. Vue de la Terre, Vénus s'éloigne du Soleil d'un côté (étoile du matin), s'en rapproche en passant derrière lui, devient étoile du soir, puis repasse devant. Mais on ne la voit jamais à un angle du Soleil supérieur à une valeur maximale $\theta_{\max}$, simplement parce que son orbite est limitée.
+
+\video{01:16:26} Lorsque l'angle est maximal, le triangle est rectangle, et l'on a, en notant $a$ le rayon de l'orbite :
+\[
+\sin\theta_{\max}=\frac{a_V}{a_T}.
+\]
+On n'obtient pas la distance de la Terre au Soleil, mais on a le \emph{rapport} des rayons des orbites, et très précisément, car l'angle se mesure bien.
+
+\video{01:17:48} Pour Vénus et pour Mercure, on trouve :
+\begin{align*}
+\text{Vénus :}\quad & \theta_{\max}=46^\circ 18' \;\longrightarrow\; a_V\simeq 0{,}72\,a_T,\\
+\text{Mercure :}\quad & \theta_{\max}=22^\circ 46' \;\longrightarrow\; a_M\simeq 0{,}387\,a_T.
+\end{align*}
+L'orbite de Mercure est plus excentrée que celles de la Terre et de Vénus. Mercure est très difficile à voir : toujours très proche du Soleil, plus petite, d'éclat intrinsèque plus faible, elle est noyée dans les lueurs de l'aube ou du crépuscule.
+
+\subsection*{Les planètes extérieures}
+
+\video{01:20:00} Cette méthode ne vaut que pour les planètes intérieures, dont l'orbite est plus petite que la nôtre. Mars et les autres peuvent se trouver à l'opposé du Soleil. Une possibilité, toujours élémentaire, est de considérer les \emph{quadratures}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (S) at (0,0);
+  \coordinate (T0) at (180:2.6); \coordinate (M0) at (180:4.53);
+  \coordinate (T1) at (245:2.6); \coordinate (M1) at (190:4.53);
+  \draw[dashed,gray] (160:2.6) arc (160:262:2.6);
+  \draw[dashed,gray] (172:4.53) arc (172:203:4.53);
+  \draw (S) -- (M0);
+  \draw[red!70!black] (S) -- (M1);
+  \draw[green!50!black] (S) -- (T1);
+  \draw (T1) -- (M1);
+  \draw ($(T1)!0.25cm!(S)$) -- ($($(T1)!0.25cm!(S)$)+($(T1)!0.25cm!(M1)$)-(T1)$) -- ($(T1)!0.25cm!(M1)$);
+  \fill (S) circle (2pt) node[above right] {$S$};
+  \fill[blue!70!black] (T0) circle (2.5pt) (T1) circle (3pt);
+  \fill[red!70!black] (M0) circle (3pt) (M1) circle (3pt);
+  \node[above] at (T0) {$T$}; \node[above,red!70!black] at (M0) {$M$};
+  \draw[red!70!black] (180:1.95) arc (180:190:1.95); \node[red!70!black] at (185.5:2.25) {$\theta_p$};
+  \draw (180:0.45) arc (180:245:0.45); \node at (207:0.72) {$\theta_T$};
+  \draw[green!50!black] (190:1.15) arc (190:245:1.15); \node[green!50!black] at (218:1.62) {$\theta_T-\theta_p$};
+  \node[below,font=\small] at ($(T1)+(0.1,-0.1)$) {Terre en quadrature};
+\end{tikzpicture}
+\caption*{Opposition (alignement $S$, $T$, $M$), puis quadrature de la planète extérieure $M$.}
+\end{figure}
+
+\video{01:21:13} On repère d'abord le moment où la planète extérieure (Mars, Jupiter, Saturne...) est en \emph{opposition} : elle est plein sud à minuit solaire, exactement à l'opposé du Soleil. Cela se produit chaque année\footnote{NdR : à peu près chaque année pour Jupiter et Saturne (tous les 12 à 13 mois), mais tous les 26 mois environ pour Mars.}, puisque la planète se déplace plus lentement que nous.
+
+\video{01:22:34} Ensuite, la Terre et la planète avancent sur leurs orbites, la planète plus lentement (pour Jupiter, la période est de 11 ans\footnote{NdR : plus précisément 11,86 ans, soit presque 12 ans.}). Vient un moment où la direction du Soleil et celle de la planète font un angle droit : la planète est en \emph{quadrature}. On note la durée écoulée :
+\[
+\Delta t=t_{\text{quadr.}}-t_{\text{opp.}}
+\]
+
+\video{01:23:56} Connaissant ce nombre de jours, on sait quel angle la Terre a balayé, puisqu'elle parcourt $360^\circ$ en un an, $90^\circ$ en trois mois, etc. :
+\[
+\boxed{\theta_T=360^\circ\times\frac{\Delta t}{T_{\text{Terre}}}}
+\]
+L'orbite n'étant pas tout à fait circulaire, l'angle n'est pas parfaitement proportionnel au temps, mais l'ordre de grandeur est bon. Pendant ce temps, la planète extérieure s'est déplacée de
+\[
+\boxed{\theta_p=360^\circ\,\frac{\Delta t}{T_{\text{planète}}}}
+\]
+
+\video{01:26:05} Il faut donc connaître la période de révolution de la planète. Or on l'observe depuis une Terre elle-même en mouvement, ce qui oblige à distinguer deux périodes.
+
+\begin{description}
+\item[\underline{Période synodique} :] temps nécessaire pour retrouver la même configuration relative (planète, Terre, Soleil).
+\item[Période sidérale :] révolution par rapport aux étoiles. C'est la vraie période.
+\end{description}
+
+\video{01:27:48} La période sidérale ne se lit pas directement : quand la planète a fait tout le tour, la Terre a elle-même fait un certain nombre de tours, et l'on ne voit plus la planète dans la même direction. La période synodique est, par exemple, le temps qui sépare deux oppositions. Au bout d'un an, la Terre est revenue à sa place, mais la planète extérieure a un peu avancé ; il faut attendre que la Terre ait fait un tour plus un petit quelque chose, pendant que la planète a fait juste ce petit quelque chose.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (S) at (0,0);
+  \draw[dashed,gray] (160:2.6) arc (160:235:2.6);
+  \draw[dashed,gray] (170:4.4) arc (170:212:4.4);
+  \draw (S) -- (180:4.8) (S) -- (200:4.8);
+  \fill (S) circle (2pt) node[above right] {$S$};
+  \fill[blue!70!black] (180:2.6) circle (3pt) (200:2.6) circle (3pt);
+  \fill[red!70!black] (180:4.4) circle (3pt);
+  \draw[green!50!black,thick,fill=white] (200:4.4) circle (4pt);
+  \node[above] at (180:2.6) {$T$}; \node[above,red!70!black] at (180:4.4) {$M$};
+  \node[left,font=\small] at (180:4.9) {opposition};
+  \node[left,font=\small] at (200:4.9) {opposition suivante};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:30:00} En termes de fréquence angulaire, avec la pulsation $\omega$ en radians par seconde,
+\[
+\omega=\frac{2\pi}{T},\qquad\qquad \boxed{\omega_{\text{syn}}=\omega_{\text{Terre}}-\omega_{\text{sid}}}
+\]
+pour une planète externe. Pour une planète interne, c'est au contraire plus\footnote{NdR : il ne s'agit pas d'une somme. Pour une planète interne, qui tourne plus vite que la Terre, la différence change de sens : $\omega_{\text{syn}}=\omega_{\text{sid}}-\omega_{\text{Terre}}$.}, car c'est elle qui nous rattrape. Ces formules étaient connues de Kepler, qui n'avait donc aucun problème pour déterminer la vraie période sidérale.
+
+\video{01:31:46} Connaissant la période sidérale, on a $\theta_p$, donc $\theta_T-\theta_p$. Le triangle formé par le Soleil, la Terre et la planète est rectangle en la Terre au moment de la quadrature, et son hypoténuse est le rayon $a_p$ de l'orbite de la planète :
+\[
+\boxed{\cos(\theta_T-\theta_p)=\frac{a_p}{a_T}}
+\]
+C'est de nouveau de la géométrie élémentaire\footnote{NdR : la fraction est inversée au tableau et à l'oral. L'hypoténuse étant $a_p$, on a $\cos(\theta_T-\theta_p)=a_T/a_p$ ; $a_p/a_T$ est supérieur à 1 pour une planète extérieure.}, praticable quasiment sans instrument : il est facile de voir quand une planète est en opposition ou en quadrature.
+
+\video{01:33:24} On dispose ainsi de tous les rapports de distance dans le système solaire, pour les planètes intérieures comme extérieures. Il manque la valeur absolue. Pour la Lune, il avait fallu à un moment mesurer en kilomètres le vrai rayon de la Terre ; ici aussi, il faut mesurer l'une des distances. L'ancienne estimation grecque, fausse d'un facteur proche de 20, suffisait à dire que le Soleil est très loin, mais pas davantage, et les gens le savaient.
+
+\section*{Cassini, 1672--1673 : la parallaxe}
+
+\video{01:34:41} Cette mesure est due à Cassini, que l'on avait fait venir à Paris pour être le premier directeur de l'Observatoire. Elle a été effectuée en 1672 et, semble-t-il, publiée en 1673. Elle repose sur une vieille technique géométrique de mesure des distances, la \emph{parallaxe}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.6,0); \coordinate (C) at (0,-3.4);
+  \draw[thick] (A) -- (B) node[midway,above] {$L$};
+  \draw[dashed] (A) -- (C) node[midway,left] {$D$};
+  \draw[dashed] (B) -- (C); \draw[dashed] (B) -- (1.6,-3.4);
+  \draw (0.2,0) -- (0.2,-0.2) -- (0,-0.2);
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt);
+  \pgfmathsetmacro{\t}{atan(1.6/3.4)}
+  \draw ($(C)+(0,0.8)$) arc (90:90-\t:0.8); \node at ($(C)+(77:1.1)$) {$\theta$};
+  \draw ($(B)+(0,-0.8)$) arc (-90:-90-\t:0.8); \node at ($(B)+(257:1.1)$) {$\theta$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:35:52} Pour connaître la distance d'un mur sans aller jusqu'à lui, on vise un repère vertical situé exactement en face, puis on se déplace de côté d'une longueur connue $L$. Le repère n'est plus en face : sa direction a tourné d'un angle $\theta$, et
+\[
+\tan\theta=\frac{L}{D}.
+\]
+Connaissant $L$ et mesurant $\theta$, on a la distance $D$. Le même procédé donne la distance d'un navire, à partir de deux observations faites le long de la côte à un kilomètre l'une de l'autre.
+
+\video{01:37:50} Cassini mesure ainsi la distance de Mars. Mais si l'objet visé est très loin, une infime erreur d'angle entraîne une erreur colossale sur la distance : c'était déjà le problème d'Aristarque. Il faut donc que Mars soit le plus proche possible, c'est-à-dire en opposition, et se déplacer beaucoup : quelques kilomètres ne suffisent pas.
+
+\video{01:39:14} Cassini reste à l'Observatoire de Paris et envoie Richer à Cayenne, ce qui donne une base de plusieurs milliers de kilomètres. Il faut observer au même moment, puisque la Terre tourne, et repérer très précisément l'angle de Mars. On le repère par rapport au champ d'étoiles situé derrière : les distances angulaires de Mars aux étoiles voisines les plus brillantes ne sont pas tout à fait les mêmes vues de Paris et vues de Cayenne.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[green!50!black] (0,0) circle (1.25);
+  \fill (0.15,0.4) circle (1.3pt) node[right,font=\small] {Paris};
+  \fill (-0.35,-0.15) circle (1.3pt) node[below,font=\small] {Cayenne};
+  \fill[blue!70!black] (-2.6,1.7) circle (2pt) node[above right] {$M$};
+  \begin{scope}[xshift=4cm]
+    \coordinate (a) at (0.9,1.1); \coordinate (b) at (-0.9,-0.8); \coordinate (c) at (1.1,-0.95);
+    \coordinate (p) at (-0.05,0); \coordinate (q) at (0.2,-0.03);
+    \draw[blue!70!black] (p)--(a) (p)--(b) (p)--(c);
+    \draw[red!70!black] (q)--(a) (q)--(b) (q)--(c);
+    \fill (a) circle (1.5pt) (b) circle (1.5pt) (c) circle (1.5pt);
+    \fill[blue!70!black] (p) circle (2.5pt); \fill[red!70!black] (q) circle (2.5pt);
+    \node[font=\small] at (0.1,-1.45) {Mars sur le champ d'étoiles};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \fill[red!70!black] (0,0.5) circle (3pt) node[above] {$M$};
+    \fill[blue!70!black] (2.4,0.4) circle (2.5pt) node[above] {$T$};
+    \fill (0.05,-0.15) circle (2pt);
+    \draw (0,0.5) -- (2.4,0.4) -- (0.05,-0.15) -- cycle;
+    \draw[dashed] (2.4,0.4) -- (4,0.33) node[right] {$S$};
+    \node[font=\small] at (1.7,-0.75) {opposition non exacte};
+  \end{scope}
+\end{tikzpicture}
+\end{figure}
+
+\video{01:40:29} Ce repérage relatif est essentiel. Les variations de température et de densité de l'atmosphère, donc d'indice optique, courbent les rayons lumineux ; mesurer parfaitement un angle de manière absolue est quasiment impossible. Mais la perturbation, différente à Paris et à Cayenne, est la même pour Mars et pour les étoiles voisines : les distances angulaires relatives restent significatives.
+
+\video{01:42:16} L'application à l'échelle du système solaire demande une précision extrême. L'observation n'ayant pas été faite exactement à l'opposition, il a fallu aussi savoir de combien on en était éloigné, pour corriger. Or, tous les rapports des orbites étant déjà connus, il suffit d'une distance pour les avoir toutes : par cette seule mesure, Cassini mesure tout le système solaire.
+
+\subsection*{La question de l'héliocentrisme}
+
+\video{01:43:32} Les dessins précédents ont été faits avec le Soleil au centre, mais cela ne change rien aux mesures. Ce sont des angles entre deux droites et des rapports de distances, qui ne dépendent pas de ce qu'on met au centre. Des idées fausses sur ce point n'ont donc pas empêché de connaître l'architecture relative du système solaire.
+
+\video{01:44:57} Dans l'Antiquité déjà, Aristarque avait en tête le modèle héliocentrique. Ses raisons exactes sont affaire d'historiens. Une fois compris que le Soleil est très loin, donc très gros, bien plus grand que la Lune et que la Terre, il paraît un peu bizarre que ce soit lui qui tourne autour du petit corps. L'argument est toutefois en partie anachronique : il s'appuie sur l'idée d'attraction gravitationnelle, qui n'était pas encore bien ancrée à l'époque de Galilée. La gravitation universelle, c'est Newton.
+
+\video{01:47:10} Pour des raisons pratiques, puisque tout s'observe de la Terre, on a pu dire que tout tourne autour d'elle : la sphère des fixes en 24 heures ; le Soleil, qui n'y est pas attaché et change de constellation du zodiaque tous les mois ; la Lune ; et Vénus, qui tourne aussi mais se débrouille pour rester toujours proche du Soleil, tantôt un peu en avance, tantôt un peu en retard, en faisant des allers-retours par rapport aux étoiles fixes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[dashed] (0,0) circle (0.6); \draw[dashed] (0,0) circle (1.35);
+  \draw[red!70!black,very thick] (115:1.35) arc (115:65:1.35);
+  \draw[dashed] (0,0) circle (2.7);
+  \fill[blue!70!black] (0,0) circle (2.5pt); \node[below] at (0,0) {$T$};
+  \foreach \a in {112,82,50} \fill[blue!70!black] (\a:2.7) circle (2.5pt);
+  \fill[blue!70!black] (20:2.7) circle (3.5pt); \draw[dashed] (20:2.7) circle (0.6);
+  \node[right,font=\small,align=left] at (3.6,1) {\douteux{Soleil, entouré de l'orbite}\\ \douteux{d'une planète (Vénus)}};
+\end{tikzpicture}
+\caption*{Modèle de Tycho Brahé : le Soleil et ses planètes tournent autour de la Terre $T$.}
+\end{figure}
+
+\video{01:48:40} \underline{Tycho Brahé} avait compris que les planètes tournent autour du Soleil, mais cela n'empêchait pas de penser que le Soleil et ses planètes tournent ensemble autour de la Terre. Le modèle paraît un peu artificiel, mais il marche. Auparavant, Copernic avait établi le modèle héliocentrique de façon beaucoup plus solide.
+
+\section*{Galilée}
+
+\video{01:49:39} Galilée établit clairement que les planètes tournent autour du Soleil. Dès lors, il devient bizarre de dire que tout cet ensemble tourne autour de la Terre, d'autant que le Soleil est l'astre majeur du système solaire : c'est lui qui émet la lumière, et il est beaucoup plus grand que tous les autres corps. Deux observations sont décisives :
+\begin{itemize}
+\item[--] observation des satellites de Jupiter ;
+\item[--] observation des phases de Vénus.
+\end{itemize}
+
+\video{01:50:53} \emph{Satellites de Jupiter.} En pointant sa lunette vers Jupiter, Galilée voit des satellites tourner autour d'elle : on peut donc tourner autour d'autre chose que la Terre. De plus, ce sont les petits corps qui tournent autour du gros, comme les planètes autour du Soleil. Il serait étrange que la Terre fasse exception.
+
+\video{01:51:42} \emph{Phases de Vénus.} Cette observation n'invalide pas le modèle de Tycho Brahé, mélange d'héliocentrisme et de géocentrisme, mais elle tue définitivement le géocentrisme antique de Ptolémée, où tout tourne autour de la Terre et où Vénus doit ralentir puis réaccélérer sur son orbite pour rester près du Soleil.
+
+\video{01:52:35} Comme la Lune, Vénus est éclairée à moitié par le Soleil. Selon sa position sur son orbite, on la voit pleine (mais en plein jour, face au Soleil, donc on ne la voit pas), puis avec un bout manquant, puis à moitié, puis en croissant : croissant éclairé à droite lorsqu'elle est étoile du soir, à gauche lorsqu'elle est étoile du matin. L'absence de phases visibles à l'œil nu avait d'abord été une objection contre l'héliocentrisme ; dès qu'on regarde avec un télescope, on les voit, et l'affaire est réglée.
+
+\video{01:55:02} Tout ce qui précède relève de l'astronomie et de la géométrie : aucun processus physique n'a été invoqué, hormis la réflexion ou la diffusion de la lumière à la surface de la Lune ou de Vénus. À partir de l'observation des satellites de Jupiter, on peut même déterminer la \emph{vitesse de la lumière}, comme l'a fait Rømer à l'Observatoire de Paris ; Cassini en était d'abord un peu dubitatif. Ce point sera évoqué à la prochaine séance.
+
+\video{01:56:02} Une anecdote pour finir. Galilée observe les phases de Vénus entre octobre et décembre 1610\footnote{NdR : le professeur dit «~les phases de la Lune~», «~1910~» et «~1911~» ; il s'agit de Vénus, de 1610 et de 1611 (cette dernière date est celle du tableau).}. En 1611, il publie une phrase en latin, dont il révèle le sens en 1613, deux ans plus tard\footnote{NdR : ces dates sont à corriger. Galilée envoie l'anagramme en décembre 1610 et en donne la solution dès le 1\textsuperscript{er} janvier 1611, dans des lettres à Julien de Médicis que Kepler publie la même année 1611.} :
+
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+1611 : & \emph{Haec immatura a me iam frustra leguntur : o, y.}\\[6pt]
+1613 : & $\underbrace{\text{\emph{Cynthiae}}}_{\text{Lune}}$ \emph{figuras aemulatur} $\underbrace{\text{\emph{mater amorum}}}_{\text{Vénus}}$
+\end{tabular}
+\end{center}
+
+\video{01:57:12} La première phrase signifie à peu près «~je lis maintenant ces choses immatures en vain : o, y~». C'est une anagramme de la seconde : \emph{mater amorum}, la mère des amours, est Vénus ; \emph{Cynthia} est un nom poétique de la Lune. La phrase veut donc dire que Vénus imite les figures de la Lune : Vénus a des phases.
+
+\video{01:59:21} Galilée publie ainsi l'anagramme pour marquer sa découverte, au cas où un autre la revendiquerait, tout en se laissant le temps de vérifier ; car cette observation tue le modèle de Ptolémée. Elle n'élimine pas celui de Tycho Brahé, où tout cela pourrait encore tourner autour de la Terre, mais ce n'est pas très naturel.
+
+\end{document}

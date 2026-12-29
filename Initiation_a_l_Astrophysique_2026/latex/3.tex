@@ -1,0 +1,679 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/SR_U5QESIrw?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/SR_U5QESIrw}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,calc,shapes.geometric}
+\tikzset{>={Stealth[length=2mm]},pt/.style={circle,fill,inner sep=1.3pt},every node/.append style={font=\small}}
+\newcommand{\cancel}[1]{\tikz[baseline=(x.base)]{\node[inner sep=0pt](x){$#1$};\draw[red,thin](x.south west)--(x.north east);}}
+\providecommand{\og}{«~}\providecommand{\fg}{~»}
+\setcounter{secnumdepth}{0}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 3}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section{Rappels de la séance précédente}
+
+\video{00:00:18}La séance précédente portait sur les observations astronomiques élémentaires et sur tout ce qu'on peut en déduire par la seule géométrie, sans vraiment mettre de physique. Les éclipses et les phases de la Lune renseignent sur les mouvements relatifs par rapport à la Terre. L'éclipse de Lune donne le rapport du rayon de la Lune à celui de la Terre ; une expérience très simple sur Terre donne le rayon de la Terre, donc celui de la Lune, puis, grâce à son rayon apparent angulaire, sa distance. La même démarche est beaucoup plus difficile avec le Soleil : il est tellement plus loin que de petits écarts d'angle conduisent à de très grands écarts de distance.
+
+Les rapports de rayons d'orbite sont eux aussi purement géométriques et ont pu être établis au fur et à mesure. La première vraie mesure des distances dans le système solaire est venue de la parallaxe de Mars, en situation d'opposition. Le principe de la parallaxe est de regarder le même objet depuis deux points différents : on le voit sous des angles différents, et si l'on connaît la distance entre les deux points d'observation et la différence d'angle, on en déduit la distance de l'objet.
+
+\section{Ptolémée}
+
+\video{00:02:32}Il reste à préciser pourquoi les phases de Vénus tuent le modèle géocentrique de Ptolémée. Dans le modèle héliocentrique, on voit, suivant la position relative du Soleil, de Vénus et de la Terre, une partie plus ou moins grande de la face éclairée de Vénus : un croissant, par exemple. Mais dans le modèle géocentrique aussi, on s'attendait à voir des croissants. Ce qu'on ne s'attendait pas à voir, c'est une pleine Vénus.
+
+\video{00:03:53}Dans le modèle géocentrique, tout tourne autour de la Terre. On avait bien identifié que Vénus n'est jamais très loin du Soleil dans le ciel. Pour l'expliquer, on pensait que Vénus ne tournait pas sur un cercle fixe autour de la Terre, mais autour d'un centre de rotation lui-même en mouvement : c'est ce qu'on appelle les épicycles. Il en allait de même pour Mercure et pour les autres planètes, afin de rendre compte précisément des trajectoires.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) circle (1.5);
+  \node[pt] at (0,0) {};
+  \foreach \p in {(-0.12,0.45),(-0.2,0.95),(-0.5,2.1)} \fill \p circle (0.7pt);
+  \foreach \a in {15,51,...,339}{
+    \begin{scope}[shift={(\a:1.5)}]
+      \fill[white] (0,0) circle (0.2);
+      \fill (0,0.2) arc (90:270:0.2) -- cycle;
+      \draw (0,0) circle (0.2);
+    \end{scope}}
+  \draw (4,2) .. controls (4.45,1.1) and (4.55,0.6) .. (4.6,-0.1) node[pt,label=right:{$S$}] {};
+\end{tikzpicture}
+\caption{Vénus sur son épicycle dans le modèle de Ptolémée ; sa face éclairée est toujours tournée vers le Soleil $S$, qui reste de l'autre côté.}
+\end{figure}
+
+\video{00:05:05}Dans cette configuration, on voit tantôt un croissant sur la droite de Vénus, tantôt un croissant sur la gauche, mais jamais de pleine Vénus : il faudrait pour cela que Vénus passe de l'autre côté du Soleil, ce qu'elle ne fait jamais dans le modèle de Ptolémée. Un modèle héliocentrique avait été conçu avant Galilée, par Copernic et déjà par les Grecs. Mais c'est Galilée qui apporte la preuve que le modèle de Ptolémée est faux : on voit des pleines Vénus, ou du moins des quasi-pleines, car lorsque Vénus est exactement alignée avec le Soleil, c'est en plein jour et la lumière du Soleil l'écrase. Ce n'est donc pas le fait de voir des croissants de Vénus qui tue le modèle de Ptolémée, c'est au contraire le fait de voir des pleines Vénus.
+
+\section{Les lois de Kepler}
+
+\video{00:06:59}Jusqu'ici, il ne s'agit que de géométrie. On y ajoute maintenant de la physique, en commençant par les lois de Kepler. Kepler (1571--1630) a rencontré Tycho Brahe (1546--1601), qui l'a invité alors qu'il était directeur de l'Observatoire. Il a utilisé ses données sur le mouvement des planètes, les plus précises jamais enregistrées à cette époque. Kepler, lui, avait une très mauvaise vue : même avec un seul œil, il voyait double. Ce n'est donc pas lui qui a fait les observations proprement dites, mais il s'est servi de celles de Tycho Brahe pour déduire ses fameuses lois. Il n'est pas utile de connaître ces dates par cœur ; il est important en revanche de savoir situer ces personnages les uns par rapport aux autres.
+
+\begin{enumerate}
+  \item \underline{ellipses}
+  \item aires
+  \item $\dfrac{a^3}{T^2}=\text{c}^{\text{te}}$, où $a$ est le $\frac12$ grand axe et $T$ la période sidérale.
+\end{enumerate}
+
+\video{00:08:51}\textbf{Première loi.} Les trajectoires des planètes ne sont pas des cercles, ni des cercles sur des cercles, mais des ellipses. On peut certes toujours approcher une ellipse, comme n'importe quelle courbe, par des cercles qui tournent sur des cercles, à la manière d'une décomposition de Fourier ; mais c'est tout simplement une ellipse. Le Soleil en occupe un foyer. Plus exactement, le foyer est le centre de gravité du Soleil et de la planète, et même celui du système solaire : dans un problème à deux corps, les mouvements sont elliptiques autour du centre de masse. Le Soleil est tellement plus lourd que toutes les planètes (même Jupiter ne fait qu'un millième de sa masse, ce qui n'est tout de même pas rien) que cela ne modifie pas considérablement la position du foyer.
+
+\video{00:10:15}\textbf{Deuxième loi : loi des aires.} Il s'agit de savoir à quelle vitesse l'ellipse est parcourue. Pour un cercle, on se doute, par symétrie, que la vitesse est constante ; pour une ellipse, ce n'est plus nécessairement le cas. Kepler remarque que, pendant un même intervalle de temps $\Delta t$, l'aire balayée par le rayon qui relie le Soleil à la planète est toujours la même. Quand la planète est plus près du Soleil, elle doit donc aller plus vite.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \coordinate (S) at (2.236,0);
+  \coordinate (A) at ({3*cos(125)},{-2*sin(125)});
+  \coordinate (P) at ({3*cos(100)},{-2*sin(100)});
+  \coordinate (B) at ({3*cos(64.2)},{-2*sin(64.2)});
+  \fill[pattern=vertical lines] (S) -- plot[domain=-125:-100,samples=20] ({3*cos(\x)},{2*sin(\x)}) -- cycle;
+  \fill[pattern=north west lines] (S) -- plot[domain=-100:-64.2,samples=20] ({3*cos(\x)},{2*sin(\x)}) -- cycle;
+  \draw (0,0) ellipse (3 and 2);
+  \draw[gray] (-3.3,0) -- (3.4,0);
+  \draw (S)--(A) (S)--(P) (S)--(B);
+  \node[pt] at (0,0) {};
+  \node[pt,label=above:{$S$}] at (S) {};
+  \node[pt] at (A) {}; \node[pt,label=below:{$P$}] at (P) {}; \node[pt] at (B) {};
+  \node at (-1.25,-2.25) {$\Delta t$};
+  \node at (0.5,-2.35) {$\Delta t$};
+\end{tikzpicture}
+\caption{Loi des aires : les deux secteurs hachurés, balayés pendant la même durée $\Delta t$, ont la même aire.}
+\end{figure}
+
+\video{00:11:13}Il est assez incroyable que ceci soit vrai : comment les planètes \og savent-elles \fg{} qu'il faut accélérer, juste ce qu'il faut, quand elles se rapprochent du Soleil ? Cela se comprend une fois qu'on a la physique, mais on ne l'a pas encore à l'époque de Kepler. La loi des aires est en effet une simple conséquence de la conservation du moment cinétique. Il reste impressionnant de l'avoir vue dans les données, sachant que les excentricités des planètes sont relativement faibles.
+
+\video{00:12:59}\textbf{Troisième loi.} Le rapport $a^3/T^2$ est constant. Ici $a$ est le demi-grand axe de l'ellipse (pour un cercle, ce serait le rayon) et $T$ est la période orbitale sidérale, c'est-à-dire par rapport au Soleil. Elle est à distinguer de la période synodique, au bout de laquelle la planète revient dans la même configuration par rapport à nous : comme nous tournons aussi, il faut soustraire notre propre mouvement. Kepler avait lui-même parfaitement établi cette différence. Il constate seulement que ce rapport est chaque fois le même nombre.
+
+\section{Newton : 1642}
+
+\video{00:11:43}Newton, né en 1642, juste après la mort de Galilée, apporte la gravitation universelle :
+\[
+  \vec F = G\,\frac{m\,m_S}{r^2}\,\vec u_r ,
+\]
+où $m$ est la masse de la planète, $m_S$ celle du Soleil et $\vec u_r$ le vecteur unitaire. On en déduit les deux premières lois de Kepler, mais aussi la troisième, avec au passage la valeur de la constante :
+\[
+  \frac{a^3}{T^2}=\boxed{\frac{GM}{4\pi^2}}
+\]
+
+\video{00:14:58}Cette constante est à connaître, ou mieux, à savoir retrouver en deux secondes. Dans le cas du cercle, la force de gravitation est compensée par la force centrifuge dans le référentiel tournant (ou, si l'on préfère, elle est égale à la masse multipliée par l'accélération du mouvement tournant)\footnote{NdR : au tableau, le facteur $m$ manque dans le membre de gauche ; le professeur dit bien \og $mv^2$ sur $r$ \fg.} :
+\[
+  \frac{v^2}{r}\,\vec u_r=\vec F=G\,\frac{m\,m_S}{r^2}\,\vec u_r ,\qquad v=\frac{2\pi r}{T},
+\]
+d'où
+\[
+  \frac{4\pi^2 r}{T^2}=\frac{Gm_S}{r^2},\qquad\text{soit}\qquad \frac{r^3}{T^2}=\frac{Gm_S}{4\pi^2}.
+\]
+
+\video{00:16:29}Géométriquement, tout était donc en place ; il manquait la physique. Le nombre identifié par Kepler avant même la naissance de Newton, on sait maintenant ce qu'il vaut, et comme on connaît $4\pi^2$, on connaît la grandeur $GM$, produit de la constante de gravitation par la masse du Soleil. Il suffit alors de mesurer $G$ pour peser le Soleil. C'est ainsi que l'on sait que la masse du Soleil est de $2\cdot10^{33}$~g : on regarde le mouvement des planètes. Mais il faut mesurer $G$.
+
+\section{Maskelyne et Hutton 1774 : masse volumique de la Terre}
+
+\video{00:18:17}L'expérience de Cavendish (1798) est la plus connue, mais on aurait pu avoir $G$ un peu avant, par une méthode astronomique : une mesure de la masse de la Terre. Une fois qu'on a la masse et le rayon de la Terre, on a aussi $G$. Maskelyne et Hutton n'ont pas déduit $G$, mais ils auraient pu le faire.
+
+\video{00:19:42}Leur but est de déterminer la masse volumique de la Terre complète, et pas seulement celle d'un caillou ou d'un peu de sable. Le principe est de comparer l'attraction gravitationnelle de la Terre à celle d'une masse connue. Mesurer directement la force de gravitation entre deux masses qui ne sont pas planétaires est en effet très difficile, parce que $G$ est minuscule : la force gravitationnelle entre deux électrons est $10^{40}$ fois plus faible que la force électrique\footnote{NdR : pour deux électrons, ce rapport est plutôt de l'ordre de $4\cdot10^{42}$.}, et l'on est tout de suite perturbé par un tas d'autres forces.
+
+\video{00:21:22}La masse de comparaison est celle d'une montagne d'Écosse, quasi conique, ce qui permet d'estimer assez facilement sa géométrie et donc son volume. Des échantillons de roche prélevés en différents endroits donnent la masse volumique, d'où la masse de la montagne. On place ensuite un fil à plomb à côté de la montagne. Sans la montagne, il pointerait vers le centre de la Terre ; à cause d'elle, il s'en écarte d'un petit angle $\theta$, tel que
+\[
+  \tan\theta=\frac{F_M}{F_T},\qquad
+  F_M=\frac{\cancel{G}\,\cancel{m}\,M_M}{D_M^2},\qquad
+  F_T=\frac{\cancel{G}\,\cancel{m}\,M_T}{R_T^2},
+\]
+où $m$ est la masse du plomb, $M_M$ celle de la montagne et $D_M$ sa distance.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (-3.6,0.05) -- (4.4,-0.1);
+  \draw (-1.5,0) -- (0,2.6) -- (1.9,-0.05);
+  \draw[dashed] (-1.75,-0.5) -- (-1.75,1.2);
+  \draw[dashed] (-1.6,0.2) -- (-2.05,3.2);
+  \draw[very thick] (-1.6,0.2) -- (-1.75,1.2);
+  \draw[dashed] (2.35,-1.1) -- (2.35,1.2);
+  \draw[dashed] (2.2,0.2) -- (2.65,3.2);
+  \draw[very thick] (2.2,0.2) -- (2.35,1.2);
+  \fill (-1.6,0.2) circle (1.6pt) (2.2,0.2) circle (1.6pt);
+  \node at (-3,-0.5) {$11''$};
+\end{tikzpicture}
+\caption{Fils à plomb de part et d'autre de la montagne, chacun légèrement dévié vers elle.}
+\end{figure}
+
+\video{00:23:06}Reste à savoir dans quelle direction pointerait le fil à plomb s'il n'y avait pas la montagne, sachant que l'écart est minuscule. L'astuce est de se servir de l'astronomie : on regarde quelle région du ciel se trouve à la verticale du fil à plomb. On installe un observatoire au nord de la montagne et un autre au sud, où la déviation se fait dans l'autre sens, grosso modo du même angle. L'écart angulaire entre les deux verticales est de 11 secondes d'arc, une seconde d'arc étant un degré divisé par 3600. C'est de l'astronomie de précision.
+
+\video{00:24:50}La tangente de l'angle donne le rapport des forces, dans lequel $Gm$ se simplifie. Il n'y a pas en réalité une seule distance $D_M$ : Maskelyne a fait la mesure, et Hutton, pour bien faire les choses, a calculé une espèce d'intégrale un peu avant l'heure. Pour la Terre, en revanche, Newton explique que la distance à prendre est $R_T$ dès lors qu'il y a symétrie sphérique. Ayant estimé la masse de la montagne, on obtient $M_T/R_T^2$, et comme on connaît le rayon de la Terre depuis Ératosthène (230 av. J.-C.), on a la masse de la Terre. Ce qui les intéressait vraiment était sa masse volumique :
+\[
+  \rho_{\text{Terre}}=\frac{M_T}{\frac43\pi R_T^3}\simeq 4{,}5\ \rho_{\text{eau}} .
+\]
+
+\video{00:27:24}C'est un résultat intéressant, parce que la densité des roches est plutôt de \douteux{2 à 3} : la Terre n'est donc pas faite que de roche et doit être beaucoup plus dense en profondeur. On sait aujourd'hui qu'elle a un noyau métallique fondu. Ce sont les débuts de la géologie physique. La valeur moderne est \douteux{5,515} ; ils étaient donc à 25~\% près\footnote{NdR : l'écart entre 4,5 et 5,5 est d'environ 18~\% de la valeur moderne.}, ce qui est extraordinaire vu la quantité d'erreurs possibles.
+
+\video{00:28:16}Une fois qu'on a la masse de la Terre, il suffit, pour déduire $G$, de mesurer l'accélération de la pesanteur, $9{,}8~\text{m/s}^2$, ce qui est très simple avec un pendule :
+\[
+  \vec F=G\,\frac{m\,m_T}{r^2}\,\vec u_r=m\vec g,\qquad\text{donc}\qquad \boxed{g=\frac{G\,M_T}{R_T^2}}
+\]
+On a alors $G$, et avec la constante de Kepler, la masse du Soleil. Ainsi, en regardant une différence de position dans le ciel entre deux endroits, on a pesé le Soleil. Maskelyne et Hutton ne sont pas allés jusque-là : ce n'était pas leur but, les incertitudes étaient un peu grandes et la mesure de la force gravitationnelle est indirecte. Elle n'en est pas moins valable.
+
+\video{00:40:09}La mesure de l'attraction d'une montagne avait déjà été tentée par des Français, dans les Andes, en 1738, mais sans succès. L'avantage de la montagne d'Écosse est qu'elle est vraiment conique, donc que son volume est beaucoup plus facile à estimer.
+
+\section{Cavendish 1798}
+
+\video{00:30:30}La mesure directe de la force de gravitation entre des corps est due à Cavendish. L'expérience n'est pas astronomique, mais elle est emblématique. Elle utilise une balance de torsion, inventée par Coulomb, qui s'en est servi pour établir la loi de l'électrostatique,
+\[
+  \frac{q_1q_2}{4\pi\varepsilon_0r^2}.
+\]
+Deux petites masses sont suspendues au plafond par un pendule de torsion ; on en approche deux grosses masses connues et l'on regarde de combien le pendule se tord. L'effet est archi-minime.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[gm/.style={circle,draw,pattern=north east lines,minimum size=7mm,inner sep=0pt}]
+  \begin{scope}
+    \draw (-0.35,1.6) -- (0.35,1.6);
+    \foreach \x in {-0.25,0,0.25} \draw (\x,1.6) -- ++(0.12,0.18);
+    \draw (0,1.6) -- (0,0);
+    \draw[thick] (-1.1,0.08) node[pt]{} -- (1.1,-0.08) node[pt]{};
+    \node at (0,-1.6) {(a)};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[thick] (-1.1,0.05) node[pt]{} -- (1.1,-0.05) node[pt]{};
+    \draw[red,line width=3pt] (-0.2,0) -- (0.2,0);
+    \node[gm] at (-1.15,-0.5) {}; \node[gm] at (1.15,0.5) {};
+    \draw (-0.1,-0.15) -- (-0.4,-1.1);
+    \draw[red,line width=2pt] (-0.55,-1.1) -- (-0.25,-1.1);
+    \draw[->] (0,-1.1) -- (0,-0.3);
+    \node at (0,-1.6) {(b)};
+  \end{scope}
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[thick] (-1.1,0.15) node[pt]{} -- (1.1,-0.15) node[pt]{};
+    \draw[red,line width=3pt] (-0.2,0.03) -- (0.2,-0.03);
+    \node[gm] at (-1.15,0.63) {}; \node[gm] at (1.15,-0.63) {};
+    \node at (0,-1.6) {(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Balance de torsion. (a)~Les deux petites masses suspendues au plafond. (b) et (c)~Les deux positions des grosses masses (hachurées) ; un petit miroir (en rouge) renvoie la lumière d'une source.}
+\end{figure}
+
+\video{00:32:08}En physique, on élimine les sources d'incertitude en faisant des mesures comparatives. Cavendish compare donc la situation où les grosses masses sont d'un côté et celle où elles sont de l'autre : montées sur un support tournant, elles viennent quasi au contact des petites, afin de minimiser la distance et d'avoir une force plus grande. De nombreuses erreurs systématiques sont ainsi éliminées. Pour mesurer précisément la minuscule variation de position, l'idée est de placer un petit miroir sur le pendule et de voir se déplacer la lumière qu'il renvoie. Le pendule de torsion a par ailleurs sa force de rappel ; quand on amène les masses, il est tiré puis fait des oscillations amorties, dont la fréquence permet de déduire la force.
+
+\video{00:33:43}L'expérience de Cavendish est un monument de la physique expérimentale. Elle donne la valeur de $G$\footnote{NdR : Cavendish lui-même a publié la densité de la Terre ; la valeur de $G$ en a été déduite plus tard.}, donc la masse de la Terre, et donc la masse du Soleil.
+
+\section{Peser Jupiter}
+
+\video{00:34:39}Une fois qu'on a $G$, on peut aussi peser Jupiter. Galilée en observe les quatre satellites principaux, visibles avec une lunette très rudimentaire ou même avec des jumelles sur un pied bien stable. Il y a bien d'autres satellites, de petits corps, et même des anneaux, moins faciles à voir que ceux de Saturne. On n'en voit parfois que deux, quand les autres passent derrière Jupiter. La période de Io étant d'environ 42~h, on la voit se déplacer entre le début de la soirée et la fin de la nuit, et le lendemain elle est clairement de l'autre côté.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) ellipse (1.1 and 0.35);
+  \draw (0,0) ellipse (2 and 0.75);
+  \draw (0,0) ellipse (2.8 and 1.15);
+  \draw (0,0) ellipse (3.5 and 1.55);
+  \node[pt,label=above:{$J$}] (J) at (0,0) {};
+  \coordinate (Io) at ({1.1*cos(-25)},{0.35*sin(-25)});
+  \draw (J) -- node[below,inner sep=1pt] {$a$} (Io);
+  \node[pt] at (Io) {};
+  \node[pt] at ({2*cos(-45)},{0.75*sin(-45)}) {};
+  \node[pt] at ({2.8*cos(200)},{1.15*sin(200)}) {};
+  \node[pt] at ({3.5*cos(60)},{1.55*sin(60)}) {};
+\end{tikzpicture}
+\caption{Les satellites de Jupiter.}
+\end{figure}
+
+\video{00:36:27}On voit donc un système planétaire autour de Jupiter, gouverné par les mêmes lois de la gravitation, et qui a lui aussi son
+\[
+  \frac{a^3}{T^2}=\frac{G M_{\text{Jupiter}}}{4\pi^2}.
+\]
+Un seul satellite suffit. On mesure sa période en regardant au bout de combien de temps il revient. La parallaxe de Mars ayant donné les distances des autres planètes, on connaît celle de Jupiter, pas forcément avec une immense précision ; avec l'écart angulaire maximal du satellite, on en tire la taille $a$ de l'orbite. Avec quatre satellites, on vérifie que la constante est bien la même partout et l'on affine les barres d'erreur.
+
+\video{00:38:14}Avant même de mesurer $G$, on avait déjà les rapports de masses, en comparant $a^3/T^2$ pour les satellites autour de Jupiter ($S/J$) et pour les planètes autour du Soleil ($P/S$)\footnote{NdR : le premier membre ne correspond pas au second. Le second vaut $GM_J/GM_S$ ($M_J$ : masse de Jupiter) ; le professeur remarque lui-même que \og c'est l'inverse \fg{} et que \og ça c'est Jupiter \fg.} :
+\[
+  \frac{GM_S}{GM_T}=\frac{\left.\dfrac{a^3}{T^2}\right|_{S/J}}{\left.\dfrac{a^3}{T^2}\right|_{P/S}} .
+\]
+Il faut toutefois la physique pour savoir que ce rapport est lié à la masse.
+
+\video{00:39:17}On mesure de cette façon la masse de n'importe quel corps qui a un satellite. On peut vérifier que tout colle aussi pour la Terre, dont on a la masse, avec le rayon de l'orbite et la période de la Lune. La gravitation est donc universelle : c'est le même $G$ partout, et une fois qu'on l'a mesuré, on a tout.
+
+\section{Rømer : la vitesse de la lumière}
+
+\video{00:40:45}Jupiter et ses satellites permettent aussi de mesurer la vitesse de la lumière. C'est l'œuvre de Rømer (1644--1710), contemporain de Newton à deux ans près, invité à l'Observatoire de Paris, \douteux{sans doute par Cassini}\footnote{NdR : c'est Picard qui a fait venir Rømer à Paris.}, à la grande époque de l'astronomie parisienne. En 1676, il s'intéresse aux éclipses de Io par Jupiter.
+
+\video{00:42:17}Ces éclipses se produisent parce que les satellites tournent quasiment dans le plan de l'écliptique, comme toutes les planètes, grosso modo. En soi, c'est étrange : d'après la loi de Newton, un corps lancé dans n'importe quelle direction autour du Soleil (assez fort pour ne pas s'y écraser) décrit une orbite elliptique, et tous les plans sont possibles. Cela est lié à la formation des systèmes planétaires, essentiellement à la conservation du moment cinétique. On retrouve le même phénomène pour les satellites autour des planètes, pour les planètes autour d'une étoile et pour les étoiles autour du centre d'une galaxie spirale : partout où un corps central exerce une action gravitationnelle sur son environnement, on tend à avoir des disques. La théorie des disques d'accrétion, très importante en astrophysique, sera évoquée plus tard.
+
+\video{00:44:31}Io passe donc régulièrement derrière Jupiter. Sa période de révolution étant constante, c'est un métronome. Or Rømer remarque que, pendant six mois de l'année, l'éclipse prend du retard, et que pendant six mois elle prend de l'avance.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) ellipse (1.8 and 0.65);
+  \draw (0,0) ellipse (5.6 and 1.6);
+  \node[pt,label=above:{Soleil}] at (0,0) {};
+  \node[pt,label=right:{Terre (opposition)}] (T1) at (1.8,0) {};
+  \node[pt,label=left:{Terre}] (T2) at (-1.8,0) {};
+  \node[pt,minimum size=5pt,label={[xshift=16pt]above right:{Jupiter}}] (J) at (5.6,0) {};
+  \draw (J) ellipse (0.4 and 0.15);
+  \node[pt,inner sep=0.8pt,label={[xshift=2pt]below right:{Io}}] at (5.8,-0.13) {};
+  \draw[<->] (-1.8,-1.9) -- node[below]{la lumière met 22 min de plus} (1.8,-1.9);
+  \draw[densely dotted] (T1) -- (1.8,-1.9) (T2) -- (-1.8,-1.9);
+\end{tikzpicture}
+\caption{Principe de la mesure de Rømer.}
+\end{figure}
+
+\video{00:46:00}Il comprend que Jupiter tourne beaucoup plus lentement que la Terre autour du Soleil : pendant six mois, la Terre s'éloigne de Jupiter, puis elle s'en rapproche pendant six mois. Si la lumière ne se propage pas instantanément, il lui faut plus de temps pour nous parvenir quand la Terre est au plus loin : elle doit parcourir en plus le diamètre de l'orbite terrestre. L'éclipse a lieu à intervalles de temps fixes, mais le moment où on la détecte est de plus en plus tardif quand on s'éloigne, et de plus en plus précoce quand on se rapproche, puisqu'on vient alors intercepter la lumière un peu plus tôt.
+
+\video{00:47:17}Rømer part d'une situation d'opposition, c'est-à-dire du moment où Jupiter est à l'opposé du Soleil et la Terre au plus près de Jupiter. Il note les heures des éclipses successives et, arrivé de l'autre côté, constate un retard d'environ 22~minutes par rapport au rythme habituel. La lumière met donc 22~minutes pour parcourir deux unités astronomiques, l'unité astronomique étant le rayon de l'orbite de la Terre ; dès qu'on connaît ce rayon, on a la vitesse de la lumière.
+
+\video{00:49:38}La mesure n'est pas très précise. La lumière du Soleil met environ 8~min~20 à nous parvenir, ce qui donnerait 16~min~40 et non 22~minutes : Rømer surestime le temps d'environ 33~\%, et sous-estime donc la vitesse de la lumière d'environ 25~\%. Le résultat reste remarquable, d'autant qu'on ne savait même pas que la lumière ne se propage pas instantanément ; tout semble en effet indiquer le contraire quand on éteint la lumière dans une pièce.
+
+\video{00:51:08}La parallaxe de Mars avait été mesurée juste avant, en 1673\footnote{NdR : l'opposition de Mars observée simultanément de Paris et de Cayenne est celle de 1672.}, par Cassini, Picard et toute l'équipe, dont une partie était à Cayenne. Tout cela se passe dans la même période, sous la direction de Cassini à l'Observatoire de Paris. Celui-ci était d'ailleurs très réticent face à l'idée et à la mesure de Rømer ; il a fini par s'y résoudre, la mesure étant facile à répéter.
+
+\section{Les transits de Vénus}
+
+\video{00:52:10}La mesure des distances par la parallaxe de Mars était très compliquée (il faut observer au même moment, tenir compte de la réfraction dans l'atmosphère, etc.) et peu précise. Une autre méthode astronomique donne des résultats extrêmement précis : les transits de Vénus.
+
+\video{00:53:34}De temps en temps, Vénus passe entre la Terre et le Soleil. Son rayon apparent étant minuscule, elle n'éclipse pas le Soleil comme le fait la Lune : c'est un petit point noir qui se déplace devant lui et n'en occulte qu'une partie. En observant le transit depuis deux endroits de la Terre, on voit Vénus se projeter en deux endroits différents du Soleil.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) circle (0.65); \draw (0,-0.65) -- (0,0.65);
+  \draw (9.4,0) circle (1.25);
+  \coordinate (E1) at ({0.65*cos(35)},{0.65*sin(35)});
+  \coordinate (E2) at ({0.65*cos(35)},{-0.65*sin(35)});
+  \coordinate (V) at (5.8,0);
+  \coordinate (S1) at ($(E1)!1.46!(V)$);
+  \coordinate (S2) at ($(E2)!1.46!(V)$);
+  \draw (E1) -- (S1) (E2) -- (S2);
+  \draw[very thick] (E1) -- (E2) (S1) -- (S2);
+  \foreach \p in {E1,E2,S1,S2} \node[pt] at (\p) {};
+  \node[pt,minimum size=5pt,label=above:{Vénus}] at (V) {};
+  \draw ($(V)+(176:0.75)$) arc (176:184:0.75);
+  \draw ($(V)+(-4:0.75)$) arc (-4:4:0.75);
+  \draw[<->] (0.55,1.45) -- (8.2,1.45);
+  \draw[<->] (5.8,0.95) -- (8.2,0.95);
+  \node at (0,-0.95) {Terre}; \node at (9.4,-1.55) {Soleil};
+\end{tikzpicture}
+\caption{Transit de Vénus observé depuis deux points de la Terre.}
+\end{figure}
+
+\video{00:55:09}On connaît la distance entre les deux points d'observation. On connaît aussi, et c'est facile, le rapport des rayons des orbites de Vénus et de la Terre, en regardant l'écart maximal entre Vénus et le Soleil. La géométrie donne alors immédiatement les distances physiques.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) circle (1.7);
+  \coordinate (A) at (190:1.7); \coordinate (B) at (-32:1.7);
+  \draw[thick] (A) -- (B);
+  \foreach \t in {0.05,0.22,0.4,0.58,0.76,0.93} \draw[fill=white] ($(A)!\t!(B)$) circle (0.1);
+  \draw[thick] (222:1.7) node[pt]{} -- (-58:1.7) node[pt]{};
+\end{tikzpicture}
+\caption{Trajets de Vénus devant le Soleil, vus depuis deux endroits différents de la Terre.}
+\end{figure}
+
+\video{00:56:01}Pour être très précis, on mesure la durée du transit, qui n'est pas la même selon l'endroit d'où l'on observe : mesurer un temps est très facile. Il faut prendre en compte le fait que Vénus se déplace pendant ce temps et que la Terre tourne, mais la méthode est beaucoup plus précise, puisqu'on voit directement la partie occultée se déplacer sur l'écran du Soleil.
+
+\subsection{Les dates des transits}
+
+\video{00:57:23}Les transits de Vénus n'arrivent pas si souvent. Kepler, mort en 1630, en avait prédit un pour 1631, et un autre pour 1639, qui devait être juste rasant ou manquer de peu le Soleil. Il y a bien eu un transit en 1639. Les dates sont les suivantes.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.95cm,y=1cm]
+  \foreach \x/\an/\m in {0/1631/déc,1/1639/déc,2.35/1761/juin,3.35/1769/juin,4.7/1874/déc,5.7/1882/déc,7/2004/8 juin,7.8/2012/6 juin}
+    {\node (n\an) at (\x,0) {\an}; \node[font=\footnotesize] at (\x,0.5) {\m};}
+  \draw (n1631) -- node[below]{8 ans} (n1639);
+  \draw[->] (n1639) -- node[below]{120,5} (n1761);
+  \draw (n1761) -- (n1769);
+  \draw[->] (n1769) -- node[below]{105,5} (n1874);
+  \draw[->] (n1882) -- node[below]{120,5} (n2004);
+  \foreach \x/\an/\m in {0/2117/11 déc,1/2128/8 déc,2.35/2247/11 juin,3.35/2255/9 juin,4.7/2360/13 déc,5.7/2368/10 déc,7/2490/12 juin,7.8/2498/10 juin}
+    {\node at (\x,-1.4) {\an}; \node[font=\footnotesize] at (\x,-1.9) {\m};}
+\end{tikzpicture}
+\caption{Dates des transits de Vénus.\protect\footnotemark}
+\end{figure}
+\footnotetext{NdR : la date 2128 du tableau est fausse, il s'agit de 2125 ($2117+8$).}
+
+\video{01:01:02}Les transits viennent par paires espacées de 8~ans, et ils ont toujours lieu en juin ou en décembre, à six mois d'écart. Ils suivent un cycle qui se reproduit comme un métronome\footnote{NdR : la valeur 120,5 est fausse, il faut lire 121,5. C'est bien l'écart entre décembre 1639 et juin 1761, et c'est avec elle que la somme vaut 243 ans : $8+121{,}5+8+105{,}5=243$.} :
+\[
+  \underbrace{8 - 120{,}5 - 8 - 105{,}5}_{243\ \text{ans}} -
+\]
+
+\subsection{Les nœuds de l'orbite}
+
+\video{01:02:32}Pourquoi Vénus n'éclipse-t-elle pas chaque année une partie du Soleil ? La réponse est la même que pour la Lune, qui n'éclipse pas le Soleil tous les mois : l'orbite de Vénus est légèrement inclinée. Quand Vénus passe devant le Soleil en étant au-dessus ou au-dessous, elle n'occulte rien. Il n'y a transit que si Vénus traverse le plan de l'écliptique, c'est-à-dire le plan de l'orbite de la Terre, au moment où elle est alignée avec le Soleil.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) ellipse (4.6 and 1.25);
+  \draw[rotate=14] (0,0) ellipse (2 and 0.55);
+  \coordinate (Th) at ({4.6*cos(88)},{1.25*sin(88)});
+  \coordinate (Tb) at ({4.6*cos(268)},{1.25*sin(268)});
+  \draw[dashed] (Th) -- (Tb);
+  \node[pt] at (0,0) {}; \node[right] at (0.05,0.02) {$S$};
+  \draw[red,line width=1.6pt] (-0.14,0.54) -- (0.18,0.61);
+  \draw[red,line width=1.6pt] (-0.18,-0.61) -- (0.14,-0.54);
+  \node[pt,minimum size=5pt] at (Th) {};
+  \draw[fill=white] (Tb) circle (0.12);
+  \node at (0.5,-1.55) {Terre};
+  \node at (2.6,0.35) {Vénus};
+\end{tikzpicture}
+\caption{L'orbite de Vénus, inclinée, traverse le plan de l'orbite de la Terre aux deux nœuds (en rouge).}
+\end{figure}
+
+\video{01:04:06}Les points où l'orbite d'une planète traverse l'écliptique s'appellent les nœuds de l'orbite :
+\[
+  \text{nœud}\ \left|\ \begin{array}{l}\text{ascendant}\\ \text{descendant}\end{array}\right.
+\]
+Le nœud est ascendant quand la planète passe au-dessus du plan, descendant quand elle passe au-dessous.
+
+\subsection{La résonance entre Vénus et la Terre}
+
+\video{01:04:39}L'intervalle de 8~ans est lié à une résonance. Les périodes sidérales, c'est-à-dire de révolution par rapport au Soleil, sont connues au millième de jour (à peu près une minute) :
+\begin{align*}
+  T_{\text{Vénus}}&=224{,}701\ \text{jours}\quad(\pm 0{,}001)\\
+  T_{\text{Terre}}&=365{,}256\ \text{jours}
+\end{align*}
+On trouve alors, à quasiment rien près,
+\[
+  8\,T_{\text{Terre}}\simeq 13\,T_{\text{Vénus}} .
+\]
+
+\video{01:06:38}Supposons que la Terre et Vénus soient dans une configuration de transit. Quand la Terre revient au même endroit un an plus tard, Vénus est ailleurs, puisqu'elle n'a pas la même période. Mais lorsque la Terre a fait 8~tours, Vénus en a fait exactement 13 et se retrouve au même endroit : il y a de nouveau transit. L'égalité n'étant que quasi parfaite, tout se décale un petit peu ; Vénus est un peu en avance une fois, un peu en retard la suivante. Il y a donc deux transits coup sur coup, puis il faut attendre que la synchronisation se refasse.
+
+\video{01:07:53}Or on a aussi\footnote{NdR : ces deux lignes sont fausses. Avec les périodes ci-dessus, $105{,}5\,T_{\text{Terre}}=171{,}49\,T_{\text{Vénus}}$ et $120{,}5\,T_{\text{Terre}}=195{,}88\,T_{\text{Vénus}}$ ; c'est $121{,}5\,T_{\text{Terre}}$ qui vaut $197{,}50\,T_{\text{Vénus}}$. L'argument reste valable avec 171,49 et 121,5.} :
+\begin{align*}
+  105{,}5\,T_{\text{Terre}}&=172{,}49\,T_V\\
+  120{,}5\,T_{\text{Terre}}&=197{,}501\,T_V
+\end{align*}
+Pendant que la Terre fait 105~révolutions et demie, Vénus en fait donc 172 et demie, et les deux planètes se retrouvent ensemble à l'autre nœud : c'est une nouvelle occultation, en décembre et non plus en juin. Un second transit suit 8~ans après pour la même raison, puis il faut attendre $120{,}5$~ans. Au bout de 243~ans, le cycle est complet et se reproduit.
+
+\video{01:09:29}Sur des millions d'années, tout cela bouge beaucoup : il y a de petites perturbations, car les planètes ne sont pas totalement indépendantes les unes des autres. Mais le système solaire est tellement dominé par le Soleil qu'à des échelles humaines, de quelques milliers d'années, c'est un métronome.
+
+\subsection{La mesure de l'unité astronomique}
+
+\video{01:09:56}Les transits de Vénus ont été très attendus et très exploités. Celui de 1631, prédit par Kepler, n'a semble-t-il été observé par personne. Celui de 1639 est le premier à avoir été observé, mais il n'a pas été exploité. C'est Halley, celui de la comète, qui a eu l'idée de la méthode. Il est mort une vingtaine d'années avant qu'elle soit mise en œuvre, lors du transit de \douteux{1761}. On est alors parti observer un peu partout, en Sibérie, en Norvège, à Terre-Neuve, à Madagascar, au cap de Bonne-Espérance, afin de couvrir différents angles.
+
+\video{01:11:27}Après de longs calculs, l'astronome français Jérôme Lalande fournit la première mesure de ce type du rayon de l'orbite de la Terre : $153\pm1$ millions de km. Le chiffre à retenir absolument est 150~millions de kilomètres ; Lalande était donc déjà très précis. Le capitaine Cook était, lui, allé observer à Tahiti, sous un autre angle encore. Pendant ce même transit de \douteux{1761}, Lomonossov, à Saint-Pétersbourg, a identifié une atmosphère sur Vénus, en voyant une espèce de halo autour de la planète. En 1874, la mesure devient extrêmement précise : $149{,}9\pm0{,}31$ millions de km, soit une précision sur le quatrième chiffre significatif.
+
+\section{Autres résonances}
+
+\video{01:13:01}Comment se fait-il que Vénus et la Terre soient à ce point coordonnées ? De telles résonances d'orbites ne sont pas uniques, et la mécanique céleste a permis plus tard de les comprendre. En voici d'autres, très bien ajustées :
+\begin{align*}
+  8\,T_{\text{Mars}}&= 15\,T_{\text{Terre}}\\
+  2\,T_{\text{Saturne}}&\simeq 5\,T_{\text{Jupiter}}\\
+  1\,:\,2\,:\,4\quad &\text{Io -- Europe -- Ganymède}
+\end{align*}
+La dernière signifie que la période d'Europe est deux fois celle de Io, et celle de Ganymède deux fois celle d'Europe. Mercure aussi transite devant le Soleil, plus couramment que Vénus parce qu'elle en est plus proche, mais avec des récurrences plus perturbées et un accord moins parfait.
+
+\video{01:15:43}La raison en est que la dynamique du système solaire n'est pas aussi simple que celle d'une planète seule autour du Soleil, qui décrit une ellipse. Tous les corps s'attirent, et même si le Soleil domine très largement, les autres produisent de petites perturbations. Par exemple, chaque fois que Jupiter et Mars sont alignés, Jupiter attire un peu plus Mars et lui donne un petit coup de pouce.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) ellipse (1.6 and 0.6);
+  \node[pt] at (0,0) {};
+  \node[pt,label=above left:{$M$}] at (-1.6,0) {};
+  \node[pt,minimum size=5pt,label=left:{$J$}] at (-3,0) {};
+\end{tikzpicture}
+\caption{Jupiter ($J$) et Mars ($M$) alignés avec le Soleil.}
+\end{figure}
+
+\video{01:16:40}Le détail est très compliqué : à partir de trois corps, un système dynamique est chaotique, et il est presque miraculeux qu'il y ait des stabilités sur des centaines de millions d'années. Dans les premiers temps du système solaire, quand il reste beaucoup de poussière, les planètes géantes dérivent vers le centre. On voit ainsi énormément d'exoplanètes de type Jupiter très proches de leur étoile, avec des périodes de trois ou quatre jours.
+
+\video{01:17:21}D'autres mécanismes (\emph{phase locking}) contribuent à bloquer certaines trajectoires. Un petit coup donné à période régulière peut amplifier une instabilité, ou au contraire ramener chaque fois la planète qui voudrait s'éloigner : suivant le contexte, les résonances sont soit déstabilisantes, soit stabilisantes. Celles qu'on observe correspondent à des systèmes orbitaux à plus de deux corps auxquels ces interactions parasites donnent une stabilité particulière. On ne peut le comprendre que par la mécanique céleste à plusieurs corps.
+
+\subsection{Et pour les galaxies ?}
+
+\video{01:18:57}En réponse à une question : ces phénomènes ne s'appliquent pas de la même façon aux galaxies, parce que les échelles de temps ne sont pas suffisantes. De petites galaxies sont en orbite autour de la nôtre, comme \douteux{la galaxie du Sculpteur}, dont l'orbite très elliptique la fait passer actuellement plutôt près de nous avant de repartir beaucoup plus loin, mais pas de façon stable. Les deux plus grosses galaxies de l'amas local, la nôtre et Andromède, ne sont pas en orbite l'une autour de l'autre : elles se rapprochent, à environ $300$~km/s\footnote{NdR : 300~km/s est la vitesse d'approche d'Andromède par rapport au Soleil ; par rapport au centre de notre galaxie, elle est d'environ 110~km/s.}, vitesse qui ira en augmentant, et finiront par entrer en collision. Andromède est à $2\cdot10^6$ années-lumière (en astrophysique, l'année se note \og yr \fg).
+
+\video{01:21:26}Dans un amas de galaxies, il n'y a pas non plus de récurrences toujours exercées dans la même direction, contrairement à un disque planétaire où tout tourne quasiment dans le même plan. Dans un système gravitationnel à grand nombre de corps, dit virialisé, toutes les directions s'isotropisent, on passe sans arrêt d'énergie potentielle à énergie cinétique, et l'on arrive à une situation d'équilibre, l'équilibre du viriel. Chaque orbite particulière est un peu chaotique et les degrés de liberté se répartissent entre les différents corps : il n'y a pas de systèmes cycliques que des résonances pourraient stabiliser ou déstabiliser.
+
+\subsection{Rotation propre et révolution : la Lune et Mercure}
+
+\video{01:22:39}Un autre ajustement est bien connu : la période de rotation de la Lune sur elle-même est égale à sa période de rotation autour de la Terre, de sorte qu'on en voit toujours la même face.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \node[pt,label=right:{$T$}] at (0,0) {};
+  \foreach \a in {90,160,235,320}{
+    \begin{scope}[shift={(\a:1.7)},rotate=\a+180]
+      \fill[pattern=north east lines] (0,-0.38) arc (-90:90:0.38) -- cycle;
+      \draw (0,0) circle (0.38); \draw (0,-0.38) -- (0,0.38);
+    \end{scope}}
+\end{tikzpicture}
+\caption{La Lune autour de la Terre $T$ : c'est toujours la même face (hachurée) qui est tournée vers la Terre.}
+\end{figure}
+
+\video{01:23:31}Si la Lune ne tournait pas sur elle-même, on en verrait tout le tour. Après un huitième de tour autour de la Terre, elle a aussi tourné exactement d'un huitième de tour sur elle-même. Cela vient des interactions gravitationnelles entre la Terre et la Lune : celle-ci est un peu oblongue, et tend à s'aligner dans le gradient du champ, comme un corps un peu inhomogène posé sur l'eau prend une orientation particulière, alors que celle d'une sphère est indifférente. Cela oscille un petit peu, et l'on voit donc de temps en temps un peu plus d'un côté.
+
+\video{01:25:12}Le cas de Mercure est peut-être encore plus étonnant. Sa période de rotation propre et sa période de révolution sont
+\[
+  \text{Mercure :}\qquad T_{\text{pr}}=58{,}645\ \text{jours},\qquad T_{\text{rév}}=87{,}968\ \text{jours}.
+\]
+Trois fois la première égalent deux fois la seconde, à un millième près : Mercure fait 3~tours sur elle-même pendant qu'elle fait 2~tours autour du Soleil. Mercure est suffisamment proche du Soleil pour que ces effets de calage opèrent. Ce n'est plus le cas de la Terre, dont la rotation n'est pas calée sur l'orbite.
+
+\section{La parallaxe des étoiles}
+
+\video{01:28:16}Les distances dans le système solaire s'obtiennent grâce à la parallaxe. Comment déterminer les distances dans la galaxie, et même au-delà ? Dès l'établissement du modèle héliocentrique, Copernic a compris qu'il se heurtait à une objection très forte. En se déplaçant, idéalement, du diamètre de la Terre, on voit Vénus ou Mars dans des directions un peu différentes. Si la Terre tourne vraiment autour du Soleil, on se déplace de 300~millions de kilomètres, et l'on devrait voir les étoiles les plus proches se déplacer sur le fond des plus lointaines.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw (0,0) circle (1); \draw (0,0) circle (2);
+  \coordinate (T) at (253:2); \coordinate (Tp) at (73:2);
+  \coordinate (M) at (253:3);
+  \draw (Tp) -- (T);
+  \node[pt,label=left:{$S$}] at (0,0) {}; \node[pt] at (253:1) {};
+  \node[pt] at (Tp) {};
+  \draw[fill=white] (T) circle (0.13);
+  \coordinate (o1) at ($(T)+(163:0.13)$); \coordinate (o2) at ($(T)+(-17:0.13)$);
+  \draw (o1) -- ($(o1)!2.7!(M)$) (o2) -- ($(o2)!2.7!(M)$);
+  \fill (o1) circle (1pt) (o2) circle (1pt);
+  \node[pt,label=left:{Mars}] at (M) {};
+  \node[left] at ($(T)+(-0.15,0.05)$) {Terre};
+  \draw[<->] ($(Tp)+(-17:0.45)$) -- node[right,pos=0.62,fill=white,inner sep=1pt]{$300\,000\,000$ km} ($(T)+(-17:0.45)$);
+  \draw[gray] (Tp) -- (7,0.25) (T) -- (7,-0.25);
+  \node[gray,right] at (7.05,0) {vers une étoile};
+\end{tikzpicture}
+\caption{Parallaxe de Mars, vue depuis deux points de la Terre, et parallaxe d'une étoile, vue depuis deux positions opposées de la Terre sur son orbite.}
+\end{figure}
+
+\video{01:30:19}Pourquoi ne voit-on pas la parallaxe des étoiles ? Copernic, convaincu du modèle héliocentrique, donne lui-même la réponse : les étoiles sont si loin que, même en se déplaçant de 300~millions de kilomètres, on n'est pas capable de détecter l'écart angulaire. Il en déduit une distance minimale à laquelle doivent se trouver les étoiles, sauf à tuer le modèle héliocentrique. Le raisonnement est juste. Pour mesurer malgré tout cette parallaxe, il a fallu attendre que les techniques s'améliorent.
+
+\subsection{Bradley 1725 : l'aberration}
+
+\video{01:32:24}En cherchant la parallaxe des étoiles, et sans la trouver, on a découvert l'aberration de la lumière. La vitesse de la lumière n'étant pas infinie, le vecteur vitesse de la lumière et notre propre vecteur vitesse se combinent. C'est comme sous la pluie : quand on avance, la pluie a l'air de venir de devant. Si l'on était au repos par rapport au Soleil, on verrait l'étoile dans une certaine direction ; comme on avance, on la voit un petit peu décalée, et six mois après, quand on se déplace en sens inverse, on la voit décalée de l'autre côté.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,1.35) circle (0.6); \node at (2,1.35) {$\lambda=90^\circ$};
+  \draw[rotate around={6:(0,0.35)}] (0,0.35) ellipse (0.6 and 0.2);
+  \draw[thick] (-0.75,-0.35) -- (0.75,-0.35); \node at (2,-0.35) {$\lambda=0^\circ$};
+\end{tikzpicture}
+\caption{Aberration : mouvement apparent annuel d'une étoile selon sa latitude $\lambda$ par rapport au plan de l'écliptique.}
+\end{figure}
+
+\video{01:33:55}Au cours de l'année, chaque étoile décrit donc un petit mouvement qui dépend de son élévation au-dessus du plan de l'écliptique : un cercle à la latitude $\lambda=90^\circ$, un segment dans le plan ($\lambda=0^\circ$), une ellipse dans les cas intermédiaires. Ce phénomène, mis en évidence après Rømer, est une autre façon de voir la vitesse de la lumière. Il règle aussi la question de l'héliocentrisme : si c'était le Soleil qui tournait autour de nous, cela ne pourrait pas influer sur la direction d'une étoile.
+
+\subsection{Bessel (1838) : 10 a.l.}
+
+\video{01:35:29}L'effet de l'aberration est tellement plus grand que celui de la parallaxe, les étoiles étant très loin, qu'il empêchait de mesurer celle-ci. Bessel, dont le nom est aussi celui des fonctions de Bessel, est le premier à mesurer une parallaxe stellaire. Il cherche d'abord une étoile la plus proche possible, pour que la parallaxe soit la plus grande possible.
+
+\video{01:36:10}On ne peut pas se fier à la brillance, car toutes les étoiles n'ont pas la même intensité intrinsèque. Bessel se fonde sur les mesures d'un astronome italien qui, quelques années auparavant, avait cherché à repérer les petits mouvements propres de certaines étoiles. Les étoiles sont globalement fixes les unes par rapport aux autres, mais elles se déplacent toutes dans la galaxie sous l'effet du champ gravitationnel environnant, ce qui devient détectable au bout de dizaines ou de centaines d'années, même s'il ne s'agit que de secondes d'arc. Celles qui ont le plus bougé sont a priori les plus proches.
+
+\video{01:37:29}Bessel vise ainsi l'étoile qu'on appelle aujourd'hui l'étoile de Bessel, qui avait un grand mouvement propre et était suffisamment visible. Elle se trouve à peu près à 10~années-lumière, à peine deux fois et demie plus loin que la plus proche, alpha du Centaure, à un peu plus de 4~années-lumière. Il la suit pendant plusieurs années. Viser une direction absolue avec précision est impossible à cause de la réfraction dans l'atmosphère ; il compare donc sa position à celle d'étoiles beaucoup plus lointaines, en arrière-fond.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[dashed,gray] (0,0) -- (6,1.5);
+  \draw[thick,->] plot[domain=0:6,samples=120] (\x,{0.25*\x+0.22*sin(\x*180)});
+  \draw[<->] (2.5,-0.05) -- node[below]{1 an} (4.5,-0.05);
+  \foreach \x in {2.5,4.5} \draw[densely dotted] (\x,-0.05) -- (\x,{0.25*\x+0.22*sin(\x*180)});
+\end{tikzpicture}
+\caption{Trajectoire apparente de l'étoile, avec une amplitude très exagérée : le mouvement propre est modulé par la parallaxe annuelle.}
+\end{figure}
+
+\video{01:38:59}Il voit alors l'étoile se déplacer par rapport aux autres, parce qu'elle bouge dans la galaxie, mais ce mouvement propre est modulé par la parallaxe due à notre déplacement autour du Soleil. La période de la modulation est bien d'un an, ce qui prouve que c'est la parallaxe ; son amplitude donne la distance. On a ainsi accès pour la première fois à la distance d'une étoile, et la confirmation que les étoiles sont loin.
+
+\video{01:40:02}Les techniques s'affinent ensuite petit à petit, essentiellement grâce au travail du verre : moins de défauts, un polissage plus lisse, moins de diffraction et d'aberration. Il y a aussi de temps en temps des percées théoriques, mais les observations se font tellement à la limite du faisable que c'est, dans une très large mesure, le progrès technologique qui mène le progrès astronomique.
+
+\section{Grand Débat, début 20\texorpdfstring{\textsuperscript{e}}{e} s.}
+
+\video{01:40:55}Le \og grand débat \fg{} du début du XX\textsuperscript{e} siècle portait sur l'existence de ce qu'on appelait des univers-îles : n'y a-t-il dans l'univers que notre galaxie, ou existe-t-il d'autres assemblages d'étoiles ? On avait compris que la Voie lactée est faite d'étoiles : il suffit de grossir un peu pour le voir. On se trouve donc dans un assemblage d'étoiles qui a grosso modo la forme d'un disque, avec des bras spiraux.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) ellipse (2.6 and 0.6);
+  \draw (0,0) ellipse (1.7 and 0.38);
+  \draw[fill=gray!20] (0,-0.05) ellipse (0.8 and 0.28);
+  \node[circle,draw,pattern=north east lines,inner sep=2.6pt,label=above:{SMC}] at (-0.5,1.2) {};
+  \node[circle,draw,pattern=crosshatch,inner sep=3.6pt,label=above:{LMC}] at (0.9,1.2) {};
+  \begin{scope}[shift={(4.6,-0.9)},rotate=-55]
+    \draw (0,0) ellipse (0.9 and 0.32); \draw (0,0) ellipse (0.45 and 0.15);
+  \end{scope}
+  \node[right] at (5.3,-0.9) {Andromède (M31)};
+\end{tikzpicture}
+\caption{Notre galaxie, les nuages de Magellan (SMC : \emph{Small Magellanic Cloud} ; LMC : \emph{Large Magellanic Cloud}) et la nébuleuse d'Andromède.}
+\end{figure}
+
+\video{01:42:20}Outre les étoiles, on voit depuis longtemps des nébuleuses, petites taches lumineuses diffuses, alors qu'une étoile est un point. Certaines se voient à l'œil nu : c'est le cas d'Andromède, au-dessus du grand carré de Pégase, à condition que la nuit soit bien noire, que l'œil y soit accoutumé et que l'on sache où regarder. Il en existe différents types. Les unes, comme celles d'Orion ou de la Rosette, sont du gaz de notre galaxie éclairé par des étoiles puissantes, en général jeunes, qui émettent des UV. Les autres sont en réalité des galaxies, mais on ne l'a su que très tard.
+
+\video{01:44:13}Les nébuleuses ont été répertoriées dans le catalogue de Messier, astronome \douteux{de Louis~XIV}\footnote{NdR : Messier (1730--1817) est un astronome de l'époque de Louis~XV et Louis~XVI ; Louis~XIV est mort en 1715.}, qu'on utilise toujours : M31, M32, M33, etc., M pour Messier. M31, la 31\textsuperscript{e} de son catalogue, est la galaxie d'Andromède.
+
+\video{01:44:49}Comment a-t-on su qu'il s'agissait de corps extérieurs à notre galaxie ? On se représentait des étoiles réparties dans un certain volume, au-delà duquel il n'y a rien. Le paradoxe d'Olbers allait dans ce sens : s'il y avait des étoiles partout, la nuit ne devrait pas être noire (du moins si l'on oublie l'expansion et le début de l'univers). Ce n'est pas faux : au-delà de notre galaxie, on trouve essentiellement de petites galaxies satellites, comme les nuages de Magellan, à environ 150\,000~années-lumière, puis Andromède, à 2~millions d'années-lumière. Que les autres nébuleuses soient d'autres galaxies, Kant le disait déjà. Mais pour le savoir, il faut mesurer des distances : si l'on trouve une étoile d'Andromède à 2~millions d'années-lumière, alors que notre galaxie en fait 100\,000 de diamètre, c'est bien une autre île dans l'océan cosmique.
+
+\subsection{Henrietta Leavitt, 1908 : les étoiles Céphéides}
+
+\video{01:46:49}Henrietta Leavitt étudie des \underline{étoiles variables}, c'est-à-dire d'intensité variable : les étoiles Céphéides, ainsi nommées parce que leur prototype se trouve dans la constellation de Céphée. Elle en repère un ensemble situé dans la même région, \douteux{le Grand Nuage de Magellan}\footnote{NdR : le professeur hésite. Il s'agit du Petit Nuage de Magellan (SMC).}. Leur intensité varie avec une période de quelques jours pour certaines, plus longue pour d'autres, jusqu'à une trentaine de jours. Et elle constate que plus une Céphéide varie lentement, plus elle est lumineuse.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (-0.2,0) -- (6.2,0);
+  \draw[thick] plot[domain=0:4.5,samples=120] (\x,{0.38*sin(\x*240)});
+  \draw[<->] (0.375,0.62) -- node[above]{3 jrs} (1.875,0.62);
+  \draw (-0.2,-1.6) -- (6.2,-1.6);
+  \draw[thick] plot[domain=0:6,samples=120] (\x,{-1.6+0.5*sin(\x*100)});
+  \draw (-0.2,-3.3) -- (6.2,-3.3);
+  \draw[thick] plot[domain=0:6,samples=120] (\x,{-3.3+0.55*sin(\x*36)});
+  \node at (3,-4.2) {30 jours};
+  \draw[->] (7,0.4) -- (7,-3.9);
+  \node[right] at (7.1,-1.7) {\underline{luminosité croissante}};
+\end{tikzpicture}
+\caption{Variation de l'intensité des Céphéides (les courbes réelles ne sont pas des sinusoïdes).}
+\end{figure}
+
+\video{01:49:28}Jusque-là, la luminosité des étoiles ne permettait guère de déterminer des distances. Une étoile particulièrement brillante peut être une étoile normale mais proche, ou une étoile lointaine mais intrinsèquement beaucoup plus brillante. Si l'on connaissait la luminosité intrinsèque, on déduirait immédiatement la distance, puisque la luminosité reçue décroît en $1/R^2$. Pour le Soleil, on connaît la distance et le nombre de photons reçus par cm$^2$ et par seconde ; on en déduit combien il en émet, donc combien on en recevrait à la distance de Jupiter, ou 20~années-lumière plus loin. Mais comment connaître la luminosité intrinsèque des étoiles ?
+
+\video{01:51:07}Henrietta Leavitt s'aperçoit que la luminosité apparente des Céphéides est liée à leur période. Elle fait l'hypothèse, à juste titre, qu'elles sont toutes à la même distance, puisqu'elles sont dans le même amas d'étoiles (on sait maintenant que c'est une galaxie). Les différences d'intensité perçue reflètent alors directement les différences de luminosité vraie, à la source :
+\[
+  \text{période de variation}\ \longleftrightarrow\ \text{luminosité apparente}\ \propto\ \frac{\text{luminosité vraie}}{D^2} .
+\]
+On sait donc calculer des rapports de luminosités vraies, mais on ne connaît toujours pas la distance $D$. Ces études commencent en 1908 et se poursuivent jusque vers 1910--1912, puis sont encore raffinées.
+
+\subsection{Shapley : 1916}
+
+\video{01:54:27}Harlow Shapley mesure la parallaxe d'une ou plusieurs Céphéides proches\footnote{NdR : il s'agit de parallaxes statistiques, tirées des mouvements propres et non de la parallaxe annuelle décrite plus haut ; Hertzsprung avait fait une première calibration de ce type en 1913.} (il faut qu'elles soient proches, car les parallaxes sont extrêmement difficiles à mesurer). Il suffit d'une.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \node (Sh) at (3.6,2) {Shapley : mesure la parallaxe d'une Céphéide proche};
+  \node[draw=red,ellipse,align=center,inner sep=2pt] (P) at (0,0) {période\\de variation};
+  \node[align=center] (La) at (4,0) {luminosité\\apparente};
+  \node at (5.45,0) {$\propto$};
+  \node[draw=red,ellipse,inner sep=0pt] (Lv) at (7.7,0) {$\dfrac{\text{luminosité vraie}}{D^2}$};
+  \draw[red,<->] (P) -- (La);
+  \draw[red,->] (2,1.7) -- (P);
+  \draw[red,->] (5.6,1.7) -- (Lv);
+\end{tikzpicture}
+\caption{Calibration de la relation de Leavitt : pour une Céphéide proche, on connaît à la fois la période et la luminosité vraie (absolue).}
+\end{figure}
+
+\video{01:55:39}La parallaxe donne la distance ; la distance et la luminosité apparente donnent la luminosité absolue de cette étoile ; et l'on mesure par ailleurs sa période. On sait donc que cette période particulière correspond à telle luminosité absolue. Henrietta Leavitt avait établi une relation quantitative, mais non absolue, entre période et luminosité, à une distance $D$ inconnue près ; la mesure de Shapley calibre cette relation.
+
+\video{01:57:11}Il suffit désormais de repérer une Céphéide, par exemple dans M31, ce qui demande des progrès considérables, puisqu'il faut y distinguer une étoile individuelle. Sa période donne sa luminosité absolue ; en la comparant à sa luminosité apparente, on déduit la distance, et l'on trouve 2~millions d'années-lumière. Il y a donc d'autres galaxies. La précision n'est pas folle au début, mais tout cela est établi très proprement : Henrietta Leavitt a dépouillé, mois après mois, des centaines de plaques photographiques. Une fois la distance mesurée pour quelques-unes de ces étoiles, on a celle de toutes les autres, et l'on trouve bientôt des étoiles variables dans d'autres nébuleuses, qui se révèlent être des galaxies lointaines.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[rotate=-30] (0,0) ellipse (1 and 0.45);
+  \node at (2,0.6) {M31};
+  \fill[red] (0.2,-0.1) circle (2pt);
+  \draw[red,thick] plot[domain=0:1.4,samples=60] ({\x-2.9},{0.18*sin(\x*500)-0.2});
+  \draw[->] (2,0.35) -- (2,-0.3) node[below] {Andromède};
+\end{tikzpicture}
+\caption{Une Céphéide (en rouge) repérée dans M31, et sa variation de luminosité.}
+\end{figure}
+
+\subsection{Hubble, 1929}
+
+\video{01:59:22}De 1924 à 1929, Hubble étudie le \emph{redshift}, c'est-à-dire la vitesse d'éloignement des galaxies. Celle-ci est facile à obtenir : on repère des raies dans le spectre, décalées vers des fréquences plus faibles si l'objet s'éloigne, plus élevées s'il s'approche. Les Céphéides donnant par ailleurs la distance, on peut tracer la vitesse d'éloignement en fonction de la distance.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[->] (0,0) -- (4,0) node[right] {$D$};
+  \draw[->] (0,0) -- (0,2.4) node[right] {$V_{\text{éloignement}}$};
+  \draw[thick] (0,0) -- (3.4,1.9);
+\end{tikzpicture}
+\caption{Vitesse d'éloignement des galaxies en fonction de leur distance.}
+\end{figure}
+
+\video{02:00:10}Plus l'objet est loin, plus il s'éloigne vite : c'est l'expansion de l'univers, d'où va naître toute la théorie cosmologique. Cela se passe en 1929, juste après la découverte de la relativité générale par Einstein (1915) et ses premières applications à l'univers entier, par Friedmann dans les années 1920 et Lemaître en 1927. On a enfin accès aux distances dans l'univers, et par la spectrométrie aux vitesses d'éloignement ; on peut donc commencer à construire une histoire de l'univers. C'est la naissance de la cosmologie, alors que, dix ou vingt ans plus tôt, on ne savait même pas qu'il existait autre chose que les étoiles de notre galaxie.
+
+\video{02:01:24}De tels basculements viennent de temps en temps d'observations très importantes, et bien sûr de l'accroissement de la technique : repérer des étoiles individuelles dans des galaxies situées à des millions d'années-lumière demande des moyens qu'on ne pouvait pas avoir avant le début du XX\textsuperscript{e} siècle.
+
+\end{document}
