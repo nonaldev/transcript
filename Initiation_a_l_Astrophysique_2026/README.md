@@ -14,6 +14,7 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Séance 6 | 01/03/2026 | [vidéo](https://www.youtube.com/watch?v=xl4JSklkd2A) | [PDF](pdf/6.pdf) | [LaTeX](latex/6.tex) |
 | Séance 7 | 14/03/2026 | [vidéo](https://www.youtube.com/watch?v=GKg5lptKcE8) | [PDF](pdf/7.pdf) | [LaTeX](latex/7.tex) |
 | Séance 8 | 21/03/2026 | [vidéo](https://www.youtube.com/watch?v=cZaprKF_Q5g) | [PDF](pdf/8.pdf) | [LaTeX](latex/8.tex) |
+| Séance 9 | 30/03/2026 | [vidéo](https://www.youtube.com/watch?v=Peu2yS_3xyo) | [PDF](pdf/9.pdf) | [LaTeX](latex/9.tex) |
 | Séance 10 | 04/04/2026 | [vidéo](https://www.youtube.com/watch?v=WVvVBY6Z7E8) | [PDF](pdf/10.pdf) | [LaTeX](latex/10.tex) |
 
 Source LaTeX : `latex/<séance>.tex` ; `latexmk -pdf <séance>.tex` dans `latex/`.
