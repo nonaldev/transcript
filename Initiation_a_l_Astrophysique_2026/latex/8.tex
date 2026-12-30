@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/cZaprKF_Q5g?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/cZaprKF_Q5g}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,babel}
+\setcounter{secnumdepth}{0}
+
+\title{Initiation à l'Astrophysique (2026)\\ Séance 8}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section{BBN}
+
+\video{00:00:17}La séance poursuit l'aventure de la nucléosynthèse. Dans un scénario essentiellement inévitable, l'univers était très chaud et très dense dans le passé ; les interactions y étaient si fréquentes que l'équilibre thermodynamique était nécessairement réalisé. Dès lors, on sait écrire très précisément le contenu en énergie et en particules pour toutes les espèces fondamentales ; avec la relativité générale en prime, on sait écrire l'expansion de l'univers, son taux de refroidissement, donc la température en fonction du temps et l'évolution du facteur d'échelle.
+
+\video{00:01:20}En laissant se dérouler ce scénario, on prédit qu'après un quart d'heure environ sur l'horloge cosmique, il reste de l'hydrogène, du deutérium, de l'hélium~3, de l'hélium~4 et du lithium~7, en quantités directement calculables avec un seul paramètre libre, le rapport baryons sur photons :
+\[
+\fbox{BBN}\;\longrightarrow\;
+\begin{array}{ccccc}
+{}^{1}\mathrm{H}, & {}^{2}\mathrm{H}, & {}^{3}\mathrm{He}, & {}^{4}\mathrm{He}, & {}^{7}\mathrm{Li}\\
+\downarrow & \downarrow & \downarrow & \downarrow & \downarrow\\
+90\,\% & 10^{-5} & 3\cdot 10^{-5} & 10\,\% & \fbox{$10^{-10}$}
+\end{array}
+\qquad\qquad
+\eta=\frac{\text{baryons}}{\text{photons}}
+\]
+Les $10\,\%$ d'hélium~4 (en nombre) correspondent à environ $25\,\%$, ou plutôt $23\,\%$, en masse.\footnote{NdR : les abondances du deutérium et de l'hélium~3 semblent interverties au tableau ; les valeurs usuelles sont $\mathrm{D/H}\simeq 2{,}5\cdot 10^{-5}$ et ${}^{3}\mathrm{He/H}\simeq 10^{-5}$.}
+
+\video{00:02:49}Ces prédictions se comparent aux abondances observées, avec une précaution : la galaxie a connu une évolution chimique. Les étoiles fabriquent elles-mêmes des noyaux et les rejettent dans le milieu interstellaire, qui s'enrichit au fil des générations. Pour connaître les abondances primordiales, il faut donc regarder la matière emprisonnée dans les toutes premières étoiles, formées au tout début du cycle galactique. Les diverses estimations correspondent effectivement à ce qui est prédit : c'est un résultat majeur.
+
+\video{00:03:42}Par ailleurs, le taux de refroidissement et d'expansion est lié à la densité d'énergie à une température donnée, donc au nombre de degrés de liberté relativistes présents dans l'univers. Cela contraint en particulier le nombre de familles de neutrinos :
+\[
+N_\nu = 3 .
+\]
+C'est aussi un résultat majeur. La cohérence de l'ensemble est remarquable, et il ne fait essentiellement aucun doute que l'univers était chaud et dense dans le passé et qu'il s'est refroidi.
+
+\video{00:04:52}Pour le lithium~7, maintenant que les mesures sont de plus en plus précises, on constate une petite tension : le nombre prédit par la nucléosynthèse primordiale n'est pas tout à fait celui que l'on déduit des observations. Il s'agit d'une fraction infime, au dix-milliardième. L'écart peut être lié au fait que la nucléosynthèse s'est produite dans un milieu qui n'était pas tout à fait homogène, ou à certaines sections efficaces qui ne sont pas totalement maîtrisées.
+
+\section{Recombinaison entre noyaux et \texorpdfstring{$e^-$}{e-}}
+
+\video{00:06:12}Pendant l'expansion, la température et la densité décroissent :
+\[
+T\searrow\ \Bigl(\propto \frac1a\Bigr),\qquad \rho\searrow\ \Bigl(\propto\frac1{a^3}\Bigr),
+\]
+où $a$ est toujours le facteur d'échelle. Au bout d'un moment, il n'y a plus assez d'énergie ni assez de rencontres entre les noyaux pour réaliser des fusions, et tout se fige. L'expansion se poursuit avec une matière qui, à ce stade, est toujours une \emph{matière ionisée} : les éléments ci-dessus sont des noyaux, accompagnés d'électrons libres et de photons,
+\[
+\fbox{noyaux, $e^-$, $\gamma$}
+\]
+
+\video{00:07:06}L'équilibre thermodynamique se maintient entre photons et électrons. Jusqu'à $5$~secondes, soit une température de $511$~keV, on peut créer des paires $e^+e^-$ ; ensuite, elles s'annihilent en photons :
+\[
+\fbox{$e^+ + e^-$}\;\longrightarrow\; 2\gamma .
+\]
+Toute l'énergie récupérée de cette annihilation vient réchauffer l'univers, à un moment où les neutrinos se sont déjà découplés. Neutrinos et photons n'ont donc plus la même température : le rapport fait intervenir le facteur $(11/4)^{1/3}$. Les neutrinos étaient à l'équilibre avant de sortir du jeu de l'échange d'énergie ; ils sont restés dans cette distribution d'équilibre et subissent simplement l'expansion, leur température décroissant comme l'inverse du facteur d'échelle. On connaît ainsi la température actuelle du bain de neutrinos dans lequel nous baignons, extraordinairement difficile à mesurer.
+
+\video{00:09:02}Il ne reste alors que les noyaux, les électrons et les photons, et le refroidissement continue. Vient un moment où les photons n'ont plus assez d'énergie pour maintenir les électrons séparés des noyaux : c'est la \emph{recombinaison entre noyaux et $e^-$} (que l'on devrait appeler combinaison, puisque rien n'avait jamais été combiné avant). Le plasma de noyaux et d'électrons laisse place à des \emph{atomes neutres}. Cela se produit à
+\[
+\underline{T\sim 3000~\mathrm{K}},\qquad t=380\,000~\mathrm{yr}.
+\]
+Au-dessus de cette température, les atomes qui se forment sont ionisés immédiatement.
+
+\video{00:10:30}Tant que la matière est ionisée, les photons interagissent avec les électrons, essentiellement par diffusion Compton :
+\[
+\fbox{$\gamma+e^-\longrightarrow\gamma+e^-$}
+\]
+Ces interactions redistribuent l'énergie et maintiennent l'équilibre : à chaque instant, les photons sont distribués en fonction de leur énergie $E=h\nu$ selon la distribution de Planck, celle du \emph{corps noir à $T$}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (-0.5,0) -- (4.6,0);
+  \node[below] at (4.3,-0.1) {$E=h\nu$};
+  \draw[->] (0,-0.4) -- (0,3.2);
+  \draw[thick] plot[smooth] coordinates {(0,0) (0.15,0.12) (0.4,0.95) (0.7,2.15) (0.95,2.8) (1.15,2.95) (1.4,2.75) (1.8,1.95) (2.3,1.1) (2.9,0.5) (3.6,0.18) (4.4,0.05)};
+  \node[right] at (2.0,2.7) {\underline{corps noir} à $T$};
+\end{tikzpicture}
+\caption{Distribution de Planck des photons à la température $T$.}
+\end{figure}
+
+\video{00:12:00}Une fois les atomes neutres, ces interactions n'ont plus cours. Les photons gardent la distribution qu'ils ont à ce moment-là, un corps noir à $3000$~K, et depuis rien ne change, sinon que la température décroît parce que le facteur d'échelle augmente. La longueur d'onde des photons s'étend elle aussi avec le facteur d'échelle, un peu comme si l'unité de longueur changeait de taille ; l'image n'a pas grand sens, mais les équations de la relativité générale sont très claires sur ce point.
+
+\video{00:12:46}La forme du corps noir a en effet une propriété particulière : quand la densité de photons décroît en $1/a^3$ par dilution et que l'énergie individuelle des photons est divisée par le rapport des facteurs d'échelle, la distribution reste celle d'un corps noir. On prédit donc que l'on doit observer partout aujourd'hui le bain de photons primordial, qui n'a plus interagi depuis la recombinaison. Le facteur d'échelle a depuis été divisé\footnote{NdR : le facteur d'échelle a été \emph{multiplié} par $1100$ environ ; c'est la température qui a été divisée par ce facteur.} par $1100$ ($a\to 1100$), d'où
+\[
+\fbox{$T\simeq 2.728~\mathrm{K}$}
+\]
+C'est la température observée ; elle permet justement de connaître le rapport d'échelle entre la recombinaison et maintenant.
+
+\section{CMB}
+
+\video{00:14:53}Ce rayonnement était une prédiction de travaux théoriques sur le scénario du Big Bang, c'est-à-dire un passé chaud suivi d'une expansion. Il a été observé en 1965 : c'est le fond diffus cosmologique, ou CMB (\emph{Cosmological Microwave Background}). Sur la figure du document distribué, la courbe qui passe par les points de mesure n'est pas une simple ligne qui les relie : c'est très exactement un spectre de corps noir. Chaque température donnerait une courbe différente, et une seule, $2.7$~K et quelques, connue avec plusieurs chiffres significatifs, ajuste l'ensemble des points.
+
+\video{00:16:26}C'est une confirmation éclatante du cadre théorique global, et aussi d'une des hypothèses clés du scénario : l'\emph{homogénéité} et l'isotropie, c'est-à-dire le \emph{principe cosmologique}. Pour pouvoir résoudre les équations d'Einstein, extrêmement complexes, on avait supposé que l'univers est homogène et isotrope à grande échelle, ce qui conduit aux équations de Friedmann. La question est de savoir si le fond diffus cosmologique confirme cette hypothèse.
+
+\subsection{COBE}
+
+\video{00:17:47}La réponse est oui. Le satellite COBE (1989--1993) a dressé la carte du ciel de la température du CMB : où que l'on regarde, elle vaut $2.728$~K, à $10^{-3}$ près. Or les photons qui arrivent de deux directions opposées sont partis il y a plus de $13$~milliards d'années de régions qui étaient alors très éloignées les unes des autres. Partout, c'était pourtant la même température, au millième près.
+
+\video{00:20:01}En changeant l'échelle de couleur, on voit apparaître des variations de l'ordre de $3$~millikelvins, qui ne sont pas du tout réparties au hasard. Elles forment un dipôle : une direction un peu plus chaude, une direction un peu plus froide, et entre les deux une variation comme le cosinus de l'angle par rapport à la direction du maximum. C'est exactement ce que l'on attend si le bain de photons est isotrope dans un certain référentiel par rapport auquel nous nous déplaçons.
+
+\video{00:20:49}La notion de référentiel est délicate en relativité générale, mais on peut définir un temps cosmique : c'est la limite supérieure de l'intervalle de temps écoulé depuis la singularité initiale, reconstruite dans le cadre du modèle, le long de tous les chemins possibles. Les événements de même temps cosmique forment une hypersurface spatiale. Un observateur au repos par rapport à cette surface est dit \emph{comobile} avec l'expansion ; il voit un fond diffus cosmologique absolument homogène.
+
+\video{00:22:16}Si notre galaxie se déplace par rapport à ce référentiel d'isotropie, les photons venant de la direction vers laquelle on se dirige apparaissent plus énergétiques : c'est l'effet Doppler standard, et la température y est un peu plus grande. Dans la direction opposée, elle est un peu plus faible. Le calcul prédit très exactement ce dipôle en $\cos\theta$, et son amplitude donne la vitesse de l'observateur par rapport au référentiel d'isotropie :
+\[
+\underline{369.82}\pm 0.11~\mathrm{km/s}.
+\]
+Ce sont les résultats de COBE\footnote{NdR : la valeur $369.82\pm0.11$~km/s est celle publiée par la collaboration Planck (2018), et non celle de COBE.}, revus depuis avec une précision bien supérieure par le satellite Planck, grand succès de la cosmologie observationnelle récente.
+
+\subsection{Fluctuations de \texorpdfstring{$T$}{T}}
+
+\video{00:25:40}Une fois le dipôle retiré, c'est-à-dire une fois corrigé de ce déplacement, il reste de petites fluctuations, de l'ordre de $18~\mu\mathrm{K}$, soit moins de $10^{-5}$. (La grande barre rouge au milieu de la carte est l'émission de la galaxie : ce n'est pas là qu'il faut regarder.) Ces fluctuations ne remettent pas en cause l'homogénéité ; au contraire, elles sont attendues. Un univers absolument homogène le resterait par définition. Une compression locale augmente la température : les fluctuations de température correspondent à des fluctuations de densité, qui s'amplifient sous l'effet de la gravitation, puisqu'un endroit plus dense attire davantage la matière environnante.
+\[
+\begin{array}{l}
+\text{fluctuation de } T\\[2pt]
+\quad\Longleftrightarrow\ \text{fluctuation de } \rho\\[2pt]
+\qquad\qquad\hookrightarrow\ \text{formation des structures par gravitation}
+\end{array}
+\]
+
+\video{00:27:39}Ces fluctuations sont ainsi les graines des structures de l'univers : galaxies, amas de galaxies, grands filaments, puis étoiles. À grande échelle, l'univers est homogène, pense-t-on, avec une certaine précision ; à plus petite échelle, il présente des tas de structures.
+
+\section{Planck : spectre de puissance}
+
+\video{00:29:43}La découverte du dipôle et des fluctuations a été récompensée par un prix Nobel. L'évolution en précision depuis lors est colossale : COBE ne voyait que de grandes taches un peu plus chaudes ou un peu plus froides, à un cent-millième d'écart ; WMAP, puis tout récemment Planck, ont révélé les petites fluctuations jusqu'à de petites échelles angulaires.
+
+\video{00:31:26}Sur ces cartes, les taches rouges et bleues ont des tailles caractéristiques. Il n'y en a pas de toutes petites, peut-être faute de résolution angulaire, mais pas non plus de très grosses. En outre, le type de fluctuation est à peu près le même dans toutes les régions du ciel. On peut donc étudier le \emph{spectre de puissance} des fluctuations.
+
+\video{00:33:03}L'idée est celle d'un spectre de Fourier. La transformée de Fourier d'un signal donne son spectre de fréquence, c'est-à-dire le poids de la sinusoïde de chaque fréquence. Un signal très chahuté a beaucoup d'énergie dans les petites fluctuations à haute fréquence ; un signal peu chahuté est essentiellement représenté par les petites fréquences.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.95]
+  % signal
+  \draw (-0.7,0.1) -- (9.8,-0.1);
+  \draw[thick] plot[smooth] coordinates {(0.2,0.05) (0.8,1.1) (1.5,1.9) (1.75,1.7) (1.85,0.9) (2.2,-0.2) (2.8,-0.75) (3.4,-0.35) (3.7,0.6) (4.0,1.35) (4.3,0.6) (4.5,-0.2) (4.8,-0.5) (5.1,-0.2) (5.5,0.25) (6.1,-0.15) (6.7,-0.75) (7.1,-0.2) (7.6,1.1) (8.3,1.65) (8.8,1.35) (9.1,0.5) (9.7,-0.1)};
+  \draw plot coordinates {(0.2,0.05) (0.35,0.55) (0.5,0.35) (0.65,0.95) (0.8,0.75) (1.0,1.45) (1.2,1.7) (1.4,1.6) (1.7,1.62)};
+  \draw plot[smooth] coordinates {(1.6,1.2) (2.6,1.4) (3.6,1.05) (4.7,0.35) (5.8,-0.2) (6.8,-0.5) (7.7,-0.5) (8.3,-0.25)};
+  % spectre
+  \begin{scope}[yshift=-3cm]
+    \draw[->] (-0.4,0) -- (3.2,0) node[right] {$f$};
+    \draw (0.1,-0.1) -- (0.1,1.6);
+    \draw[thick] plot[smooth] coordinates {(0.2,0) (0.35,0.35) (0.6,1.1) (0.9,1.45) (1.05,1.0) (1.2,0.45) (1.6,0.25) (2.1,0.18) (2.4,0.03)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Un signal, avec une composante lente et de petites fluctuations rapides ; en dessous, son spectre de fréquence.}
+\end{figure}
+
+\video{00:34:17}On fait de même angulairement sur le ciel, en décomposant une fonction définie sur la sphère : c'est le rôle des harmoniques sphériques, qui apparaîtront naturellement avec le moment angulaire en physique quantique. L'échelle angulaire est repérée par un nombre $\ell$, analogue au nombre d'onde $k=2\pi/\lambda$ : plus $\ell$ est grand, plus l'échelle est petite. Le spectre de puissance donne l'intensité des variations en fonction de l'échelle angulaire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.05]
+  \draw[->] (-0.8,0) -- (11.6,0) node[right] {$\ell$};
+  \draw[->] (0,-0.4) -- (0,4.4);
+  \node[left] at (0,4.0) {\underline{CMB}};
+  \draw[thick] plot[smooth,tension=0.6] coordinates {(0.1,1.25) (0.8,1.0) (1.45,0.85) (1.85,1.25) (2.1,2.6) (2.35,4.3) (2.6,4.75) (2.8,4.3) (2.95,2.9) (3.15,1.9) (3.45,1.55) (3.7,1.8) (4.0,2.35) (4.25,1.85) (4.5,1.6) (4.75,1.85) (5.0,2.3) (5.3,1.8) (5.7,1.0) (6.2,0.75) (6.8,1.0) (7.3,0.7) (7.9,0.42) (8.6,0.6) (9.2,0.33) (9.7,0.28) (10.1,0.35) (10.6,0.15) (11.2,0.08)};
+  \draw[dashed] (2.6,4.7) -- (2.6,-0.35);
+  \draw[<->] (2.05,3.3) -- (3.0,3.3);
+  \draw[dashed] (4.0,2.3) -- (4.0,0);
+  \node[below] at (2.6,-0.35) {$\ell\simeq 50$};
+  \draw[->] (2.75,4.75) -- (4.1,4.3) node[right] {compression};
+  \draw[->] (5.05,2.4) -- (5.15,4.0);
+  \draw[->] (4.1,2.45) to[bend left=12] (6.4,2.85) node[right] {raréfaction};
+  \node at (7.4,4.7) {\underline{7 pics}};
+  \node[align=center,below] at (0.6,-0.3) {gdes\\échelles\\angulaires};
+  \node[align=center,below] at (10.9,-0.3) {petites\\échelles\\ang.};
+\end{tikzpicture}
+\caption{Spectre de puissance des fluctuations du CMB, tel que dessiné au tableau.}
+\label{fig:spectre}
+\end{figure}
+
+\video{00:36:19}La courbe obtenue présente un énorme pic, deux pics plus petits à peu près de même hauteur, puis des pics qui s'atténuent. Elle confirme ce que l'on voit à l'œil sur les cartes : une taille de tache revient souvent, et correspond à une gamme angulaire particulière, à $\ell\simeq 50$ environ\footnote{NdR : le premier pic se trouve à $\ell\simeq 220$, comme le montre l'échelle de la figure publiée par Planck (figure~\ref{fig:planck}).}. Ce n'est pas un bruit blanc, dont la puissance serait la même à toutes les échelles.
+
+\video{00:38:25}Une telle structure appelle une explication. Si l'on regarde bien, il y a \emph{$7$ pics} (le dernier est très léger), à peu près régulièrement espacés à partir du premier (l'échelle du début n'est pas linéaire) ; le premier est vraiment grand, les deux suivants ont à peu près la même taille, puis la hauteur décroît petit à petit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.98,font=\footnotesize]
+  \draw[red!75!black,thick] plot[smooth] coordinates {
+    (0.36,3.41) (0.41,3.41) (0.49,3.40) (0.56,3.39) (0.64,3.38) (0.71,3.38) (0.79,3.37) (0.86,3.35) (0.96,3.34)
+    (1.05,3.33) (1.12,3.31) (1.20,3.30) (1.27,3.29) (1.35,3.28) (1.42,3.27) (1.50,3.26) (1.58,3.25) (1.65,3.24)
+    (1.73,3.23) (1.80,3.22) (1.88,3.22) (1.95,3.21) (2.03,3.21) (2.10,3.21) (2.27,3.20) (2.33,3.21) (2.42,3.22)
+    (3.04,3.29) (3.11,3.30) (3.17,3.31) (3.45,3.57) (3.51,3.60) (3.57,3.89) (3.65,4.23) (3.73,4.74) (3.80,5.22)
+    (3.90,5.85) (3.96,6.34) (4.03,6.78) (4.11,7.23) (4.18,7.46) (4.27,7.55) (4.34,7.44) (4.41,7.16) (4.49,6.75)
+    (4.58,6.17) (4.64,5.75) (4.73,5.12) (4.82,4.59) (4.90,4.27) (4.96,4.09) (5.02,4.04) (5.14,4.05) (5.20,4.18)
+    (5.27,4.31) (5.36,4.52) (5.42,4.66) (5.51,4.73) (5.65,4.73) (5.73,4.66) (5.80,4.50) (5.89,4.37) (5.96,4.23)
+    (6.02,4.16) (6.15,4.08) (6.28,4.14) (6.35,4.24) (6.42,4.37) (6.50,4.47) (6.59,4.62) (6.66,4.66) (6.78,4.71)
+    (6.90,4.59) (6.98,4.44) (7.04,4.28) (7.11,4.13) (7.19,3.90) (7.29,3.72) (7.34,3.60) (7.43,3.47) (7.54,3.41)
+    (7.66,3.40) (7.79,3.47) (7.91,3.54) (8.03,3.56) (8.16,3.54) (8.28,3.46) (8.36,3.38) (8.41,3.32) (8.54,3.23)
+    (8.67,3.14) (8.79,3.11) (8.91,3.12) (9.04,3.15) (9.16,3.18) (9.29,3.18) (9.42,3.15) (9.54,3.11) (9.66,3.04)
+    (9.79,2.95) (9.92,2.88) (10.04,2.83) (10.17,2.81) (10.29,2.81) (10.41,2.81) (10.54,2.82) (10.67,2.80) (10.79,2.79)
+    (10.92,2.76) (11.04,2.74) (11.17,2.71) (11.29,2.68) (11.42,2.68) (11.54,2.67) (11.67,2.67) (11.80,2.67) (11.92,2.66)
+    (12.05,2.65) (12.17,2.63) (12.30,2.62) (12.42,2.60) (12.55,2.59) (12.67,2.57) (12.80,2.56) (12.93,2.56) (13.05,2.56)
+    (13.18,2.56) (13.30,2.56) (13.42,2.54) (13.55,2.55) (13.68,2.53) (13.78,2.52)};
+  \foreach \x/\a/\b in {
+    0.32/2.56/3.18, 0.79/0.24/2.28, 0.79/2.87/4.27, 1.12/0.27/1.90, 1.13/2.84/3.73, 1.38/1.06/2.28, 1.38/3.33/4.65,
+    1.59/0.28/1.09, 1.59/2.77/3.19, 1.77/0.97/2.28, 1.77/3.14/4.03, 1.92/0.51/1.38, 1.93/2.87/3.34, 2.06/0.52/1.34,
+    2.07/2.87/3.31, 2.19/0.81/1.83, 2.19/3.02/3.58, 2.29/0.96/2.05, 2.30/3.11/3.70, 2.40/0.73/1.55, 2.40/2.98/3.43,
+    2.49/0.60/1.28, 2.49/2.92/3.28, 2.58/0.78/1.57, 2.58/3.03/3.45, 2.65/3.06/3.50, 2.66/0.84/1.64, 2.73/0.61/1.25,
+    2.73/2.95/3.29, 2.79/0.78/1.59, 2.80/3.04/3.49, 2.87/2.94/3.27, 2.88/0.56/1.17, 2.93/0.76/1.44, 2.95/3.05/3.43,
+    2.99/0.64/1.23, 3.00/3.01/3.33, 3.05/0.50/1.02, 3.05/2.94/3.22, 3.09/0.39/1.02, 3.21/0.65/1.23, 3.25/0.65/1.26,
+    3.26/3.07/3.44, 3.30/0.68/1.33, 3.31/3.12/3.46, 3.35/0.69/1.57, 3.39/3.23/3.71, 3.39/0.93/1.74, 3.53/0.69/2.15,
+    3.65/0.00/1.62, 3.78/1.04/2.28, 3.90/0.00/1.83, 4.03/0.44/2.28, 4.14/0.00/1.35, 4.27/1.08/2.28, 4.40/0.26/2.28,
+    4.52/0.98/2.28, 4.65/0.64/1.99, 4.77/0.19/1.09, 4.90/0.97/1.67, 5.03/0.85/1.43, 5.15/0.25/0.83, 5.27/1.64/2.28,
+    5.40/1.05/1.75, 5.52/0.73/1.47, 5.65/0.63/1.34, 5.77/0.72/1.37, 5.90/0.68/1.25, 6.03/0.77/1.26, 6.15/0.90/1.37,
+    6.28/0.72/1.11, 6.40/0.83/1.34, 6.53/0.61/1.10, 6.65/0.36/0.95, 6.78/0.90/1.47, 6.90/1.24/1.78, 7.03/0.95/1.42,
+    7.15/1.08/1.47, 7.28/1.19/1.46, 7.41/1.02/1.28, 7.53/1.03/1.27, 7.66/0.83/1.07, 7.78/1.15/1.32, 7.91/1.17/1.37,
+    8.03/0.91/1.11, 8.16/1.00/1.24, 8.28/1.05/1.28, 8.41/0.77/0.97, 8.54/1.15/1.30, 8.66/0.97/1.11, 8.78/1.16/1.29,
+    8.91/1.17/1.29, 9.04/1.18/1.33, 9.16/1.16/1.28, 9.29/0.96/1.10, 9.41/0.87/1.04, 9.54/1.05/1.21, 9.66/1.15/1.26,
+    9.79/1.06/1.18, 9.91/1.11/1.23, 10.54/1.11/1.22, 10.67/0.97/1.10, 10.80/1.11/1.23, 10.91/1.08/1.20, 11.04/1.10/1.22,
+    11.17/1.07/1.18, 11.29/1.05/1.17, 11.42/1.17/1.29, 11.55/1.10/1.24, 11.67/1.13/1.26, 11.80/1.06/1.21, 11.92/0.99/1.12,
+    12.05/1.08/1.26, 12.17/1.04/1.23, 12.29/1.03/1.22, 12.42/0.96/1.13, 12.55/1.02/1.24, 12.67/0.96/1.19, 12.80/0.97/1.22,
+    12.92/1.01/1.29, 13.05/0.94/1.24, 13.17/1.02/1.34, 13.30/1.09/1.43, 13.43/0.79/1.09, 13.55/1.01/1.41, 13.68/0.76/1.19,
+    13.78/0.64/1.23}
+    \draw[blue!40!black,thin] (\x,\a) -- (\x,\b);
+  \foreach \x/\y in {
+    0.32/2.67, 0.79/0.93, 0.79/3.25, 1.12/0.76, 1.13/3.11, 1.38/1.92, 1.38/3.70, 1.59/0.59, 1.59/2.95, 1.77/1.57,
+    1.77/3.46, 1.92/0.83, 1.93/3.05, 2.06/0.83, 2.07/3.04, 2.19/1.21, 2.19/3.25, 2.29/1.39, 2.30/3.34, 2.40/1.05,
+    2.40/3.14, 2.49/0.87, 2.49/3.07, 2.58/1.10, 2.58/3.20, 2.65/3.24, 2.66/1.16, 2.73/0.87, 2.73/3.09, 2.79/1.15,
+    2.80/3.25, 2.87/3.07, 2.88/0.80, 2.93/1.04, 2.95/3.20, 2.99/0.89, 3.00/3.14, 3.05/0.72, 3.05/3.06, 3.09/0.59,
+    3.21/0.86, 3.25/0.89, 3.26/3.20, 3.30/0.95, 3.31/3.27, 3.35/1.24, 3.39/3.47, 3.39/1.29, 3.53/1.42, 3.53/3.79,
+    3.65/0.83, 3.65/4.28, 3.78/5.10, 3.78/1.97, 3.90/0.75, 3.90/5.91, 4.03/1.66, 4.03/6.83, 4.14/0.33, 4.15/7.34,
+    4.27/2.21, 4.28/7.63, 4.40/1.23, 4.40/7.25, 4.52/1.87, 4.52/6.59, 4.65/1.31, 4.65/5.67, 4.77/0.67, 4.78/4.81,
+    4.90/1.32, 4.90/4.27, 5.03/1.14, 5.04/4.02, 5.14/4.05, 5.15/0.54, 5.27/1.96, 5.28/4.39, 5.40/1.40, 5.40/4.62,
+    5.52/1.09, 5.53/4.76, 5.65/0.99, 5.65/4.73, 5.77/1.04, 5.78/4.56, 5.90/0.97, 5.91/4.33, 6.03/1.02, 6.04/4.13,
+    6.15/1.14, 6.15/4.08, 6.28/0.96, 6.28/4.14, 6.40/1.07, 6.40/4.33, 6.53/0.89, 6.53/4.53, 6.65/0.65, 6.66/4.66,
+    6.78/1.19, 6.78/4.71, 6.90/1.51, 6.91/4.59, 7.03/1.20, 7.03/4.32, 7.15/1.27, 7.15/4.01, 7.28/1.31, 7.29/3.72,
+    7.41/1.15, 7.41/3.50, 7.53/1.15, 7.54/3.41, 7.66/0.95, 7.66/3.40, 7.78/1.20, 7.79/3.47, 7.91/1.25, 7.91/3.54,
+    8.03/1.04, 8.03/3.56, 8.16/1.13, 8.16/3.54, 8.28/1.16, 8.28/3.46, 8.41/0.87, 8.41/3.32, 8.54/1.20, 8.54/3.23,
+    8.66/1.06, 8.67/3.14, 8.78/1.22, 8.79/3.11, 8.91/1.21, 8.91/3.12, 9.04/3.15, 9.04/1.25, 9.16/1.20, 9.16/3.18,
+    9.29/1.04, 9.29/3.18, 9.41/0.95, 9.42/3.15, 9.54/3.11, 9.54/1.13, 9.66/1.20, 9.66/3.04, 9.79/1.12, 9.79/2.95,
+    9.91/1.16, 9.92/2.88, 10.04/1.13, 10.04/2.83, 10.17/2.81, 10.17/1.16, 10.29/2.81, 10.29/1.17, 10.41/1.13, 10.41/2.81,
+    10.54/1.16, 10.54/2.82, 10.67/1.03, 10.67/2.80, 10.79/2.79, 10.80/1.16, 10.91/1.14, 10.92/2.76, 11.04/1.16, 11.04/2.74,
+    11.17/2.71, 11.17/1.13, 11.29/1.11, 11.29/2.68, 11.42/1.22, 11.42/2.68, 11.54/2.67, 11.55/1.16, 11.67/1.19, 11.67/2.67,
+    11.80/1.13, 11.80/2.67, 11.92/1.07, 11.92/2.66, 12.05/2.65, 12.05/1.16, 12.17/1.13, 12.17/2.63, 12.29/1.12, 12.30/2.62,
+    12.42/1.06, 12.42/2.60, 12.55/1.13, 12.55/2.59, 12.67/1.07, 12.67/2.57, 12.80/2.56, 12.80/1.10, 12.92/1.15, 12.93/2.56,
+    13.05/1.08, 13.05/2.56, 13.17/1.19, 13.18/2.56, 13.30/1.26, 13.30/2.56, 13.42/2.54, 13.43/0.97, 13.55/1.22, 13.55/2.55,
+    13.68/0.97, 13.68/2.53, 13.78/0.93, 13.78/2.52}
+    \fill[blue!55!black] (\x,\y) circle (1.1pt);
+  \draw[red!75!black,thick] (0.32,1.14) -- (13.95,1.14);
+  \draw (0,0) rectangle (14,8);
+  \draw (0,2.28) -- (14,2.28);
+  \draw[dashed,gray] (3.50,0) -- (3.50,8);
+  \foreach \n/\y in {0/2.46,1000/3.35,2000/4.25,3000/5.14,4000/6.03,5000/6.93,6000/7.82}
+    \draw (0.2,\y) -- (0,\y) node[left] {\n};
+  \foreach \n/\y in {-600/0.15,-300/0.65,0/1.14,300/1.64,600/2.13}
+    \draw (0.2,\y) -- (0,\y) node[left] {$\n$};
+  \foreach \n/\y in {-60/0.15,-30/0.65,0/1.14,30/1.64,60/2.13}
+    \draw (13.8,\y) -- (14,\y) node[right] {$\n$};
+  \foreach \n/\x in {2/0.32,10/2.18,30/3.47,500/5.44,1000/7.52,1500/9.61,2000/11.70,2500/13.81}{
+    \draw (\x,0.15) -- (\x,0) node[below] {\n};
+    \draw (\x,2.28) -- (\x,2.43);}
+  \node at (7,-0.75) {$\ell$};
+  \node[rotate=90] at (-1.2,5.2) {$\mathcal{D}_\ell^{TT}\ [\mu\mathrm{K}^2]$};
+  \node[rotate=90] at (-1.2,1.14) {$\Delta\mathcal{D}_\ell^{TT}$};
+\end{tikzpicture}
+\caption{« Spectre de puissance » mesuré par Planck (A\&A 594, A13 (2016)) : points de mesure, prédiction ajustée du modèle (en rouge) et, en bas, écarts au modèle.}
+\label{fig:planck}
+\end{figure}
+
+\section{\texorpdfstring{$\Lambda$-CDM}{Lambda-CDM}}
+
+\subsection{6 paramètres libres}
+
+\video{00:39:19}On comprend aujourd'hui cette courbe dans le cadre du modèle $\Lambda$-CDM. Ce modèle n'est pas absolument parfait (il y a notamment la tension de Hubble, voir plus loin), mais la ligne rouge qui passe par les points est là encore une prédiction, ajustée avec seulement \emph{$6$ paramètres libres}, moyennant les hypothèses du modèle.
+
+\video{00:40:39}Le premier pic s'explique par un horizon acoustique, ou \emph{échelle acoustique}, lié aux oscillations du plasma primordial. Pour osciller, il faut un moteur et une force de rappel, comme pour une masse au bout d'un ressort. Dans l'univers primordial, ces rôles sont tenus par :
+\begin{itemize}
+  \item la \textbf{gravitation}, force motrice, qui tend à accroître les surdensités (instabilité gravitationnelle) ;
+  \item la \textbf{pression de radiation}, force de rappel, due à la diffusion des photons sur les électrons : une surdensité s'échauffe, ses photons sont un peu plus nombreux et un peu plus énergétiques, et leur pression supérieure repousse la matière qui tente de se condenser.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[thick] (-0.8,0) -- (0.8,0);
+  \foreach \x in {-0.6,-0.3,0,0.3,0.6} \draw (\x,0) -- (\x+0.15,0.2);
+  \draw (0,0) -- (0,-0.3) -- (0.15,-0.4) -- (-0.15,-0.6) -- (0.15,-0.8) -- (-0.15,-1.0) -- (0.15,-1.2) -- (-0.15,-1.4) -- (0,-1.5) -- (0,-1.7);
+  \node[right] at (0.35,-0.85) {$k$};
+  \fill[gray!70!black] (-0.3,-2.1) rectangle (0.3,-1.7);
+  \draw[->,thick] (1.0,-1.6) -- (1.0,-2.6);
+  \node[draw,ellipse,inner sep=4pt] at (4.6,-1.4) {$\gamma+e^-\to\gamma+e^-$};
+\end{tikzpicture}
+\caption{Analogie du ressort de raideur $k$ ; la diffusion à l'origine de la pression de radiation.}
+\end{figure}
+
+\video{00:43:10}Sous ce double effet, des oscillations se mettent en place. Ce sont des ondes de surdensité, l'équivalent d'ondes sonores (le son dans l'air n'est pas autre chose), d'où le nom d'échelle acoustique. Elles se propagent à la vitesse du son dans le plasma, qui dépend de sa température et de sa densité, connues à chaque instant.
+
+\video{00:44:32}On peut donc intégrer cette vitesse depuis $t=0$ jusqu'à $t=380\,000$~ans, moment où les atomes se forment : la matière devient neutre, il n'y a plus de pression de radiation, les photons s'échappent. La distance ainsi parcourue par l'onde principale correspond au premier pic. Le premier pic est l'onde de \emph{compression}, le deuxième la première onde de \emph{raréfaction} après le rebond, et ainsi de suite. Les pics impairs ($1$, $3$, $5$) correspondent aux ondes de compression, les pics pairs aux ondes de raréfaction.\footnote{NdR : à \vlien{00:46:53}, le professeur dit « les pics impairs à la raréfaction » ; il s'agit d'un lapsus pour « pairs ».}
+
+\video{00:47:09}Parmi les paramètres libres figurent :
+\begin{itemize}
+  \item $\Omega_{\text{baryoniques}}$, la densité baryonique ;
+  \item $\Omega_{\text{totale}}$, la densité de matière totale, incluant la \emph{matière noire} ;
+  \item l'opacité à la réionisation ;
+  \item l'échelle acoustique, sous forme d'un angle $\theta$.
+\end{itemize}
+
+\video{00:47:50}Les photons sont couplés aux électrons, et les électrons aux baryons (les noyaux), simplement parce qu'ils sont chargés : toute surdensité d'électrons s'accompagne d'une surdensité de protons, et réciproquement. La pression de radiation qui réduit l'une réduit donc aussi l'autre, et les fluctuations prédites dépendent de la quantité de baryons.
+
+\video{00:49:09}On connaît par ailleurs l'existence de ce que l'on appelle la matière noire : un effet gravitationnel, comme s'il y avait de la matière qui pèse, mais n'interagit pas (ou très peu) autrement que par la gravité. Elle rajoute du poids à la masse qui oscille, donc creuse les surdensités, mais ne participe pas au gommage des variations de densité par la pression de radiation, puisque les photons n'interagissent pas avec elle. La matière standard subit les deux effets, la matière noire un seul. Leur poids relatif change donc la forme et la hauteur des pics.
+
+\video{00:50:32}L'\emph{opacité à la réionisation} tient compte des premières étoiles. Leur rayonnement UV réionise les atomes proches, et la lumière recommence à interagir. Cela ne réisotropise pas tout, mais gomme un peu les fluctuations de température. Comme il est difficile de prédire exactement comment se sont formées ces étoiles (rythme, distribution spatiale), l'effet est traité par un seul paramètre : la probabilité d'interaction des photons sur la ligne de visée.
+
+\video{00:52:36}Le paramètre lié à l'échelle acoustique est l'angle $\theta$ sous lequel on voit le pic principal. C'est par lui, via la géométrie, qu'intervient le lien avec la constante cosmologique. L'horizon acoustique est une taille physique ; reste à savoir sous quel angle on la voit. Dans un espace plat, c'est facile : $\tan\theta$ est le rapport de cette taille à la distance. Mais si l'univers est sphérique ou hyperbolique, les lignes droites se rapprochent ou s'écartent. Sur une sphère, deux droites qui partent parallèles de l'équateur vers le nord se rapprochent, ce qui change les angles.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \coordinate (O) at (2.2,-3.2);
+  \draw[very thick] (-0.1,-0.12) -- (0.55,0.12);
+  \draw (-0.1,-0.12) -- (O) (0.22,0) -- (O) (0.55,0.12) -- (O);
+  \fill (O) circle (1.5pt);
+  \draw (1.42,-2.14) to[bend left=25] (1.64,-2.05);
+  \node[right] at (1.65,-1.95) {$\theta$};
+  \begin{scope}[xshift=6cm,yshift=-1.6cm]
+    \draw (0,0) circle (1.4);
+    \draw (-1.4,0) to[bend right=14] (1.4,0);
+    \draw[thick] (-0.13,-0.19) to[bend left=4] (0,1.4);
+    \draw[thick] (0.15,-0.19) to[bend right=4] (0,1.4);
+    \draw[very thick] (0,1.4) -- (0.25,1.8);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, l'angle $\theta$ sous lequel est vue une taille donnée dans un espace plat ; à droite, sur une sphère, deux droites parallèles à l'équateur se rapprochent vers le nord.}
+\end{figure}
+
+\noindent Dans le modèle, l'univers est supposé plat, ce qui nécessite une certaine densité attribuée à l'énergie noire.
+
+\video{00:55:12}Il faut mesurer ce que représente un tel ajustement : la courbe est un calcul, avec des paramètres libres que l'on mesure ainsi, et porte sur le spectre de puissance de fluctuations à $10^{-5}$ près d'un univers homogène. On pourrait objecter qu'il est facile d'ajuster une courbe avec des paramètres. Mais si les pics étaient de simples gaussiennes, il faudrait pour chacun une position, une largeur et une hauteur, soit déjà $3\times 7=21$ paramètres. Ici, le modèle calcule tout, y compris la forme des pics, avec $6$ paramètres. Il y a donc des chances que l'interprétation des pics soit la bonne.
+
+\subsection{Paramètres mesurés par Planck}
+
+\video{00:57:45}Du seul spectre de puissance, Planck tire les valeurs suivantes, rapportées à la densité critique, c'est-à-dire celle qui rend l'univers géométriquement plat ($k=0$ dans la métrique de Robertson-Walker, hypothèse du modèle) :
+\[
+\Omega_{\text{baryoniques}}\to 4.9\,\%,\qquad
+\text{matière noire \fbox{non baryonique} : } 26.8\,\%,\qquad
+\Omega_\Lambda = 68.3\,\% .
+\]
+La mesure du spectre est si fine que l'ajustement est très précis : changer un tout petit peu un de ces paramètres suffit à dégrader l'accord. Mais la conclusion est un peu embêtante : qu'est-ce que la matière noire non baryonique, et qu'est-ce que l'énergie associée à $\Lambda$ ?
+
+\subsection{\texorpdfstring{$\Lambda$}{Lambda}}
+
+\video{01:00:06}Dans les équations de la relativité générale, il existe une constante cosmologique, qui n'est prédite par rien et pourrait valoir n'importe quoi ; pourquoi pas cette valeur-là ? On viendrait alors simplement de la mesurer. Certains aimeraient plutôt la relier à l'énergie du vide. Mais avec la valeur à laquelle on s'attend spontanément en théorie quantique, l'effet serait dévastateur et l'univers ne ressemblerait pas du tout à ce que l'on observe.
+
+\video{01:01:12}La conclusion est peut-être que l'énergie du vide, concept qui n'est pas forcément bien maîtrisé, ne gravite pas, c'est-à-dire qu'elle n'est pas une énergie au même titre que celle qui entre dans le $T_{\mu\nu}$ de l'équation d'Einstein :
+\[
+\douteux{G_{\mu\nu}}=\frac{8\pi G}{c^4}\,T_{\mu\nu}.
+\]
+Le statut de l'énergie de point zéro des champs quantiques vis-à-vis de la gravitation n'est pas du tout clair. Puisque $\Lambda$ existe dans la relativité générale, il ne paraît pas nécessaire, de l'avis du professeur, d'aller chercher autre chose que l'on ne comprend pas ; mais il y a des débats.
+
+\section{Matière noire}
+
+\video{01:02:25}La matière non baryonique est une question plus délicate, car il s'agit de matière qui interagit de façon standard avec la gravitation. Dans le spectre, elle joue sur le rapport entre les pics pairs et les pics impairs, donc essentiellement entre le premier et le deuxième.
+
+\video{01:02:58}Elle est aussi apparue en astrophysique pour d'autres raisons :
+\begin{itemize}
+  \item \textbf{Vera Rubin} : courbe de rotation des galaxies. Avec la masse baryonique connue, les étoiles en périphérie vont beaucoup trop vite sur leur orbite pour rester liées à la galaxie. Il doit donc y avoir une masse que l'on ne voit pas, qui creuse le potentiel gravitationnel et retient ces étoiles.
+  \item \textbf{Zwicky} : déjà bien avant, dans les années~30, des calculs d'équilibre (viriel) dans les amas de galaxies semblaient indiquer plus de gravitation que ne le laissait déduire la lumière observée.
+\end{itemize}
+La mesure sur la rotation de la galaxie est plus prégnante : dans un amas, on peut toujours invoquer de la matière mal vue, comme de la poussière froide ; dans la galaxie, il est plus difficile de cacher une matière ordinaire.
+
+\video{01:05:30}Une première possibilité est que l'on ne comprenne pas si bien la gravitation. La relativité générale marche très bien à l'échelle du système solaire, mais il faut peut-être modifier les lois à plus grande échelle ou à des accélérations plus faibles. Il existe de nombreuses tentatives, parfois motivées théoriquement, le plus souvent phénoménologiques, par exemple en remplaçant $1/R^2$ par $1/R^{2+\alpha}$. Encore faut-il que le modèle reste cohérent et ne cesse pas d'expliquer, par exemple, l'avance du périhélie de Mercure.
+
+\video{01:06:40}L'autre possibilité est qu'une partie de la matière nous soit inconnue : une matière exotique, c'est-à-dire un type de champ que l'on ne connaît pas. Les contraintes sont fortes, car il ne faut pas perturber la nucléosynthèse primordiale. Celle-ci est contrôlée par la densité d'énergie relativiste à une température donnée, qui pilote le taux d'expansion ; changer ce taux changerait le nombre de neutrons disponibles pour faire de l'hélium. Il reste néanmoins de la place pour une matière qui interagirait sans perturber la nucléosynthèse.
+
+\subsection{WIMP}
+
+\video{01:07:33}Les modèles de type \emph{WIMP} (\emph{Weakly Interacting Massive Particle}) sont assez alléchants d'un point de vue phénoménologique. Il s'agirait de particules massives interagissant par l'interaction faible, qui se découpleraient (\emph{freeze-out}) suffisamment tard pour ne pas être complètement diluées par le facteur de Boltzmann à l'équilibre\footnote{NdR : c'est l'inverse. Pour échapper à la suppression de Boltzmann, le découplage doit se produire suffisamment \emph{tôt}, comme le professeur le dit d'abord avant de se reprendre.}, et dont les reliques seraient présentes aujourd'hui. Le découplage intervient quand le taux d'interaction devient comparable au taux d'expansion :
+\[
+\Gamma\sim H,\qquad \Gamma = n\langle\sigma v\rangle .
+\]
+Or une section efficace typique de l'interaction faible conduit, presque magiquement, à la quantité de matière noire observée. De nombreuses expériences cherchent à détecter ces particules, mais pour l'instant on n'a absolument aucun signal.
+
+\subsection{Axion, SQM}
+
+\video{01:09:33}Il y a d'autres modèles, comme l'\emph{axion}, ou encore la \emph{SQM} (\emph{Strange Quark Matter}), matière de quarks étranges, dont l'idée date des années~70 (Witten, etc.)\footnote{NdR : l'idée est généralement attribuée à Bodmer (1971) ; l'article de Witten date de 1984.} et que cherche notamment un détecteur au développement duquel participe le professeur. L'hypothèse est que l'état fondamental de la matière baryonique ne soit pas les nucléons. Le neutron est formé d'un quark up et de deux quarks down, le proton de deux up et d'un down, et il existe trois familles de quarks : up et down, charm et strange, top et beauty (ou bottom).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node[draw,circle,inner sep=2pt,minimum size=6mm] at (0,0) {$n$};
+  \node[draw,circle,inner sep=2pt,minimum size=6mm] at (1,0) {$p$};
+  \foreach \q/\y in {u/-0.7,d/-1.2,d/-1.7} \node at (0,\y) {$\q$};
+  \foreach \q/\y in {u/-0.7,u/-1.2,d/-1.7} \node at (1,\y) {$\q$};
+  \begin{scope}[xshift=3.6cm,yshift=-0.3cm]
+    \node at (0,0) {$\begin{pmatrix}u\\[8pt] d\end{pmatrix}$};
+    \node at (1.3,0) {$\begin{pmatrix}c\\[8pt] s\end{pmatrix}$};
+    \node at (2.6,0) {$\begin{pmatrix}t\\[8pt] b\end{pmatrix}$};
+    \draw[blue!60!black,thick] plot[smooth cycle,tension=0.7] coordinates {(-0.25,0.62) (0.2,0.6) (0.5,0.1) (1.25,-0.05) (1.65,-0.4) (1.2,-0.72) (0.2,-0.68) (-0.28,-0.45) (-0.35,0.1)};
+  \end{scope}
+  \node[draw,ellipse,blue!60!black,text=black,inner sep=4pt] at (9,-0.3) {$u,d,s$};
+\end{tikzpicture}
+\caption{Contenu en quarks du neutron et du proton, familles de quarks, et constituants $u,d,s$ de la matière étrange.}
+\end{figure}
+
+\video{01:11:05}Il faut trois quarks pour former un singulet de couleur, par exemple un up, un down et un strange. À trois seulement, l'ensemble ne serait pas stable ; mais avec un grand nombre de quarks, de l'ordre de $100\,000$, et autant de $u$, de $d$ et de $s$, on pourrait obtenir une matière plus stable que la matière baryonique ordinaire. Formée avant le début de la nucléosynthèse, elle ne la perturberait pas, et pourrait constituer la matière noire sans faire appel à une matière exotique : ce ne sont que des quarks du modèle standard, dans un état particulier.
+
+\video{01:12:12}On pourrait retrouver cette matière dans les étoiles à neutrons. Certaines seraient des étoiles de quarks, dont le cœur est un plasma de quarks et de gluons comprenant le quark étrange. Leur taille serait plus petite pour une même masse, ce que l'on essaie d'observer.
+
+\video{01:12:52}En résumé, l'origine du CMB est parfaitement bien comprise, ainsi que l'idée générale du refroidissement et de l'expansion. Le CMB est observé avec une précision folle, et ses structures s'expliquent dans un modèle finalement très simple, avec seulement six paramètres libres. Mais la conclusion est qu'il doit y avoir de la matière noire et une constante cosmologique.
+
+\section{Tension de Hubble}
+
+\video{01:13:59}Le CMB est une photo de l'univers à $t=380\,000$~ans. On en tire aussi le taux d'expansion à ce moment-là, et on en déduit le paramètre de Hubble maintenant :
+\[
+H=\frac{\dot a}{a}\;\longrightarrow\; H_0 .
+\]
+C'est une vitesse divisée par une distance, puisque la vitesse d'éloignement des galaxies est proportionnelle à leur distance. Or les deux déterminations diffèrent :
+\begin{align*}
+\text{CMB} &\longrightarrow \underline{67}~\mathrm{km/s/Mpc}\\
+\text{mesure locale (SNe, Céphéides)} &\longrightarrow 73~\mathrm{km/s/Mpc}
+\end{align*}
+Ce n'est déjà pas mal, mais les mesures sont aujourd'hui tellement précises que cet écart représente, pense-t-on, un conflit.
+
+\subsection{\texorpdfstring{$\Lambda$}{Lambda} variable}
+
+\video{01:16:17}Cet écart fait dire à certains que $\Lambda$ serait \emph{variable}. Mais alors, par définition, ce n'est plus une constante cosmologique \douteux{(C.C.)}. De nombreux modèles prédisent ce genre d'effet, en liant la constante cosmologique à autre chose ou en la remplaçant : on évoque par exemple une matière à masse négative, ou le modèle Janus de Jean-Pierre Petit. Ces idées alternatives restent malheureusement souvent bien plus qualitatives que quantitatives : aucun de ces modèles ne reproduit aujourd'hui les sept pics par un calcul prédictif avec la précision observée.
+
+\video{01:18:06}On parle de \emph{tension} plutôt que de conflit. Elle donne de la place pour des modifications plus ou moins substantielles des idées générales qui sous-tendent le modèle : c'est de la recherche en cours. Mais il se pourrait aussi, tout simplement, que la mesure locale soit biaisée.
+
+\subsection{Céphéides}
+
+\video{01:18:40}La vitesse d'éloignement d'une galaxie est assez facile à obtenir : on repère des raies dont on connaît la fréquence d'émission, on les compare à la fréquence observée et on en déduit le facteur Doppler. La difficulté est la distance. En portant la vitesse $v$ en fonction de la distance $D$, on obtient une droite dont la pente est le facteur de Hubble. Si l'on sous-estime les distances, on surestime la pente ; une sous-estimation de la distance des objets locaux pourrait donc expliquer le désaccord.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \begin{scope}
+    \fill (0,0) circle (1.5pt);
+    \draw[dashed] (0,0) -- (0.65,2.3);
+    \fill (0.65,2.3) circle (1.5pt);
+    \draw[->,thick] (0.65,2.3) -- (0.83,2.95) node[right] {$v$};
+    \node[right] at (0.4,1.1) {$D$};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \draw[->] (-0.4,0) -- (3.6,0) node[below] {$D$};
+    \draw[->] (0,-0.3) -- (0,3.1) node[left] {$v$};
+    \draw[thick] (0,0) -- (2.8,2.75);
+    \draw[thick] (0,0) -- (3.2,2.3);
+    \foreach \x in {0.6,1.0,1.6,1.9,2.5} \fill (\x,{\x*2.75/2.8}) circle (1.5pt);
+    \foreach \x in {0.7,1.2,1.9} \fill (\x,{\x*2.3/3.2}) circle (1.5pt);
+  \end{scope}
+  \begin{scope}[xshift=8.3cm,yshift=1.3cm]
+    \draw[thick] plot[smooth,domain=0:4.2,samples=60] (\x,{0.5*sin(\x*165)});
+    \node at (2.1,1.3) {\underline{Céphéides}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Vitesse d'éloignement et distance d'une galaxie ; droite $v(D)$, dont la pente est surestimée si les distances sont sous-estimées ; variation périodique de la luminosité d'une céphéide.}
+\end{figure}
+
+\video{01:20:11}Le premier barreau de l'échelle des distances est constitué par les \emph{céphéides}, étoiles dont la période de variation dépend de la luminosité intrinsèque. La période, facile à mesurer, donne la luminosité intrinsèque ; en la comparant à la luminosité observée, on en déduit la distance. Facile sur le papier, mais deux questions se posent :
+\begin{itemize}
+  \item La relation est bien calibrée pour les céphéides proches. Mais celles de galaxies plus lointaines, dont on voit la lumière d'il y a un milliard d'années par exemple\footnote{NdR : les céphéides ne sont observées individuellement que jusqu'à quelques dizaines de mégaparsecs, soit une centaine de millions d'années-lumière environ.}, se comportent-elles exactement comme celles du temps présent ? Sans doute, mais avec quelle précision ?
+  \item Mesure-t-on bien la luminosité apparente ? Au milieu d'une galaxie, la lumière d'une céphéide peut être contaminée par celle des étoiles voisines. On surestime alors sa luminosité et, la période étant connue, on sous-estime sa distance, ce qui va exactement dans le sens du désaccord.
+\end{itemize}
+
+\video{01:22:57}Il faut donc se méfier des annonces médiatiques de révolutions qui mettraient à plat tout ce que l'on sait. Il s'agit de petits écarts, de tensions intéressantes parce qu'elles montrent qu'il y a des choses que l'on ne comprend pas bien : lois fondamentales, ingrédient majeur du modèle cosmologique (comme une énergie noire variable), ou subtilités dans le fonctionnement des céphéides ou des supernovæ de type~Ia.
+
+\subsection{Accélération de l'expansion et homogénéité}
+
+\video{01:23:48}C'est par les supernovæ de type~Ia que l'on a initialement découvert l'accélération de l'expansion :
+\[
+\fbox{SN\,Ia}\;\longrightarrow\;\text{accélération de l'expansion de l'univers.}
+\]
+Cette découverte a valu un prix Nobel en 2011. Le professeur se dit néanmoins très prudent : cette universalité repose sur des hypothèses sous-jacentes, et des gens sérieux remettent par exemple en cause l'isotropie de l'expansion.
+
+\video{01:25:16}Depuis le début, on suppose que l'univers est homogène et isotrope à grande échelle. Mais prendre la densité moyenne et la faire évoluer comme si tout était homogène n'équivaut pas à faire évoluer l'univers avec ses inhomogénéités, puis à refaire la moyenne : la gravitation est non linéaire. On fait donc des hypothèses dont on sait qu'elles sont fausses, mais qui, globalement, sont justes ; jusqu'à quelle précision, c'est très difficile à évaluer, et tout un programme de recherche s'y consacre. L'homogénéité à grande échelle elle-même ne fait pas de doute : le CMB est homogène à $10^{-5}$ ou $10^{-6}$ près.
+
+\video{01:27:26}Il n'est pas exclu que se cachent là les premiers signes d'une révolution. Mais celle-ci devra expliquer la nucléosynthèse primordiale, dans les mêmes termes (un univers plus chaud, plus dense, à l'équilibre thermodynamique) et avec un degré de précision au moins égal.
+
+\video{01:28:07}Autre piste : si notre région de l'univers est particulièrement sous-dense par rapport à la moyenne à plus grande échelle, son expansion est plus rapide que la moyenne, puisque la densité de masse s'oppose à l'expansion par gravitation. On mesurerait alors localement un $H_0$ plus grand que celui du CMB, époque où l'univers était encore très homogène, avant la croissance des instabilités gravitationnelles. C'est exactement ce que l'on observe. Toutes ces approches ne se valent pas, mais toutes valent la peine d'être creusées.
+
+\section{L'énergie des étoiles}
+
+\subsection{La source d'énergie du Soleil}
+
+\video{01:30:00}On quitte l'univers primordial avec le CMB : les photons sont partis, l'univers est de plus en plus froid et de moins en moins dense. Heureusement, les instabilités gravitationnelles ramènent la matière vers elle-même. Le gaz se rassemble, des structures se forment et, pour finir, des étoiles, qui vont continuer l'aventure de la nucléosynthèse.
+
+\video{01:31:04}Tout le monde sait aujourd'hui que les étoiles fonctionnent comme des réacteurs nucléaires, mais on ne le sait pas depuis si longtemps. À la fin du XIX\textsuperscript{e}~siècle, on ignorait la source d'énergie du Soleil, dont la puissance rayonnée est considérable : $4\cdot10^{33}$~erg/s (un erg vaut $10^{-7}$~joule), soit $4\cdot 10^{40}$~J/s environ.\footnote{NdR : $4\cdot 10^{33}$~erg/s font $4\cdot10^{26}$~J/s, et non $4\cdot10^{40}$~J/s.} Connaissant ce rythme, on peut estimer au bout de combien de temps le Soleil aura épuisé son énergie, suivant la source supposée.
+
+\video{01:33:02}On connaissait alors deux sources d'énergie : la combustion, avec l'énergie chimique typique en kilojoules par mole, et la gravitation, un corps qui se contracte s'échauffant et rayonnant. On trouve ainsi quelques dizaines de millions d'années. Or on savait, après un long débat et essentiellement par des études géologiques, que la Terre avait au moins cent millions, voire un milliard d'années. Ce conflit majeur a mis beaucoup de temps à être résolu.
+
+\subsection{1920 : Eddington}
+
+\video{01:35:03}En 1920, Eddington remarque que quatre fois la masse du proton (environ $1$~GeV, plus précisément $938$~GeV\footnote{NdR : lire $938$~MeV.}), c'est un tout petit peu plus que la masse de l'hélium~4. Jean Perrin a fait la même remarque indépendamment, et même avant, semble-t-il.
+\[
+\fbox{$4\,m_p > m_{{}^4\mathrm{He}}$}\;\longrightarrow\;\Delta m\,c^2,\qquad E=mc^2 .
+\]
+On sait depuis une quinzaine d'années que $E=mc^2$ : convertir ce défaut de masse en énergie permettrait d'en récupérer beaucoup. D'où l'idée d'une origine nucléaire.
+
+\subsection{Barrière coulombienne}
+
+\video{01:36:18}Mais on ne connaît à ce moment-là aucun mécanisme nucléaire, et la fusion de deux protons ($p+p$) se heurte à la \emph{barrière coulombienne} : la force de répulsion
+\[
+F=\frac{e^2}{4\pi\varepsilon_0 r^2}
+\]
+est absolument colossale à l'échelle des noyaux, $10^{-15}$~m.
+
+\video{01:37:25}Le terme de barrière se comprend en traçant le potentiel en fonction de $r$, un proton étant placé au centre. Le potentiel coulombien, en $1/r^2$, monte très haut quand $r$ diminue.\footnote{NdR : le potentiel coulombien varie en $1/r$ ; c'est la force qui varie en $1/r^2$.} À très courte distance, typiquement $10^{-15}$~m, les forces nucléaires (la force forte, sait-on maintenant) assurent la cohésion du noyau et le stabilisent. Mais pour en arriver là, il faut franchir la barrière, et l'on ne connaît pas de mécanisme capable de la surmonter. Cette objection judicieuse met le doigt sur la clé du problème.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (-0.5,0) -- (5,0) node[below right] {$r$};
+  \draw[->] (0,-0.2) -- (0,2.9);
+  \draw (0.35,0.08) -- (0.35,-0.08) node[below] {$10^{-15}$ m};
+  \draw[thick] (0.3,0) -- (0.42,4.2);
+  \draw[thick] plot[smooth] coordinates {(0.56,4.2) (0.6,3.2) (0.7,2.3) (0.9,1.6) (1.3,1.0) (2.0,0.55) (3.0,0.25) (4.6,0.05)};
+  \draw[dotted,thick] (0.49,4.25) -- (0.49,4.7);
+  \fill[blue!60!black] (0.12,2.2) circle (1.8pt);
+  \draw[->,blue!60!black] (1.1,2.2) -- (0.22,2.2);
+  \node[right,font=\small] at (1.1,2.2) {effet tunnel};
+\end{tikzpicture}
+\caption{Barrière coulombienne et sa traversée par effet tunnel.}
+\end{figure}
+
+\subsection{1928 : effet tunnel}
+
+\video{01:38:45}En 1928, la mécanique quantique est là et l'on découvre l'effet tunnel, ce qui change tout : si le Soleil brille, c'est grâce à l'effet tunnel. Il permet de traverser la barrière coulombienne sans la surmonter. L'état de position du proton est en effet décrit par une fonction d'onde qui a une certaine extension ; l'état d'un système quantique est une combinaison linéaire d'une base d'états :
+\[
+|\psi\rangle=\int \psi(x)\,|x\rangle\,\mathrm{d}x .
+\]
+Il y a donc une certaine probabilité de faire fusionner les deux protons sans disposer de l'énergie colossale qui serait autrement rédhibitoire.
+
+\video{01:41:02}Ce problème ne se présente pas dans la nucléosynthèse primordiale : on y fait fusionner un proton avec un neutron ($p+n$) pour former le deutérium, et le neutron est neutre. Dans le cœur du Soleil, en revanche, il n'y a pas de neutron du tout.
+
+\video{01:41:34}C'est Gamow qui montre que l'effet tunnel permet à deux protons de fusionner même si l'énergie thermique est inférieure à la barrière coulombienne. Avec une énergie thermique suffisante, on passerait par-dessus la barrière, mais si le Soleil était aussi chaud, cela se verrait.
+
+\section{Quelques noms et quelques dates}
+
+\video{01:42:05}\textbf{1938--1939 : Hans Bethe.} Calcul détaillé de la \emph{chaîne proton-proton}, c'est-à-dire de la fusion des protons, et du \emph{cycle CNO}, qui seront vus plus loin dans le cours. Il reçoit le prix Nobel en 1967. Von~Weizsäcker propose lui aussi le cycle CNO, indépendamment.
+
+\video{01:43:19}\textbf{1946 : Gamow.} Il propose le modèle de l'univers primitif dense et chaud, le Big Bang. On connaissait l'expansion depuis les années~20 (Friedmann, Lemaître), mais c'est Gamow qui a l'idée de la \emph{synthèse des noyaux légers} dans cet univers primitif. Il pensait même que tous les noyaux pouvaient y être faits. On a vu que la nucléosynthèse primordiale s'arrête en fait à l'hélium~4, avec une trace de lithium~7, faute notamment de noyau stable à $5$ ou $8$~nucléons ; on ne le savait pas encore à ce moment-là.
+
+\video{01:45:00}\textbf{1948 : $\alpha,\beta,\gamma$} (Alpher, Bethe, Gamow). Article très célèbre, dont l'histoire est amusante : le travail est celui d'Alpher, étudiant de Gamow. Bethe n'y a pas du tout participé ; comme il travaillait dans le même genre d'idées, son nom a été ajouté, sans le lui dire, pour obtenir « Alpha, Bêta, Gamma ».
+
+\video{01:45:56}\textbf{1948 : Alpher, Herman.} Ils calculent l'abondance de He dans la nucléosynthèse primordiale et prédisent un CMB, relique de l'univers primordial envisagée par Gamow, à $5$~K. Comparée aux $2.7$~K mesurés, cette prédiction de 1948 est assez impressionnante. Pour eux aussi, tous les noyaux sont produits dans la nucléosynthèse primordiale.
+
+\video{01:47:07}\textbf{1957 : B$^2$FH} (Burbidge, Burbidge, Fowler, Hoyle). C'est l'article fondateur de la nucléosynthèse, où il y a essentiellement tout : les éléments légers sont faits dans l'univers primordial, les autres noyaux dans les étoiles, à partir du carbone. Les deux Burbidge étaient mari et femme ; Fowler est un des grands noms de l'astrophysique nucléaire.
+
+\section{Fred Hoyle et la réaction \texorpdfstring{$3\alpha$}{3 alpha}}
+
+\video{01:48:13}Le coup de génie de Fred Hoyle (1953--1954) est de comprendre que, dans les étoiles, on peut aller au-delà de l'hélium et former les noyaux de numéro atomique\footnote{NdR : $A$ est le nombre de masse, et non le numéro atomique.} $A>12$, à partir de ${}^{12}\mathrm{C}$, par la réaction triple alpha :
+\[
+\fbox{$3\alpha$}:\qquad
+\underset{{}^4\mathrm{He}}{\alpha}+\underset{{}^4\mathrm{He}}{\alpha}\longrightarrow {}^{8}\mathrm{Be}\ (10^{-17}~\mathrm{s}),
+\qquad
+{}^{8}\mathrm{Be}+\alpha\longrightarrow{}^{12}\mathrm{C}.
+\]
+Le béryllium~8 se casse presque aussitôt formé : sa durée de vie\footnote{NdR : la demi-vie mesurée est d'environ $8\cdot10^{-17}$~s, soit plutôt $10^{-16}$~s en ordre de grandeur.} est de $10^{-17}$~s. Mais si, pendant ce temps extrêmement court, un autre $\alpha$ parvient à s'y coller, on arrive au carbone~12, bien stable, à partir duquel on peut aller plus loin.
+
+\video{01:50:41}Hoyle comprend que la réaction
+\[
+{}^{8}\mathrm{Be}+\alpha\longrightarrow{}^{12}\mathrm{C}+\gamma
+\qquad\text{\emph{doit avoir une résonance}.}
+\]
+Le taux de réaction calculé spontanément est en effet trop faible pour expliquer la présence de carbone. Or la nucléosynthèse primordiale s'arrête à l'hélium, et la fusion des protons dans le Soleil aussi. Si les étoiles ne savaient pas fabriquer de carbone, ce serait terminé ; or il y a manifestement du carbone, de l'azote et de l'oxygène dans l'univers. La réaction doit donc avoir lieu, et il faut pour cela un coup de pouce de la physique nucléaire.
+
+\video{01:51:37}Sur le diagramme d'énergie, ${}^{8}\mathrm{Be}+\alpha$ se trouve plus haut que le carbone~12 : la fusion conduit à un état plus stable et libère la différence d'énergie. Le carbone possède un niveau excité à $4.44$~MeV, qui donne une raie du carbone bien connue, et un autre à $7.65$~MeV. La résonance vient de ce qu'un niveau excité du carbone se trouve à une énergie très proche de celle de ${}^{8}\mathrm{Be}+\alpha$ : quantiquement, cette proximité dope la réaction.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (-1.6,-0.6) -- (-1.6,4.6) node[right] {$E$};
+  \draw[thick] (0.4,2.95) -- (2.5,2.95) node[midway,above] {$7.370$};
+  \node[left] at (0.4,2.95) {${}^{8}\mathrm{Be}+\alpha$};
+  \draw[thick] (3.4,2.6) -- (6.4,2.6) node[right] {$4.44$ MeV};
+  \draw[thick] (3.4,3.7) -- (6.4,3.7) node[right] {$7.65$ MeV};
+  \draw[thick] (3.4,0) -- (6.1,0);
+  \node[below] at (3.5,-0.05) {${}^{12}\mathrm{C}$};
+  \node[below] at (4.9,-0.05) {$7.162$};
+  \draw[->] (6.0,2.6) -- (6.0,0.03);
+  \draw[<->] (2.65,2.6) -- (2.65,2.95);
+  \node[right] at (2.65,2.78) {$\Delta E$};
+  \node[draw,ellipse,inner sep=3pt] (dE) at (1.4,1.4) {$0.31$ MeV};
+  \draw[->] (2.6,2.5) -- (dE);
+\end{tikzpicture}
+\caption{Diagramme d'énergie dessiné au tableau pour ${}^{8}\mathrm{Be}+\alpha$ et ${}^{12}\mathrm{C}$.}
+\label{fig:hoyle}
+\end{figure}
+
+\noindent Les énergies indiquées sont $7.370$~MeV pour ${}^{8}\mathrm{Be}+\alpha$ et $7.162$~MeV pour ${}^{12}\mathrm{C}$ ; en ajoutant $4.44$~MeV à cette dernière, on arriverait quasiment à la hauteur de ${}^{8}\mathrm{Be}+\alpha$.\footnote{NdR : ce raisonnement et la figure~\ref{fig:hoyle} sont erronés ($7.162+4.44=11.60\neq 7.370$). La résonance n'est pas le niveau à $4.44$~MeV mais celui à $7.65$~MeV. Comptées depuis le fondamental de ${}^{12}\mathrm{C}$, les énergies sont $0$ (${}^{12}\mathrm{C}$), $4.44$~MeV, environ $7.37$~MeV (${}^{8}\mathrm{Be}+\alpha$) et $7.65$~MeV : l'écart utile est $7.65-7.37\simeq0.28$~MeV. La valeur $7.162$~MeV est l'énergie libérée par la réaction suivante, ${}^{12}\mathrm{C}+\alpha\to{}^{16}\mathrm{O}$.}
+
+\video{01:54:28}À cette époque, on ignorait l'existence de ce niveau excité. Hoyle le prédit parce qu'il existe du carbone dans l'univers, et il va jusqu'à donner l'écart d'énergie nécessaire pour obtenir le bon taux de réaction : $\Delta E = 0.31$~MeV. En 1957, Cook, Fowler, Lauritsen et Lauritsen trouvent, par des mesures de physique nucléaire,
+\[
+\underline{\Delta E=0.33~\mathrm{MeV}}.
+\]
+C'est absolument magistral.
+
+\video{01:55:55}Fowler a eu le prix Nobel, Hoyle jamais, et on ne saura jamais pourquoi. Hoyle défendait un modèle cosmologique alternatif avec création permanente, qui s'est avéré faux. Il ne croyait pas au Big Bang, et c'est pourtant lui qui a donné un des plus forts arguments en faveur de ce scénario. Il est aussi l'auteur d'un roman de science-fiction recommandé par le professeur, \emph{Le Nuage Noir}. La suite est renvoyée à la séance suivante.
+
+\end{document}

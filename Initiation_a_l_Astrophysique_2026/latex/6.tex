@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/xl4JSklkd2A?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/xl4JSklkd2A}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric,decorations.pathreplacing,calc}
+\tikzset{>={Stealth[length=2mm]}}
+\setcounter{secnumdepth}{0}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 6\\[1ex]
+\large Histoire thermique de l'univers et nucléosynthèse primordiale}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section{Rappels : l'univers FLRW}
+
+\video{00:00:25} L'objet de la séance est l'univers primordial. L'expression « premiers instants » est à prendre avec précaution : elle suggère un vrai temps zéro, dont on ne sait rien et qui n'a pas forcément de sens. Ce que l'on constate, c'est que l'univers est aujourd'hui en expansion, puisque les galaxies s'éloignent toutes les unes des autres. En remontant le temps, l'univers se contracte : il a donc été plus dense et plus chaud. La matière ne peut alors pas rester sous la forme que nous connaissons : les réactions chimiques, puis le passage à l'état de plasma dissocient les atomes, puis les noyaux eux-mêmes, et l'on finit par se retrouver avec les champs élémentaires, à l'équilibre thermodynamique. Il suffit alors d'écrire les lois connues de la physique pour déterminer l'état de l'univers.
+
+\video{00:01:58} La \emph{nucléosynthèse primordiale} illustre bien cette démarche. On ne peut pas se rendre sur place, mais les lois de la physique sont les mêmes partout, comme le montre ce que l'on observe ; on peut donc appliquer ce que l'on sait pour rendre compte des observations. En retour, l'observation du cosmos fournit des contraintes sur la physique fondamentale.
+
+\video{00:03:34} L'univers de Friedmann, Lemaître, Robertson et Walker (univers FLRW) repose sur le principe cosmologique et sur la métrique
+\[
+ds^2 = -c^2dt^2 + a^2(t)\left[\frac{\douteux{dr^2}}{1-\douteux{kr^2}} + \douteux{r^2\,d\Omega^2}\right],
+\]
+où $k$ vaut $+1$ si l'univers est courbé positivement, $0$ s'il n'est pas courbé et $-1$ s'il est courbé négativement. Tout étant isotrope, la partie angulaire se réduit à l'élément d'angle solide. Si l'univers est plat, $k=0$, on retrouve la métrique de Minkowski, à ceci près que le facteur d'échelle $a(t)$ y intervient. La vitesse de la lumière $c$ reste toujours le même nombre de mètres par seconde ; le facteur d'échelle décrit comment la distance entre deux points de coordonnées $(r,\theta,\varphi)$ fixées augmente au cours du temps, simplement parce que $a$ augmente.
+
+\video{00:06:23} Les équations d'Einstein de la relativité générale s'écrivent, avec $c=1$,
+\[
+G_{\mu\nu}+\Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}.
+\]
+Elles relient la géométrie, décrite par le tenseur d'Einstein $G_{\mu\nu}$, purement géométrique, au contenu énergétique de l'univers, décrit par le tenseur énergie-impulsion $T_{\mu\nu}$. On peut y ajouter la constante cosmologique $\Lambda$, sous la forme d'un terme proportionnel à la métrique $g_{\mu\nu}$.
+
+\video{00:07:13} En y insérant la métrique FLRW, on obtient les équations de Friedmann-Lemaître :
+\[
+\left|\;
+\begin{aligned}
+H^2(t) = \left(\frac{\dot a}{a}\right)^2 &= \frac{8\pi G}{3}\,\rho - \frac{k}{a^2} + \frac{\Lambda}{3},\\[1ex]
+\frac{\ddot a}{a} &= -\frac{4\pi G}{3}\,(\rho+3P) + \frac{\Lambda}{3}.
+\end{aligned}\right.
+\]
+La première donne le taux d'expansion, qui est la « constante » de Hubble : celle-ci dépend du temps, mais elle est, à un instant donné, constante dans l'espace. La seconde donne l'accélération de l'expansion, $\rho$ étant la densité d'énergie et $P$ la pression. On en tire
+\[
+\longrightarrow\quad \dot\rho + 3\,\frac{\dot a}{a}\,(\rho+P) = 0 .
+\]
+
+\video{00:09:56} L'évolution de la densité dépend alors de l'hypothèse faite sur la pression :
+\begin{align*}
+\text{NR :}\quad & P=0 \;\longrightarrow\; \rho\propto\frac{1}{a^3},\\
+\text{Rel. :}\quad & P=\frac{\rho}{3} \;\longrightarrow\; \boxed{\rho\propto\frac{1}{a^4}}\,,\\
+\text{(« Vide » :}\quad & P=-\rho\text{)}.
+\end{align*}
+Pour un gaz non relativiste (NR), autrement dit de la poussière, les particules ont l'énergie de leur masse mais pas de pression particulière. La loi en $1/a^3$ traduit simplement la dilution de l'énergie dans un volume comobile : à coordonnées fixées, les longueurs augmentent comme $a$ et le volume comme $a^3$.
+
+\video{00:11:13} Pour la matière relativiste, typiquement le rayonnement, $P=\rho/3$ est la pression de radiation, que l'on peut obtenir à partir des équations de Maxwell. Le nombre de photons par unité de volume décroît en $1/a^3$ ; de plus, la longueur d'onde de chaque photon est étirée, et son énergie, proportionnelle à la fréquence, décroît en $1/a$. D'où la loi en $1/a^4$.
+
+\video{00:12:05} Le dernier cas est celui de la constante cosmologique, que l'on appelle parfois énergie du vide, expression dont il faut se méfier. La relation $P=-\rho$ se lit directement sur le tenseur énergie-impulsion d'un fluide parfait homogène et isotrope,
+\[
+T_{\mu\nu} :\quad
+\begin{pmatrix}
+\rho & 0 & 0 & 0\\
+0 & P & 0 & 0\\
+0 & 0 & P & 0\\
+0 & 0 & 0 & P
+\end{pmatrix},
+\]
+puisque la constante cosmologique y contribue par un terme proportionnel à $g_{\mu\nu}$, dont les coefficients sont $-1,+1,+1,+1$ (selon la convention choisie). Ce n'est pas une équation d'état mystérieuse : une constante équivaut à un fluide tel que $P=-\rho$. Dans ce cas $\rho+P=0$, et l'expansion est exponentielle et éternelle :
+\[
+a = a_0\,e^{Ht}.
+\]
+
+\video{00:13:43} Le plus important est l'évolution des différents termes lorsqu'on remonte vers le passé :
+\[
+H^2(t)=\frac{8\pi G}{3}\underbrace{\rho}_{\tfrac{1}{a^3}\,,\;\boxed{\tfrac{1}{a^4}}} - \frac{k}{a^2}+\frac{\Lambda}{3}.
+\]
+Lorsque $a$ devient petit, le terme constant en $\Lambda$ finit, quelle que soit sa valeur, par être dépassé par tous les autres ; le terme de courbure en $1/a^2$ est ensuite écrasé par ceux en $1/a^3$ et $1/a^4$, et c'est finalement le terme en $1/a^4$ qui l'emporte. L'univers primordial est donc dominé par le rayonnement\footnote{NdR : à \vlien{00:14:38}, le professeur dit « dominé par la matière non relativiste » ; c'est un lapsus, la suite de la phrase et la conclusion (domination du rayonnement) montrent qu'il s'agit des espèces relativistes.}. La température tend en effet vers l'infini quand on remonte assez loin, de sorte que toutes les particules, quelle que soit leur masse, sont relativistes : leur énergie $kT$ est plus grande que $mc^2$.
+
+\video{00:15:19} On en déduit l'évolution du facteur d'échelle dans les deux régimes :
+\begin{align*}
+\text{Rayonnement :}\quad & \left(\frac{\dot a}{a}\right)^2\propto\frac{1}{a^4}\;\longrightarrow\; a\propto\sqrt{t}\,,\\
+\text{Matière :}\quad & \left(\frac{\dot a}{a}\right)^2\propto\frac{1}{a^3}\;\longrightarrow\; a\propto t^{2/3}.
+\end{align*}
+
+\section{Histoire thermique de l'univers}
+
+\subsection{Équilibre thermodynamique et degrés de liberté}
+
+\video{00:17:24} L'évolution du facteur d'échelle avec le temps étant connue, on cherche celle de la température. On invoque pour cela l'équilibre thermodynamique : le milieu est si dense et si chaud, et les interactions y sont si nombreuses, que l'énergie présente est redistribuée dans tous les degrés de liberté, suivant les lois de la thermodynamique. Pour chaque espèce physique $i$, c'est-à-dire chaque champ de fermions ou de bosons, on a
+\[
+n_i\propto g_i\,T^3,\qquad \rho_i\propto g_i\,T^4 ,
+\]
+où $g_i$ est le nombre de degrés de liberté accessibles au champ ; le coefficient numérique, où intervient $\zeta(3)$ dans le cas de $n_i$, diffère un peu entre fermions et bosons.
+
+\video{00:19:21} Un photon, par exemple, a deux degrés de liberté de polarisation : tout se passe comme s'il existait deux espèces de photons, chacune prenant l'énergie que la température lui permet de prendre. De même, un quark a trois degrés de liberté de couleur : l'énergie peut se répartir trois fois pour un quark donné.
+
+\video{00:20:17} Le cas des gluons, pour lesquels $g=8$, demande une précision\footnote{NdR : $g=8$ ne compte que les états de couleur. Chaque gluon ayant en outre deux polarisations, comme le photon, c'est $g_i=16$ qui intervient dans la somme donnant $g_{\text{eff}}=106{,}75$.}. Un gluon couple les couleurs des quarks : il porte une couleur et une anticouleur. Avec trois couleurs (\emph{red}, \emph{green}, \emph{blue}) et trois anticouleurs, on s'attendrait à $3\times3=9$ gluons.
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) ellipse (1.6 and 1.05);
+  \node at (-0.8,0.38) {$r$}; \node at (0,0.38) {$g$}; \node at (0.8,0.38) {$b$};
+  \node at (-0.8,-0.38) {$\bar r$}; \node at (0,-0.38) {$\bar g$}; \node at (0.8,-0.38) {$\bar b$};
+  \node at (4,0.6) {$g=8$};
+  \node at (4,-0.5) {$r\bar r + b\bar b + g\bar g$};
+  \node[draw,thick,inner sep=7pt] at (7.4,0) {$SU(3)$};
+\end{tikzpicture}
+\end{center}
+Mais la combinaison $r\bar r+b\bar b+g\bar g$ est proportionnelle à l'identité : ce n'est pas un vrai degré de liberté, et il n'en reste que huit. Du point de vue algébrique, l'interaction forte est associée à la symétrie $SU(3)$, qui a huit générateurs et non neuf.
+
+\video{00:22:15} En sommant sur tous les champs connus du modèle standard, on obtient
+\[
+\rho\propto g_{\text{eff}}\,T^4,\qquad
+g_{\text{eff}}=\sum_{\substack{\text{bosons}\\ \text{relat.}}} g_i+\sum_{\substack{\text{ferm.}\\ \text{relat.}}}\frac78\,g_i .
+\]
+Le facteur $7/8$ apparaît lorsqu'on intègre la statistique de Fermi-Dirac au lieu de celle de Bose-Einstein. Quand la température est assez élevée pour que toutes les espèces soient relativistes, la somme vaut
+\[
+\boxed{g_{\text{eff}}=106.75}
+\]
+
+\subsection{Relation entre la température et le temps}
+
+\video{00:23:39} L'intérêt de ce calcul est de relier la température à l'âge de l'univers, entendu au sens de l'expansion extrapolée jusqu'à un temps zéro. Peu importe que cette extrapolation ne puisse pas aller jusqu'au bout : elle ne cesse d'être correcte que sur des échelles de temps infimes, et une erreur de $10^{-35}$ seconde sur l'âge de l'univers n'est pas un problème. On décrit donc l'univers primordial comme s'il y avait un vrai zéro, suivi d'une expansion obéissant à la relativité générale avec la métrique FLRW.
+
+\video{00:24:41} On se place au début, lorsque le rayonnement domine. Alors $\rho\propto1/a^4$ et $a\propto\sqrt t$, d'où
+\[
+g_{\text{eff}}\,T^4\propto\rho\propto\frac{1}{a^4}\propto\frac{1}{t^2}.
+\]
+La température varie donc en $1/\sqrt t$, et l'on retient la relation\footnote{NdR : la ligne précédente donne $\sqrt{g_{\text{eff}}}\;t\,T^2=\text{c}^{\text{te}}$, et non $g_{\text{eff}}\,t\,T^2=\text{c}^{\text{te}}$ ; c'est bien $\sqrt{g_{\text{eff}}}$ qui figure dans la formule de $t$ donnée ensuite.}
+\[
+\boxed{g_{\text{eff}}\;t\,T^2=\text{c}^{\text{te}}}
+\]
+
+\video{00:26:17} Il suffit ensuite de conserver les coefficients, qui se calculent tous, pour obtenir
+\[
+\frac{\dot a}{a}\simeq1.66\,\sqrt{g_{\text{eff}}}\;\frac{T^2}{m_{\text{Pl}}},
+\qquad m_{\text{Pl}}=\sqrt{\frac{\hbar c}{G}}\sim1.2\;10^{19}\ \text{GeV},
+\]
+où $m_{\text{Pl}}$ est la masse de Planck, constante que l'on utilise ici avec $\hbar=c=1$. Comme par ailleurs $\dot a/a=1/(2t)$, on a
+\[
+\boxed{t\simeq\frac{0.301}{\sqrt{g_{\text{eff}}}}\;\frac{M_{\text{Pl}}}{T^2}}
+\]
+Il n'y a dans ce résultat aucune autre hypothèse que le modèle standard : c'est la physique connue, appliquée à l'univers.
+
+\subsection{Les grandes étapes}
+
+\video{00:29:43} On peut alors écrire l'histoire thermique de l'univers en fonction de l'échelle d'énergie. Dans tout ce qui suit, $T$ désigne $k_BT$, converti en GeV, ce qui permet de comparer la température aux énergies de masse des particules et de connaître l'énergie disponible dans les interactions. La densité est donnée en g/cm$^3$ ; on pourrait aussi l'exprimer en GeV$^4$, avec $c=\hbar=1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm,every node/.style={inner sep=2pt}]
+  \node at (1.2,0) {Échelle};
+  \node at (4.7,0) {$T$ (GeV)};
+  \node[align=center] at (7,0) {$\rho$ (g/cm$^3$)\\[-1pt] \footnotesize GeV$^4$};
+  \node at (9.3,0) {$t$ (s)};
+  \node (geff) at (12.2,0) {$g_{\text{eff}}$};
+  \node at (1.2,-1) {Planck};
+  \node at (4.7,-1) {$10^{19}$}; \node at (7,-1) {$10^{94}$}; \node at (9.3,-1) {$10^{-43}$ s};
+  \node at (1.2,-1.8) {GUT};
+  \node at (4.7,-1.8) {$10^{16}$}; \node at (7,-1.8) {$10^{60}$}; \node at (9.3,-1.8) {$10^{-36}$ s};
+  \node at (1.2,-2.6) {brisure électrofaible};
+  \node at (1.2,-3.3) {$\underbrace{W^{\pm},\,Z^0}\ \ \underbrace{\gamma}_{m=0}$};
+  \node at (4.7,-2.6) {100 GeV}; \node at (7,-2.6) {$10^{26}$}; \node at (9.3,-2.6) {$10^{-11}$ s};
+  \draw (10.5,-0.75) -- (10.65,-0.75) -- (10.65,-2.85) -- (10.5,-2.85);
+  \node at (12.2,-1.8) {106.75};
+  \node at (1.2,-4.2) {transition QCD};
+  \node at (1.2,-4.65) {$\to$ \underline{nucléons}};
+  \node at (4.7,-4.2) {150 MeV}; \node at (7,-4.2) {$10^{14}$}; \node at (9.3,-4.2) {$10^{-5}$ s};
+  \node at (12.2,-4.2) {$61.75\to17.25$};
+  \node at (1.2,-5.4) {nucléosynthèse};
+  \node at (4.7,-5.4) {1 MeV}; \node at (7,-5.4) {$10^{5}$}; \node (uns) at (9.3,-5.4) {1 s};
+  \node[draw,ellipse] (g1) at (11.75,-5.4) {10.75};
+  \node at (13.2,-5.4) {$\to 3.36$};
+  \draw[red!75!black,->] (g1.west) -- (uns.east);
+  \node at (1.2,-6.6) {recombinaison};
+  \node at (4.7,-6.6) {0.3 eV}; \node at (7,-6.6) {$10^{-21}$}; \node at (9.3,-6.6) {380\,000 yr};
+  \begin{scope}[red!75!black]
+    \draw (-1,-0.7) -- (-1,-6) -- (2.6,-6);
+    \node[rotate=90] at (-1.3,-3.2) {Rayonnement};
+    \node[anchor=east] at (-1.1,-6) {\small 50\,000 yr};
+    \draw (-1,-6.25) -- (-1,-7);
+    \node[anchor=east] at (-1.1,-6.65) {Matière};
+    \draw (10.75,-6.25) -- (10.75,-7) (10.83,-6.25) -- (10.83,-7);
+    \node[align=center] at (12.75,-6.6) {6--9 Gyr univers\\ dominé par $\Lambda$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Histoire thermique de l'univers}
+\end{figure}
+
+\video{00:30:52} \textbf{Échelle de Planck.} C'est l'échelle ultime, $10^{19}$~GeV, au-delà de laquelle appliquer les lois connues n'a plus aucun sens. La densité correspondante est de $10^{94}$~g/cm$^3$ (en GeV$^4$, cela ferait $10^{78}$)\footnote{NdR : $1\ \text{GeV}^4$ correspond à environ $2{,}3\cdot10^{17}$~g/cm$^3$ ; $10^{94}$~g/cm$^3$ équivalent donc plutôt à $4\cdot10^{76}\ \text{GeV}^4$.}. La masse du Soleil étant de $2\;10^{33}$~g, cela représente $10^{60}$ soleils entiers dans un centimètre cube : il n'est pas si étonnant que l'on ne sache plus faire de physique à ce niveau ; il l'est davantage que l'on sache en faire en deçà. L'échelle de temps associée est le temps de Planck, $10^{-43}$~s.
+
+\video{00:32:55} \textbf{Échelle GUT} (\emph{Grand Unified Theory}). C'est l'échelle d'unification des forces forte, faible et électromagnétique, à l'exception de la gravitation, qui n'est pas vraiment une force en relativité générale. Elle se situe autour de $10^{16}$~GeV, avec une densité de $10^{60}$, vers $10^{-36}$~s\footnote{NdR : ces deux valeurs ne s'accordent pas avec les relations du cours. Avec $T=10^{16}$~GeV et $g_{\text{eff}}=106{,}75$, $\rho\propto g_{\text{eff}}T^4$ donne environ $10^{65}\ \text{GeV}^4$, soit $10^{83}$~g/cm$^3$, et $t\simeq0{,}301\,M_{\text{Pl}}/(\sqrt{g_{\text{eff}}}\,T^2)$ donne environ $2\cdot10^{-39}$~s.}. La grande unification n'est pas encore maîtrisée, mais on a une idée de l'énergie à laquelle elle se produirait.
+
+\video{00:33:48} \textbf{Brisure électrofaible.} Cette transition est, elle, bien comprise. Autour de 100~GeV, les particules acquièrent une masse par le mécanisme du champ de Higgs. La brisure de la symétrie électrofaible fait apparaître les bosons $W^+$, $W^-$ et $Z^0$, qui acquièrent une masse, et le photon, qui reste sans masse. On est alors à $10^{-11}$~s : c'est à partir de là que l'on peut commencer l'histoire de l'univers en sachant a priori ce que l'on fait.
+
+\video{00:35:09} \textbf{Transition QCD} (chromodynamique quantique). Vers 150~MeV, la constante de couplage de la force forte devient si grande que les quarks sont confinés dans les nucléons. Au-dessus de cette énergie, quarks et gluons forment un plasma, le plasma quark-gluon : comme les charges d'un plasma électromagnétique, ils interagissent énormément, mais peuvent être considérés individuellement. En dessous, ils se regroupent nécessairement en structures neutres de couleur, car un quark ne peut pas être libre : soit un méson, par exemple un pion ($q\bar q$), soit un ensemble de trois quarks, typiquement un nucléon.
+
+\video{00:37:20} C'est le point de départ de la nucléosynthèse : environ 10 microsecondes après l'« instant zéro », l'univers contient des protons, des neutrons, des électrons, des positons, des photons et des neutrinos. Quarks et gluons, figés dans les nucléons, n'ont plus à être considérés. La densité, $10^{14}$~g/cm$^3$, reste colossale.
+
+\video{00:38:29} \textbf{Nucléosynthèse.} La synthèse des noyaux intervient autour du MeV, vers une seconde, à des densités un peu plus raisonnables. C'est sur elle que se concentre la suite, mais il faut comprendre comment on y arrive pour savoir à partir de quoi les noyaux vont se former.
+
+\video{00:38:55} À cette époque, $g_{\text{eff}}=10{,}75$, et l'application numérique donne la relation temps-température utilisée dans la suite :
+\[
+\underline{\text{vers 1 s}}\quad(g_{\text{eff}}=10{,}75)\;:\qquad \boxed{t\,T^2=0.74\ \text{s\,MeV}^2}
+\]
+
+\video{00:40:01} \textbf{Recombinaison.} L'univers est alors assez froid pour que les atomes ne soient plus ionisés : les électrons se recombinent avec les noyaux et l'univers devient neutre. Les photons, qui n'y sont plus diffusés en permanence par les électrons, se propagent en ligne droite. La lumière émise lorsque l'univers est ainsi devenu transparent voyage toujours : c'est le \emph{rayonnement fossile}, l'une des prédictions clés du scénario dit du Big Bang, celui d'un univers chaud et dense.
+
+\video{00:41:08} Cette étape a lieu vers 0,3~eV. L'électron-volt est l'échelle d'énergie des transitions atomiques et de l'ionisation ; le potentiel d'ionisation de l'atome d'hydrogène, 13,6~eV, est de cet ordre de grandeur. Quand la température descend bien en deçà de l'énergie d'ionisation, tout atome formé le reste. La densité est tombée à $10^{-21}$~g/cm$^3$, et l'on est à environ 380\,000 ans (yr, pour \emph{year}, en astrophysique). Ensuite, l'univers continue essentiellement à se diluer.
+
+\subsection{Évolution de \texorpdfstring{$g_{\text{eff}}$}{g\_eff}}
+
+\video{00:43:24} Tant que toutes les espèces du modèle standard sont relativistes, $g_{\text{eff}}=106{,}75$. Avant la transition QCD, les particules de masse supérieure à 150~MeV sont déjà sorties du jeu, ce qui ramène $g_{\text{eff}}$ à $61{,}75$. À la transition, les gluons et les quarks disparaissent à leur tour du bilan, puisqu'ils sont confinés. Les protons et les neutrons ne les remplacent pas : ils se forment à une énergie bien inférieure à leur masse, de l'ordre du GeV, et sont donc d'emblée non relativistes. On passe ainsi de $61{,}75$ à $17{,}25$.
+
+\video{00:45:49} Au moment de la nucléosynthèse, on arrive à $10{,}75$, valeur utilisée dans l'application numérique $t\,T^2=0{,}74\ \text{s\,MeV}^2$, puis à $3{,}36$, valeur qui se conserve ensuite. Ce dernier passage comporte une subtilité qui conduit à des prédictions très intéressantes, peut-être difficiles à observer.
+
+\subsection{Rayonnement, matière, constante cosmologique}
+
+\video{00:46:58} L'essentiel de l'énergie est dans le rayonnement jusqu'à environ 50\,000 ans. Cela se comprend bien aux températures très élevées, mais il faut en fait refroidir beaucoup pour que cette domination cesse. La masse de l'univers est pour l'essentiel celle des protons et des neutrons, les électrons ne pesant rien à côté ; or ceux-ci sont non relativistes dès la transition QCD, et l'on pourrait croire que la matière domine à partir de là. Ce n'est pas le cas, car les photons sont beaucoup plus nombreux que les baryons et représentent bien plus longtemps l'essentiel de la densité d'énergie. Ce rapport entre nombres de baryons et de photons sera en quelque sorte le seul paramètre libre de toute la nucléosynthèse.
+
+\video{00:49:02} Au-delà de 50\,000 ans, la matière domine. Selon ce que pensent aujourd'hui la plupart des cosmologistes, l'univers est en expansion accélérée, avec une constante cosmologique non nulle, de l'ordre de $0{,}7$ en unité d'énergie critique. Entre 6 et 9 milliards d'années, soit il y a environ 5 milliards d'années, on serait alors passé à un univers dominé par $\Lambda$. « Dominé » s'entend du point de vue de l'expansion : $a\propto\sqrt t$ pour le rayonnement, $a\propto t^{2/3}$ pour la matière, et une tendance à la croissance exponentielle pour $\Lambda$.
+
+\video{00:50:40} Un point d'interrogation reste permis sur ce dernier point : les arguments en sa faveur sont extrêmement forts, mais ce n'est pas forcément le dernier mot, et il existe des scénarios alternatifs, moins solides, qui pourraient s'avérer pertinents. La nucléosynthèse, elle, se calcule à partir des fondements de la physique connue, dans un univers dont personne ne doute qu'il est complètement dominé par le rayonnement.
+
+\section{Rapport Baryons/Photons}
+
+\subsection{Asymétrie baryonique}
+
+\video{00:52:20} On constate aujourd'hui que l'univers, du moins celui qui est accessible à nos observations, contient de la matière et pas d'antimatière. On peut imaginer d'autres univers formés d'antimatière, et il existe des théories raisonnables en ce sens, mais il s'agit ici de l'univers que l'on observe. Cette absence est un mystère, parce que les lois connues de la physique conservent le \emph{nombre baryonique}.
+
+\video{00:53:25} Les baryons sont les particules sensibles à l'interaction forte\footnote{NdR : cette définition est celle des hadrons. Les baryons sont les hadrons formés de trois quarks ; les mésons, dont les pions, cités comme baryons à \vlien{01:13:26}, sont sensibles à l'interaction forte mais ont un nombre baryonique nul.} : les quarks, et donc les nucléons, qui en constituent aujourd'hui l'essentiel. Le nombre baryonique est le nombre de baryons moins le nombre d'antibaryons ; il mesure donc l'asymétrie entre les deux, que l'on appelle \emph{asymétrie baryonique}. Aucune interaction connue ne permet de la modifier, à une réserve près : on connaît des processus qui créent une asymétrie baryonique, mais ils ne suffisent pas à expliquer ce que l'on observe.
+
+\video{00:54:40} Ainsi, un quark ou un nucléon qui disparaît dans une interaction doit réapparaître ailleurs, exactement comme la charge électrique se conserve. Si l'on observait un univers n'ayant que des charges positives alors que toutes les interactions connues conservent la charge (deux photons, par exemple, créent un électron et un positon, sans changer la charge totale), il faudrait conclure soit que l'on ne comprend rien à la physique, soit que l'univers est né avec un excès de charges positives. Or parler de conditions initiales de l'univers est délicat, et il paraît plus naturel de partir de l'état le plus neutre possible, même si ce n'est qu'un postulat.
+
+\video{00:56:28} L'univers est effectivement neutre électriquement, pour autant que l'on puisse en juger, mais il ne l'est pas du point de vue baryonique : il n'y a pratiquement que des baryons. Les interactions à haute énergie des rayons cosmiques dans la galaxie créent bien des paires baryon-antibaryon, mais ces antibaryons finissent par s'annihiler et leur nombre est négligeable à l'échelle de l'univers.
+
+\subsection{Baryogenèse}
+
+\video{00:57:18} Soit il en a toujours été ainsi, soit des mécanismes asymétriques du point de vue baryonique sont intervenus plus tôt, à un niveau où la physique est moins bien maîtrisée. On recherche actuellement de tels mécanismes, qui expliqueraient la naissance d'un excès de baryons à partir d'un état contenant autant de baryons que d'antibaryons. C'est ce que l'on appelle la \emph{baryogenèse}.
+
+\subsection{Violation de CP}
+
+\video{00:58:20} On connaît des mécanismes de ce type, liés à la violation de CP. En revanche, on pense, pour des raisons profondes de la théorie quantique, que la symétrie CPT est bien vérifiée.
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+  \node at (-1.4,0) {symétrie};
+  \node (C) at (0.4,0) {C}; \node (P) at (1.0,0) {P}; \node (T) at (1.6,0) {T};
+  \draw[thick] (0.2,-0.18) to[out=-80,in=-100] (1.2,-0.18);
+  \draw[thick,red!75!black] (1.38,-0.15) -- (1.38,-0.3) -- (1.82,-0.3) -- (1.82,-0.15);
+  \draw[red!75!black,thick] (-0.1,0) ellipse (2.5 and 0.62);
+  \node[anchor=west] (Tt) at (3.0,-1.0) {(renversement temporel)};
+  \node[anchor=west] (Pt) at (3.0,-1.8) {Parité (spatiale)};
+  \node[anchor=west,align=left] (Ct) at (3.0,-2.8) {conjugaison de charge\\ part.\ $\leftrightarrow$ antipart.};
+  \draw[->] (1.6,-0.35) to[out=-90,in=180] (Tt.west);
+  \draw[->] (1.0,-0.5) to[out=-90,in=180] (Pt.west);
+  \draw[->] (0.4,-0.45) to[out=-90,in=180] (Ct.west);
+\end{tikzpicture}
+\end{center}
+
+\video{00:59:38} \textbf{Symétrie T (renversement temporel).} En physique newtonienne,
+\[
+m\,\frac{d^2\vec r}{dt^2}=\vec f ,
+\]
+changer $t$ en $-t$ ne change pas les lois : la physique est réversible. Si un processus se déroule, le processus inverse peut aussi se dérouler, pourvu que l'on choisisse les bonnes conditions initiales, c'est-à-dire que l'on change toutes les vitesses en leurs opposées. On représente parfois l'antiélectron comme un électron remontant le temps, image à manier avec beaucoup de précaution.
+
+\video{01:00:38} \textbf{Symétrie P (parité).} C'est le renversement spatial, par exemple celui que réalise un miroir : si $x$ et $y$ sont les directions le long du miroir, la direction perpendiculaire $z$ est changée en $-z$. La physique newtonienne possède cette symétrie : une scène de jonglage regardée dans un miroir n'a rien de choquant, car les lois de la physique l'autorisent tout autant.
+
+\video{01:02:11} \textbf{Symétrie C (conjugaison de charge).} La charge s'entend ici au sens large : non seulement la charge électrique, mais toutes les charges de type quantique, comme le nombre leptonique ou l'hypercharge. Il s'agit donc de changer une particule en son antiparticule. On s'attendrait à ce que ce qui arrive à des électrons arrive identiquement à des positons ; c'est ce que l'on croyait avant de découvrir la violation de la parité, puis celle de CP.
+
+\video{01:03:19} La violation de CPT remettrait en cause des éléments très peu questionnables de la théorie quantique, qui fonctionne avec une précision de très nombreuses décimales. On sait que l'on ne comprend pas tout au-delà d'un certain point ; mais une théorie plus fondamentale, même si elle ne s'exprimait plus en termes de particules et de champs, devrait rendre compte des lois constatées aux échelles où ces notions sont pertinentes, et donc de la symétrie CPT. Celle-ci affirme que, si l'on renverse le temps, que l'on change les particules en antiparticules et que l'on regarde dans un miroir, les lois de la physique sont les mêmes.
+
+\video{01:04:58} Il n'est en revanche pas vrai que tous les processus vus dans un miroir obéissent aux mêmes lois : on a découvert, à la surprise générale, que \emph{l'interaction faible viole P}. Il n'existe que des neutrinos gauches et des antineutrinos droits. Or un miroir échange la gauche et la droite : une main droite y devient une main gauche. Un objet qui n'est pas identique à son image dans un miroir est dit \emph{chiral}. Un neutrino gauche vu dans un miroir devient droit, et il n'y a pas de neutrino droit. Mais si l'on change en même temps les particules en antiparticules, on obtient un antineutrino droit, qui, lui, existe.
+
+\video{01:07:23} Après cette découverte\footnote{NdR : à \vlien{01:07:23}, le professeur dit « après la découverte de l'interaction forte » ; il s'agit de la découverte de la violation de la parité par l'interaction faible, dont il vient de parler.}, on a donc pensé que CP et T étaient vérifiées séparément. Dans les années 70\footnote{NdR : la violation de CP a été découverte en 1964 (désintégration des kaons neutres, expérience de Cronin et Fitch).}, on s'est aperçu que certains processus violent la symétrie CP : regarder dans un miroir et échanger particules et antiparticules ne suffit pas pour retrouver les mêmes lois. Il peut donc y avoir une asymétrie entre particules et antiparticules, et certains processus favorisent effectivement les unes par rapport aux autres.
+
+\video{01:09:14} C'est la condition \emph{sine qua non} de la baryogenèse : même en partant de l'égalité parfaite, on peut finir avec un excès. L'idée est que des processus violant CP ont eu lieu au début de l'univers, à une certaine énergie. Tant que l'échelle d'énergie dépasse l'échelle de masse, des paires particule-antiparticule sont créées à foison, en nombres égaux, et un petit déséquilibre sous-jacent ne se remarque pas. Quand la température tombe en dessous, l'asymétrie se révèle : il n'y a finalement plus que des baryons.
+
+\video{01:11:06} L'autre possibilité serait que ce déséquilibre nous ait été donné tel quel, ce qui soulève des questions philosophiques, comme celle de l'existence d'événements sans cause. La grande découverte est que l'on connaît des processus favorisant la matière ; mais ils sont très largement insuffisants pour rendre compte de l'asymétrie constatée. La baryogenèse désigne ainsi un processus encore inconnu, dont on se dit qu'il a dû exister ; il y a beaucoup de théories, mais rien de convaincant ni de définitif.
+
+\subsection{Mesure de l'asymétrie}
+
+\video{01:11:42} Puisqu'il n'y a plus d'antibaryons, on pourrait dire que l'asymétrie est aujourd'hui de 100\,\%. On la quantifie plutôt dans l'univers primordial, avant l'annihilation des antibaryons, à une énergie suffisante pour créer en permanence des paires baryon-antibaryon. C'est alors l'excès relatif de baryons :
+\[
+A=\frac{n_b-n_{\bar b}}{n_b}\;\sim\;10^{-9}.
+\]
+Après la baryogenèse, il n'y a donc qu'un milliardième de baryons de plus que d'antibaryons. Cet excès infime change tout pour la nucléosynthèse : s'il était plus grand ou plus petit, les nucléons ne s'assembleraient pas de la même manière en noyaux. Il suffit donc de regarder le résultat pour connaître, avec une certaine incertitude, la valeur de l'asymétrie.
+
+\video{01:15:50} L'asymétrie intervient parce qu'elle fixe le rapport entre baryons et photons au moment de la nucléosynthèse :
+\begin{center}
+\begin{tikzpicture}
+  \node (A) at (0,0) {$A=\dfrac{n_b-n_{\bar b}}{n_b}$};
+  \node (f) at (3.2,-1.1) {fixe};
+  \node[red!75!black] (R) at (6.8,0.3) {\underline{Rapport Baryons/Photons}};
+  \draw[->] (A.south) |- (f.west);
+  \draw[->] (f.east) to[out=0,in=-90] (R.south);
+\end{tikzpicture}
+\end{center}
+
+\video{01:16:43} L'essentiel de la masse de l'univers est dans les baryons, c'est-à-dire les noyaux d'atomes, mais l'essentiel des particules sont des photons. Ceux-ci représentent peu d'énergie parce qu'ils sont extrêmement froids : le fond diffus cosmologique, bain de photons présent partout dans l'univers, est à 2,7~K. Hors sources locales, sa densité au temps cosmique actuel est
+\[
+n_\gamma\sim400\ \text{cm}^{-3}.
+\]
+
+\video{01:18:27} Dans la galaxie, on compte en ordre de grandeur un proton par centimètre cube ; en moyenne, dans les vides intergalactiques, on est plutôt à $10^{-6}$. Il faut donc $10^6$~cm$^3$ d'espace intergalactique pour trouver un proton, alors que chaque centimètre cube contient 400 photons.
+
+\video{01:19:20} Or, à l'équilibre thermodynamique, $n_i\propto g_iT^3$, avec $g=2$ pour les photons et $g=3\times2=6$ pour les quarks (couleur et spin), et un facteur numérique à peu près identique pour toutes les particules. À haute température, toutes les espèces relativistes sont donc en nombres égaux, à ces facteurs près. S'il y a aujourd'hui tellement plus de photons que de protons, c'est que ces derniers se sont annihilés. La question n'est donc pas de savoir pourquoi il en reste si peu, mais pourquoi il en reste autant : c'est à cause de l'asymétrie baryonique, d'où le lien entre celle-ci et le rapport baryons/photons.
+
+\section{Freeze-out (gel)}
+
+\subsection{Compétition entre interactions et expansion}
+
+\video{01:22:32} Le \emph{freeze-out}, phénomène capital de l'histoire de l'univers primordial, décrit la sortie d'équilibre d'une espèce particulière. L'équilibre thermodynamique suppose des interactions assez nombreuses pour répartir l'énergie disponible entre tous les degrés de liberté. Or, au cours de l'expansion, la densité et la température décroissent. Le taux d'interaction dépend de la densité, mais aussi de la température, car seules comptent les interactions dont l'énergie suffit à produire le résultat.
+
+\video{01:24:09} Pour que deux photons donnent une paire électron-positon, par exemple, il faut que leur énergie atteigne au moins $2\times511$~keV, soit environ 1~MeV. Dans l'univers actuel, bien trop froid, aucun équilibre entre photons, électrons et positons ne peut être maintenu par ce processus. À une température donnée, l'équilibre ne s'établit donc qu'entre les espèces qui échangent de l'énergie à cette énergie-là. Si l'on remonte assez loin dans le passé, il y avait équilibre ; mais l'univers s'étend et se refroidit, et il vient un moment où les interactions ne suffisent plus à redistribuer l'énergie.
+
+\video{01:25:50} Il y a en fait compétition entre les interactions et l'expansion :
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+  \node[anchor=east] (i) at (0,0) {compétition entre interactions};
+  \node[anchor=east] (e) at (0,-1.3) {et expansion};
+  \node[align=center] (r) at (2.1,0) {réalise\\ l'équilibre};
+  \node[align=center] (c) at (2.1,-1.3) {fait changer\\ $T$};
+  \node[anchor=west,red!75!black] (G) at (4.4,0) {$\Gamma$ : taux d'interaction};
+  \node[anchor=west,red!75!black] (H) at (4.4,-1.3) {$H=\dfrac{\dot a}{a}$};
+  \draw[->] (i) -- (r); \draw[->] (e) -- (c);
+  \draw[->,red!75!black] (r) -- (G); \draw[->,red!75!black] (c) -- (H);
+\end{tikzpicture}
+\end{center}
+Si la température change pendant que les interactions redistribuent l'énergie, l'équilibre n'est pas atteint. Il faut donc comparer deux échelles de temps. Celle de l'établissement de l'équilibre est l'inverse du taux d'interaction $\Gamma$ entre les espèces qui réagissent. Celle du changement de température est l'inverse du paramètre de Hubble $H$ ; en effet,
+\[
+T\propto\frac1a,\qquad \left|\frac{\dot T}{T}\right|=\frac{\dot a}{a}=H .
+\]
+
+\subsection{Taux d'interaction}
+
+\video{01:28:24} Pour une réaction $A+B\to C$, le taux d'interaction d'une particule $A$ est
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+  \node (G) at (-1.2,0) {$\Gamma_A\;=$};
+  \node (n) at (0,-0.02) {$n_B$};
+  \node (l) at (0.48,0) {$\langle$};
+  \node (s) at (0.8,0) {$\sigma$};
+  \node (v) at (1.15,0) {$v$};
+  \node (rr) at (1.45,0) {$\rangle$};
+  \node (u1) at (-0.6,-1.3) {cm$^{-3}$};
+  \node (u2) at (0.8,-1.3) {cm$^2$};
+  \node (u3) at (2.6,-1.3) {cm\,s$^{-1}$};
+  \draw[->] (n) -- (u1); \draw[->] (s) -- (u2); \draw[->] (v) -- (u3);
+  \node[green!45!black] (t3) at (0.1,0.95) {$\propto T^3$};
+  \node[green!45!black] (t) at (2.3,0.65) {$(T)$};
+  \draw[->,green!45!black] (n) -- (t3);
+  \draw[green!45!black] (0.75,0.2) to[out=60,in=170] (t.west);
+\end{tikzpicture}
+\end{center}
+où $\sigma$ est la section efficace, $v$ la vitesse et $n_B$ la densité de particules $B$.
+
+\video{01:29:45} Cette formule se démontre rapidement. La section efficace est la surface équivalente que la particule $A$ présente au flux de particules $B$ : celles qui la touchent interagissent, celles qui passent à côté n'interagissent pas. L'interaction n'est pas réellement une fonction valant 0 ou 1, mais la section efficace en fait la moyenne. Pendant $dt$, la particule $A$ rencontre toutes les particules situées dans un cylindre de section $\sigma$ et de longueur $v\,dt$ :
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,0.55) -- (3,0.55) (0,-0.55) -- (3,-0.55) (0,0.55) -- (0,-0.55);
+  \draw[green!45!black] (0,0) -- (4.4,0);
+  \foreach \x/\y in {0.45/0.3,0.8/0.24,0.5/-0.26,0.85/-0.32,1.9/0.28,2.15/0.22,1.5/-0.3} \fill (\x,\y) circle (0.9pt);
+  \draw[red!75!black,thick,<->] (3,-0.6) -- (3,0.6);
+  \node[red!75!black] at (2.72,0.22) {$\sigma$};
+  \node at (1.5,0.95) {$v\,dt$};
+\end{tikzpicture}
+\end{center}
+Le nombre d'interactions pendant $dt$, puis le taux d'interaction, sont donc
+\[
+dN=n\times dV=n\,(v\,dt\times\sigma),\qquad \frac{dN}{dt}=n\,v\,\sigma .
+\]
+
+\video{01:32:45} Les particules n'ayant pas toutes la même vitesse, et la section efficace dépendant elle-même de $v$, on prend la moyenne $\langle\sigma v\rangle$. Les sections efficaces sont connues, puisque l'on connaît la physique fondamentale ; la densité $n_B$ est proportionnelle à $T^3$ ; et $\langle\sigma v\rangle$, où $v$ vaut $c$ pour des particules relativistes, dépend aussi de la température, d'une manière propre à chaque interaction. Taux de réaction et taux d'expansion sont donc tous deux des fonctions de $T$.
+
+\subsection{Critère d'équilibre et sortie d'équilibre}
+
+\video{01:34:24} Il y a équilibre thermodynamique lorsque le temps d'établissement de l'équilibre est bien plus court que le temps de variation de la température : à chaque instant, le système s'est déjà adapté.
+\begin{align*}
+\text{éq. thermo}\quad&\Longleftrightarrow\quad\boxed{\Gamma\gg H}\qquad\left(\frac1\Gamma\ll\frac1H\right)\\
+\text{rupture d'éq. :}\quad&\Gamma<H\\
+\text{freeze-out :}\quad&\Gamma\sim H
+\end{align*}
+Lorsque $\Gamma$ devient plus petit que $H$, la température change avant que le système ait pu s'adapter : il sort de l'équilibre (\emph{out of equilibrium}). On peut l'attribuer à une température devenue trop faible ou à une expansion devenue trop rapide par rapport aux interactions, le critère est le même.
+
+\video{01:37:01} Le \emph{freeze-out} est quasi instantané, car la température varie vite. Cette rapidité s'apprécie par rapport au temps dynamique et non en secondes : la question est seulement de savoir si l'équilibre a le temps de se faire avant que la température ait beaucoup varié.
+
+\video{01:38:05} Le mot \emph{freeze} évoque la baisse de la température, mais son vrai sens est que la distribution est \emph{gelée}. Les vitesses des particules du gaz d'une pièce, par exemple, suivent une distribution de Maxwell-Boltzmann. Si toutes les interactions cessaient d'un coup, chaque particule garderait sa vitesse et la distribution ne changerait plus. De même, une espèce qui sort de l'équilibre conserve l'empreinte de l'équilibre qui régnait au moment du \emph{freeze-out}.
+
+\subsection{Exemple : les photons du fond diffus cosmologique}
+
+\video{01:39:50} C'est ce qui se produit, bien après l'époque considérée ici, au moment de la recombinaison. Les photons étaient auparavant à l'équilibre avec un plasma d'électrons et de noyaux à environ 3000 degrés ; leur distribution en énergie était donc celle d'un corps noir à cette température.
+\begin{center}
+\begin{tikzpicture}
+  \draw[->] (-0.2,0) -- (4.2,0);
+  \draw[->] (0,-0.2) -- (0,2.5);
+  \draw[thick,green!45!black] plot[domain=0.02:3.9,samples=80,smooth] (\x,{7.0*(\x)^3*0.95/(exp(2.35*\x)-1)*1.55});
+\end{tikzpicture}
+\end{center}
+Quand l'univers est devenu neutre, il n'y a plus eu de diffusion sur les électrons ni d'échange thermique, et les photons ont gardé cette distribution. Depuis, l'univers s'est étendu : toutes les longueurs d'onde ont crû d'un facteur 1000 à 1100, et la température a décru d'autant.
+
+\video{01:41:46} Le spectre mesuré du fond diffus cosmologique, distribué sur feuille pendant la séance, est une parfaite distribution de corps noir à 2,7 degrés ; c'est en ce sens que l'on dit que l'univers est à 2,7 degrés. C'est la meilleure preuve qu'il y avait bien équilibre, et donc que toute la démarche est sensée. Comme on connaît la température à laquelle le plasma a disparu, faute d'énergie suffisante pour ioniser, la comparaison avec la température actuelle montre que l'univers s'est étiré depuis d'un facteur d'environ 1000.
+
+\section{Le freeze-out des baryons}
+
+\subsection{L'abondance des noyaux}
+
+\video{01:44:55} Après le \emph{freeze-out} des photons par rapport aux électrons, on s'intéresse à celui des baryons, en l'occurrence des nucléons : ce sont les protons et les neutrons du bain thermique initial qui vont fabriquer les noyaux. La distribution à expliquer, également distribuée sur feuille, est celle des abondances des noyaux dans le milieu interstellaire de la galaxie. Elle porte en abscisse tous les noyaux de 1 à 92, de l'hydrogène à l'uranium, et en ordonnée une abondance relative, en échelle logarithmique, normalisée par convention à $10^6$ pour le silicium.
+
+\video{01:46:02} L'univers est essentiellement constitué d'hydrogène et d'hélium. Il n'y a quasiment pas de lithium, de béryllium ni de bore : de l'ordre de $10^{-10}$, et presque $10^{-11}$ pour le béryllium, par rapport à l'hydrogène. Viennent ensuite le carbone, l'azote un peu moins abondant, l'oxygène un peu plus, et l'abondance oscille ainsi un noyau sur deux. On observe un creux juste avant le fer (scandium, titane, vanadium), puis le « pic du fer », et très peu de noyaux au-delà : de l'argent à l'uranium, on est à un millionième de tout le reste.
+
+\video{01:47:22} Tant que l'on ne connaissait que la chimie, il n'y avait rien à expliquer : rien ne se perd, rien ne se crée, tout se transforme, et un noyau ne se change pas en un autre. La physique nucléaire a montré que la transmutation est possible, et donc qu'un processus a pu établir cette distribution. L'expansion de l'univers a ensuite montré qu'au début il n'existait aucun noyau, ni même, avant la transition QCD, aucun nucléon. Expliquer comment on est passé de là à la distribution actuelle, tel est l'objet de la nucléosynthèse ; la nucléosynthèse primordiale en est le commencement.
+
+\subsection{Équilibre entre protons et neutrons}
+
+\video{01:49:21} Après la transition QCD, les espèces présentes, toutes à l'équilibre, sont
+\[
+p,\; n,\; \bar\nu_e,\; \nu_e,\; e^+,\; e^-,\; \gamma .
+\]
+L'équilibre entre protons et neutrons est maintenu par l'interaction faible, à travers les réactions
+\[
+\left\|\;
+\begin{aligned}
+n+\nu_e &\leftrightarrow e^-+p\\
+n+e^+ &\leftrightarrow p+\bar\nu_e
+\end{aligned}\right.
+\qquad\qquad
+\bigl(n\to p+e^-+\bar\nu_e\bigr)
+\]
+dont les taux sont colossaux. La dernière réaction est la décroissance spontanée du neutron. Sa demi-vie étant d'environ 10 minutes, alors que l'on raisonne ici sur des secondes, elle ne se produit quasiment pas, à une subtilité près qui sera vue plus tard.
+
+\video{01:51:43} On sort de l'équilibre quand $\Gamma$ est de l'ordre de $H$. Pour l'interaction faible,
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+  \node at (-1,0) {$\Gamma\;=$};
+  \node (n) at (0,0) {$n$};
+  \node (s) at (0.75,0) {$\langle\sigma v\rangle$};
+  \node (a) at (0.5,1) {$\propto T^3$};
+  \node (b) at (2.1,0.8) {$\propto T^2$};
+  \draw[->] (n) to[bend left=20] (a);
+  \draw[->] (s) to[bend left=15] (b);
+\end{tikzpicture}
+\end{center}
+de sorte que $\Gamma\propto T^5$, tandis que $H\propto T^2$, comme on l'a vu.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.05cm]
+  \draw[->] (-0.4,0) -- (4.8,0) node[below right] {$T$};
+  \draw[->] (0,-0.1) -- (0,4) node[left] {$\Gamma$};
+  \draw[thick,blue!50!black] plot[domain=0:2.52,samples=60,smooth] (\x,{1.2*(\x/2)^5}) node[above] {$T^5$};
+  \draw[thick,green!45!black] plot[domain=0:3.35,samples=60,smooth] (\x,{1.2*(\x/2)^2}) node[right] {$H\propto T^2$};
+  \draw[dashed,red!75!black] (2,1.2) -- (2,-0.15);
+  \node[red!75!black] (tc) at (2,-0.45) {$T_{\text{critique}}$};
+  \node[red!75!black,draw,inner sep=4pt] at (2,-1.1) {0.7 MeV};
+  \node[red!75!black] at (2,-1.8) {$t\simeq1.5$ s.};
+\end{tikzpicture}
+\end{center}
+
+\video{01:53:26} À haute énergie, dans l'univers primordial, $\Gamma$ est très grand devant $H$, le rapport des deux croissant comme $T^3$ : on est à l'équilibre. En refroidissant, on atteint une température critique, environ $0{,}7$~MeV, en dessous de laquelle $\Gamma$ devient plus petit que $H$. La relation $t\,T^2=0{,}74\ \text{s\,MeV}^2$ donne alors $t\simeq1/0{,}7$, soit environ $1{,}5$~s : l'équilibre entre protons et neutrons cesse à peu près au bout d'une seconde.
+
+\subsection{Le rapport neutrons sur protons}
+
+\video{01:55:23} À cette température, les neutrons sont défavorisés par rapport aux protons. L'énergie de masse du proton étant de l'ordre du GeV, mille fois plus que $kT$, protons et neutrons sont complètement non relativistes et suivent la distribution de Maxwell-Boltzmann :
+\[
+n_n\propto e^{-\frac{m_nc^2}{kT}},\qquad n_p\propto e^{-\frac{m_pc^2}{kT}} .
+\]
+Les facteurs de proportionnalité sont les mêmes, puisque ce sont des particules du même type. À l'équilibre, le rapport des densités est donc
+\[
+\frac{n_n}{n_p}=e^{-\frac{\Delta m\,c^2}{kT}},\qquad \Delta m=m_n-m_p=1.29\ \text{MeV}.
+\]
+
+\video{01:56:57} À la sortie de l'équilibre, ce rapport est gelé à la valeur qu'il avait à cet instant. Avec $kT\to0.7$~MeV, on obtient
+\[
+\frac{n_n}{n_p}\simeq0.16,
+\]
+soit environ $1/6$. Tout dépend ainsi de la température à laquelle l'équilibre est rompu.
+
+\subsection{Quantité d'hélium et nombre de familles de neutrinos}
+
+\video{01:58:00} En gros, les neutrons finissent tous dans l'hélium. On les associe deux par deux à deux protons pour former des noyaux d'hélium, et l'excédent de protons donne de l'hydrogène\footnote{NdR : à \vlien{01:58:00}, le professeur dit que ce sont « les protons » qui finissent en hélium, puis, à \vlien{01:58:18}, que l'on associe $5/6$ des protons aux neutrons. Avec $n_n/n_p=1/6$ et un noyau d'hélium formé de 2 protons et 2 neutrons, c'est $1/6$ des protons qui se lie aux neutrons ; les $5/6$ restants forment l'hydrogène.}. Les fractions d'hélium et d'hydrogène à la fin de la nucléosynthèse primordiale sont donc fixées par la valeur du rapport $n_n/n_p$ au moment du gel.
+
+\video{01:58:52} Cette valeur ne dépend que de la température à laquelle le taux de réaction devient plus petit que le taux d'expansion. Le taux de réaction dépend des sections efficaces, données par le modèle standard. Le taux d'expansion,
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+  \node (H) at (0,0) {$H=\dfrac{\dot a}{a}\simeq1.66$};
+  \node[draw=red!75!black,ellipse,inner sep=2pt] (g) at (1.95,0) {$\sqrt{g_{\text{eff}}}$};
+  \node at (3.15,0) {$\dfrac{T^2}{m_{\text{Pl}}}\,,$};
+  \node[red!75!black] (a) at (4.6,-0.9) {106.75};
+  \node[red!75!black,draw,ellipse,inner sep=2pt] (b) at (7.6,-0.9) {$g_{\text{eff}}=10{,}75$};
+  \draw[->,red!75!black] (g) to[out=-80,in=180] (a);
+  \draw[->,red!75!black] (a) -- (b);
+\end{tikzpicture}
+\end{center}
+dépend de $g_{\text{eff}}$, lui aussi déterminé par les champs fondamentaux. Si $g_{\text{eff}}$ était plus grand, l'expansion serait plus rapide, l'équilibre serait rompu à plus haute température, le déficit de neutrons serait moins marqué et l'on aurait, au bout du compte, plus d'hélium.
+
+\video{02:00:11} Or, à l'époque des premiers calculs, on ne savait pas combien il existait d'espèces de neutrinos. On connaissait le neutrino électronique, ainsi que ceux associés au muon et au tau, mais il pouvait y en avoir d'autres. Une famille de plus augmenterait $g_{\text{eff}}$ et donc la quantité d'hélium ; une famille de moins la diminuerait. Pour rendre compte de l'hélium observé, on a trouvé
+\[
+2.5\le N_\nu\le3.5 .
+\]
+Il y a donc trois familles de neutrinos, pas une de plus, pas une de moins : c'est un résultat de la nucléosynthèse primordiale.
+
+\video{02:01:29} Ce raisonnement n'utilise que la physique fondamentale. Il réunit le modèle standard, par les sections efficaces et le nombre de champs contenu dans $g_{\text{eff}}$, et la relativité générale, par le taux d'expansion. Avec un autre taux d'expansion, le gel du rapport neutrons sur protons se serait produit plus tôt ou plus tard et n'aurait pas donné la même quantité d'hélium. Or la quantité d'hélium observée dans l'univers correspond exactement à cette prédiction.
+
+\end{document}

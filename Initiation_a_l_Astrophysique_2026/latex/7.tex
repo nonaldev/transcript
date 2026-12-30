@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/GKg5lptKcE8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/GKg5lptKcE8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,babel}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 7\\[1ex]\large La nucléosynthèse primordiale}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{\textcircled{\small 1} Expansion}
+
+\video{00:00:30}La description de la nucléosynthèse primordiale repose sur plusieurs ingrédients, dont le premier est l'expansion de l'univers. En relativité générale, on fait l'hypothèse que l'univers est homogène et isotrope, ce qui est vrai à grande échelle, et l'on suppose que cette description suffit tant qu'on ne s'intéresse pas aux détails très fins. On obtient alors une métrique particulière, celle de Friedmann-Lemaître-Robertson-Walker ; reportée dans les équations de la relativité générale, elle donne une loi d'expansion, c'est-à-dire le taux d'accroissement du facteur d'échelle $a$. En y ajoutant l'équilibre thermodynamique et la connaissance des champs quantiques présents dans l'univers, on exprime ce taux en fonction de la température :
+\[
+H=\frac{\dot a}{a}\simeq 1.66\,\sqrt{g_{\text{eff}}}\;\frac{T^2}{M_{\text{Pl}}},
+\qquad M_{\text{Pl}}=\sqrt{\frac{\hbar c}{G}}\sim 10^{19}~\text{GeV}.
+\]
+
+\video{00:01:55}Au début de l'univers, le rayonnement domine nécessairement, et dans ce cas
+\[
+a\propto\sqrt t ,
+\]
+donc $\dot a/a=1/(2t)$. En reportant cette expression dans la loi d'expansion, on obtient une relation entre la température de l'univers primordial et le paramètre temps $t$ de la métrique de Friedmann-Robertson-Walker :
+\[
+t\simeq\frac{0.301}{\sqrt{g_{\text{eff}}}}\;\frac{M_{\text{Pl}}}{T^2}.
+\]
+Le nombre $g_{\text{eff}}$ compte les degrés de liberté de tous les champs qui, à la température considérée, sont relativistes et contribuent donc de façon significative à la densité d'énergie. Il diminue à mesure que l'univers se refroidit, puisque les particules lourdes cessent d'être relativistes lorsque la température passe sous leur énergie de masse.
+
+\video{00:03:50}On se place à $T\sim 10$~MeV. Les énergies de liaison typiques des nucléons dans les noyaux fortement liés sont de l'ordre de $8$~MeV : à cette température, aucun noyau ne peut survivre. C'est le bon point de départ, puisqu'on cherche à expliquer l'origine des noyaux à partir d'un univers qui n'en contient aucun. Les seules particules encore relativistes sont les électrons et les positons (énergie de masse de $511$~keV), les neutrinos et antineutrinos, et les photons. Tous les baryons sont déjà non relativistes.
+
+\video{00:05:23}Le nombre $g_{\text{eff}}$ se calcule à partir de ces seuls champs, en affectant un facteur $7/8$ aux fermions. L'électron et le positon ont chacun deux degrés de liberté (spin $+1/2$ et $-1/2$) ; chaque famille de neutrinos en a deux (le neutrino gauche et l'antineutrino droit) ; le photon en a deux. Avec $N_\nu$ familles de neutrinos :
+\[
+T\sim 10~\text{MeV}:\qquad
+g_{\text{eff}}=\frac78\Bigl(\underbrace{2}_{e^+}+\underbrace{2}_{e^-}+\underbrace{2\times N_\nu}_{\text{neutrinos}}\Bigr)+\underbrace{2}_{\gamma}
+=\underline{\underline{10.75}}\qquad (N_\nu=3).
+\]
+La relation entre le temps et la température ne fait alors plus intervenir que des constantes fondamentales :
+\[
+t\,T^2=0.74~\text{s}\,\text{MeV}^2,\qquad\text{avec } N_\nu=3 .
+\]
+Les températures sont mesurées en MeV, c'est-à-dire qu'on donne l'énergie $kT$ : c'est l'échelle d'énergie qui parle dans l'univers primordial. Cette loi dépend du nombre de familles de neutrinos : s'il y en avait davantage, il y aurait plus de degrés de liberté et la même température serait atteinte à un instant plus petit. On peut ainsi contraindre le nombre de familles qui contribuent dans l'univers primordial.
+
+\section*{\textcircled{\small 2} Freeze out}
+
+\video{00:07:57}Le \emph{freeze out} est le moment où l'équilibre thermodynamique se rompt pour certaines espèces. Dans l'univers primordial, la température et la densité sont telles que le taux d'interaction est gigantesque : les particules dont la masse est inférieure à la température sont créées et s'annihilent en permanence, et l'énergie se distribue extrêmement vite entre tous les degrés de liberté. C'est cet équilibre qui permet de calculer la densité d'énergie de chacun d'eux.
+
+\video{00:09:04}L'équilibre thermodynamique ne s'établit toutefois que si l'échelle de temps des interactions est plus courte que celle du refroidissement de l'univers ; si la température change pendant que l'équilibre s'établit, celui-ci n'est jamais atteint. La condition d'équilibre thermodynamique est donc
+\[
+\underline{\underline{\;\Gamma\gg H\;}},\qquad
+\Gamma=n\langle\sigma v\rangle\ \text{(taux d'interaction)},\qquad
+H=\left|\frac{\dot T}{T}\right|=\left|\frac{\dot a}{a}\right|
+\quad\Bigl(T\propto\frac1a\Bigr).
+\]
+Le taux $\Gamma$ est d'autant plus grand que les sections efficaces et la densité $n$ des particules cibles sont grandes. Le taux de variation de la température est égal à $\dot a/a$ parce que $T$ varie en $1/a$ ; c'est, par définition, le facteur de Hubble à l'instant considéré, qui n'est donc pas une constante au cours du temps.
+
+\video{00:11:39}Les protons et les neutrons sont eux aussi présents, bien qu'ils ne figurent pas dans le calcul de $g_{\text{eff}}$ :
+\[
+\Bigl(\;p,\,n\ \text{(énergie de masse}\sim 1~\text{GeV)}:\ \text{supprimés en } e^{-\frac mT}\;\Bigr)
+\]
+Ils sont très fortement non relativistes, et le facteur de Boltzmann $e^{-mc^2/kT}$ les supprime.
+
+\video{00:12:40}Une interaction clé est celle qui maintient l'équilibre entre protons et neutrons. L'énergie disponible ne permet plus de créer des paires proton-antiproton ou neutron-antineutron, mais elle suffit largement à faire passer d'un nucléon à l'autre, car leur écart de masse est très faible. Cela se fait par interaction faible, dans les deux sens :
+\begin{align*}
+n+\nu_e&\longleftrightarrow p+e^-\\
+n+e^+&\longleftrightarrow p+\bar\nu_e\\
+(\,n&\longrightarrow p+e^-+\bar\nu_e\,)\qquad \tau=886~\text{s}\ \to\ t_{1/2}\sim 10~\text{min}
+\end{align*}
+La dernière réaction, la désintégration spontanée du neutron, est mise entre parenthèses : elle ne réalise pas l'équilibre entre protons et neutrons, mais elle joue un rôle plus loin.
+
+\video{00:15:00}Tant que l'équilibre est maintenu, les densités de neutrons et de protons sont données par le facteur de Boltzmann, chacune avec sa masse. Les facteurs de proportionnalité étant les mêmes, leur rapport vaut $e^{-\Delta m/T}$, soit, en rétablissant les constantes, $e^{-\Delta m\,c^2/k_BT}$.
+
+\video{00:16:14}Le taux d'interaction est proportionnel à $T^5$ : il décroît très vite quand la température baisse. Le taux d'expansion $\dot a/a$, lui, ne varie qu'en $T^2$. Aux températures élevées du début de l'univers, le taux d'interaction l'emporte et l'équilibre est assuré ; puis les deux courbes se croisent, à la température de freeze out. L'équilibre cesse alors d'être maintenu et la distribution est gelée pour le reste de la vie de l'univers, à ceci près que les neutrons se désintègrent petit à petit.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-0.5,0)--(5.2,0) node[below=2pt] {$T$};
+  \draw[->] (0,-0.1)--(0,4);
+  \draw[thick,domain=0:3.05,samples=80] plot (\x,{1.3*(\x/2.4)^5});
+  \draw[thick,domain=0:3.95,samples=60] plot (\x,{1.3*(\x/2.4)^2});
+  \node[above] at (3.05,4.3) {$\Gamma\propto T^5$};
+  \node[right] at (3.95,3.5) {$H\propto T^2$};
+  \draw[dashed] (2.4,1.3)--(2.4,0);
+  \node[below,align=center] at (2.4,-0.05) {$T_{\text{freeze out}}$\\$\simeq 0.7$~MeV};
+\end{tikzpicture}
+\end{center}
+Le rapport entre neutrons et protons est donc fixé à
+\[
+\boxed{\;\frac{n_n}{n_p}=e^{-\frac{\Delta m}{T_{\text{freeze out}}}}\;}
+\]
+
+\video{00:17:46}Ce rapport compte, car il est difficile de fabriquer des noyaux sans neutrons. On peut faire du deutérium avec les seuls protons, en transformant un proton en neutron, et c'est ce qui se passe dans les étoiles ; mais les protons sont chargés et se repoussent avec une force en $1/r^2$, d'autant plus grande qu'on les rapproche. Il faut franchir cette barrière coulombienne. Avec des neutrons, au contraire, $p+n$ donne directement un noyau de deutérium ($^2$H : un proton, un neutron) ; en ajoutant d'autres nucléons, on peut former de l'hélium~3, puis de l'hélium~4, etc. Lorsque la température devient assez basse pour que les noyaux ne soient plus détruits par chaque photon rencontré, on commence à fabriquer des noyaux qui restent stables.
+
+\video{00:19:37}Le calcul détaillé se fait sur ordinateur : on introduit les sections efficaces et les densités de particules, on fait évoluer la température selon la loi d'expansion et on regarde ce qui se passe. Au premier ordre, cependant, le résultat est simple :
+\begin{center}
+\underline{tous les neutrons finissent en $^4$He}
+\qquad
+\begin{tikzpicture}[baseline=-0.5ex]
+  \draw[pattern=north east lines] (-0.15,0.15) circle (0.16);
+  \draw (0.15,0.17) circle (0.16);
+  \draw (-0.15,-0.16) circle (0.16);
+  \draw[pattern=north east lines] (0.16,-0.14) circle (0.16);
+  \node[right] at (0.35,0) {$^4$He};
+\end{tikzpicture}
+\end{center}
+Le noyau d'hélium~4 (deux protons, deux neutrons), ou particule alpha, est en effet extrêmement stable : il possède les nombres magiques à la fois pour les protons et pour les neutrons. C'est pourquoi un noyau qui se désintègre éjecte bien souvent une particule alpha, et beaucoup plus difficilement un ou deux nucléons. Cette hypothèse très naturelle, confirmée par les calculs plus détaillés, suffit à déterminer la fraction d'hélium présente à la fin de la nucléosynthèse primordiale, c'est-à-dire quand il fait trop froid pour que de nouvelles réactions nucléaires aient lieu.
+
+\video{00:22:07}La composition se décrit par des fractions de masse :
+\[
+\begin{array}{l@{\;:\quad}l}
+X & \text{fraction de masse de H}\\
+Y & \text{fraction de masse de He}\\
+Z & \text{fraction de masse de tout le reste (\emph{métallicité})}, \qquad Z_\odot\sim 0.02
+\end{array}
+\]
+L'appellation \og métallicité \fg{} est historique, mais d'usage quotidien : on appelle \og métaux \fg{} tous les noyaux plus lourds que l'hélium, y compris le carbone et l'oxygène, qui n'ont rien de métallique. On en exclut souvent les éléments légers Li, Be et B, mais les inclure ne changerait rien, tant ils sont marginaux.
+
+\video{00:23:42}Le graphique distribué des abondances cosmiques des éléments, mesurées aujourd'hui dans la galaxie et portées en échelle logarithmique en fonction du numéro atomique, de l'hydrogène à l'uranium, montre trois catégories de noyaux : H et He, ultra-dominants ; Li, Be et B, dont il n'y a essentiellement pas, ce qui demande une explication ; puis tous les autres. Entre les plus et les moins abondants, il y a un facteur 10 milliards. La métallicité vaut environ $2\,\%$ pour le Soleil et le milieu interstellaire qui nous entoure ; elle passe à peu près à $4\,\%$ vers le centre galactique.
+
+\video{00:26:02}On peut maintenant calculer $Y$. On considère que les deux nucléons ont la même masse $m_N$ et on néglige les défauts de masse, de sorte que $m_{\text{He}}=4m_N$. Comme chaque noyau d'hélium contient deux neutrons et que tous les neutrons finissent en hélium, $n_{\text{He}}=n_n/2$. D'où
+\[
+Y=\frac{\text{masse He}}{\sum\text{masses}}
+=\frac{m_{\text{He}}\times n_{\text{He}}}{m_N\,(n_n+n_p)}
+=\frac{4\,m_N\times\frac{n_n}{2}}{m_N\,(n_n+n_p)}
+=\boxed{\frac{2\,\frac{n_n}{n_p}}{1+\frac{n_n}{n_p}}}
+\]
+La fraction de masse de l'hélium ne dépend donc que du rapport de densité entre neutrons et protons. Or ce rapport est fixé par la thermodynamique jusqu'au freeze out, et ne change plus ensuite.
+
+\video{00:29:24}Il change en fait un peu, puisque les neutrons décroissent en protons, avec un temps de demi-vie d'environ 10 minutes. Si la nucléosynthèse est très rapide devant cette durée, le résultat précédent s'applique tel quel ; sinon, il faut tenir compte de ce qu'il reste de moins en moins de neutrons à apparier avec les protons. Ce point est important : la quantité de neutrons restants donne accès à la durée du processus.
+
+\video{00:31:03}Le freeze out se produit quand le taux de réaction devient plus faible que le taux de variation de la température, deux grandeurs strictement connues à partir des constantes fondamentales. Les seules hypothèses sont celles déjà faites : homogénéité, isotropie, bain thermique et champs connus. Le calcul donne $T_{\text{freeze out}}\simeq0.7$~MeV. En reportant cette valeur dans la relation temps-température avec $g_{\text{eff}}=10.75$, on trouve, avec une incertitude très faible, l'instant du freeze out :
+\[
+\boxed{\,t\simeq 1.5~\text{s}\,}
+\]
+où $t$ est le paramètre de temps qui figure dans la métrique.
+
+\video{00:33:00}La même température donne le rapport entre neutrons et protons, puis la fraction d'hélium :
+\[
+\frac{n_n}{n_p}\sim 0.16\sim\frac16\qquad\longrightarrow\qquad \boxed{\,Y=0.276\,}
+\]
+On prédit ainsi un peu plus d'un quart d'hélium en masse, le reste étant essentiellement de l'hydrogène. C'est effectivement ce qu'on observe autour de nous et partout dans l'univers. Il s'agit bien d'une fraction de masse : la masse du noyau d'hélium étant quatre fois celle de l'hydrogène, la fraction en nombre n'est que de $10\,\%$ à peu près.
+
+\section*{\textcircled{\small 3} Rapport baryons/photons}
+
+\video{00:34:36}Le troisième ingrédient est l'asymétrie baryonique, décrite par le rapport entre le nombre de baryons et le nombre de photons. Dans l'univers vraiment primordial, à une température bien supérieure à l'énergie de masse des baryons, les particules sensibles à l'interaction forte, en l'occurrence les quarks et les gluons, sont à l'équilibre. À la transition QCD (chromodynamique quantique), vers $150$~MeV, quarks et gluons se retrouvent confinés dans des états sans couleur :
+\[
+q,\ \text{gluons}\ \longleftarrow\ \underset{\text{QCD}}{\underline{150~\text{MeV}}}\ \longrightarrow\ \underbrace{\text{nucléons}},\ \text{pions } \pi^+,\pi^-,\pi^0
+\]
+Les quarks se groupent par trois (un rouge, un vert, un bleu) pour former des nucléons, ou en paires quark-antiquark (un bleu et un anti-bleu, par exemple) pour former des mésons. La plupart des mésons étant très lourds, il ne reste essentiellement que des pions à ces énergies.
+
+\video{00:37:30}Au moment où ils se forment, les nucléons, dont l'énergie de masse est de l'ordre du GeV, sont déjà non relativistes et donc supprimés en $e^{-m/T}$. La température ne suffit plus à en recréer ; ils sont ensuite simplement dilués par l'expansion. On devrait donc avoir aujourd'hui un rapport $n_b/n_\gamma$ de l'ordre de $10^{-18}$, ce qui n'est pas du tout ce qu'on observe. Le fond diffus cosmologique, corps noir à $2.7$~K, donne en moyenne 400 photons par cm$^3$ ; quant aux baryons, il y a grosso modo un proton par cm$^3$ dans la galaxie, et plutôt \douteux{$10^{-6}$ par cm$^3$} en moyenne sur l'univers. On trouve :
+\[
+\frac{n_b}{n_\gamma}\gg 10^{-18},\qquad\qquad
+\boxed{\ \eta=\frac{n_b}{n_\gamma}\ }\sim\underline{10^{-9}} .
+\]
+
+\video{00:39:41}S'il y avait eu autant de baryons que d'antibaryons lorsque le bain thermique pouvait les former, ils se seraient annihilés, puis gelés et dilués une fois le taux d'interaction devenu trop faible, et il n'en resterait qu'une quantité complètement négligeable. Il y avait donc une asymétrie baryonique, à moins que les antibaryons ne soient cachés ailleurs, ce qui oblige à ajouter d'autres ingrédients. Dans l'univers auquel on a accès, une asymétrie s'est créée d'une façon ou d'une autre.
+
+\video{00:41:06}On ne sait expliquer cette asymétrie ni dans le modèle standard de la physique des particules, ni dans celui de la cosmologie. Elle doit se produire dans les tout premiers instants, car pour
+\[
+T<1~\text{TeV}
+\]
+(soit $1000$~GeV, ou un million de MeV), la physique est à peu près connue et n'offre aucun mécanisme capable de la réaliser. On suppose donc qu'elle est héritée d'avant.
+
+\video{00:42:08}Faute de savoir calculer $\eta$, on en fait un \emph{paramètre libre}. On ne peut pas non plus le mesurer directement avec précision, car la plupart des baryons échappent à l'observation : on ne voit que ceux qui rayonnent de la lumière. C'est le seul paramètre libre du modèle standard de la nucléosynthèse primordiale, une fois admis les autres ingrédients (homogénéité, métrique de Robertson-Walker, relativité générale, physique connue). Il est essentiel, car toute la suite en dépend.
+
+\section*{\og Arithmétique nucléaire \fg}
+
+\video{00:44:37}Une fois gelé l'équilibre entre neutrons et protons, l'univers continue de se refroidir et la nucléosynthèse peut commencer. Son principe relève de l'arithmétique :
+\begin{center}
+\fbox{$\begin{array}{l}
+1+1=2\ \to\ 2=1+1\\ \hline
+2+1=3\\
+2+2=4\\
+2+3=4+1
+\end{array}$}
+\end{center}
+La première étape est la formation du deutérium (noté d, D ou $^2$H) :
+\[
+p+n\longleftrightarrow{}^2\text{H}+\gamma,\qquad\qquad \boxed{E_{\text{liaison}}\sim 2.2~\text{MeV}}
+\]
+
+\video{00:45:55}Cette fusion est a priori facile : il n'y a pas de répulsion coulombienne, les protons et les neutrons sont partout, avec une densité colossale, et l'interaction forte favorise la réaction. Chaque rencontre donne un noyau de deutérium et libère $2.2$~MeV sous la forme d'un photon. Mais la réaction inverse est également possible : un photon suffisamment énergétique casse le deutérium. D'où la relation $2=1+1$, qui arrête aussitôt l'arithmétique nucléaire.
+
+\video{00:47:49}On pourrait croire que la réaction inverse n'a pas lieu à $0.7$~MeV, puisqu'il faut des photons d'au moins $2.2$~MeV. Mais un bain thermique n'est pas monoénergétique : les photons suivent la distribution d'un corps noir, dont le pic se situe, à un facteur numérique près, à l'énergie $kT$. La loi de Planck décroît très vite : très peu de photons ont mille fois cette énergie, mais il y en a pas mal qui l'ont dix fois. Il existe donc des photons capables de casser le deutérium.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-0.4,0)--(6.6,0) node[right] {énergie du photon};
+  \draw[->] (0,-0.2)--(0,3.4);
+  \fill[pattern=north east lines,pattern color=red] (4.3,0)--(4.3,0.62) .. controls (4.8,0.36) and (5.3,0.16) .. (5.9,0.08)--(5.9,0)--cycle;
+  \draw[thick] (0,0) .. controls (0.75,0) and (0.7,3) .. (1.6,3) .. controls (2.5,3) and (3.1,1.24) .. (4.3,0.62)
+     .. controls (4.8,0.36) and (5.3,0.16) .. (5.9,0.08);
+  \draw (1.95,0.15)--(1.95,-0.15) node[below,align=center] {$kT$\\[-1pt]\textcolor{red}{$\sim0.7$~MeV}};
+  \draw (4.3,0.15)--(4.3,-0.15) node[below] {$2.2$~MeV};
+\end{tikzpicture}
+\end{center}
+
+\video{00:49:55}La question est donc de savoir quand des noyaux de deutérium peuvent survivre. Au-dessus de $2.2$~MeV, le moindre photon les casse. S'il y avait autant de photons que de protons et de neutrons, il suffirait en gros de descendre à cette température. Le deutérium survit de façon significative quand le nombre de photons d'énergie supérieure à $2.2$~MeV devient plus petit que le nombre de protons et de neutrons : il s'en détruit toujours, mais il s'en fabrique davantage, et un cliché instantané en montrerait une quantité appréciable.
+
+\video{00:51:35}C'est ici qu'intervient le rapport $\eta$. À $0.7$~MeV, seule une toute petite fraction des photons, dans la queue de la distribution, peut casser le deutérium. Mais il y a environ un milliard de fois plus de photons que de baryons : même si un milliardième seulement des photons en est capable, cela suffit. Plus $\eta$ est petit, c'est-à-dire plus il y a de photons par nucléon, plus il faut attendre que la température baisse.
+
+\video{00:53:55}La nucléosynthèse primordiale commence donc quand le deutérium cesse d'être détruit. On trouve :
+\begin{center}
+$T$ du début de la nucléosynthèse\\
+(deutérium n'est plus détruit immédiatement par les $\gamma$ ambiants)
+\end{center}
+\[
+\underline{T(\eta)\sim 0.085~\text{MeV}}
+\]
+Cette température est beaucoup plus basse que l'énergie de liaison, parce que les photons sont très largement supérieurs en nombre aux nucléons ; elle dépend clairement de $\eta$. Quand les calculs de nucléosynthèse primordiale ont été faits, on n'avait aucune idée de la valeur de ce paramètre. On la connaît aujourd'hui en partie grâce à ces calculs, et aussi grâce à l'étude du CMB, le fond diffus cosmologique.
+
+\video{00:57:07}Selon la valeur de $\eta$, la nucléosynthèse démarre plus ou moins tard, et c'est là qu'intervient la décroissance du neutron. Le temps nécessaire pour descendre jusqu'à $85$~keV est plus long que celui du freeze out, et des neutrons ont disparu entre-temps. Le rapport doit donc être corrigé :
+\[
+\boxed{\;\frac{n_n}{n_p}=e^{-\frac{\Delta m}{T_{\text{freeze out}}}}\;e^{-\frac{t}{\tau_n}}\;}
+\]
+où $\tau_n$ est la durée de vie du neutron.\footnote{NdR : l'égalité n'est qu'approchée. Le facteur $e^{-t/\tau_n}$ s'applique à $n_n$, mais $n_p$ augmente en même temps, puisque chaque neutron désintégré donne un proton ; en en tenant compte, le rapport à $180$~s est d'environ $0.127$ au lieu de $0.13$.} Si ce temps est trop grand, il ne reste plus de neutrons et il n'y aura pas d'hélium ; s'il est très bref, on retrouve la quantité d'hélium calculée plus haut.
+
+\video{00:58:39}À la température de $0.085$~MeV, et sous réserve d'une subtilité examinée plus loin, il est
+\[
+\boxed{\,t\simeq 180~\text{s}\,}
+\]
+soit 3 minutes. Le livre du prix Nobel Steven Weinberg, \emph{Les trois premières minutes de l'univers}, décrit cet univers primordial ; en réalité, la nucléosynthèse démarre au bout de 3 minutes et se prolonge pendant 10, 15, voire 20 minutes. C'est plutôt le premier quart d'heure de l'univers. Ensuite, l'univers est trop froid et trop dilué pour les réactions nucléaires : les noyaux formés ne seront plus touchés, jusqu'à ce que l'univers fabrique des étoiles.
+
+\video{01:01:17}Le rapport entre baryons et photons détermine ainsi l'instant à partir duquel il n'y a plus assez de photons au-delà de l'énergie de liaison du deutérium pour le casser. On a donc prise sur un processus qu'on ne comprend pas : la baryogenèse reste inexpliquée, mais on sait quelle asymétrie elle doit produire, car cette asymétrie se lit dans la quantité d'hélium.
+
+\video{01:02:14}L'existence éventuelle d'une phase d'inflation ne change rien à ces résultats, pas plus que ce qui a pu se passer avant : singularité, ou rebond d'un univers antérieur ou symétrique. Tout cela tient dans un intervalle de temps complètement négligeable. Les $1.5$ et $180$~secondes ne sont pas comptées depuis un instant zéro qui n'a probablement pas existé : ce sont des valeurs du paramètre $t$ de la métrique. Un écart $\Delta t$ de ce paramètre est bien un temps physique, en secondes, ce qui donne un sens au rapport $t/\tau_n$.
+
+\video{01:04:54}Avec la correction $e^{-180/886}$, on obtient :
+\[
+\frac{n_n}{n_p}\sim 0.13\quad\longrightarrow\quad\boxed{\,Y\simeq 0.23\,}
+\]
+au lieu de $0.16$ et $0.276$. L'écart est faible, mais mesurable : les observations astronomiques sont assez précises pour dire que la fraction de masse de l'hélium n'est pas de $27\,\%$, mais de $23\,\%$.
+
+\video{01:06:14}Une mesure précise de l'abondance d'hélium contraint donc $t$, donc la température du début de la nucléosynthèse, donc $\eta$. L'observation détermine ainsi l'asymétrie baryonique à l'origine de l'énorme surabondance des photons par rapport aux baryons restants. Le jour où l'on comprendra la baryogenèse, on devra retrouver précisément cette valeur, ou bien c'est que quelque chose de profond nous échappe. Que cela fonctionne avec un seul paramètre libre est remarquable, d'autant que l'hélium n'est pas la seule contrainte.
+
+\section*{\textcircled{\tiny$\bullet$} Freeze out des neutrinos}
+
+\video{01:07:42}La relation $t\,T^2=0.74$~s\,MeV$^2$ ne donne pas exactement $180$~s à $0.085$~MeV. La différence vient d'une subtilité liée au découplage des neutrinos, qui est encore une histoire de freeze out : l'équilibre tient tant que le taux d'interaction est grand devant le taux de variation de la température. Les neutrinos interagissent peu, mais la densité est telle qu'ils sont en équilibre avec les électrons, essentiellement par diffusion :
+\begin{center}
+\begin{tikzpicture}[>=Stealth,baseline=(c)]
+  \coordinate (c) at (0,0);
+  \draw[->] (-1,1.35)--(-0.45,0.95); \draw (-0.45,0.95)--(0,0.6);
+  \draw[->] (0,0.6)--(0.95,1.35);
+  \draw[->] (-1,-1.35)--(-0.45,-0.95); \draw (-0.45,-0.95)--(0,-0.6);
+  \draw[->] (0,-0.6)--(0.95,-1.35);
+  \draw[decorate,decoration={snake,amplitude=1.2pt,segment length=6pt}] (0,0.6)--(0,-0.6);
+  \node[right=2pt] at (0,0) {$Z^0$};
+  \node[above] at (-1,1.35) {$\nu$}; \node[above] at (1,1.35) {$\nu$};
+  \node[below] at (-1,-1.35) {$e^-$}; \node[below] at (1,-1.35) {$e^-$};
+\end{tikzpicture}
+\qquad\qquad
+$\begin{gathered}
+\nu_i+e^-\longleftrightarrow\nu_i+e^-\\
+\text{courant neutre}\to Z^0
+\end{gathered}$
+\end{center}
+L'indice $i$ désigne l'une des trois espèces de neutrinos, toutes maintenues à l'équilibre de la même façon par courant neutre, c'est-à-dire par échange d'un $Z^0$. Les neutrinos n'ont ni charge électrique ni couleur : gravitation mise à part, ils ne sont sensibles qu'à l'interaction faible.
+
+\video{01:10:19}Comme pour les autres processus, on calcule le taux d'interaction et on le compare au taux d'expansion ; l'équilibre cesse quand
+\[
+\Gamma\sim H .
+\]
+Cela se produit vers $1{,}5$~MeV pour $\nu_\mu$ et $\nu_\tau$. Les $\nu_e$ se découplent plus tard. En effet, tant que la température permet de créer des paires $e^+e^-$, les réactions qui maintiennent l'équilibre entre protons et neutrons, comme $n+e^+\leftrightarrow p+\bar\nu_e$, font intervenir les neutrinos électroniques : ceux-ci se découplent donc en même temps que cet équilibre se rompt, à $0.7$~MeV.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[left,align=right] (a) at (0,0) {$1{,}5$~MeV $\to$ $\nu_\mu,\nu_\tau$ se découplent};
+  \node[left] at (0,0.75) {$\nu_e$ plus tard};
+  \draw[->] (0.1,0)--(5,0) node[below] {\douteux{$n$}};
+  \node at (2.2,0.75) {$e^+ + e^-\to 2\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:13:22}Avant leur découplage, les neutrinos ont une distribution d'équilibre à la température $T$. Dès qu'ils se découplent, cette distribution est gelée, d'où le nom de freeze out : leur densité se dilue en $1/a^3$ et leur température décroît en $1/a$. Un peu plus tard, quand la température tombe grosso modo sous $511$~keV, les paires $e^+e^-$ ne peuvent plus être recréées, et les électrons et positons s'annihilent :
+\[
+\boxed{\,e^++e^-\longrightarrow 2\gamma\,}
+\]
+Toute l'énergie contenue dans les $e^+e^-$ passe alors au bain de photons, qui ne peut plus la leur rendre : l'univers est en quelque sorte réchauffé.
+
+\video{01:15:14}Les équations de Friedmann montrent que l'entropie par volume comobile se conserve au cours de l'expansion. Elle vaut
+\[
+s(T)=\frac{a^3}{T}\bigl(P(T)+\rho(T)\bigr)=\frac43\,\frac{a^3}{T}\,\rho\;\propto\; g_{\text{eff}}^{(s)}\,a^3\,T^3 ,
+\]
+où l'on a utilisé $P=\rho/3$, valable pour un gaz dominé par le rayonnement. En effet, on sait que
+\[
+\rho\propto g_{\text{eff}}\,T^4,\qquad\text{d'où}\qquad s\propto g_{\text{eff}}\,T^3 .
+\]
+Le nombre $g_{\text{eff}}^{(s)}$ lié à l'entropie est le même que $g_{\text{eff}}$, tant qu'on ne rencontre pas le problème signalé plus loin.
+
+\video{01:17:29}On applique cette conservation à l'annihilation des positons. Les neutrinos, déjà découplés, ne participent plus : leur température ne fait que décroître avec l'expansion. On compte donc
+\[
+\begin{array}{ll}
+\text{avant : } e^+,\,e^-,\,\gamma & \quad g_{\text{eff},-}=\dfrac78\bigl(\underset{e^+}{2}+\underset{e^-}{2}\bigr)+\underset{\gamma}{2}=\dfrac{11}{2}\\[3ex]
+\text{après : } \gamma & \quad g_{\text{eff},+}=2
+\end{array}
+\]
+La température des photons doit croître de façon à conserver l'entropie :
+\[
+2\,(aT)^3_{\text{après}}=\frac{11}{2}\,(aT)^3_{\text{avant}} .
+\]
+Comme l'annihilation est quasiment instantanée, $a$ reste le même, et
+\[
+\boxed{\,T^3_{\text{avant}}=\frac{4}{11}\,T^3_{\text{après}}\,}
+\qquad\text{soit}\qquad
+\boxed{\,T_{\text{après}}=\Bigl(\frac{11}{4}\Bigr)^{1/3}T_{\text{avant}}\,}
+\]
+
+\video{01:22:50}Seuls les photons sont ainsi réchauffés ; les neutrinos, découplés avant, gardent la température d'avant. Il y a donc partout dans l'univers un bain cosmologique de neutrinos, relique du Big Bang comme le CMB. Photons et neutrinos ont ensuite subi la même expansion, et le rapport de leurs températures s'est conservé :
+\begin{align*}
+T_\gamma\,(\text{aujourd'hui})&\simeq 2.7~\text{K}\\
+T_\nu\,(\text{aujourd'hui})&\simeq 2.7\times\Bigl(\frac{4}{11}\Bigr)^{1/3}\simeq\underline{1.95~\text{K}}
+\end{align*}
+Si l'on parvenait un jour à mesurer la température de ce fond diffus cosmologique de neutrinos, on devrait trouver cette valeur. C'est une prédiction très claire, mais les neutrinos interagissent si peu qu'on ne la vérifiera peut-être jamais.
+
+\video{01:25:43}Cette différence de température modifie la relation temps-température, qui avait été établie avec $g_{\text{eff}}=10.75$, valeur valable à $10$~MeV. Après le réchauffement, il n'y a plus de $e^+e^-$, et les neutrinos contribuent toujours à la densité d'énergie, mais avec leur propre température :
+\[
+\rho\;\propto\;\underset{\substack{\downarrow\\2}}{g_\gamma}+\frac78\times 2N_\nu\times\Bigl(\frac{T_\nu}{T}\Bigr)^4=3.36
+\qquad\longrightarrow\qquad\boxed{\,t\,T^2=1.32~\text{s}\,\text{MeV}^2\,}
+\]
+C'est avec cette loi que la température du début de la nucléosynthèse donne la valeur annoncée :
+\[
+T_{\text{nucl.}}=0.085~\text{MeV}\quad\longrightarrow\quad\boxed{\,t=180~\text{s}\,}
+\]
+
+\video{01:30:23}Il n'y a rien de mystérieux dans tout cela : il faut regarder, pour chaque espèce, à quel moment elle se découple. Ensuite, elle ne subit plus que l'expansion, tandis que les espèces restantes maintiennent l'équilibre entre elles. La nucléosynthèse démarre bien après le moment où les quantités de protons et de neutrons ont été figées (à la décroissance des neutrons près), et bien après l'annihilation des $e^\pm$ autour de $511$~keV. Entre $511$~keV et $85$~keV, c'est donc la loi où les neutrinos n'ont pas la même température que les photons qui s'applique.
+
+\section*{\og Arithmétique nucléaire \fg{} (suite) : $1+1=2$}
+
+\video{01:33:08}Une fois la température suffisamment basse, la réaction inverse de la fusion $p+n$ ne se fait plus : le deutérium est sécurisé et la chaîne des réactions peut se poursuivre.
+\[
+\left.\begin{array}{r@{\;}c@{\;}l}
+p+n &\overset{\dashleftarrow}{\longrightarrow}& \boxed{^2\text{H}}+\gamma\\[1ex]
+^2\text{H}+p &\longrightarrow& \boxed{^3\text{He}}+\gamma\\[1ex]
+^3\text{He}+{}^3\text{He} &\longrightarrow& \boxed{^4\text{He}}+2p\\[1ex]
+^2\text{H}+{}^3\text{He} &\longrightarrow& {}^4\text{He}+p\\[1ex]
+^2\text{H}+n &\longrightarrow& {}^3\text{H}\\[1ex]
+^3\text{He}+{}^4\text{He} &\longrightarrow& {}^7\text{Be}\longrightarrow\boxed{^7\text{Li}}
+\end{array}\right]
+\]
+
+\video{01:33:41}Chaque fusion libère de l'énergie. La deuxième réaction réalise $2+1=3$. La fusion de deux noyaux d'hélium~3 donnerait quatre protons et deux neutrons, ce qui n'est pas du tout stable : deux protons sont éjectés et il reste de l'hélium~4, très stable. De même, $^2\text{H}+{}^3\text{He}$ donnerait du lithium~5, qui n'est pas stable non plus : le neutron du deutérium rejoint l'hélium~3 pour former de l'hélium~4 et il reste un proton ; c'est l'opération $2+3=4+1$. Le deutérium peut aussi recevoir un neutron, sans barrière coulombienne, et donner du tritium $^3$H ; celui-ci est instable, mais sa durée de vie est plus grande que l'échelle de temps de ces réactions. Enfin, une toute petite quantité de $^7$Be se forme, puis décroît en $^7$Li.
+
+\video{01:37:37}Les éléments se répartissent en catégories :
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\large}]
+  \node (H) at (0,0) {H}; \node (He) at (1.2,0) {He};
+  \node (Li) at (3,0) {Li}; \node (Be) at (4,0) {Be}; \node (B) at (5,0) {B};
+  \node (C) at (6.8,0) {C}; \node (N) at (7.9,0) {N}; \node (O) at (9,0) {O};
+  \draw (-0.3,-0.3)--(-0.3,-0.45)--(1.5,-0.45)--(1.5,-0.3);
+  \draw (2.7,-0.3)--(2.7,-0.45)--(5.3,-0.45)--(5.3,-0.3);
+  \draw (6.5,-0.3)--(6.5,-0.45)--(9.6,-0.45);
+  \draw[green!45!black] (0.6,0) ellipse (1.25 and 0.62);
+  \node[green!45!black,font=\normalsize,align=center] at (0.6,-1.15) {BBN\\[-2pt]\footnotesize Big Bang Nucleosynthesis};
+  \node[font=\normalsize] at (4,-0.8) {LiBeB};
+  \node[green!45!black,font=\normalsize] at (8,-0.8) {étoiles};
+\end{tikzpicture}
+\end{center}
+Dans la distribution des abondances, plus on va vers les noyaux lourds, moins il y en a, avec de petites oscillations liées à la stabilité nucléaire (un nombre pair de nucléons est plus stable). Seuls Li, Be et B font exception : intermédiaires entre les noyaux primordiaux H et He et le groupe CNO, ils sont pourtant quasiment absents. L'explication détaillée viendra avec la nucléosynthèse dans les étoiles et l'évolution chimique des galaxies, mais l'essentiel est que ces noyaux ne sont pas fabriqués dans le Big Bang.
+
+\video{01:39:17}À la sortie de la nucléosynthèse primordiale, on trouve du deutérium, de l'hélium~3 et de l'hélium~4, tous stables, du tritium qui finit par décroître, un tout petit peu de lithium~7 et encore moins de lithium~6. Le graphique distribué donne l'évolution de ces abondances en fonction du temps, qui croît vers la droite, tandis que la température décroît. Les neutrons diminuent légèrement, du fait de leur décroissance en protons, jusqu'au début de la nucléosynthèse, vers $180$~s. La fraction d'hélium y est notée $Y_p$, où $p$ signifie \og primordial \fg{} et non \og proton \fg{} ; elle n'est que de $10^{-12}$ à $1$~MeV.
+
+\video{01:41:19}Avant la nucléosynthèse, le deutérium n'existe qu'à l'état de traces, de l'ordre de $10^{-14}$. Autour de $100$~keV, dès qu'il n'est plus immédiatement détruit, il croît d'un seul coup, passe par un maximum, puis est consommé pour former de l'hélium~3 et de l'hélium~4. Il en reste cependant : comme la température décroît pendant que le réseau de réactions évolue, tout finit par s'arrêter et les abondances deviennent constantes. Rapportées à l'hydrogène, elles valent
+\[
+\left\|\begin{array}{l}
+\text{D/H}\sim 3\;10^{-5}\\[0.5ex]
+\text{He/H}\sim 10^{-5}\\[0.5ex]
+^7\text{Li/H}\sim 5\;10^{-10}
+\end{array}\right.
+\]
+La deuxième ligne concerne l'hélium~3.\footnote{NdR : au tableau, l'exposant $3$ manque ; il faut lire $^3$He/H, comme le dit le professeur.} Le lithium~7 est à l'état de traces parce qu'il provient de l'hélium~3, lui-même très rare. Celui-ci a plus de chances de donner de l'hélium~4, en rencontrant un autre hélium~3 ou un deutérium, et la plupart de ses rencontres avec l'hélium~4 cassent les noyaux au lieu de former du $^7$Be.
+
+\video{01:44:37}Deux nombres de masse jouent un rôle particulier : \fbox{$A=5$} et \fbox{$A=8$}. Parmi tous les noyaux stables ou plus ou moins stables de la nature, de l'hydrogène à l'uranium, il n'en existe aucun qui ait $A=5$ ou $A=8$, pour des raisons de physique nucléaire. Cela a mis un frein immédiat à la nucléosynthèse dans l'univers primordial.
+
+\video{01:45:34}Pour $A=5$, il s'agirait de lithium~5 ou d'hélium~5. L'hélium~4 est si stable qu'on ne peut pas lui coller un neutron supplémentaire, qui est aussitôt éjecté ; à l'inverse, trois protons et deux neutrons ne tiennent pas, faute de neutrons en nombre suffisant pour compenser la répulsion coulombienne. Avec beaucoup de nucléons, les choses s'arrangent plus facilement : on peut ajouter ou retirer des neutrons, quitte à avoir une radioactivité $\beta^+$ ou $\beta^-$.
+
+\video{01:46:48}Pour $A=8$, on attendrait le béryllium~8 ($4p$, $4n$), a priori stable et facile à former en réunissant deux noyaux d'hélium~4. Mais il se désintègre immédiatement en deux particules alpha :
+\[
+\boxed{^8\text{Be}}\longrightarrow{}^4\text{He}+{}^4\text{He},\qquad\text{durée de vie : }10^{-19}~\text{s}.
+\]
+La valeur est donnée de mémoire.\footnote{NdR : la durée de vie du $^8$Be est en fait de l'ordre de $10^{-16}$~s (demi-vie d'environ $8\;10^{-17}$~s).}
+
+\video{01:47:43}La seule façon d'aller au-delà est de réunir trois noyaux d'hélium :
+\[
+\boxed{\,3\times 4=12\,}\qquad\qquad 3\alpha\longrightarrow{}^{12}\text{C}\qquad\text{(triple alpha, \underline{Fred Hoyle})}
+\]
+Une fois le carbone~12 formé, on peut de nouveau ajouter des nucléons. Cela explique l'absence de Li, Be et B, et renverse même la question : on se demandait pourquoi il y en a si peu ; il faut désormais comprendre pourquoi il y en a autant, puisque la nucléosynthèse primordiale (BBN) n'en fabrique pas, hormis des traces de lithium~7. Les éléments au-delà sont faits dans les étoiles.
+
+\video{01:49:12}Dans la réaction triple alpha, deux particules alpha forment un béryllium~8, qui vit un temps infinitésimal ; si une troisième particule alpha arrive pendant ce bref intervalle, on obtient du carbone~12. Cela fonctionne grâce à une résonance énergétique du carbone~12, prédite par Fred Hoyle, acteur majeur de toute l'aventure de la nucléosynthèse, justement pour expliquer l'existence du carbone et des éléments plus lourds que l'hélium.
+
+\video{01:50:37}Dans l'univers primordial, la nucléosynthèse s'arrête au bout de 10 à 15 minutes : sur le graphique, les courbes deviennent des droites horizontales. La température est alors bien inférieure à $100$~keV, en deçà de l'énergie des interactions nucléaires, et la densité chute considérablement. Elle varie en $1/a^3$ et $T$ en $1/a$, donc la densité varie en $T^3$ : un facteur 100 perdu en température est un facteur un million perdu en densité. Les noyaux produits ne font plus que se diluer.
+
+\section*{\og Modèle standard \fg{} : $\Lambda$-CDM}
+
+\video{01:52:24}On en resterait là s'il n'y avait pas la gravitation. Là où la matière est un peu plus dense, elle attire davantage la matière environnante : c'est l'\emph{instabilité gravitationnelle}, par laquelle une petite surdensité tend à s'accroître en dépit de l'expansion.
+
+\video{01:53:14}Le \og modèle standard \fg{} de la cosmologie s'écrit avec des guillemets : il n'a rien à voir avec le modèle standard de la physique des particules, car il contient énormément d'hypothèses et beaucoup de choses mal connues ou mal comprises. Il fait converger tout un ensemble d'observations de façon assez minimale, mais avec des difficultés. Il suppose l'existence de matière noire : il y aurait, en plus de la matière baryonique, un autre type de matière, qui se serait découplée bien avant et qui ne joue manifestement pas dans les lois d'expansion pendant la nucléosynthèse primordiale.
+
+\video{01:54:49}Il reste à décrire le découplage de la lumière et de la matière. La nucléosynthèse forme des noyaux, et non des atomes : la température est bien supérieure aux énergies d'ionisation, et un bain d'électrons assure la neutralité électrique. L'univers est donc un plasma, dans lequel les photons subissent sans cesse la diffusion \douteux{Compton} ; électrons, noyaux et photons restent en équilibre à la même température. Quand celle-ci devient assez faible, les électrons se combinent aux noyaux pour former des atomes neutres. Plus rien n'interagit alors avec les photons, qui vont tout droit.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[thick] (0.75,-2.2)--(0.5,-0.9)--(-0.25,-0.55)--(-0.1,0.6);
+  \draw[thick] (0.2,0.8) .. controls (0.9,1.0) and (1.35,1.35) .. (0.75,1.9);
+  \draw[->,red!80!black,thick] (1.75,-1.8)--(-0.5,3.6);
+  \foreach \p in {(-0.75,2.7),(0.7,2.45),(2.7,2.7),(-0.75,1.5),(0.8,1.6),(0.65,1.15),(2,0.85),(2.55,0.9),(-0.05,0.3),(-0.45,-0.25),(0.4,-1)}
+    \fill \p circle (1.4pt);
+  \draw (1.85,-0.6) circle (0.22); \fill (1.85,-0.6) circle (1.4pt);
+  \node[right,align=left,font=\small] at (3.4,1.8) {\douteux{points : charges du plasma}\\\douteux{ligne brisée : photon diffusé}};
+  \node[right,align=left,font=\small] at (3.4,-0.6) {\douteux{$\odot$ : atome neutre}\\\douteux{flèche rouge : photon qui va tout droit}};
+\end{tikzpicture}
+\end{center}
+
+\video{01:56:52}C'est le dernier freeze out de toute l'histoire. Les photons gardent la distribution de corps noir qu'ils avaient à la température où les charges se sont combinées, typiquement $3000$~K, et ne subissent plus que l'expansion. Chaque fois que le volume est multiplié par 10, le nombre de photons par unité de volume est divisé par 1000 et l'énergie de chaque photon est divisée par 10, puisque sa longueur d'onde s'accroît d'un facteur 10.\footnote{NdR : c'est le facteur d'échelle $a$, et non le volume, qui est multiplié par 10 ; le volume est alors multiplié par 1000.} On retrouve donc aujourd'hui la même distribution, refroidie à $2.7$~K : l'expansion a été grosso modo d'un facteur 1000 (en fait 1100).
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->,red!80!black] (-0.2,0)--(5,0);
+  \draw[->,red!80!black] (0,-0.1)--(0,2.9);
+  \draw[thick,red!80!black] (0.4,0.15) .. controls (0.7,1.7) and (1.05,2.45) .. (1.5,2.45)
+     .. controls (2.15,2.45) and (2.1,0.3) .. (4.6,0.12);
+  \node[red!80!black,right] at (4.2,2.1) {$3000$~K};
+  \node[red!80!black,right] at (4.2,1.4) {$\to\ 2.7$~K};
+\end{tikzpicture}
+\end{center}
+
+\video{01:58:26}C'est ce qu'on observe sur l'image distribuée du fond diffus cosmologique, découvert en 1967\footnote{NdR : la découverte de Penzias et Wilson date de 1964--1965 ; leur prix Nobel a été décerné en 1978.} par Penzias et Wilson, prix Nobel. Il est homogène à $10^{-5}$ près dans toutes les directions : l'univers était extraordinairement homogène au moment du freeze out, ce qui valide les hypothèses faites. Il l'est même tellement qu'on se demande comment les galaxies ont pu se former. Il faut des surdensités pour que l'instabilité gravitationnelle condense la matière en structures, en galaxies, puis en étoiles, lesquelles fabriquent les éléments lourds, du carbone et au-delà (par opposition aux éléments légers Li, Be, B et aux éléments primordiaux H et He).
+
+\video{02:00:12}Or des indications fortes montrent par ailleurs que la matière baryonique n'est pas la seule source de gravitation dans l'univers. Cette source supplémentaire semble être la \emph{matière noire}, qu'on pourrait plutôt appeler transparente : si elle était noire, on la verrait masquer les sources placées derrière elle. Découplée bien avant du bain qui maintient tout homogène, elle aurait déjà formé des grumeaux assez denses au moment où la lumière se découple, ce qui aurait facilité la formation des galaxies à partir d'une matière baryonique très homogène. Vu la rapidité avec laquelle les galaxies se sont formées, on ne pourrait pas comprendre la formation des structures sans de telles graines d'instabilité.
+
+\video{02:01:55}Le modèle standard, appelé $\Lambda$-CDM, connaît des difficultés et des tensions. Ce n'est pas inattendu, compte tenu des approximations colossales qui ont été faites (homogénéité, isotropie, etc.) : la relativité générale étant une théorie non linéaire, prendre la moyenne avant ou après les calculs d'évolution ne revient pas nécessairement au même. Il existe des idées alternatives, selon lesquelles il n'y aurait pas de matière noire, ou une matière noire d'un autre type, ou encore selon lesquelles l'expansion accélérée ne serait pas tout à fait sûre. Ces questions feront l'objet d'un tour d'horizon.
+
+\video{02:03:33}En revanche, il n'est pas douteux que l'univers a été très chaud et très dense, qu'il s'est refroidi comme décrit ici, et qu'il était homogène à un degré très élevé, au moins jusqu'à un certain moment, comme le montre le CMB. La nucléosynthèse primordiale constitue une véritable prédiction, avec un seul paramètre libre. Le graphique distribué donne les abondances prédites de l'hélium~4, du deutérium, de l'hélium~3 et du lithium~7, seuls noyaux issus de la nucléosynthèse, en fonction de ce paramètre. Si l'on change $\eta$, la nucléosynthèse commence plus tôt ou plus tard, plus ou moins de neutrons ont décru, et toutes les valeurs changent.
+
+\video{02:05:01}Les abondances primordiales mesurées pour tous ces noyaux correspondent à une même valeur bien définie du rapport entre baryons et photons. Il est remarquable qu'avec ce seul paramètre, un calcul élémentaire rende compte à la fois de l'hydrogène, de l'hélium, du deutérium et des autres noyaux, sur des ordres de grandeur aussi différents que $10^{-5}$ et $10^{-10}$. Des mesures plus fines, probablement fiables malgré les difficultés d'observation, semblent indiquer un léger désaccord pour \douteux{le lithium~7}, mais il porte sur des quantités inférieures au milliardième. Globalement, tout ce qui a été décrit est extrêmement bien établi et s'explique à partir des lois physiques connues. Cela ne signifie pas que tout soit compris en cosmologie : la prochaine séance reviendra sur ce qu'on ne sait pas encore.
+
+\end{document}

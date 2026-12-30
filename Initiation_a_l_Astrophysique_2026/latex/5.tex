@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/8DZdHsJRL9E?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/8DZdHsJRL9E}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{multirow}
+
+\title{Initiation à l'Astrophysique (2026)\\Séance 5}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Loi de Hubble (1929)}
+
+\video{00:00:30}Les distances des galaxies sont connues, initialement, grâce aux céphéides, et leurs vitesses grâce au redshift. La comparaison des deux conduit à la loi de Hubble : les galaxies s'éloignent de nous d'autant plus vite qu'elles sont distantes,
+\[
+  \underset{\text{km/s}}{v} \;=\; \underset{\text{km/s/Mpc}}{H_0}\;\underset{\text{Mpc}}{D}\,.
+\]
+Le facteur de proportionnalité $H_0$ entre la vitesse d'éloignement (en tout cas apparente) et la distance est le taux de fuite des galaxies. Il s'exprime usuellement en kilomètres par seconde par mégaparsec ; converti en unités de base, c'est l'inverse d'un temps, en $\text{s}^{-1}$. Il fournit donc une échelle de temps de l'univers :
+\[
+  t\sim\frac{1}{H_0}\,.
+\]
+
+\section*{Principe cosmologique}
+
+\video{00:02:05}L'observation de 1929 était très mystérieuse. Deux ans auparavant, Lemaître, et un peu plus tôt encore Friedmann, avaient cependant montré que les équations de la relativité générale autorisent une structure spatio-temporelle qui ne soit pas figée. L'expression demande une précaution : l'espace-temps est l'ensemble des événements de l'univers, donnés une fois pour toutes. On peut néanmoins en faire une lecture temporelle, comme une succession d'instants pour l'espace. En général, la relativité, même restreinte, interdit de définir un instant qui soit objectivable dans la réalité physique ; c'est le \emph{principe cosmologique}, motivé par les observations, qui rend cette lecture possible.
+
+\video{00:03:31}Le principe cosmologique consiste à dire que l'on peut identifier dans l'espace-temps un \emph{temps cosmique} tel que les hypersurfaces qui lui sont orthogonales, dans l'espace-temps à quatre dimensions, et que l'on peut appeler \emph{l'espace}, soient homogènes et isotropes.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node (t) at (0,0) {\underline{\underline{temps cosmique}}};
+  \node[draw] (e) at (4,0) {espace};
+  \node (h) at (4,-1.2) {\underline{\underline{homogène}}, \underline{\underline{isotrope}}};
+  \draw[->] (t) -- (e);
+  \draw[->] (e) -- (h);
+\end{tikzpicture}
+\end{center}
+\emph{Homogène} signifie que rien ne distingue un lieu d'un autre : même densité et, s'il y a une température, même température. \emph{Isotrope} signifie que rien ne distingue une direction d'une autre.
+
+\video{00:05:35}En remontant dans le temps à partir de l'expansion actuelle, les équations d'Einstein conduisent à une singularité initiale. C'est elle qui sert à définir le temps cosmique : en un événement donné de l'espace-temps, le temps cosmique est la limite supérieure des durées écoulées le long de toutes les trajectoires qui mènent de la singularité initiale à cet événement. Vu à grande échelle, l'espace-temps se lit alors comme un feuilletage d'espaces à différents instants de ce temps, chacun homogène et isotrope.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  % singularité initiale (plusieurs points)
+  \draw (-1.7,0) -- (2.8,0);
+  \foreach \x in {-1.5,-1.1,-0.6,0,0.5,1.1,1.7,2.2,2.6} \draw (\x,-0.06) -- (\x,0.06);
+  % cône
+  \draw (0,0) -- (-1.75,3.5);
+  \draw (0,0) -- (1.75,3.5);
+  \draw (0,1.6) ellipse (0.79 and 0.15);
+  \draw (0,2.75) ellipse (1.36 and 0.2);
+  \draw (0,3.5) ellipse (1.75 and 0.32);
+  % instant donné
+  \draw[dashed] (-2.7,3.5) -- (5.2,3.5);
+  % axe du temps
+  \draw[dashed,->] (0,0) -- (0,5) node[left] {$t$};
+  % trajectoires
+  \begin{scope}[red!60!black,thick]
+    \draw plot[smooth] coordinates {(0,0) (-0.12,0.5) (-0.27,1.0) (-0.2,1.5) (-0.33,2.1) (-0.05,2.8) (0.7,3.5)};
+    \draw plot[smooth] coordinates {(0,0) (-0.05,0.5) (-0.13,1.0) (-0.05,1.7) (0.1,2.4) (0.35,3.0) (0.7,3.5)};
+    \draw plot[smooth] coordinates {(0,0) (0.12,0.7) (0.03,1.1) (0.35,1.6) (0.55,2.3) (0.72,2.9) (0.7,3.5)};
+    \draw (0.6,3.5) -- (0.8,3.5) (0.7,3.42) -- (0.7,3.6);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Univers en expansion au cours du temps cosmique $t$. Les points de l'axe du bas représentent tous la même singularité initiale ; les courbes rouges sont des trajectoires menant de cette singularité à un même événement.}
+\end{figure}
+
+\video{00:07:24}On ne peut pas définir l'espace sans spécifier comment on découpe l'espace-temps en temps et espace. Dans l'espace plat de Minkowski déjà, la métrique fait que le produit scalaire d'un vecteur avec lui-même est négatif pour certains vecteurs et positif pour d'autres. Les directions correspondant à des produits scalaires négatifs (avec cette convention de signe) sont des directions temporelles, et il y en a une infinité. Il n'y a donc pas un temps et un espace qui évoluerait dans ce temps : il y a un espace-temps, et le temps dont on parle est nécessairement arbitraire. Notre univers physique semble néanmoins posséder un temps singularisé par rapport à tous les autres, le temps cosmique.
+
+\video{00:10:06}La singularité initiale n'existe pas en tant qu'événement de l'espace-temps, puisque nos théories s'effondrent quand on s'en approche. Mais la description de l'espace-temps, là où elle a un sens, pointe vers un instant qui, même hors de ce que peut décrire la théorie, peut être identifié en son sein et servir de référence pour calculer le temps écoulé le long des trajectoires. Si l'on considère alors tous les événements de même temps cosmique, comme donnés par une horloge universelle, la situation y est partout la même.
+
+\video{00:11:15}C'est une particularité très forte de notre espace-temps : pour un espace-temps arbitraire compatible avec la relativité générale, rien ne garantit qu'un tel découpage soit possible. Soit l'on considère que l'espace-temps est ce qu'il est, soit l'on y voit l'indice d'un principe sous-jacent qui ferait comprendre qu'il ne pouvait en être autrement ; la physique n'en est pas là.
+
+\section*{Métrique de Robertson-Walker (FLRW)}
+
+\video{00:12:43}La métrique associée à cet espace-temps est la métrique de Robertson-Walker, souvent notée FLRW, pour Friedmann, Lemaître, Robertson et Walker. C'est la métrique qui résout les équations d'Einstein sous l'hypothèse du principe cosmologique.
+
+\video{00:13:48}Le point de départ est la métrique de l'espace de Minkowski,
+\[
+  ds^2=-c^2dt^2+\underbrace{dx^2+dy^2+dz^2}\,,
+\]
+écrite avec un choix de coordonnées : le temps physique mesuré par des horloges et des coordonnées cartésiennes standards. On pourrait décrire le même espace-temps avec des coordonnées tordues, la physique ne dépend pas de ce choix ; mais autant prendre des coordonnées qui respectent les symétries intrinsèques de l'espace-temps.
+
+\video{00:15:08}En cosmologie, il est plus naturel d'écrire la partie spatiale en coordonnées sphériques, qui font ressortir l'isotropie, puisque rien ne dépend de $\theta$ et $\varphi$. Ces coordonnées demandent de choisir un centre, mais, l'espace étant homogène, ce choix n'a aucune importance. La partie spatiale euclidienne devient
+\[
+  dr^2+r^2\left(d\theta^2+\sin^2\theta\,d\varphi^2\right).
+\]
+
+\video{00:16:38}L'espace n'est pas forcément plat : il peut avoir une courbure positive ou négative. Pour un espace homogène et isotrope, cette courbure doit être la même partout. En renormalisant l'unité de longueur sur la variable radiale, elle se traduit par un facteur $\dfrac{1}{1-kr^2}$ devant $dr^2$, avec $k=-1,\,0,\,+1$ :
+\begin{itemize}
+  \item $k=0$ : espace plat standard ;
+  \item $k=-1$ : espace hyperbolique. Pour les surfaces, c'est l'image de la selle de cheval ; il faut l'imaginer à trois dimensions, ce qui n'est pas facile à visualiser mais ne pose pas de difficulté mathématique ;
+  \item $k=+1$ : espace sphérique. C'est essentiellement une 3-sphère, que l'on peut imaginer comme une hypersphère plongée dans un espace à quatre dimensions.
+\end{itemize}
+
+\video{00:19:11}La métrique la plus générale qui soit homogène et isotrope, avec un tel feuilletage temporel, et qui vérifie les équations d'Einstein, ne contient qu'un facteur supplémentaire, qui dépend seulement du temps :
+\[
+  ds^2=-c^2dt^2+\underset{\substack{\downarrow\\ \text{\textcolor{red!70!black}{facteur d'échelle}}}}{\boxed{a^2(t)}}
+  \left[\frac{dr^2}{1-kr^2}+r^2\left(d\theta^2+\sin^2\theta\,d\varphi^2\right)\right],
+  \qquad k=-1,\,0,\,+1.
+\]
+À $t$ donné, l'espace se lit directement dans cette expression, et il est homogène et isotrope ; $t$ est précisément le temps cosmique.
+
+\video{00:20:44}Soit deux galaxies repérées au même instant, dans la même direction, par des rayons différents :
+\[
+  \left(t,\,r,\,\tfrac{\pi}{2},\,0\right)\qquad\text{et}\qquad\left(t,\,r',\,\tfrac{\pi}{2},\,0\right).
+\]
+Dans le cas simple d'un espace plat (sinon il faut intégrer avec la courbure), leur distance vaut
+\[
+  \boxed{a(t)\,\Delta r}\ \text{ à l'instant } t,\qquad a(t')\,\Delta r\ \text{ à l'instant } t'.
+\]
+Si le facteur d'échelle a varié, leur distance a changé alors même qu'elles sont restées aux mêmes coordonnées : c'est cela, l'expansion de l'univers.
+
+\video{00:26:08}Il est donc parfaitement possible d'avoir un espace-temps homogène et isotrope qui soit en expansion ou en contraction : $a(t)$ peut croître ou décroître avec $t$, qui n'est ici qu'un paramètre. Le fait que nous lisions l'univers comme une succession d'instants, en nous rappelant le passé et non le futur, n'a rien à voir avec la description spatio-temporelle de l'univers.
+
+\section*{Équations d'Einstein et contenu matériel}
+
+\video{00:22:10}L'évolution de $a(t)$ est dictée par les équations d'Einstein :
+\[
+  \boxed{\;\underbrace{G_{\mu\nu}}_{\text{à partir de la métrique}}=\frac{8\pi G}{c^4}\underbrace{T_{\mu\nu}}_{\text{énergie-stress-impulsion}}\;}
+\]
+Le tenseur d'Einstein $G_{\mu\nu}$, à ne pas confondre avec la métrique $g_{\mu\nu}$, décrit la géométrie ; il est formé à partir de la courbure, donc de la métrique et de ses dérivées secondes. $G$ est la constante de gravitation universelle, qui exprime le couplage entre matière et géométrie. $T_{\mu\nu}$ décrit la matière.
+
+\video{00:26:52}En injectant la métrique de Robertson-Walker dans ces équations, on obtient des équations qui portent sur le seul paramètre libre, $a$ ; la courbure (nulle, positive ou négative) est un choix à faire, mais c'est une constante, qui ne varie ni avec le temps ni avec la position. C'est ce qu'ont fait Friedmann et Lemaître.
+
+\video{00:27:56}Le résultat dépend du contenu matériel. Si l'on adhère au principe cosmologique, la distribution de matière qui pilote l'évolution de la géométrie doit elle-même être homogène et isotrope. On prend typiquement un fluide parfait, caractérisé par une densité et une pression. Dans les coordonnées précédentes, le tenseur énergie-impulsion est alors diagonal, avec la densité d'énergie pour composante temporelle et la pression, qui a la dimension d'une densité d'énergie, pour composantes spatiales :
+\[
+  T=\begin{bmatrix}\rho_{\text{en}}&&&\\&P&&\\&&P&\\&&&P\end{bmatrix}.
+\]
+
+\video{00:29:59}Le lien entre la pression et la densité d'énergie est l'\emph{équation d'état} de la matière que l'on met dans l'univers.
+\begin{itemize}
+  \item \textbf{Matière non relativiste : $P=0$.} L'énergie est complètement dominée par l'énergie de masse, $E=mc^2$. Si la particule se déplace, c'est $\gamma mc^2$, mais $\gamma$ reste quasiment égal à 1. La pression est négligeable par rapport à la densité d'énergie.
+  \item \textbf{Matière relativiste : $P=\tfrac13\rho$.} C'est par exemple le cas d'un gaz de photons.
+\end{itemize}
+
+\video{00:31:17}Savoir laquelle domine à grande échelle dépend essentiellement de la température. À basse température, les particules sont essentiellement au repos dans le référentiel où tout est isotrope et homogène, et la matière non relativiste domine. À température extrêmement élevée dominent les photons et toutes les particules dont l'énergie de masse est plus faible que l'énergie thermique, $mc^2<k_BT$. Il existe des cas intermédiaires, mais on peut étudier chacune de ces deux hypothèses et raisonner à partir de là.
+
+\section*{Équations de Friedmann}
+
+\video{00:33:45}Les équations d'Einstein écrites avec la métrique de Robertson-Walker donnent les équations de Friedmann. Avec $c=1$, $\rho$ la densité d'énergie et $\dot a=da/dt$,
+\[
+  \frac{\dot a^2}{a^2}=\frac{8\pi G}{3}\,\rho-\frac{k}{a^2}+\frac{\Lambda}{3}\,,
+  \qquad
+  \frac{\ddot a}{a}=-\frac{4\pi G}{3}\left(\rho+3P\right),
+\]
+où $k=-1,\,0,\,1$ selon que l'on est dans le cas hyperbolique, plat ou sphérique. Les équations d'Einstein étant du second ordre, il apparaît une dérivée seconde de la seule quantité de la métrique qui dépend du temps, le facteur d'échelle.
+
+\video{00:35:58}Le terme $\Lambda/3$ correspond à une éventuelle \emph{constante cosmologique}, paramètre possible de la relativité générale ; on observe actuellement un terme qui joue ce rôle. Il peut s'agir simplement d'un paramètre géométrique de la théorie, sans mystère particulier. Si l'on cherche en revanche à l'interpréter comme la trace de l'énergie du vide des champs quantiques, on prédit des valeurs complètement délirantes par rapport à ce qui est observé. Rien n'empêche de regrouper $\Lambda$ avec $\rho$, comme une nouvelle densité d'énergie : cela revient à une matière d'équation d'état
+\[
+  P=-\rho\,.
+\]
+
+\video{00:39:09}On tire de ces équations une équation de conservation de l'énergie,
+\[
+  \dot\rho+3H(\rho+P)=0\,,\qquad \boxed{H=\frac{\dot a(t)}{a(t)}}\,,
+\]
+où $H$ est le facteur de Hubble, taux de variation du facteur d'échelle ; le premier membre de la première équation de Friedmann est donc $H^2$.
+
+\video{00:39:43}C'est $H$ qui donne la vitesse de récession des galaxies. Des galaxies au repos dans la trame d'espace-temps ont des coordonnées fixes (ce qui ne les empêche pas de bouger localement), et leur distance augmente simplement parce que $a$ augmente ; leur vitesse d'éloignement relative est fixée par le taux d'expansion $\dot a/a$. La \og constante \fg{} de Hubble n'est une constante qu'à un instant donné : a priori, $\dot a/a$ dépend du temps.
+
+\video{00:41:10}Le comportement du facteur d'échelle dépend alors du contenu matériel dominant :
+\begin{itemize}
+  \item matière non relativiste ($P=0$) : $a(t)\propto t^{2/3}$ ;
+  \item matière relativiste ($P=\rho/3$) : $a(t)\propto t^{1/2}$ ;
+  \item constante cosmologique ($P=-\rho$) : $a(t)$ croît exponentiellement, avec un paramètre de Hubble qui est cette fois constant. Cette expansion exponentielle rappelle ce qu'on appelle l'inflation.
+\end{itemize}
+Les deux premiers résultats sont démontrés plus loin.
+
+\section*{Évolution de la densité d'énergie}
+
+\video{00:44:19}\textbf{Matière non relativiste.} Avec $P=0$, l'équation de conservation donne
+\[
+  \dot\rho=-3\frac{\dot a}{a}\rho
+  \;\longrightarrow\;
+  \frac{\dot\rho}{\rho}=-3\frac{\dot a}{a}
+  \;\longrightarrow\;
+  \boxed{\rho\propto\frac{1}{a^3}}
+\]
+Ce résultat est évident : les particules sont comme de la poussière au repos, d'énergie $mc^2$ chacune, et la densité d'énergie est la densité de particules multipliée par $mc^2$. Or la densité de particules se dilue avec l'expansion : si le volume est multiplié par 10, la densité est divisée par 1000\footnote{NdR : c'est la longueur (le facteur d'échelle $a$), et non le volume, qui est multipliée par 10 ; le volume l'est alors par 1000.}.
+
+\video{00:45:44}\textbf{Matière relativiste.} Avec $P=\tfrac13\rho$, on a $\rho+P=\tfrac43\rho$, d'où
+\[
+  \dot\rho=-4\frac{\dot a}{a}\rho
+  \;\longrightarrow\;
+  \frac{\dot\rho}{\rho}=-4\frac{\dot a}{a}
+  \;\longrightarrow\;
+  \boxed{\rho\propto\frac{1}{a^4}}
+\]
+Pour des photons, la densité d'énergie est le nombre de photons par unité de volume multiplié par l'énergie de chacun, $h\nu=hc/\lambda$. Si l'on passe de $a$ à $10a$, les mêmes photons occupent un volume 1000 fois plus grand, d'où un facteur $1/a^3$ ; de plus, leur longueur d'onde est augmentée d'un facteur 10, et leur énergie diminuée d'autant, d'où un facteur $1/a$ supplémentaire.
+
+\video{00:47:34}La densité d'énergie comprend donc une part relativiste, une part non relativiste et, si l'on y inclut la constante cosmologique, un terme $\rho_\Lambda$ :
+\[
+  \boxed{\;\frac{\dot a^2}{a^2}=\frac{8\pi G}{3}\Bigl(\underbrace{\rho_{\text{rel}}}_{1/a^4}+\underbrace{\rho_{\text{NR}}}_{1/a^3}+\underbrace{\rho_\Lambda}_{\text{cste}}\Bigr)-\underbrace{\frac{k}{a^2}}_{1/a^2}\;}
+\]
+L'équation de conservation de l'énergie qui donne ces lois n'est autre, essentiellement, que $dU=P\,dV$\footnote{NdR : avec le signe correct, $dU=-P\,dV$.}.
+
+\video{00:49:11}Quand on remonte dans le passé, $a$ devient de plus en plus petit. La contribution de la constante cosmologique ne change pas, donc son poids relatif diminue ; $1/a^2$ devient grand, $1/a^3$ encore plus, et $1/a^4$ plus encore. Le terme de courbure est nul si $k=0$ ; sinon, il peut être positif ou négatif, et l'on considère sa valeur absolue pour juger de son importance.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (-0.25,0) -- (3.4,0) node[below right] {$t$};
+  \draw[->] (0,-0.6) -- (0,3.8) node[left] {$\rho$};
+  \node[below left] at (0,0) {$0$};
+  \draw (-0.3,1.45) -- (4.4,1.45);
+  \draw[red!60!black,domain=0.72:4.2,samples=60] plot (\x,{2.6*1.1/\x});
+  \draw[domain=0.85:4.2,samples=60] plot (\x,{2.6*(1.1/\x)^1.8});
+  \draw[gray,thick,domain=0.93:4.2,samples=60] plot (\x,{2.6*(1.1/\x)^3.2});
+\end{tikzpicture}
+\caption*{Contributions à la densité d'énergie en fonction du temps. Droite horizontale : constante cosmologique ; puis, de la courbe la moins raide à la plus raide : courbure ($1/a^2$), matière non relativiste ($1/a^3$), matière relativiste ($1/a^4$).}
+\end{figure}
+
+\section*{Du rayonnement à la matière}
+
+\video{00:50:44}Quel que soit le niveau dont il part, le terme relativiste finit par dominer lorsqu'on revient suffisamment dans le passé, quand $a$ tend vers 0. Inversement, lorsque le temps croît, il est écrasé en $1/a^4$, plus vite que le terme non relativiste, qui l'est en $1/a^3$. D'où la succession :
+\begin{itemize}
+  \item $t$ primordial : univers dominé par le rayonnement, la lumière, c'est-à-dire par tout ce qui est relativiste, essentiellement les photons ;
+  \item plus tard : univers dominé par la matière, c'est-à-dire la matière non relativiste.
+\end{itemize}
+
+\video{00:53:10}\textbf{Univers dominé par le rayonnement.} Tous les autres termes étant négligeables, l'équation de Friedmann se réduit à
+\[
+  \frac{\dot a^2}{a^2}\propto\frac{1}{a^4}
+  \quad\Rightarrow\quad
+  \dot a\propto\frac1a
+  \quad\Rightarrow\quad
+  \underbrace{a\,da}_{d\left(\frac12a^2\right)}\propto dt
+  \quad\Rightarrow\quad
+  a^2\propto t
+  \quad\Rightarrow\quad
+  \boxed{a\propto\sqrt t}
+\]
+C'est une prédiction assez forte, obtenue en quelques lignes à partir d'une seule hypothèse, elle-même extrêmement forte : le principe cosmologique. S'il s'applique, au moins en première approximation, le facteur d'échelle croît en $\sqrt t$ au début de l'univers.
+
+\video{00:58:00}\textbf{Univers dominé par la matière.} Avec $P=0$ et $\rho\propto1/a^3$, la même équation donne
+\[
+  \frac{\dot a^2}{a^2}\propto\frac{1}{a^3}
+  \quad\Rightarrow\quad
+  \dot a\propto\frac{1}{\sqrt a}
+  \quad\Rightarrow\quad
+  \underbrace{\sqrt a\,da}_{d\left(\frac23a^{3/2}\right)}\propto dt
+  \quad\Rightarrow\quad
+  \boxed{a\propto t^{2/3}}
+\]
+
+\video{01:00:26}La transition s'explique aussi à l'échelle des particules. La longueur d'onde d'un photon peut être étirée jusqu'à ce que son énergie soit quasi nulle ; une particule de matière garde au moins son énergie de masse $mc^2$, qui domine dès que la température devient plus petite que $mc^2$. À partir de là, la matière ne subit plus que la dilution en $1/a^3$, et elle finit par dominer la densité d'énergie. L'univers cesse alors de croître en $t^{1/2}$ pour croître en $t^{2/3}$, avec une transition entre les deux régimes.
+
+\section*{Température et équilibre thermodynamique}
+
+\video{01:01:37}Il reste à relier la température à cette évolution, le point clé étant que la densité d'énergie est liée à la température. Dans l'univers primordial, la densité et l'énergie par centimètre cube sont telles que les différentes espèces en présence (protons, neutrons, neutrinos, électrons, photons, etc.) interagissent en permanence, avec les sections efficaces de la physique des particules. On est à l'équilibre thermodynamique tant que les interactions se produisent à un taux plus rapide que le taux d'expansion de l'univers, qui, lui, fait changer la température.
+
+\video{01:04:18}Le but est de montrer que l'univers primordial est quelque chose de très simple, avant d'aborder la nucléosynthèse primordiale. L'univers étant en expansion, il était dans le passé plus dense et plus chaud. En remontant le temps, les atomes sont ionisés, puis les noyaux eux-mêmes se dissocient : rien dont l'énergie de liaison est plus faible que l'énergie du bain thermique ambiant ne peut tenir. On aboutit à un univers où il n'y a que les champs quantiques à l'équilibre thermodynamique.
+
+\video{01:05:27}On ne connaît peut-être pas tout le contenu matériel de l'univers (il y a de la matière noire), mais on connaît au moins les champs quantiques, tous les quarks, tous les leptons, et leurs interactions. On peut donc écrire exactement ce que contenait un centimètre cube de matière à un instant suffisamment reculé pour que tout soit dissocié. À partir de cet état, on peut redéployer le temps et voir ce qui se passe quand l'univers se refroidit et se dilue, d'une manière dictée par les équations d'Einstein.
+
+\section*{Fonctions de distribution}
+
+\video{01:07:07}À l'équilibre thermodynamique, connaître la température suffit pour connaître la distribution des particules et de leurs vitesses. Dans le cas classique, c'est la statistique de Boltzmann : la probabilité de trouver un système à l'énergie $E$ est
+\[
+  P(E)\propto e^{-\frac{E}{k_BT}}.
+\]
+Dans le gaz d'une pièce, par exemple, la probabilité de trouver une molécule dont la vitesse dans la direction $x$ est comprise dans l'intervalle $(v_x,\,v_x+dv_x)$ vérifie
+\[
+  \mathcal P(v_x)\propto e^{-\frac12\frac{mv_x^2}{k_BT}}.
+\]
+
+\video{01:09:25}Pour des particules quantiques, cette statistique est un peu modifiée : deux fermions ne peuvent pas être dans le même état quantique (statistique de Fermi-Dirac), alors qu'un grand nombre de bosons le peuvent (statistique de Bose-Einstein). La fonction de distribution des particules de type $i$ dans une boîte de longueur $L$, qui dit comment se répartissent les degrés de liberté entre les valeurs accessibles de l'impulsion $\vec p$, est
+\[
+  f_i(\vec p)=\underset{\substack{\uparrow\\\text{degré de dégénérescence}}}{g_i}
+  \left(\frac{L}{2\pi}\right)^3\frac{1}{e^{\frac{E_i-\mu_i}{k_BT}}\mp1}
+  \qquad
+  \begin{cases}-&\text{: boson}\\+&\text{: fermion}\end{cases}
+\]
+Le facteur $(L/2\pi)^3$ provient de la quantification des modes propres dans la boîte.
+
+\video{01:12:23}Lorsque l'énergie est grande, le terme $\mp1$ devient négligeable devant l'exponentielle et l'on retrouve la statistique de Boltzmann. La quantité $\mu_i$ est le potentiel chimique, qui intervient quand des nombres se conservent.
+
+\video{01:13:10}Le point clé est $g_i$, le \emph{degré de dégénérescence} : c'est le nombre de degrés de liberté accessibles pour une particule $i$. Un photon a deux modes de polarisation, et la distribution précédente vaut pour chacun d'eux. Un quark a trois états de couleur, donc un $g$ qui vaut 3\footnote{NdR : 3 au seul titre de la couleur ; avec le spin et l'antiparticule, le tableau des degrés de liberté donné plus loin compte 12 par quark.}. À l'équilibre à la température $T$, chaque champ quantique fondamental (électron, quark, photon, boson $W^+$, etc.) suit une telle distribution.
+
+\section*{Densité de particules}
+
+\video{01:15:09}La densité de particules s'obtient en intégrant la fonction de distribution et en divisant par le volume :
+\[
+  n=\frac1V\int f(\vec p)\,d^3\vec p\,.
+\]
+
+\video{01:15:53}\textbf{Limite relativiste, $k_BT\gg mc^2$.} L'énergie thermique disponible est grande devant la masse, et tout se passe comme si celle-ci était nulle. Le calcul, faisable en quelques lignes, donne
+\[
+  n=\frac{\zeta(3)}{\pi^2}\,g\,T^3\left(\frac{k^3}{\hbar c^3}\right),
+\]
+où $\zeta$ est la fonction de Riemann, $\zeta(3)$ étant la somme des $1/n^3$. Le facteur entre parenthèses\footnote{NdR : lire $\dfrac{k_B^3}{(\hbar c)^3}$ ; au tableau, le cube ne porte que sur $c$.} n'est à rétablir que si l'on ne travaille pas, comme ici, avec $\hbar=c=k_B=1$. En notant $K$ la constante numérique,
+\[
+  n=K\,g\,T^3\ \text{(bosons)},\qquad n=\frac34\,K\,g\,T^3\ \text{(fermions)}.
+\]
+Le facteur $\frac34$ vient du signe $\mp$, qui change la valeur de l'intégrale. Le point clé est que le nombre de particules est proportionnel à $T^3$, et à $g$, le nombre de degrés de liberté par particule.
+
+\video{01:18:44}\textbf{Limite non relativiste, $T\ll m$.} On obtient
+\[
+  n=g\left(\frac{mT}{2\pi}\right)^{3/2}\underbrace{e^{-\frac{mc^2-\mu}{k_BT}}}_{\text{Boltzmann}},\qquad \mu\simeq0,
+\]
+où, là encore, des facteurs $k_B$ et $c^2$ sont omis dans la puissance $3/2$. Le facteur de Boltzmann supprime exponentiellement toutes les particules de masse plus grande que la température, parce qu'on ne peut plus les créer. Tant que $mc^2$ est plus petit que $k_BT$, au contraire, particules et antiparticules sont créées en permanence.
+
+\video{01:20:15}Si le nombre de particules se conserve, il ne peut évidemment pas tomber à zéro, et le potentiel chimique finit par entrer en jeu. Mais dans les conditions de l'univers primordial, il y a tellement de particules que la conservation des nombres quantiques ne coûte rien, et essentiellement $\mu=0$.
+
+\section*{Densité d'énergie}
+
+\video{01:21:30}La densité d'énergie $\rho$ s'obtient de même. Dans la limite relativiste, $T\gg m$,
+\[
+  \rho=\frac{\pi^2}{30}\,g\,T^4\ \text{(bosons)},\qquad
+  \rho=\frac78\,\frac{\pi^2}{30}\,g\,T^4\ \text{(fermions)},
+\]
+et dans la limite non relativiste, $T\ll m$,
+\[
+  \rho=n\,m\,,
+\]
+ou $n\,mc^2$ si l'on rétablit les facteurs $c$. Pour les espèces relativistes, comme les photons, le nombre de particules est en $T^3$ et l'énergie de chacune en $T$, d'où une densité d'énergie en $T^4$. Dans le cas non relativiste, l'énergie d'une particule est la constante $mc^2$, et la densité d'énergie reste en $T^3$\footnote{NdR : d'après la formule précédente, la densité $n$ non relativiste à l'équilibre avec $\mu\simeq0$ varie comme $T^{3/2}e^{-mc^2/k_BT}$, et non comme $T^3$ ; $\rho=nm$ a donc cette même dépendance.}.
+
+\video{01:23:23}L'énergie par particule, dans la limite relativiste, est la densité d'énergie divisée par la densité :
+\[
+  \frac{\pi^4}{30\,\zeta(3)}\,T\simeq2{,}701\,T\ \text{(bosons)},\qquad
+  \frac{7}{180}\,\frac{\pi^4}{\zeta(3)}\,T\simeq3{,}151\,T\ \text{(fermions)}.
+\]
+Elle est proportionnelle à la température : en gros, c'est $k_BT$.
+
+\video{01:24:58}La densité d'énergie totale des champs présents dans l'univers primordial est la somme sur toutes les particules $i$. Les particules non relativistes étant écrasées par le facteur $e^{-\frac{mc^2}{k_BT}}$, il suffit de se restreindre aux particules relativistes :
+\[
+  \rho=\sum_{\substack{i\\\text{toutes les part.}}}\rho_i\;\simeq\sum_{\substack{i\\\text{relat.}}}\rho_i
+  =\sum_{\substack{i,\ \text{bosons}\\\text{relat.}}}\frac{\pi^2}{30}g_iT^4+\sum_{\substack{\text{fermions}\\\text{relat.}}}\frac78\,\frac{\pi^2}{30}g_iT^4 .
+\]
+En mettant en facteur $\frac{\pi^2}{30}$ et $T^4$, on définit le nombre de degrés de liberté effectif $g_{\text{eff}}$ :
+\[
+  \boxed{\rho=\frac{\pi^2}{30}\,g_{\text{eff}}\,T^4}
+  \qquad\text{avec}\qquad
+  g_{\text{eff}}=\sum_{\substack{i\\\text{bosons relat.}}}g_i+\frac78\sum_{\substack{j\\\text{fermions relat.}}}g_j .
+\]
+La densité d'énergie est ainsi un nombre multiplié par un paramètre qui dépend des champs quantiques en présence, multiplié par $T^4$. Un fermion y compte pour $7/8$ d'un boson.
+
+\section*{Degrés de liberté du Modèle Standard}
+
+\video{01:28:24}Il reste à compter les degrés de liberté de l'univers primordial, en laissant de côté une subtilité liée à la température des découplages. La masse de chaque particule indique à quelle température elle cesse d'être relativiste, et donc de contribuer à la densité d'énergie. Rien n'est ici postulé : le contenu de l'univers à une température donnée se déduit du modèle standard.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llcccl}
+ & & masse & spin & couleur & \multicolumn{1}{c}{$g_i$}\\
+\hline
+Bosons : & $\gamma$ & 0 & 2 & 1 & 2\\
+ & $W^+,W^-$ & 80,4 GeV & 3 & 1 & 6\\
+ & $Z^0$ & 91,2 GeV & 3 & 1 & 3\\
+ & $g$ & 0 & 2 & 8 & 16\\
+ & Higgs & 125 GeV & 1 & 1 & 1\\
+\hline
+ & & & & & \textbf{28}\\
+\hline
+Fermions : & $u,\bar u$ & 3 MeV & 2 & 3 & 12\\
+ & $d,\bar d$ & 6 MeV & 2 & 3 & 12\\
+ & $s,\bar s$ & 100 MeV & 2 & 3 & 12\\
+ & $c,\bar c$ & 1,2 GeV & 2 & 3 & 12\\
+ & $b,\bar b$ & 4,2 GeV & 2 & 3 & 12\\
+ & $t,\bar t$ & 175 GeV & 2 & 3 & 12 \quad(total quarks : $6\times12$)\\
+ & $e^+e^-$ & 511 \douteux{keV}\footnotemark & 2 & 1 & 4\\
+ & $\mu^+\mu^-$ & 105,7 MeV & 2 & 1 & 4\\
+ & $\tau^+\tau^-$ & 1,777 GeV & 2 & 1 & 4 \quad(total leptons chargés : $3\times4$)\\
+ & $\nu_e,\bar\nu_e$ & \multirow{3}{*}{limites sup.} & 1 & 1 & 2\\
+ & $\nu_\mu,\bar\nu_\mu$ & & 1 & 1 & 2\\
+ & $\nu_\tau,\bar\nu_\tau$ & & 1 & 1 & 2 \quad(total neutrinos : $2\times3$)\\
+\hline
+ & & & & & \textbf{90}\\
+\end{tabular}
+\end{center}
+\footnotetext{NdR : l'unité est surchargée au tableau et le professeur dit \og 511 GeV \fg{} ; la masse de l'électron est de 511 keV.}
+
+\noindent Les colonnes \og spin \fg{} et \og couleur \fg{} donnent des nombres de degrés de liberté.
+
+\video{01:29:39}\textbf{Bosons.} Le photon est de spin 1 mais, sa masse étant nulle, il n'a que 2 degrés de liberté de spin et non 3 : polarisation droite ou gauche, par exemple. Les bosons de l'interaction faible $W^+$, $W^-$ et $Z^0$, de spin 1 et de masse non nulle, en ont bien 3 ($+1$, $0$, $-1$), à compter deux fois pour $W^+$ et $W^-$. Les gluons, de spin 1 et de masse nulle, ont 2 degrés de liberté de spin. Ils font le lien entre des quarks de couleurs différentes et sont au nombre de 8 ; la justification de ce nombre, affaire de combinatoire entre couleurs, est remise à la séance suivante. Le boson de Higgs est un champ scalaire, avec un seul degré de liberté. Le total est de 28 pour les bosons.
+
+\video{01:36:03}\textbf{Fermions.} Les quarks sont de spin $\frac12$, donc à 2 degrés de liberté de spin ($+\frac12$, $-\frac12$), avec 3 couleurs possibles ; en comptant les antiparticules (3 anticouleurs), on obtient $2\times3\times2=12$ pour chacun des six quarks. Les électrons, muons et taus sont aussi de spin $\frac12$ mais sans couleur, soit 4 degrés de liberté avec l'antiparticule.
+
+\video{01:38:25}On n'a pour les masses des neutrinos que des limites supérieures ; ces masses sont en tout cas petites. L'interaction faible étant uniquement dans le secteur gauche, ou droit pour les antineutrinos, chacun n'a qu'un degré de liberté de spin, soit 2 avec l'antiparticule. Le total pour les fermions est
+\[
+  6\times12+3\times4+2\times3=72+12+6=\boxed{90}\,.
+\]
+
+\video{01:41:26}Lorsque tous ces degrés de liberté sont relativistes, on a donc
+\[
+  g_{\text{eff}}=28+\frac78\times90=\boxed{106{,}75}\,.
+\]
+Le message central est le suivant : à l'équilibre thermodynamique, la densité d'énergie est connue en fonction de la température, avec un $g_{\text{eff}}$ entièrement déterminé par le modèle standard.
+
+\video{01:43:00}Quand la température descend, les particules lourdes sortent du jeu les unes après les autres. À 1 GeV, par exemple, le gluon et le photon sont encore relativistes, mais les bosons massifs, \douteux{comme les fermions les plus lourds}, ne le sont plus et ne pèsent plus rien dans le bilan énergétique.
+
+\section*{Contenu de l'univers à l'approche de la nucléosynthèse}
+
+\video{01:43:34}Les quarks $u$ et $d$ finissent par s'assembler en protons et en neutrons. L'univers primordial contient alors des photons, des protons, des neutrons, des électrons et des positons, et des neutrinos, qui ont une masse nulle\footnote{NdR : cela contredit le tableau précédent, où les masses des neutrinos sont seulement bornées supérieurement ; elles sont très petites, mais pas toutes nulles.}.
+\begin{center}
+\begin{tikzpicture}[>=stealth,red!70!black]
+  \node (g) at (0,0) {$\gamma,$};
+  \node (p) at (0.7,0) {$p,$};
+  \node (n) at (1.4,0) {$n,$};
+  \node[right] at (1.75,0.06) {$e^+,\,e^-,\ \ \overset{(-)}{\nu}_e,\ \overset{(-)}{\nu}_\mu,\ \overset{(-)}{\nu}_\tau$};
+  \node[draw,rounded corners] (nr) at (1.05,1.2) {non relat.};
+  \draw[->] (p.north) -- (0.7,0.9);
+  \draw[->] (n.north) -- (1.4,0.9);
+\end{tikzpicture}
+\end{center}
+
+\video{01:44:30}On se place à une température d'environ 10 MeV, à peu près le début à partir duquel la nucléosynthèse va se mettre en place. Les quarks se sont \og condensés \fg{} en nucléons, mais il n'y a pas encore de noyaux. Protons et neutrons sont non relativistes : leur masse n'est pas trois fois celle des quarks, elle est essentiellement dominée par l'énergie des gluons qui assurent la cohésion. Elle est de l'ordre du GeV, 938 et 918 MeV\footnote{NdR : la masse du neutron est de 939,6 MeV ; elle est bien légèrement supérieure à celle du proton, comme indiqué ensuite.} ; le neutron est un peu plus lourd, et c'est pourquoi il se désintègre en proton, en une dizaine de minutes. Les autres espèces sont relativistes.
+
+\video{01:46:08}Au bout de quelques secondes après l'horizon zéro, la température est de cet ordre\footnote{NdR : avec la relation temps-température donnée en fin de séance, 10 MeV correspond plutôt à environ $10^{-2}$ s ; quelques secondes correspondent à une température un peu inférieure à 1 MeV.}, et le contenu de l'univers est très simple : ces espèces-là, distribuées à l'équilibre thermodynamique. Une subtilité est que les neutrinos, qui interagissent peu, sortent du jeu un peu plus tôt : ils se découplent (\emph{freeze-out}), sauf \douteux{le neutrino électronique}, qui participe encore via les interactions faibles.
+
+\section*{Relation temps-température et nucléosynthèse}
+
+\video{01:48:24}Au fur et à mesure que l'univers se refroidit, de moins en moins d'espèces sont relativistes et $g_{\text{eff}}$ décroît. Or le taux d'expansion dépend de la densité d'énergie. On dispose donc de tous les maillons :
+\begin{itemize}
+  \item la densité d'énergie est liée au facteur d'échelle : $\rho_{\text{R}}\propto1/a^4$, $\ \rho_{\text{NR}}\propto1/a^3$ ;
+  \item le facteur d'échelle est lié au temps : $a(t)\propto t^{1/2}$ puis $a(t)\propto t^{2/3}$ ;
+  \item la densité d'énergie est liée à la température par la statistique : $\rho=\tfrac{\pi^2}{30}\,g_{\text{eff}}\,T^4$.
+\end{itemize}
+Il en résulte un lien entre température et temps : on peut écrire l'histoire thermique de l'univers.
+
+\video{01:51:39}L'histoire thermique de l'univers contraint ainsi les champs en présence. Si d'autres champs, inconnus, jouaient un rôle, l'univers ne se refroidirait pas au même rythme et la nucléosynthèse se produirait différemment. En effet, la manière dont protons et neutrons s'apparient pour former du deutérium, puis du tritium, de l'hélium 3, de l'hélium 4, du lithium 7, etc., dépend de la vitesse de refroidissement, puisque les taux des réactions nucléaires dépendent de la température. La nucléosynthèse est pilotée par une compétition entre les réactions de fusion et l'expansion : au bout d'un moment, il n'y a plus assez d'énergie pour les réactions nucléaires.
+
+\video{01:53:24}S'il y avait par exemple cinq espèces de neutrinos au lieu de trois, les abondances prédites en sortie de nucléosynthèse ne seraient pas celles que l'on observe. L'astrophysique a ainsi pu affirmer qu'il y a trois espèces de neutrinos, pas une de moins, pas une de plus, avant qu'on le sache par la physique des particules. On peut toujours envisager des neutrinos stériles, qui ne se couplent pas de la même façon ; mais, pour exclure une quatrième espèce ordinaire, il suffit de regarder combien il y a d'hélium dans les étoiles.
+
+\video{01:54:32}En résumé, la variation de la température avec le temps combine deux liens : celui entre taux d'expansion et densité d'énergie, donné par les équations d'Einstein, et celui entre densité d'énergie et température, donné par les champs quantiques. En y mettant la physique connue, on trouve les bonnes abondances des noyaux (hydrogène, deutérium, hélium) ; la séance suivante montrera comment se déroule cette nucléosynthèse.
+
+\video{01:55:15}Pour l'univers primordial, la relation entre température et temps est
+\[
+  \boxed{\;t=\frac12\sqrt{\frac{90}{8\pi^3g_{\text{eff}}}}\;\frac{m_{\text{Pl}}}{T^2}\simeq\frac{0{,}301}{\sqrt{g_{\text{eff}}}}\,\frac{m_{\text{Pl}}}{T^2}\;}
+\]
+où $m_{\text{Pl}}$ est la masse de Planck. Les facteurs numériques viennent de la statistique, et le point clé est la présence de $g_{\text{eff}}$. La température varie donc en $1/\sqrt t$, d'une manière qui dépend du contenu de l'univers à travers $g_{\text{eff}}$. Cette relation sera reprise à la séance suivante.
+
+\end{document}

@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/Peu2yS_3xyo?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/Peu2yS_3xyo}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+% Diagramme HR du tableau ; l'argument ajoute des éléments au dessin de base
+\newcommand{\diagHR}[1]{%
+\begin{tikzpicture}[>=stealth,font=\small]
+  \draw[->] (0,-0.2) -- (0,5) node[left] {$L$};
+  \node[gray] at (-1,3.2) {$m$};
+  \draw[->] (-0.4,0) -- (5.7,0);
+  \draw (5.07,-0.2) -- (5.07,5.3) -- (-0.1,5.3);
+  \draw (0.7,5.2) -- (0.7,5.4) node[above] {30\,000 K};
+  \draw (3,5.2) -- (3,5.4) node[above] {3000};
+  \draw (4.92,4.3) -- (5.22,4.3) node[right] {$10^4\,L_\odot$};
+  \draw (4.92,0.6) -- (5.22,0.6);
+  \node[left] at (4.95,0.68) {$10^{-3}$};
+  \foreach \x in {1.2,1.7,3.6} \draw (\x,-0.1) -- (\x,0.1);
+  \draw (0.35,5.0) .. controls (1.2,3.7) and (2.2,2.5) .. (3.4,0.85)
+        -- (3.75,0.9) .. controls (2.8,2.7) and (1.8,3.9) .. (0.85,5.1);
+  \draw[line width=2pt] (0.6,5.05) .. controls (1.5,3.8) and (2.5,2.5) .. (3.57,0.9);
+  \draw[rotate around={12:(2.5,4.4)}] (2.5,4.4) ellipse (0.95 and 0.42);
+  \foreach \x in {2.0,2.3,2.6,2.9} \draw (\x,4.2) -- ++(0.25,0.4);
+  \draw[->] (3.2,4.3) -- (5.5,3.5) node[right,align=left] {géantes rouges\\supergéantes rouges};
+  \draw[line width=1.6pt] (0.3,2.1) -- (1.0,0.7);
+  \draw[line width=1.2pt] (0.35,1.6) -- (1.25,0.6);
+  \node[right,align=left] at (0.75,1.7) {naines\\blanches};
+  \draw[->] (3.5,1.3) -- (5.5,1.55) node[right,align=left] {séquence principale\\/ MS (main sequence)};
+  \draw[dashed] (0,3.2) -- (1.9,3.2);
+  \node at (2.4,-0.45) {couleur $B-V$};
+  \draw[->] (2.55,-0.7) -- (1.5,-1.05) node[left] {bleu};
+  \draw[->] (3.15,-0.7) -- (4.1,-1.05) node[right] {visible};
+  #1
+\end{tikzpicture}}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 9}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Recombinaison}
+
+\video{00:00:29}La séance reprend juste après la recombinaison, qui est en fait une simple combinaison : les noyaux s'associent aux électrons pour former des atomes neutres.
+\[
+\text{Recombinaison :}\qquad \text{noyaux} + e^- \longrightarrow \text{atomes neutres},
+\qquad t = 380\,000~\text{ans},\qquad 3000~\text{K}.
+\]
+La matière étant devenue neutre, la lumière s'échappe. L'univers continue ensuite à se refroidir et à perdre de la densité sous l'effet de l'expansion.
+
+\video{00:02:12}Le bain de photons libéré à 3000~K est le CMB, qui n'est plus aujourd'hui qu'à 2.7~K du fait de l'expansion. Il est extrêmement homogène :
+\[
+\frac{\delta T}{T} \approx 10^{-5} \sim \frac{\delta\rho}{\rho}.
+\]
+Il présente un dipôle de l'ordre de $10^{-3}$, lié à notre mouvement par rapport au référentiel cosmique ; les vraies fluctuations de température, issues de l'univers primordial, sont de $10^{-5}$. Elles reflètent grosso modo des fluctuations de densité.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+  \node (T) at (-4.6,0.3) {3000 K};
+  \node[draw,rounded corners=2pt] (C) at (-2.2,0.3) {CMB};
+  \draw[->] (T) -- (C);
+  \node[below] at (C.south) {2.7 K};
+  \draw (-0.7,-0.9) -- (0,-0.9) .. controls (0.15,0.2) and (0.2,2.0) .. (0.42,2.0)
+    .. controls (0.65,2.0) and (0.65,-0.4) .. (0.95,-0.4)
+    .. controls (1.1,-0.4) and (1.1,0.1) .. (1.25,0.1)
+    .. controls (1.4,0.1) and (1.4,-0.6) .. (1.6,-0.6)
+    .. controls (1.7,-0.6) and (1.7,-0.35) .. (1.8,-0.35)
+    .. controls (1.95,-0.35) and (1.95,-0.85) .. (2.2,-0.85) -- (3.2,-0.88);
+\end{tikzpicture}
+\caption*{Le CMB et l'allure de son spectre de puissance.}
+\end{figure}
+
+\video{00:03:16}Cette homogénéité est celle de la matière ordinaire, baryonique, qui interagissait avec les photons tant qu'elle était ionisée. Des fluctuations de densité plus grandes peuvent exister dans une matière insensible à cette interaction : c'est la question de la matière noire. Le terme n'est pas forcément bon ; il désigne ce qui produit des effets gravitationnels que l'on ne sait pas à quoi attribuer. Il peut s'agir :
+\begin{itemize}
+  \item d'une matière exotique, hors du modèle standard ;
+  \item de matière du modèle standard sous des formes inhabituelles et inconnues aujourd'hui, comme la matière de quarks étranges ;
+  \item de tout autre chose que de la matière : la gravitation serait mal comprise à certaines échelles.
+\end{itemize}
+Chacun de ces modèles a ses problèmes ou ses incertitudes, et la question n'est pas tranchée. En revanche, les pics du spectre de puissance du CMB indiquent que la matière baryonique n'est pas la totalité de ce qui agit gravitationnellement dans l'univers primordial : il y a beaucoup plus de matière noire que de matière ordinaire. Sous l'homogénéité observée se cachent donc probablement des inhomogénéités plus importantes que celles de la matière baryonique.
+
+\section*{Gravitation}
+
+\[
+\text{Gravitation} \;\longrightarrow\; \text{instabilité} \;\longrightarrow\; \text{structuration : « formation des structures »}
+\]
+
+\video{00:06:20}L'expansion dilue la matière, mais la gravitation augmente localement la densité par un phénomène instable. Une région un peu plus dense attire davantage la matière environnante, devient encore plus dense, attire encore plus : l'effondrement local s'emballe. Les structures sont, en gros, tous les écarts à l'homogénéité : nuages interstellaires, étoiles, galaxies, amas et superamas, filaments. À très grande échelle l'univers est globalement homogène, mais les galaxies s'y répartissent en un réseau de filaments et de nœuds, séparés par de grands vides.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[line width=1.6pt] (-1.4,-0.6) .. controls (-0.9,0.3) and (-0.3,0.6) .. (0.1,0.6);
+  \draw[line width=1.6pt] (0.1,0.6) .. controls (0.6,0.6) and (0.8,0.1) .. (1.0,-0.5);
+  \draw[line width=1.6pt] (0.1,0.6) .. controls (0.5,-0.2) and (-0.3,-0.6) .. (-0.2,-1.4);
+  \draw (-0.2,-1.4) -- (-0.05,-2.2);
+  \draw (-0.2,-1.4) .. controls (0.8,-1.2) and (1.3,-1.6) .. (2.1,-2.1);
+  \fill (0.1,0.6) circle (4pt) (-0.2,-1.4) circle (3pt);
+  \draw (0.1,0.6) circle (7pt) (-0.2,-1.4) circle (6pt);
+  \fill (-1.7,-0.8) circle (1pt);
+  \draw (-1.5,-1.1) -- (-1.3,-1.25) (-1.1,-1.4) -- (-0.9,-1.4);
+\end{tikzpicture}
+\caption*{Réseau cosmique : filaments et nœuds.}
+\end{figure}
+
+\video{00:07:30}À grande échelle, le mécanisme est purement gravitationnel. À petite échelle, plusieurs effets s'y ajoutent :
+\begin{itemize}
+  \item le gaz qui s'effondre chauffe et rayonne, d'où une pression de radiation qui repousse le gaz ;
+  \item un volume de gaz n'a jamais un moment cinétique exactement nul ; ce moment se conserve, le gaz qui se contracte tourne plus vite et des forces centrifuges apparaissent ;
+  \item un grumeau surdense contient lui-même de petites surdensités, et se fragmente ;
+  \item de la turbulence se développe.
+\end{itemize}
+Le détail de ce qui se passe n'est donc pas trivial.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+  \draw (0,0) ellipse (1.2 and 0.95);
+  \foreach \x/\y/\r in {-0.5/0.35/0.2,0.35/0.4/0.16,0.6/0.0/0.2,-0.45/-0.3/0.16,0.0/-0.45/0.2,0.6/-0.5/0.18}
+     \draw (\x,\y) circle (\r);
+  \draw (-1.3,1.4) -- (-0.4,0.4) (1.4,1.1) -- (0.3,0.3) (-1.5,-0.9) -- (-0.4,-0.1);
+  \draw[->] (0.2,-1.5) -- (0.2,-0.6);
+\end{tikzpicture}
+\caption*{Grumeau de matière surdense, contenant lui-même des surdensités.}
+\end{figure}
+
+\video{00:09:15}Les questions ouvertes portent sur l'ordre (grandes ou petites structures d'abord) et sur la vitesse de formation des étoiles et des amas. Regarder loin, c'est regarder dans le passé : l'observation à différents \emph{redshifts} donne des tranches d'univers à différentes époques, et donc une assez bonne idée de l'histoire de la structuration. On voit des galaxies déjà très formées au bout de 1~Gyr, et il existe probablement des structures bien formées, ainsi que les premières étoiles, dès 300~Myr.
+
+\video{00:10:23}Les fluctuations de $10^{-5}$ de la matière baryonique sont des graines insuffisantes pour rendre compte de la formation très rapide des structures. Les fluctuations de la matière noire, qui n'a pas été homogénéisée aussi longtemps par l'interaction avec le bain de photons, peuvent être bien supérieures ; sa présence permet de comprendre que les structures se forment beaucoup plus vite.
+
+\video{00:11:43}Le télescope James Webb observe dans l'infrarouge (IR). Plus un objet est lointain, plus la longueur d'onde de ses photons a été étirée par l'expansion : une étoile qui émet dans le visible, comme le Soleil, est vue dans le rouge, puis l'infrarouge, puis l'infrarouge lointain. C'est donc dans l'infrarouge que se trouve l'essentiel de la lumière du premier milliard d'années. James Webb a confirmé certaines choses, mais a surtout surpris en révélant des objets très lumineux à une date très précoce. On les a d'abord pris pour des galaxies très grosses et très évoluées ; on s'aperçoit que bon nombre de ces sources sont dominées par l'émission d'un trou noir. Des trous noirs supermassifs joueraient ainsi probablement un rôle très tôt dans le développement des structures. Ces recherches sont en cours.
+
+\section*{Nuages interstellaires}
+
+\video{00:15:30}Les étoiles se forment à partir de nuages de gaz, à une échelle sous-galactique. Une galaxie spirale comme la nôtre, avec son bulbe central (\emph{bulge}), n'est pas vide : elle contient des nuages interstellaires un peu partout, et en moyenne environ $1~\text{part}/\text{cm}^{-3}$.\footnote{NdR : notation du tableau ; lire $1~\text{part}/\text{cm}^{3}$, soit $1~\text{cm}^{-3}$.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \draw (-2.6,0.05) .. controls (-1.8,0.25) and (-1.2,0.1) .. (-0.8,0.12)
+     .. controls (-0.4,0.55) and (0.4,0.55) .. (0.8,0.12)
+     .. controls (1.2,0.1) and (1.8,0.15) .. (2.6,-0.1)
+     .. controls (1.8,-0.25) and (1.2,-0.15) .. (0.8,-0.12)
+     .. controls (0.4,-0.55) and (-0.4,-0.55) .. (-0.8,-0.12)
+     .. controls (-1.2,-0.1) and (-1.8,-0.15) .. cycle;
+\end{tikzpicture}
+\caption*{Galaxie spirale vue par la tranche, avec son bulbe.}
+\end{figure}
+
+\video{00:16:12}La composition de ce gaz est notée $X$, $Y$, $Z$ :
+\begin{center}
+\begin{tabular}{llcc}
+ & & en nombre & en masse\\ \hline
+$X$ : & hydrogène & 90\,\% & 75\,\%\\
+$Y$ : & hélium & 10\,\% & 23\,\%\\
+$Z$ : & le reste, $A>12$ ($^{12}$C) : « métaux » & & 2\,\%
+\end{tabular}
+\end{center}
+Les rapports changent entre les deux colonnes parce que le noyau d'hélium est 4 fois plus lourd que celui d'hydrogène.\footnote{NdR : les deux colonnes ne sont compatibles qu'en ordre de grandeur ; 75\,\% et 23\,\% en masse correspondent à environ 93\,\% et 7\,\% en nombre.} Les métaux commencent au carbone 12\footnote{NdR : il faut donc lire $A\geq 12$.} et ne sont pas des métaux au sens chimique : en astrophysique, le carbone est considéré comme un métal. La métallicité d'un gaz est sa fraction (en masse) d'éléments lourds. La valeur de 2\,\%, typique de notre galaxie, dépend de la galaxie et de l'époque.
+
+\video{00:18:10}Au tout début de la formation d'une galaxie, la métallicité est nulle, puisque le gaz sort de la nucléosynthèse primordiale. Il ne contient que de l'hydrogène (90\,\%) et de l'hélium~4 (10\,\%), avec des traces de deutérium et d'hélium~3 (\douteux{$10^{-5}$ et $3\cdot10^{-5}$}) et quasiment pas de lithium~7.
+
+\video{00:19:20}D'où viennent alors les métaux ? La question est liée à celle de la source d'énergie des étoiles, longtemps un grand mystère. On a compris à partir des années 20 que quatre fois la masse d'un nucléon est légèrement supérieure à la masse d'un noyau d'hélium : par $E=mc^2$, la fusion de protons en hélium libère beaucoup d'énergie. Mais il n'y a pas de neutrons dans les étoiles. Il faut donc fusionner des protons en deutérium, l'un d'eux se transformant en neutron avec émission d'un positon et d'un neutrino électronique. Il faut en outre que les protons s'approchent assez pour que la force forte l'emporte sur la répulsion coulombienne. Franchir cette barrière demanderait des températures gigantesques, qui ne sont pas celles des étoiles ; c'est l'effet tunnel qui permet de fusionner sans la passer. La nucléosynthèse stellaire s'est alors développée, avec l'article Alpha-Beta-Gamma, qui inclut la nucléosynthèse primordiale, puis l'article BBFH (Burbidge, Burbidge, Fowler et Hoyle) ; Fred Hoyle a compris comment aller au-delà de l'hélium.
+
+\section*{Nuages moléculaires}
+
+\video{00:24:15}Avant d'expliquer ce qui se passe au cœur des étoiles, il faut dire ce qu'est une étoile. Elle naît dans un nuage moléculaire, par instabilité gravitationnelle et fragmentation. La densité y est de $10^5$ à $10^6$~p/cm$^3$, soit jusqu'à un million de fois la densité ambiante. À l'échelle de la galaxie c'est extrêmement dense, mais cela reste un vide plus poussé que tout ce que l'on sait faire sur Terre avec des pompes.\footnote{NdR : affirmation excessive ; un ultravide de $10^{-12}$~mbar à température ambiante correspond à environ $2.5\cdot10^4$~particules par cm$^3$, moins que ces nuages.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+  \draw (0,0) ellipse (2 and 1.3);
+  \foreach \x/\y/\r in {-0.75/0.45/0.16,0.1/0.4/0.18,1.0/0.4/0.18,0.2/-0.3/0.24,-1.0/-0.75/0.24}
+     \draw (\x,\y) circle (\r);
+  \draw (-0.9,0.9) -- (-1.35,-0.5) (-0.75,0.85) .. controls (-0.2,1.1) and (-0.9,0.1) .. (-0.6,-0.4);
+  \draw (0.75,0.1) -- (0.55,-0.45) (1.25,-0.05) -- (0.95,-0.5);
+  \draw[->] (1.9,0.45) -- (3.6,0.45) node[right] {fournée d'étoiles};
+  \draw[->] (1.35,-0.6) -- (2.5,-0.9) node[right] {$10^6\,M_\odot$};
+  \node at (0,-1.7) {$10^5 - 10^6$ p/cm$^3$};
+\end{tikzpicture}
+\caption*{Fragmentation d'un nuage moléculaire.}
+\end{figure}
+
+\video{00:25:30}Le nuage ne s'effondre pas d'un bloc pour donner une seule étoile. Pour former un cœur très dense, il faut évacuer du moment cinétique, sans quoi la force centrifuge arrête l'effondrement, et de l'énergie, sans quoi la pression thermique due à la compression suffit à l'arrêter. Le nuage se fragmente et produit une « fournée d'étoiles » ; la masse totale des plus gros nuages est typiquement de $10^6\,M_\odot$. Tout le gaz ne devient pas étoile : les premières étoiles formées rayonnent, ionisent la matière autour d'elles et compliquent la poursuite de l'effondrement.
+
+\subsection*{Fonction de masse initiale}
+
+\video{00:27:18}Le mécanisme est clair conceptuellement, mais les rétroactions hydrodynamiques et radiatives sont si nombreuses que l'on ne sait pas écrire une équation donnant, pour un gaz donné, le nombre et la masse des étoiles formées. On constate en revanche, dans différents nuages et différentes galaxies, une distribution statistique : la fonction de masse initiale, ou IMF (\emph{initial mass function}). C'est le nombre d'étoiles en fonction de leur masse, à peu près en loi de puissance.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+  \draw[->] (0,-0.2) -- (0,3) node[above] {nb d'étoiles};
+  \draw[->] (-0.4,0) -- (4.6,0) node[below] {$M$};
+  \draw (0.3,2.6) -- (3.2,0.6);
+  \node at (2.6,2.0) {$M^{-\douteux{2.3}}$};
+\end{tikzpicture}
+\caption*{Fonction de masse initiale (IMF).}
+\end{figure}
+
+\video{00:28:57}L'exposant est d'environ \douteux{2.3} (2.35 de mémoire). La décroissance est rapide : à une masse 10 fois plus petite correspondent environ 300 fois plus d'étoiles.\footnote{NdR : avec l'exposant 2.3, le facteur est $10^{2.3}\approx 200$ ; 300 correspondrait à un exposant 2.5.} L'IMF est le paramètre standard pour simuler une population d'étoiles : elle remplace le calcul complet de la fragmentation et de la régulation. Des recherches visent à expliquer précisément ce coefficient, mais on ne soupçonne pas de physique inconnue : le processus est complexe, non mystérieux.
+
+\section*{Diagramme HR}
+
+\video{00:32:06}Le diagramme de Hertzsprung-Russell, ou diagramme HR, est l'élément clé de la physique stellaire. Il donne la luminosité $L$ des étoiles en fonction de leur couleur $B-V$.
+
+\begin{figure}[H]
+\centering
+\diagHR{\fill (1.9,3.2) circle (2.2pt);}
+\caption*{Diagramme HR.}
+\end{figure}
+
+\video{00:33:14}\textbf{Luminosité.} Une étoile est essentiellement un corps noir. Le maximum de son spectre se trouve à une énergie de photon de l'ordre de $kT$ : plus la température est élevée, plus le spectre se décale vers le bleu, et plus il y a de photons émis. La puissance émise par unité de surface est $\sigma T^4$, où $\sigma$ est la constante de Stefan, et la puissance totale vaut
+\[
+\sigma T^4 \times 4\pi R^2 .
+\]
+La luminosité intrinsèque dépend donc de la température et de la taille, et varie énormément d'une étoile à l'autre.
+
+\video{00:36:04}\textbf{Couleur.} La couleur est, en gros, la température. Avec le spectre complet, il suffirait d'ajuster une loi de corps noir. En pratique, il y a des raies d'absorption et d'émission, une partie du spectre est masquée par l'atmosphère terrestre et une autre absorbée par le gaz interstellaire ; on n'a pas pour les étoiles le superbe spectre du CMB. On utilise donc un estimateur : l'intensité reçue à travers deux filtres, $B$ (bleu) et $V$ (visible, et non vert). En échelle logarithmique, la différence $B-V$ correspond au rapport des intensités. S'il y a plus de lumière dans la bande bleue que dans l'autre, la température est plus grande ; s'il y en a moins, elle est plus faible.
+
+\video{00:39:27}\textbf{Forme du diagramme.} Quasiment toutes les étoiles sont dans une bande étroite, la séquence principale (MS, \emph{main sequence}). Une autre branche est celle des géantes rouges et supergéantes rouges. Les données de Gaia font aussi apparaître une population de très faible luminosité, absente du diagramme d'Hipparcos : les naines blanches. Il existe enfin une séquence horizontale, visible dans les amas globulaires, laissée de côté ici.
+
+\video{00:41:27}\textbf{Magnitudes.} Pour comparer les étoiles, il faut corriger de leur distance. La magnitude apparente $m$ caractérise, en échelle logarithmique, l'intensité lumineuse vue depuis la Terre. La magnitude absolue $M$ est, par convention, la magnitude apparente qu'aurait l'étoile à 10~parsecs, soit environ 32~années-lumière (1~parsec $\simeq 3.26$~années-lumière). On a
+\[
+m - M = 5\,\log_{10}\!\left(\frac{D}{10~\text{pc}}\right).
+\]
+Pour une étoile 10 fois plus loin, la luminosité reçue est divisée par 100, si l'on oublie l'absorption. La luminosité intrinsèque s'écrit, en notant $M_{\text{abs}}$ la magnitude absolue pour ne pas la confondre avec une masse\footnote{NdR : le signe de l'exposant, tel qu'il est énoncé, est inversé. La magnitude décroît quand la luminosité augmente ; la formule correcte est $L = 10^{\,0.4\,(M_{\text{abs},\odot}-M_{\text{abs}})}\,L_\odot$.},
+\[
+L = 10^{\,0.4\,\left(M_{\text{abs}} - M_{\text{abs},\odot}\right)}\,L_\odot ,
+\]
+où $\odot$ est le symbole du Soleil et $M_{\text{abs},\odot}=4.83$ dans la bande $V$, valeur de pure convention.
+
+\subsection*{Séquence principale}
+
+\video{00:47:10}Il n'y a pas d'étoiles partout dans le diagramme : toute combinaison de température et de luminosité n'est pas possible, ce qui demande une explication. La séquence principale contient 90\,\% des étoiles. Elle est si étroite que connaître la température d'une étoile, c'est quasiment connaître sa luminosité intrinsèque ; en la comparant à la lumière reçue, on obtient la distance. Le diagramme devient ainsi un outil de mesure des distances. Il faut toutefois l'établir d'abord avec des étoiles de distance connue : le catalogue de Gaia en compte plus de 4 millions, dont la distance est mesurée par la parallaxe, de manière très précise car purement géométrique.
+
+\video{00:51:23}L'axe des abscisses peut être converti en température, de 30\,000~K à 3000~K, ou en types spectraux : O, B, A, F, G, K, M, que l'on retient par la phrase « \emph{Oh, be a fine girl, kiss me} ». Les étoiles O et B sont les plus massives et les plus brillantes, les étoiles M les moins brillantes ; le Soleil est de type G2. L'axe des ordonnées peut être gradué en magnitude ou en luminosité solaire. Il va de $10^{-3}\,L_\odot$ à $10^4\,L_\odot$, soit un facteur 10 millions, contre un facteur 10 seulement en température.
+
+\section*{Réacteur nucléaire à confinement gravitationnel}
+
+\video{00:54:46}Une étoile peut être vue comme un réacteur nucléaire à confinement gravitationnel, ultra stable. La source d'énergie est la fusion de l'hydrogène, qui constitue les trois quarts de la masse, en hélium :
+\[
+4\,\text{H} \longrightarrow {}^4\text{He} + \gamma ,
+\]
+avec environ 26~MeV libérés par fusion. Cette énergie chauffe le gaz et augmente la pression, qui empêche l'étoile de s'effondrer sur elle-même ; sans pression, l'effondrement irait jusqu'à une singularité centrale. La température au cœur du Soleil est de 15~millions de degrés. C'est beaucoup, mais pas assez pour vaincre la barrière coulombienne : la vitesse déduite de $\frac32 kT=\frac12 mv^2$ n'est pas relativiste.
+
+\video{00:59:07}Malgré cette température et cette densité, les réactions sont rares. Un proton au cœur du Soleil attend en moyenne de l'ordre de 10~milliards d'années avant de fusionner ; c'est précisément la durée de vie du Soleil, au bout de laquelle le cœur aura entièrement fusionné. Il y a beaucoup de fusions par seconde uniquement parce que les protons sont très nombreux.
+
+\video{01:02:44}Cette lenteur tient à un mécanisme d'autorégulation. Sur chaque petit élément de volume du gaz, la force de pression, vers l'extérieur, équilibre la force de gravitation : c'est l'équilibre hydrostatique. Les fusions sont aléatoires et leur taux peut fluctuer.
+\begin{itemize}
+  \item S'il y a un peu plus de fusions, il y a plus d'énergie et de pression ; l'étoile gonfle, la densité diminue et le taux de fusion baisse.
+  \item S'il y a un peu moins de fusions, il fait moins chaud et la pression baisse ; l'étoile se contracte, la densité et la température augmentent et le taux de fusion remonte.
+\end{itemize}
+L'étoile a donc toujours au cœur juste la température nécessaire pour ne pas s'effondrer.
+
+\video{01:05:20}À l'équilibre, la puissance nucléaire créée est égale à la puissance rayonnée :
+\[
+\frac{dE}{dt} = \sigma T^4 \times 4\pi R^2 .
+\]
+Elle est gouvernée par la pression requise pour l'équilibre, c'est-à-dire pour lutter contre l'effondrement. Cette pression n'est elle-même imposée que par un seul paramètre, la masse de l'étoile :
+\begin{center}
+Si $M$ plus grande, il faut $P$ plus grande, donc $T$ plus grande,\\[2pt]
+donc $\dfrac{dE}{dt}$ plus grand, donc $L$ plus grande.\footnote{NdR : la conclusion est juste, mais l'étape sur la pression est inexacte. L'équilibre donne $P\sim GM^2/R^4$ au centre ; comme $R$ croît avec $M$, la pression centrale des étoiles de la séquence principale plus massives que le Soleil est plus faible que la sienne. C'est la température centrale, $T\propto M/R$, qui augmente avec la masse.}
+\end{center}
+
+\video{01:09:25}La séquence principale est donc une séquence de masses, des faibles masses, peu lumineuses et rouges, aux grandes masses, lumineuses et bleues.
+
+\begin{figure}[H]
+\centering
+\diagHR{\fill[green!50!black] (1.9,3.2) circle (2.4pt);
+  \fill[red] (2.85,1.98) circle (2pt);
+  \node[red,right,fill=white,inner sep=1pt] at (0.95,5.02) {grandes masses};
+  \node[red,align=center,font=\scriptsize] at (3.1,0.3) {faibles masses};}
+\caption*{Diagramme HR complété : la masse le long de la séquence principale.}
+\end{figure}
+
+\video{01:10:30}\textbf{Photosphère.} La couleur correspond à la température rayonnée, et non à celle du cœur : il y a dans l'étoile un gradient de température. L'étoile est opaque, et l'on ne voit que les photons émis pour la dernière fois en surface, dans la photosphère. Celle du Soleil est à environ 6000~K, ce qui correspond bien au type G (entre 5000 et 6000~K). On dit souvent qu'un photon émis au cœur met un million d'années à sortir. Ce chiffre a un sens comme temps d'interaction, mais il ne faut pas imaginer un même photon que l'on suivrait de rebond en rebond : le photon n'est qu'une excitation du champ électromagnétique.
+
+\video{01:14:57}Il faut aussi tenir compte de la pression de radiation et, dans beaucoup d'étoiles, de la convection. Quand la différence de température entre le bas et le haut est suffisante, il est plus efficace énergétiquement de transporter la chaleur en déplaçant la matière chaude, malgré l'énergie cinétique à fournir au rouleau de convection, que par conduction. Le cœur, siège des réactions nucléaires, reste quant à lui en équilibre hydrostatique extrêmement stable.
+
+\video{01:17:28}Une étoile de masse donnée reste ainsi au même point de la séquence principale jusqu'à épuisement de l'hydrogène à fusionner, et y passe l'essentiel de sa vie. Les variations de température du Soleil sont quasiment nulles, même à l'échelle d'un milliard d'années, à de lentes évolutions près. Deux étoiles de même masse ont la même vie : même température, même rayon, même puissance rayonnée. C'est pourquoi le diagramme HR est si fin.
+
+\video{01:18:40}\textbf{Métallicité.} De petites variations d'une étoile à l'autre viennent de la métallicité. Dans les couches externes, les noyaux lourds ne sont pas complètement ionisés : l'oxygène, par exemple, peut n'avoir perdu que trois ou quatre de ses huit électrons. En plus de diffuser sur les électrons du plasma, les photons peuvent alors être absorbés par des transitions entre niveaux atomiques ou par ionisation ; c'est l'opacité, qui modifie un peu le spectre. La composition évolue aussi un peu au cours de la vie : l'hélium s'accumule au cœur, et la convection ramène vers le bas des éléments de surface, qui s'ionisent davantage puis se désexcitent en remontant.
+
+\video{01:21:15}La destruction du lithium, du béryllium et du bore en est un exemple. Dans la distribution des noyaux de l'univers en fonction de $A$, après l'hydrogène et l'hélium issus du Big Bang, il y a un creux pour ces trois éléments, puis une remontée et le pic du fer. Les noyaux à 5 et 8 nucléons n'étant pas possibles, ni ces éléments ni le carbone ne sortent du Big Bang ; mais le carbone et les suivants sont formés dans les étoiles, alors que le lithium, le béryllium et le bore y sont détruits. Ils sont stables mais très peu liés, contrairement à l'hélium~4 (la particule $\alpha$) : aux températures nucléaires, ils sont brisés et rien ne les resynthétise.
+
+\section*{Durée de vie}
+
+\video{01:25:30}Le Soleil a une durée de vie de 10~milliards d'années. Une étoile plus massive a plus d'hydrogène à transformer en hélium, et l'on pourrait croire qu'elle vit plus longtemps. Mais elle doit aussi lutter davantage contre la gravitation et réagir à un rythme bien plus élevé : ce sont les étoiles les moins massives qui vivent le plus longtemps. La luminosité varie typiquement comme
+\[
+L \propto M^{3.5} ,
+\]
+de sorte qu'une étoile 10 fois plus massive est environ 3000 fois plus lumineuse, d'où les sept ordres de grandeur du diagramme HR. La durée de vie est la quantité de matière divisée par le rythme auquel on la consomme :
+\[
+T_{\text{durée de vie}} \propto \frac{M}{L} \propto M^{-2.5}.
+\]
+
+\video{01:28:45}Cette règle vaut dans une certaine gamme de masses et donne des ordres de grandeur. Une étoile de $10\,M_\odot$ vit 300 fois moins longtemps que le Soleil, soit 30~millions d'années. Les étoiles Wolf-Rayet, entre 40 et $60\,M_\odot$, ne vivent que quelques millions d'années. Au tableau :
+\begin{center}
+\begin{tabular}{rcl}
+Soleil & $\to$ & 10 Gyr\\
+$\douteux{30}\,M_\odot$ & $\to$ & \douteux{10} Myr\footnotemark\\
+$40\,M_\odot$ & $\to$ & 6 Myr\\
+$60\,M_\odot$ & $\to$ & 4 Myr
+\end{tabular}
+\end{center}
+\footnotetext{NdR : cette ligne ne correspond pas à l'oral ($10\,M_\odot \to 30$~Myr), qui est la valeur donnée par la loi en $M^{-2.5}$. Pour $30\,M_\odot$, cette loi donnerait environ 2~Myr ; elle sous-estime la durée de vie des étoiles les plus massives, comme le montrent aussi les deux lignes suivantes.}
+
+\video{01:32:28}L'étoile passe 90\,\% de sa vie sur la séquence principale, à fusionner H $\to$ He. Quand l'hydrogène s'épuise, l'énergie produite ne suffit plus à empêcher l'effondrement ; la suite dépend de la masse et sera traitée plus tard.
+
+\section*{Fusion}
+
+\subsection*{Chaîne p-p}
+
+\video{01:34:06}La fusion de l'hydrogène en hélium peut se faire de plusieurs façons. La première, qui a lieu dans le Soleil, est la chaîne p-p. C'est la seule disponible dans les premières étoiles, qui n'ont que des protons et de l'hélium issu de la nucléosynthèse primordiale.
+\[
+2\times\left\{
+\begin{aligned}
+p + p &\;\xrightarrow[\text{(faible)}]{\text{très lent}}\; {}^2\text{H} + e^+ + \underbrace{\nu_e}_{\text{continuum}} + E
+  &&\longrightarrow 1.442~\text{MeV}\\
+{}^2\text{H} + p &\;\xrightarrow[\text{(forte)}]{\text{très rapide}}\; {}^3\text{He} + \gamma
+  &&\longrightarrow 5.49~\text{MeV}
+  \qquad \tau({}^2\text{H})\sim 4~\text{s}
+\end{aligned}\right.
+\]
+\[
+{}^3\text{He} + {}^3\text{He} \longrightarrow {}^4\text{He} + p + p + 12.859~\text{MeV}
+\qquad \tau({}^3\text{He})\simeq 400~\text{yr}
+\]
+
+\video{01:35:07}\textbf{Première réaction.} Dans la nucléosynthèse primordiale, on fusionnait protons et neutrons, sans barrière coulombienne. Ici, faute de neutrons, il faut partir de $p+p$ ; le positon équilibre les charges et le neutrino le nombre leptonique. Le Soleil est donc émetteur de neutrinos, avec un spectre continu : leur énergie n'est pas bien déterminée. La réaction est très lente parce qu'elle relève de l'interaction faible, un proton devant se changer en neutron.
+
+\video{01:36:13}\textbf{Énergie de liaison.} L'échelle d'énergie des réactions nucléaires est le MeV, ordre de grandeur de l'énergie de liaison des nucléons, c'est-à-dire du défaut de masse. Les noyaux les plus liés sont le fer~56 et le nickel~56, avec environ 8~MeV par nucléon.\footnote{NdR : le noyau le plus lié par nucléon est en fait le nickel~62, très légèrement devant le fer~58 et le fer~56 (environ 8.8~MeV).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+  \draw[->] (0,-0.2) -- (0,3) node[left] {$E_{\text{liaison}}$};
+  \draw[->] (-0.3,0) -- (5,0) node[below right] {$A$};
+  \draw (0.05,0.05) .. controls (0.4,1.5) and (0.7,2.1) .. (1.4,2.1)
+       .. controls (2.1,2.1) and (3.0,1.1) .. (4.6,0.35);
+  \draw (-0.12,2.1) -- (0.12,2.1) node[left=6pt] {8 MeV};
+  \draw (1.4,-0.1) -- (1.4,0.1);
+  \node[below] at (1.4,-0.1) {Fe};
+  \draw[->] (0.1,-0.3) -- (0.95,-0.3);
+  \draw[->] (4.4,-0.3) -- (3.3,-0.3);
+  \fill (4.1,0.72) circle (1.2pt);
+  \draw[->] (4.1,0.72) -- (3.1,1.42);
+\end{tikzpicture}
+\caption*{Énergie de liaison en fonction de $A$ ; les flèches indiquent le sens dans lequel on gagne de l'énergie.}
+\end{figure}
+
+\video{01:36:57}En dessous du fer, fusionner donne un noyau plus lié et libère de l'énergie. Au-delà, les nucléons sont de moins en moins liés et c'est la fission qui en libère. Cela explique le pic du fer dans la courbe des abondances : une étoile à l'équilibre thermonucléaire ne peut pas fabriquer de noyaux plus lourds que le fer, puisque cela lui prendrait de l'énergie. L'origine de ces noyaux est une autre question, encore en partie ouverte.
+
+\video{01:40:20}\textbf{Deuxième et troisième réactions.} La capture d'un proton par le deutérium est très rapide, car elle relève de l'interaction forte : aucun proton n'a à se changer en neutron.\footnote{NdR : l'émission d'un photon fait de ${}^2\text{H}+p\to{}^3\text{He}+\gamma$ un processus électromagnétique (capture radiative) ; l'essentiel est qu'aucune interaction faible n'intervient.} Au cœur du Soleil, un deutérium ne vit qu'environ 4~secondes, contre 10~milliards d'années pour un proton. Un hélium~3 attend ensuite environ 400~ans avant d'en rencontrer un autre. L'image d'une fournaise explosive est donc trompeuse : tout est lent et contrôlé.
+
+\video{01:43:24}\textbf{Fusion sur Terre.} Les étoiles sont confinées et régulées par leur seule masse ; sur Terre, confiner un plasma à 15~millions de degrés demande d'autres techniques.
+\begin{itemize}
+  \item Confinement magnétique (tokamaks, ITER) : les particules, toutes chargées, sont piégées par une structure magnétique, assez longtemps pour récupérer de l'énergie avant qu'elles ne fuient. On vise un fonctionnement continu.
+  \item Fusion inertielle (laser Mégajoule) : des lasers convergents compriment la matière, sans chercher à la confiner. La fusion se déclenche, le plasma s'étend, ce qui arrête aussitôt la fusion, et l'on recommence. On vise une série d'impulsions.
+\end{itemize}
+Les deux fonctionnent, mais récupérer durablement plus d'énergie qu'on n'en fournit à la machine reste difficile.
+
+\video{01:46:28}\textbf{Bilan.} Les deux premières réactions ont lieu deux fois ; six protons sont utilisés et deux sont rendus :
+\[
+4p \longrightarrow {}^4\text{He} + 2e^+ + 2\nu_e + 26.73~\text{MeV}.
+\]
+
+\subsection*{Cycle CNO}
+
+\video{01:48:00}Quand l'étoile contient déjà un peu de carbone et d'oxygène, ce qui exclut les premières étoiles, une autre voie est possible, le cycle CNO :
+\[
+\begin{aligned}
+{}^{12}\text{C} + p &\longrightarrow {}^{13}\text{N} + \gamma + E\\
+{}^{13}\text{N} &\longrightarrow {}^{13}\text{C} + e^+ + \nu_e + E &\qquad \tau_{1/2} &\simeq 10~\text{min}\\
+{}^{13}\text{C} + p &\longrightarrow {}^{14}\text{N} + \gamma + E\\
+{}^{14}\text{N} + p &\longrightarrow {}^{15}\text{O} + \gamma + E\\
+{}^{15}\text{O} &\longrightarrow {}^{15}\text{N} + e^+ + \nu_e + E & \tau_{1/2} &\simeq 2~\text{min}\\
+{}^{15}\text{N} + p &\longrightarrow {}^{12}\text{C} + {}^4\text{He} + E
+\end{aligned}
+\]
+
+\video{01:49:10}L'azote~13 et l'oxygène~15 ont trop de protons par rapport aux neutrons et se désintègrent par radioactivité $\beta^+$, une interaction faible ; l'azote~14 est l'isotope stable standard de l'azote. À partir de 4 nucléons, on ne peut faire ni $4+1$ ni $4+4$, puisque 5 et 8 n'existent pas ; à partir de 12, obtenu par $3\times4$ (ce qui sera détaillé la semaine suivante), il n'y a plus d'obstacle à ajouter des protons un à un.
+
+\video{01:51:30}La dernière réaction pourrait aussi donner de l'oxygène~16, mais la voie ${}^{12}\text{C}+{}^4\text{He}$ domine très largement, sans doute même totalement\footnote{NdR : pas totalement ; ${}^{15}\text{N}+p\to{}^{16}\text{O}+\gamma$ se produit dans une faible fraction des cas, de l'ordre de un pour mille.} : l'énergie libérée casse le noyau d'oxygène, et la particule $\alpha$ est ultra stable. Le carbone sert donc de catalyseur, et le bilan est exactement le même que celui de la chaîne p-p.
+
+\video{01:52:58}\textbf{Dépendance en température.} Les taux de fusion dépendent très différemment de la température :
+\begin{center}
+\begin{tabular}{lcl}
+chaîne p-p & $\propto T^4$ & dominant dans le Soleil\\
+cycle CNO & $\propto T^{17}$ & dominant pour $M > \douteux{1.2}\,M_\odot$ (?)
+\end{tabular}
+\end{center}
+Cette dépendance illustre la régulation des étoiles : dès que la température augmente un peu, il y a beaucoup plus de fusions, la pression augmente et la température est régulée.
+
+\video{01:54:10}Une étoile un peu plus lourde que le Soleil est un peu plus chaude en son cœur, et la dépendance en $T^{17}$ fait que le cycle CNO finit par l'emporter. Le seuil de $1.2\,M_\odot$ est donné de mémoire et sans certitude. L'énergie libérée est la même dans les deux cas, puisqu'elle correspond au défaut de masse, à la part emportée par les neutrinos près.
+
+\video{01:55:37}Ceci décrit la partie calme de la vie d'une étoile. Les phases qui suivent l'épuisement de l'hydrogène (supergéantes rouges, flash d'hélium, naines blanches, étoiles à neutrons, supernovas) seront abordées à la séance suivante.
+
+\end{document}

@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/bqJ-4B9kt8k?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/bqJ-4B9kt8k}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,decorations.pathreplacing,shapes.geometric}
+
+\title{Initiation à l'Astrophysique (2026)\\ Séance 4}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Distances au-delà du système solaire}
+
+\video{00:00:19} Les mesures de distance dans le système solaire ont été vues à la séance précédente. Au-delà, une difficulté apparaît. Pour mesurer la distance d'un objet sans s'y rendre, le mieux est d'utiliser la parallaxe : on prend deux points de vue différents et on regarde comment change l'angle sous lequel on voit l'objet lointain. La méthode est difficile à appliquer dans le système solaire, mais elle y a fonctionné dès que l'on a disposé de mesures extrêmement fines.
+
+\video{00:01:13} Pour les étoiles, on ne voit pas de parallaxe : elles ne semblent pas bouger les unes par rapport aux autres, que l'on se déplace à l'échelle de la Terre ou même à celle de son orbite. La distance de la Terre au Soleil est un nombre à connaître : environ $150\,000\,000$~km. Deux positions extrêmes autour du Soleil sont donc séparées de 300 millions de kilomètres, et même un tel déplacement ne produit pas d'effet de perspective apparent sur les étoiles.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray] (0,0) circle (1.6);
+  \fill (0,0.1) circle (1.6pt);
+  \draw[<->] (-1.6,-0.05) -- (1.6,-0.05);
+  \draw[<-] (-1.55,0.1) -- (0,0.1);
+  \node[above] at (-0.35,0.12) {\footnotesize $150\,000\,000$ km};
+\end{tikzpicture}
+\caption*{L'orbite de la Terre autour du Soleil.}
+\end{figure}
+
+\video{00:02:03} On a malgré tout fini par observer des parallaxes stellaires. Le premier fut Bessel, en 1830\footnote{NdR : la première parallaxe stellaire (61~Cygni) a été publiée par Bessel en 1838.}. Cette petite parallaxe a confirmé pourquoi on n'en avait jamais vu auparavant, bien qu'on les ait cherchées : les étoiles sont extrêmement lointaines. La plus proche, Proxima du Centaure, est à
+\[
+\underline{4{,}2\ \text{a.l.}}
+\]
+Même à la vitesse de la lumière, il faut donc 4,2~années pour atteindre l'étoile la plus proche.
+
+\section*{La Voie lactée}
+
+\video{00:03:22} Vue par la tranche, la galaxie a un diamètre d'environ $100\,000$~années-lumière. Le disque ne s'arrête pas d'un seul coup : il y a un profil de densité, qui décroît, et pas de façon homogène. Le disque est en revanche très peu épais. Son échelle de hauteur dépend de ce que l'on compte (gaz, gaz chaud, disque d'étoiles, champ magnétique, etc.) ; pour fixer les idées, elle est d'au plus 1000~années-lumière.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[<->] (-4,1.15) -- (4,1.15) node[midway,above] {$100\,000$ a.l.};
+  \draw[thick] (-4,0) to[out=5,in=180] (-1.3,0.12) to[out=0,in=180] (0,0.75) to[out=0,in=180] (1.2,0.12) -- (4,0.08);
+  \draw[thick] (-4,0) to[out=-5,in=180] (-1.3,-0.12) to[out=0,in=180] (0,-0.75) to[out=0,in=180] (1.2,-0.12) -- (4,-0.08);
+  \draw[gray] (0,0) circle (0.72);
+  \fill (0,0) circle (0.8pt);
+  \draw[->] (3.4,0.5) -- (3.4,0.1);
+  \draw[->] (3.4,-0.5) -- (3.4,-0.1);
+  \node[below] at (3.4,-0.5) {1000 a.l.};
+\end{tikzpicture}
+\caption*{La Voie lactée vue par la tranche.}
+\end{figure}
+
+\video{00:04:51} La galaxie est ainsi à peu près 100~fois plus étendue dans la direction du disque qu'elle n'est épaisse. Ce rapport de 1\,\% est comparable à celui d'un disque CD, dont l'épaisseur est de 2 ou 3~mm pour un diamètre de moins de 30~cm\footnote{NdR : un CD mesure 1,2~mm d'épaisseur et 12~cm de diamètre ; le rapport est bien de 1\,\%.}. Notre galaxie, et de manière générale les galaxies spirales, sont donc extrêmement fines.
+
+\video{00:06:12} Notre galaxie s'appelle la \textbf{Voie lactée}, nom antérieur à l'idée même de galaxie, puisqu'il désigne la traînée diffuse que l'on voit dans le ciel. On a compris ensuite que cette traînée était faite des étoiles de notre galaxie. Vers la fin du \textsc{xix}\textsuperscript{e}~siècle, on savait, à force d'observations, que le système solaire se trouvait au sein d'un ensemble d'étoiles, et qu'en s'éloignant suffisamment on ne trouvait plus d'étoiles.
+
+\section*{Le Grand débat}
+
+\video{00:06:59} Le \textbf{Grand débat} reposait sur la question suivante : l'univers se réduit-il à notre galaxie, sans rien au-delà, ou existe-t-il d'autres \underline{univers îles}, c'est-à-dire, dans le langage d'aujourd'hui, d'autres galaxies ? Herschel penchait déjà pour cette seconde idée. Les observations montraient pourtant qu'au-delà d'une certaine distance, il n'y a plus d'étoiles. Ce n'est pas faux : les étoiles suivantes sont dans d'autres galaxies, où on ne les distinguait pas individuellement.
+
+\subsection*{Nébuleuses}
+
+\video{00:07:56} La question est donc celle des nébuleuses, ces objets diffus qui ont l'air de nuages. \underline{Messier} (1730--1817), chasseur de comètes, qui en a découvert une vingtaine, en a dressé un catalogue toujours utilisé ; son 31\textsuperscript{e} objet, M31, est la galaxie d'Andromède. Il observait sous Louis~XV, et même après, et non sous Louis~XIV comme indiqué à la séance précédente. Il existe différents types de nébuleuses : certaines sont dans notre galaxie, d'autres sont en fait d'autres galaxies. Pour le comprendre, il a fallu estimer des distances, ou bien des vitesses.
+
+\subsection*{Slipher : vitesse}
+
+\video{00:09:26} Slipher a estimé des vitesses très tôt dans le \textsc{xx}\textsuperscript{e}~siècle. On reconnaît dans un spectre les raies de certains éléments, et on constate qu'elles ne sont pas à la fréquence attendue pour une source immobile par rapport à nous. Si la source se rapproche, les fréquences sont un peu augmentées et les longueurs d'onde raccourcies ; si elle s'éloigne, c'est l'inverse. Les premières observations de spectroscopie fine ont montré que certaines nébuleuses avaient des vitesses d'éloignement très grandes.
+
+\video{00:10:19} A priori, la vitesse d'un corps ne dit rien de sa distance : il pourrait être proche et s'éloigner vite. Mais un corps qui s'éloigne très vite sera beaucoup plus loin dans 100~ans, et a fortiori dans un million d'années. S'il était dans la galaxie, il en serait déjà sorti, à moins d'être observé juste au moment où il passe. Cela peut arriver pour un objet, pas pour tous. Au moins statistiquement, les objets qui s'éloignent très vite sont donc très loin, bien au-delà des limites estimées de notre galaxie. C'est une première indication qu'il existe autre chose que notre ensemble d'étoiles.
+
+\subsection*{Céphéides}
+
+\video{00:11:37} La deuxième indication vient de l'estimation des distances par l'étude des céphéides. Ce sont des étoiles variables : leur intensité varie, et la période $T$ de cette variation est liée à leur luminosité intrinsèque :
+\[
+T_{\text{var.}} \sim L_{\text{intrinsèque}} .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,0) to[out=88,in=180] (0.3,1.05) to[out=0,in=170] (1.9,-0.2)
+     to[out=-10,in=-95] (2.9,0.2) to[out=85,in=180] (3.15,1.05) to[out=0,in=170] (4.9,-0.3)
+     to[out=-10,in=190] (5.6,-0.2) to[out=20,in=180] (6.7,0.75) to[out=0,in=110] (7.5,-0.1);
+  \draw[<->] (0,-0.75) -- (2.9,-0.75) node[midway,below] {$T$};
+\end{tikzpicture}
+\caption*{Variation de l'intensité d'une céphéide au cours du temps.}
+\end{figure}
+
+\noindent Une fois cette relation calibrée, il suffit de mesurer la période de variation pour en déduire la luminosité intrinsèque ; la comparaison avec la luminosité apparente donne alors la distance de l'étoile.
+
+\video{00:12:49} Les étapes ont été les suivantes.
+\begin{itemize}
+  \item[(a)] \textbf{Leavitt}, 1908--1912\ldots{} Henrietta Leavitt établit le lien entre période et luminosité en observant des étoiles variables dont elle sait qu'elles sont toutes à la même distance.
+  \item[(b)] \textbf{Shapley}, 1916. Il calibre la relation en observant une de ces étoiles, suffisamment proche pour que la technique de la parallaxe fonctionne : on l'observe à six mois d'intervalle, après avoir parcouru 300~millions de kilomètres, et on déduit la distance de son petit déplacement. Il suffit d'en mesurer une seule\footnote{NdR : aucune céphéide n'était alors assez proche pour une mesure de parallaxe annuelle. L'étalonnage, dû à Hertzsprung (1913) puis à Shapley (publié en 1918), reposait sur des parallaxes statistiques, tirées des mouvements propres.}.
+  \item[(c)] \textbf{Céphéides dans d'autres gal.}, Hubble, 1924. La relation étant calibrée, il \og suffit \fg{} (ce n'est pas facile) de mesurer des céphéides dans les nébuleuses, dont on ne sait pas encore que ce sont des galaxies.
+  \item[(d)] \textbf{1929 : loi de Hubble}, présentée plus loin.
+\end{itemize}
+
+\video{00:14:51} Ces progrès reposent chaque fois sur l'amélioration des techniques d'observation. Le Grand débat, déjà quasiment tranché par l'argument des vitesses, est définitivement réglé par les céphéides : même Andromède est à 2~millions d'années-lumière, bien au-delà de la galaxie. On a ensuite observé des galaxies jusqu'à 100~millions d'années-lumière, puis, aujourd'hui, quasiment jusqu'aux confins de l'univers visible.
+
+\section*{Classification des galaxies}
+
+\video{00:15:04} Hubble étudie alors systématiquement les galaxies et établit une classification de leurs formes, appelée la fourchette, ou le diapason, de Hubble.
+\begin{itemize}
+  \item Les galaxies \textbf{elliptiques} (E) vont de formes quasi rondes à des formes de plus en plus aplaties, avec des sous-catégories E0, E1, etc.
+  \item Les galaxies \textbf{spirales} ont un bulbe et des bras plus ou moins resserrés.
+  \item Les \textbf{spirales barrées} forment une autre branche : leurs bras sont reliés au centre par une barre quasiment rigide. Ce n'est pas un corps solide, mais la distribution des étoiles dessine une barre à partir de laquelle s'enroulent les bras.
+  \item Les galaxies \textbf{lenticulaires} sont au nœud de la fourchette : elles ont un bulbe, comme une elliptique, mais aussi un disque.
+  \item Les galaxies \textbf{irrégulières}, identifiées par ailleurs, n'entrent pas dans ce schéma. Leurs étoiles ne sont pas, comme dans une elliptique, dans une sorte d'équilibre thermodynamique où tout s'est relaxé.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % elliptiques
+  \draw (0,0) circle (0.55);
+  \draw[blue!50!black] plot[smooth cycle,tension=0.9] coordinates {(-0.45,0.2) (0.1,0.45) (0.45,-0.15) (-0.1,-0.45) (-0.3,0.35) (0.4,0.3) (0.15,-0.4) (-0.45,-0.15)};
+  \draw (1.75,0) ellipse (0.75 and 0.36);
+  \draw (3.5,0) ellipse (0.72 and 0.34);
+  \draw (5,0) ellipse (0.5 and 0.2);
+  \draw[decorate,decoration={brace,amplitude=7pt}] (-0.5,0.8) -- (5.4,0.8);
+  \node at (2.45,1.5) {Elliptique \quad E};
+  \node[blue!50!black] at (2.1,2) {30 \%};
+  % lenticulaire
+  \draw (6.1,0) circle (0.38);
+  \draw (6.1,0) circle (0.2);
+  \draw (6.1,-0.38) -- (5.9,-0.85) node[below] {lenticulaires};
+  % branches
+  \draw (6.35,0.35) -- (7.3,1.1);
+  \draw (6.35,-0.35) -- (7.3,-1.1);
+  % spirale serrée
+  \begin{scope}[shift={(8.3,1.5)}]
+    \fill (0,0) circle (0.09);
+    \foreach \r in {0,120,240}
+      \draw[domain=0:330,samples=60,variable=\t] plot ({(0.12+0.0022*\t)*cos(\t+\r)},{(0.12+0.0022*\t)*sin(\t+\r)});
+  \end{scope}
+  % spirale ouverte
+  \begin{scope}[shift={(10.6,1.5)}]
+    \fill (0,0) circle (0.12);
+    \foreach \r in {0,180}
+      \draw[domain=0:200,samples=50,variable=\t] plot ({(0.12+0.0048*\t)*cos(-\t+\r)},{(0.12+0.0048*\t)*sin(-\t+\r)});
+  \end{scope}
+  \node at (9.4,2.95) {Spirale};
+  \node[blue!50!black] at (8.2,2.95) {70 \%};
+  % spirale barrée
+  \begin{scope}[shift={(8.6,-1.4)},rotate=-75]
+    \fill (0,0) circle (0.14);
+    \draw[line width=2.2pt] (-0.6,0) -- (0.6,0);
+    \draw (0.6,0) arc[start angle=0,end angle=165,radius=0.75];
+    \draw (-0.6,0) arc[start angle=180,end angle=345,radius=0.75];
+  \end{scope}
+  \node[align=center] at (10.9,-1.4) {Spirales\\ barrées};
+  \node at (2.2,-1.7) {\underline{irrégulières}};
+  \node[blue!50!black] at (2.2,-2.2) {3 \%};
+\end{tikzpicture}
+\caption*{Le diapason de Hubble.}
+\end{figure}
+
+\video{00:17:05} Il s'agit de morphologie. En astronomie, on commence toujours par voir des choses et les classer ; un jour, une fois que l'on a compris ce qui se passe, on explique la classification.
+
+\video{00:30:43} Les proportions, à peu près 70\,\% de spirales, 30\,\% d'elliptiques et 3\,\% d'irrégulières, ne sont que des ordres de grandeur, donnés pour fixer les idées. Elles dépendent de l'époque : quand on regarde dans le passé, le rapport entre spirales et elliptiques tend à être plus grand, car certaines spirales deviennent elliptiques avec le temps. Elles sont aussi difficiles à établir, car certains types sont plus faciles à observer que d'autres et, au loin ou par la tranche, une galaxie en disque se distingue moins bien. Elles dépendent enfin de l'environnement : dans les gros amas, où les interactions sont nombreuses, on ne trouve quasiment que des elliptiques.
+
+\section*{Formation des galaxies}
+
+\video{00:18:57} On comprend aujourd'hui les différents types de galaxies en termes de modes de formation. Le principe est le même pour toute structure de l'univers : la masse attire la masse, et un nuage de gaz finit par s'effondrer sur lui-même. Au début, la matière remplit l'univers de manière quasiment homogène, avec de petites fluctuations de densité, d'à peine un cent-millième. Là où c'est un peu plus dense, la matière environnante est un peu plus attirée, donc la densité augmente encore, et ainsi de suite. Des grumeaux grossissent et finissent par former des ensembles qui se tiennent gravitationnellement.
+
+\subsection*{Conservation du moment cinétique et disques}
+
+\video{00:20:47} Si l'on somme les moments cinétiques de toutes les particules d'un tel objet par rapport à son centre de gravité, il n'y a aucune chance que le résultat soit exactement nul : l'ensemble tourne un peu, même très peu. Or le moment cinétique se conserve :
+\[
+\vec{J} = m\,\vec{r}\wedge\vec{v} .
+\]
+Quand $r$ diminue, la masse restant la même, la vitesse doit augmenter : un corps qui se condense tourne de plus en plus vite. Lorsqu'une matière répartie sur des centaines de milliers, voire des millions d'années-lumière est ramenée à la taille d'une galaxie, elle s'est mise à tourner beaucoup plus vite.
+
+\video{00:22:11} Il apparaît alors une force centrifuge, qui éloigne les corps non pas du centre, mais de l'axe. La gravitation attire vers le centre ; sa composante dirigée vers l'axe finit par être compensée par la force centrifuge, mais rien ne compense sa composante verticale. La pression finirait par s'opposer à l'effondrement, mais elle est quasi nulle dans un gaz aussi dilué. Le nuage s'aplatit donc de plus en plus et se met en disque : c'est ce qui explique la formation des galaxies spirales.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray] (0,-0.1) ellipse (3.6 and 1.45);
+  \draw[thick] (0,0) ellipse (3.3 and 0.3);
+  \draw[dashed] (-2.6,-0.05) -- (2.6,-0.05);
+  \draw[->] (0,-0.6) -- (0,2.3);
+  \draw[->] (0.35,2) arc[start angle=0,end angle=-300,x radius=0.35,y radius=0.13];
+  % point droit
+  \fill (1.7,1) circle (1.3pt);
+  \draw[->,thick] (1.7,1) -- (0.6,0.33);
+  \draw[->] (1.7,1) -- (1.7,0.33);
+  \draw[->,thick,green!50!black] (1.7,1) -- (2.8,1);
+  % point gauche
+  \fill (-1.7,1) circle (1.3pt);
+  \draw[->,thick] (-1.7,1) -- (-0.6,0.33);
+  \draw[->,thick,green!50!black] (-1.7,1) -- (-2.6,1);
+\end{tikzpicture}
+\caption*{Effondrement d'un nuage en rotation : gravitation (en noir, avec sa composante verticale) et force centrifuge (en vert).}
+\end{figure}
+
+\video{00:23:33} Le même mécanisme explique la formation des systèmes planétaires. Les lois de Newton n'imposent pas que les planètes tournent toutes dans le même plan : toutes les trajectoires elliptiques sont possibles, et a priori également probables ; une comète peut parfaitement avoir une orbite inclinée. Mais le système solaire provient d'un nuage qui s'est effondré sur lui-même avec un moment cinétique non exactement nul. Compte tenu de ce mode de formation, il est naturel que tout tourne dans le même plan, et c'est l'inverse qui serait étonnant. Il reste à expliquer comment, dans le nuage protoplanétaire, d'abord fait de gaz, se sont formées des poussières, qui se sont agrégées en planétésimaux puis en planètes : c'est toute une science.
+
+\subsection*{Origine des galaxies elliptiques}
+
+\video{00:25:33} Ce scénario vaut en l'absence de perturbations. L'effondrement peut être plus ou moins cataclysmique, et de fortes turbulences peuvent redistribuer le gaz. Si la relaxation est lente et se fait de façon isolée, le résultat est inévitable : on obtient une galaxie elliptique\footnote{NdR : lapsus ; d'après tout le raisonnement, c'est une galaxie spirale (en disque) que l'on obtient dans ce cas.}. Dans des situations plus complexes, les interactions, ou la rétroaction des étoiles qui se forment sur le gaz, redistribuent le moment cinétique, et les étoiles se retrouvent avec des mouvements quelconques.
+
+\video{00:27:10} Un mode très important de formation des elliptiques, sans doute le principal, est l'interaction de deux galaxies spirales. Formées chacune de leur côté, elles s'attirent et entrent en collision, comme le feront un jour notre galaxie et celle d'Andromède, qui tombent l'une vers l'autre. Les étoiles des deux galaxies interagissent dans un même potentiel gravitationnel global. Les deux disques n'ayant aucune raison de tourner dans le même sens, la fusion (\emph{\underline{merge}}, en anglais) redistribue complètement les orbites et donne un objet plus ou moins elliptique.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (-2,0) ellipse (1.7 and 0.22);
+  \draw[->] (-2,-0.35) -- (-2,1.3);
+  \begin{scope}[shift={(1.9,0.5)},rotate=48]
+    \draw[thick] (0,0) ellipse (1.6 and 0.35);
+    \draw[->] (0,0) -- (0,-1.6);
+  \end{scope}
+\end{tikzpicture}
+\caption*{Deux galaxies spirales dont les axes de rotation n'ont pas la même direction.}
+\end{figure}
+
+\noindent Une grande galaxie qui en absorbe une petite est peu perturbée ; mais si les deux masses sont comparables, à un facteur 2 ou 3 près, tout est redistribué. C'est pourquoi les grands amas, où toutes les galaxies ont interagi entre elles, contiennent énormément d'elliptiques.
+
+\video{00:28:49} L'idée générale est la suivante : on répertorie d'abord les types observés, puis, en comprenant la dynamique de l'univers, on réalise que ce que l'on voit à un instant donné est le produit d'une histoire que l'on est capable de retracer. On peut le vérifier par des simulations, en cherchant par exemple à reproduire la proportion de galaxies elliptiques par rapport aux spirales.
+
+\section*{La loi de Hubble (1929)}
+
+\video{00:31:39} En observant des céphéides dans d'autres galaxies, Hubble sait estimer des distances. En 1929, il remarque que les galaxies s'éloignent toutes, si l'on regarde un peu au-delà du voisinage immédiat (Andromède, toute proche, se rapproche au contraire), et que plus elles sont lointaines, plus elles s'éloignent vite. La vitesse est simplement proportionnelle à la distance :
+\[
+v = H_0\, D , \qquad H_0 : \text{constante de Hubble.}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-0.3,0) -- (3.4,0) node[right] {$D$};
+  \draw[->] (0,-0.2) -- (0,3) node[left] {$v$};
+  \draw[dashed,thick] (0.3,0.3) -- (2.5,2.5);
+  \foreach \x in {0.6,0.95,1.3,1.65,2,2.3} \draw (\x-0.07,\x+0.07) -- (\x+0.07,\x-0.07);
+\end{tikzpicture}
+\caption*{Vitesse d'éloignement des galaxies en fonction de leur distance.}
+\end{figure}
+
+\video{00:32:52} Le nom prête à confusion, car cette \og constante \fg{} varie dans le temps. Elle est constante en distance : à un instant donné, le rapport vitesse sur distance est partout le même, et une galaxie trois fois plus loin s'éloigne trois fois plus vite. Il y a 5~milliards d'années, ce rapport aurait aussi été constant, mais avec une autre valeur. L'indice~$0$ de $H_0$ signifie \og maintenant \fg. Avec ses mesures, Hubble estime
+\[
+H_0 \sim 500\ \text{km/s/Mpc} .
+\]
+
+\section*{Le parsec et l'unité astronomique}
+
+\subsection*{Le parsec}
+
+\video{00:35:15} Le parsec (pc) est l'unité de distance utilisée en astrophysique, avec ses multiples : kiloparsec, mégaparsec, gigaparsec. C'est un mot composé : \emph{par} pour \textbf{parallaxe}, \emph{sec} pour \textbf{seconde d'arc}. C'est la distance d'un corps qui aurait, pour l'orbite de la Terre, une parallaxe d'une seconde d'arc.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray] (0,0) circle (1.4);
+  \fill (0,0) circle (1.5pt) node[right] {S};
+  \draw (0,1.4) -- (9,0);
+  \draw (0,-1.4) -- (9,0);
+  \fill (0,1.4) circle (2pt);
+  \fill (0,-1.4) circle (2pt);
+  \fill (9,0) circle (2pt);
+  \draw[->] (7,-0.31) arc[start angle=188.8,end angle=171.2,radius=2.03];
+  \node[left] at (6.95,0) {$1''$};
+  \node at (4.2,0) {$D = 1$ pc};
+\end{tikzpicture}
+\caption*{Définition du parsec, comme dessinée au tableau : l'angle de $1''$ y couvre tout le diamètre de l'orbite ; il doit en réalité correspondre au rayon seulement (correction apportée ensuite à l'oral, voir \vlien{00:42:50}).}
+\end{figure}
+
+\subsection*{L'unité astronomique}
+
+\video{00:38:11} La définition précise du parsec repose sur l'unité astronomique, unité de longueur typique des systèmes planétaires : on l'emploie en planétologie, pour le système solaire, les comètes ou les exoplanètes. Ses définitions successives sont les suivantes.
+\begin{itemize}
+  \item \textbf{1958} : $\tfrac12$ grand axe de l'orbite terrestre. On dit couramment que c'est la distance de la Terre au Soleil, mais l'orbite est légèrement elliptique et cette distance varie. Le demi-grand axe fournit une définition, mais il est lui-même un peu variable, par exemple sous l'influence de Jupiter.
+  \item \textbf{1976} : rayon d'une orbite circulaire de période 365,25~jours\footnote{NdR : la période retenue dans la définition de 1976, déduite de la constante de Gauss, est de 365,2569~jours.}. Ce n'est pas exactement la période de rotation de la Terre autour du Soleil, qui change un peu à cause de petites perturbations.
+  \item \textbf{2012} : $149\,597\,870\,700$~m (IAU).
+\end{itemize}
+
+\video{00:40:17} La définition de 1976 fixe bien une longueur, d'après la loi de Kepler, qu'il faut connaître :
+\[
+\frac{a^3}{T^2} = \frac{G M_\odot}{4\pi^2} .
+\]
+Fixer $T$ fixe $a$, moyennant la masse du Soleil. Mais celle-ci varie un peu, et on ne la connaît pas si bien. Depuis 2012, on fait donc l'inverse : l'unité astronomique est définie en mètres, par décret de l'IAU (\emph{International Astronomical Union}), et c'est la distance de la Terre au Soleil que l'on ne connaît pas avec une précision absolue. On se rend ainsi peu à peu indépendant de grandeurs contingentes, estimées avec une précision limitée.
+
+\video{00:42:31} Par définition, le parsec est alors la distance à laquelle il faut se placer pour voir une unité astronomique sous un angle d'une seconde d'arc. C'est bien le rayon de l'orbite, et non son diamètre, qui est vu sous cet angle. On a
+\[
+1\ \text{parsec (pc)} \longrightarrow 3{,}26\ \text{années-lumière},
+\]
+soit à peu près 3~années-lumière. C'est l'ordre de grandeur des distances entre les étoiles, donc un bon repère.
+
+\subsection*{Échelles de distance}
+
+\video{00:43:44} Les $100\,000$~années-lumière de la galaxie font environ 30~kpc. La galaxie d'Andromède, à 2~millions d'années-lumière, est à environ $0{,}7$~Mpc. On est aujourd'hui capable de voir des céphéides sur quelques mégaparsecs, probablement jusqu'à 15 ou 20~Mpc ; au-delà, on ne peut plus résoudre individuellement les étoiles dans les galaxies. Une distance de 20~Mpc représente environ 60~millions d'années-lumière : c'est encore la banlieue, mais elle contient déjà énormément de galaxies. Le principal amas autour de nous, l'amas de la Vierge (\underline{Virgo}), dans la constellation du même nom, est étendu ; son milieu est à environ 16~Mpc.
+
+\video{00:45:47} On s'exprime toujours en parsecs, de même que l'on donne les masses des étoiles non en kilogrammes mais en masses solaires, celle du Soleil étant d'environ $2\times10^{33}$~g, soit $2\times 10^{30}$~kg.
+
+\section*{Valeur de la constante de Hubble}
+
+\video{00:46:16} La constante $H_0$ est une longueur divisée par un temps et par une longueur : elle s'exprime en s$^{-1}$, c'est l'inverse d'un temps. L'écrire en km/s/Mpc a cependant un sens, puisqu'on mesure une vitesse pour une certaine distance. Avec la valeur de Hubble, une galaxie située à 1~Mpc aurait, dans ce \og flot de Hubble \fg, une vitesse de 500~km/s, et une galaxie située à 10~Mpc une vitesse de 5000~km/s. À une certaine distance, on atteindrait la vitesse de la lumière, et il faudrait donc que cela s'arrête\footnote{NdR : il n'y a pas de limite de ce type. En relativité générale, la vitesse d'éloignement due à l'expansion peut dépasser $c$ (pour $D > c/H_0$) sans contradiction.} ; la relativité générale traite très bien ce point.
+
+\video{00:47:29} La valeur de 500 n'est pas à retenir : elle était assez violemment fausse. Obtenir une loi à peu près linéaire était déjà remarquable, à une époque où l'on venait de se demander si tout n'était pas dans notre galaxie. La vitesse d'éloignement est assez facile à mesurer précisément, par le décalage du spectre (effet Doppler). La distance est bien plus délicate, et se tromper d'un facteur~3 sur les distances, c'est se tromper d'un facteur~3 sur le paramètre de Hubble. La valeur actuelle est autour de
+\[
+H_0 = 70\ \text{km/s/Mpc} .
+\]
+Elle n'est fixée que depuis assez peu de temps : pendant très longtemps, une école soutenait 50 et une autre 100. Les observations cosmologiques ont tranché, au milieu.
+
+\video{00:49:27} On parle beaucoup aujourd'hui d'une \og tension de Hubble \fg, liée plutôt au taux d'accélération de l'expansion entre l'univers lointain, donc jeune, et l'univers actuel ; elle ne porte pas à proprement parler sur la valeur de $H_0$, même s'il y a des liens par les méthodes de mesure, fondées sur des indicateurs différents\footnote{NdR : la tension de Hubble porte précisément sur la valeur de $H_0$ : environ 67~km/s/Mpc d'après le fond diffus cosmologique, contre environ 73~km/s/Mpc d'après les distances mesurées dans l'univers proche.}. Dans le passé, le taux d'expansion était différent. S'il était plus grand, l'expansion ralentit ; s'il était plus petit, elle accélère. On pense être dans un univers en expansion accélérée, mais il faut être très prudent : les journaux annoncent une révolution tous les quatre matins, et ce n'est malheureusement pas le cas.
+
+\video{00:51:29} Le taux d'expansion n'aura pas beaucoup changé dans un milliard d'années. Il suit cependant une loi de puissance, et la situation est donc différente si l'on remonte au tout début de l'univers.
+
+\section*{Lemaître : l'univers en expansion}
+
+\video{00:52:28} Hubble présente sa loi, sans doute en 1930, dans une conférence, et dit ne pas comprendre ce qu'il observe : les galaxies s'éloignent dans toutes les directions, comme si nous étions au centre de l'univers. Or on a mis des millénaires à admettre que nous n'y sommes pas, ni même au centre de la galaxie, puisque nous sommes dans un bras spiral, à peu près à mi-chemin du bord.
+
+\video{00:53:15} Dès 1927, Georges \underline{Lemaître} avait pourtant publié, en français, un article que Hubble, comme presque tout le monde, n'avait pas lu. Il y applique les équations d'Einstein à l'univers et trouve des \textbf{solutions de la relativité générale} (RG, Einstein) dans lesquelles l'\underline{univers} est \underline{en expansion} ou en contraction. L'observation de Hubble trouve là son explication.
+
+\video{00:54:23} Cette explication bouleverse la conception pré-relativiste de l'univers. Chez Newton, il existe un espace absolu, une scène, dans laquelle des corps évoluent selon des lois physiques. On avait déjà découvert, contre l'idée d'un cosmos immuable, qu'il se passe des choses dans le cosmos. Avec l'expansion, il ne se passe pas seulement des choses \emph{dans} l'univers : il arrive quelque chose \emph{à} l'univers. C'est la scène elle-même qui évolue ; l'espace, au sein de l'espace-temps, n'est pas identique à ce qu'il était dans le passé.
+
+\video{00:56:00} Il faut se méfier de l'expression \og l'espace-temps évolue \fg, qui ne veut rien dire, puisque l'espace-temps inclut le temps. Il est donné en bloc : c'est l'ensemble des événements du monde. C'est un des vertiges de la relativité : il n'y a plus de notion absolue d'instantanéité. On peut définir un instant dans un référentiel, mais aucun référentiel ne peut couvrir l'univers entier. Pourquoi nous avons l'impression de lire ces événements de façon successive, par la conscience, rien dans la physique ne permet de le comprendre.
+
+\section*{Temps cosmique et facteur d'échelle}
+
+\video{00:57:35} Les solutions mises en lumière par Lemaître se lisent en termes d'un \textbf{temps cosmique}. L'expression semble contredire l'absence d'instant ; elle sera précisée plus loin. Une particularité de notre univers, le principe cosmologique, fait qu'il semble possible de définir un tel temps.
+
+\video{00:58:41} À un instant donné du temps cosmique, l'espace est en quelque sorte orthogonal au temps. Considérons-y une certaine taille, par exemple un volume de 1~gigaparsec de rayon autour de nous, à trois dimensions (deux seulement sont représentées). Dans le passé, ce même rayon était plus petit : c'est ce que l'on entend par expansion. En remontant encore, on tombe sur une singularité, quelle que soit la taille choisie au départ, car le taux d'expansion est le même pour toutes. C'est comparable à l'inflation des prix : avec 3\,\% d'inflation, ce qui valait 100~euros en vaut 103, et ce qui en valait 1000 en vaut 1030. Tout se passe comme si l'unité de longueur changeait. On décrit cette évolution par le \textbf{facteur d'échelle}, noté~$a$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % axe du temps
+  \draw[->] (-3.4,0) -- (-3.4,5.4) node[above] {temps cosmique};
+  \draw[red!75!black,thick] (-3.6,4.5) -- (-3.2,4.5);
+  \node[red!75!black,left] at (-3.6,4.5) {$t_0$};
+  % cône
+  \draw (0,0) to[out=95,in=-75] (-0.75,2.8) to[out=105,in=-75] (-1.7,4.5);
+  \draw (0,0) to[out=85,in=-105] (0.75,2.8) to[out=75,in=-105] (1.7,4.5);
+  \draw[gray] (0,4.5) ellipse (1.7 and 0.4);
+  \draw[gray] (0,2.8) ellipse (0.75 and 0.18);
+  % grille du haut
+  \begin{scope}[shift={(0,4.5)}]
+    \foreach \y in {-0.3,0,0.3} \draw[blue!50!black] (-2+0.6*\y,\y) -- (2+0.6*\y,\y);
+    \foreach \x in {-1.6,-0.8,0,0.8,1.6} \draw[blue!50!black] (\x-0.3,-0.45) -- (\x+0.3,0.45);
+    \fill[teal] (0,0) circle (2.2pt) (0.8,0) circle (2.2pt);
+    \draw[<->,teal,very thick] (0.06,0) -- (0.74,0);
+  \end{scope}
+  % grille du bas
+  \begin{scope}[shift={(0,2.8)},scale=0.45]
+    \foreach \y in {-0.3,0,0.3} \draw[blue!50!black] (-2+0.6*\y,\y) -- (2+0.6*\y,\y);
+    \foreach \x in {-1.6,-0.8,0,0.8,1.6} \draw[blue!50!black] (\x-0.3,-0.45) -- (\x+0.3,0.45);
+    \fill[teal] (0,0) circle (4pt) (0.8,0) circle (4pt);
+    \draw[teal,very thick] (0,0) -- (0.8,0);
+  \end{scope}
+  % Planck et singularité
+  \draw[red!75!black,thick] (-0.7,0.5) -- (0.9,0.5);
+  \draw[->,red!75!black] (0.9,0.5) -- (1.7,0.5) node[right] {$t_{\mathrm{Pl}} \sim 10^{-43}$ s};
+  \fill (0,0) circle (1.8pt);
+  \node[red!75!black,right] at (0.15,-0.05) {$t=0$};
+  \draw[->,green!45!black,thick] (-1.6,-0.45) node[left] {Big Bang} -- (-0.1,-0.03);
+  \node[draw,ellipse,blue!50!black,align=center,inner sep=2pt] at (4.5,3.6) {facteur\\ d'échelle\\ $a$};
+\end{tikzpicture}
+\caption*{L'expansion de l'univers : les galaxies gardent leurs coordonnées sur la grille, mais la distance qui les sépare augmente au cours du temps cosmique.}
+\end{figure}
+
+\subsection*{Ce qu'est l'expansion}
+
+\video{01:00:15} On pourrait garder à tort l'idée newtonienne d'un espace préexistant dans lequel les galaxies se déplaceraient. L'expansion n'est pas cela. Dans un système de coordonnées adapté, celui qui rend la description relativiste la plus simple possible, on peut poser une grille et y repérer deux galaxies assez lointaines pour ne pas interagir (on raisonne à grande échelle). Elles restent au même endroit, avec les mêmes coordonnées, mais la distance entre elles augmente. Ce ne sont pas les galaxies qui bougent : c'est la distance entre des points fixes, repérés par leurs coordonnées, qui croît au cours du temps cosmique, parce que l'espace-temps possède cette dynamique. Dire d'une voiture qu'elle bouge parce que sa distance augmente est correct, mais bouger a toujours un sens relatif à quelque chose. La situation contrarie notre représentation usuelle, mais ne pose pas de problème mathématique, singularité mise à part.
+
+\video{01:02:45} Le terme \underline{Big Bang} désigne souvent la singularité, alors qu'il s'agit plutôt de la description d'un processus. On imagine un \og atome primitif \fg, image due à Lemaître, au milieu d'un océan de vide, et qui explose d'un seul coup. Or il n'y a ni \emph{Big} ni \emph{Bang}. \emph{Big} ne veut rien dire en soi, et il se peut d'ailleurs que la singularité soit de dimension spatiale infinie. Surtout, ce n'est pas une explosion : une explosion projette des morceaux dans un espace préétabli, alors qu'ici c'est l'unité de longueur, en quelque sorte, qui croît ou décroît, de sorte que les distances augmentent sans que rien ne bouge.
+
+\subsection*{L'instant zéro}
+
+\video{01:06:03} Près de la singularité, les lois physiques qui permettent de comprendre tout le reste ne s'appliquent plus, et ne peuvent même plus être écrites proprement. Cette limite est typiquement le temps de Planck, $t_{\mathrm{Pl}} \sim 10^{-43}$~s, ce qui laisse de la marge. Dire que la singularité existe n'a aucun sens, puisque la théorie qui permet de désigner ce lieu dit explicitement qu'elle ne s'y applique pas. On peut chercher comment changer la théorie pour donner un sens à cette région, mais tout cela est spéculatif.
+
+\video{01:07:51} La relativité générale ne dit pas ce qu'est l'espace-temps : elle dit comment il se comporte, et toutes ses conséquences sont observées jusqu'à la 15\textsuperscript{e}~décimale\footnote{NdR : cette précision est celle des tests du principe d'équivalence (universalité de la chute libre) ; les autres vérifications de la théorie sont moins précises.}. Le jour où l'on aura ramené l'espace-temps à des notions plus fondamentales, dont il émergerait, la question de l'instant zéro ne se posera plus dans les mêmes termes.
+
+\section*{Le scénario de Big Bang}
+
+\video{01:09:04} Sur le futur, on ne sait pas bien : l'expansion semble s'accélérer et pourrait se poursuivre à l'infini, ou bien s'inverser, suivant les théories et les hypothèses. Il n'y a en revanche pas trop de doutes sur le passé. Le scénario est une simple conséquence de la relativité générale, vérifiée à un niveau extrêmement fin. Elle est sans doute fausse au fond du fond, mais il faudrait qu'elle le soit tellement, pour que les choses se soient passées autrement, que cela se verrait par ailleurs. De plus, cette description conduit à des prédictions assez fortes, confirmées chaque fois qu'on les teste.
+
+\video{01:11:47} En cosmologie, le scénario de Big Bang affirme une chose très simple : dans le passé, l'univers était plus dense et plus chaud. Les équations de la relativité générale donnent à la fois la dynamique de l'expansion et l'évolution du contenu énergétique ; tout se tient, puisque c'est précisément la densité d'énergie qui fait l'expansion.
+
+\video{01:12:43} Ces équations sont appelées équations de Friedmann-Lemaître. Friedmann les avait établies dès \textbf{1922}, chacun ignorant les travaux de l'autre, mais sans les relier à des observations de l'expansion, que l'on n'avait d'ailleurs pas encore. Lemaître, lui, en a tout de suite déduit que les galaxies devaient s'éloigner. Appliquées à l'univers, les équations d'Einstein prédisent en effet une loi de Hubble, c'est-à-dire une vitesse proportionnelle à la distance : c'est déjà une prédiction incroyable.
+
+\section*{Principe cosmologique}
+
+\video{01:13:59} La relativité générale prédit cette loi sous une hypothèse, le \textbf{principe cosmologique} : à suffisamment grande échelle, l'univers est
+\[
+\boxed{\text{homogène et isotrope.}}
+\]
+
+\video{01:14:32} À petite échelle, c'est clairement faux. Dans une pièce, il y a des corps denses et de l'air très peu dense, et la vue n'est pas la même dans toutes les directions. La galaxie a un disque ; le groupe local est une surdensité de galaxies ; l'amas de la Vierge en contient beaucoup et ses alentours peu. Mais à partir d'environ 100~Mpc, on trouve autour de n'importe quel point à peu près le même nombre de galaxies et d'amas, et à peu près la même chose dans toutes les directions.
+
+\video{01:15:46} Il n'est donc pas absurde de renoncer à décrire chaque coin de l'univers, ce qui serait impossible, et de se placer à une échelle où l'on fait la moyenne. C'est ce que font Friedmann et Lemaître, et c'est ainsi que l'on commence toujours la cosmologie. L'hypothèse apporte tellement de symétries que l'on peut résoudre les équations ; on la raffinera au besoin. On trouve alors que l'univers peut être en expansion ou en contraction, et l'observation montre qu'il est en expansion.
+
+\section*{Dynamique du facteur d'échelle}
+
+\video{01:17:15} Le facteur d'échelle est une référence quelconque, comme le prix du lait dans l'exemple de l'inflation : quelle que soit la référence, on regarde comment elle varie au cours du temps. On s'intéresse à $a$, à sa dérivée et à son accélération, que les équations de Friedmann-Lemaître donnent en fonction de la pression~$P$, de la densité~$\rho$ de l'univers et d'une éventuelle constante cosmologique~$\Lambda$ :
+\[
+\left(\frac{\dot a}{a}\right) = H , \qquad\qquad
+\left(\frac{\ddot a}{a}\right) = f(P,\rho,\Lambda) .
+\]
+
+\video{01:18:48} La matière et l'énergie, par la gravitation, tendent à ralentir l'expansion, d'où un signe moins ; le terme constant tend au contraire à l'accélérer. Que l'on inclue ou non la constante cosmologique ne change pas la suite, et le savoir établi doit être distingué de ce qui reste à voir : l'expansion accélérée n'est pas complètement tranchée. En oubliant la constante cosmologique, qui n'était de toute façon pas là à l'époque de Lemaître\footnote{NdR : Einstein avait introduit la constante cosmologique dès 1917, et elle figure dans l'article de Lemaître de 1927.}, il reste
+\[
+\left(\frac{\ddot a}{a}\right) = -f(P,\rho) .
+\]
+Lemaître a d'ailleurs lui-même suggéré la constante cosmologique comme solution au problème d'âge exposé ci-dessous, ce qui est remarquable.
+
+\subsection*{L'âge de l'univers}
+
+\video{01:20:13} Le rapport $\dot a/a$ est le taux d'expansion de l'univers. En le mesurant à l'instant $t_0$, aujourd'hui (et 1929, c'est aujourd'hui à l'échelle cosmologique), Hubble a obtenu la pente actuelle $H_0$ de la courbe $a(t)$\footnote{NdR : la pente de $a(t)$ en $t_0$ est $\dot a(t_0) = H_0\,a(t_0)$ ; elle ne vaut $H_0$ que si l'on normalise $a(t_0)=1$.}. On peut au pire extrapoler vers le passé avec le même taux d'expansion ; le facteur d'échelle ne pouvant être négatif, pas plus que les prix en cas de déflation, on trouve un commencement. Si l'on utilise les équations, on obtient plutôt la courbe en trait plein, qui bute sur un mur : la singularité initiale des équations de Friedmann-Lemaître.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-3.7,0) -- (5,0) node[right] {$t$};
+  \draw[->] (-1.2,-0.2) -- (-1.2,3.1) node[left] {$a$};
+  \draw[blue!60!black,very thick,domain=0:4.3,samples=120,variable=\t] plot ({\t},{1.7*(\t)^(0.4)});
+  \draw[dashed,thick] (-3.4,-0.179) -- (4,3.14);
+  \fill (-3,0) circle (1.6pt);
+  \fill[blue!60!black] (2,2.243) circle (1.8pt);
+  \draw[->,blue!60!black] (2,2.243) -- (2.15,3.05) node[above] {pente $H_0$};
+  \draw[blue!60!black,very thick] (0,-0.12) -- (0,0.12);
+  \node[below,blue!60!black] at (0,-0.1) {$0$};
+  \draw[blue!60!black,very thick] (2,-0.12) -- (2,0.12);
+  \node[below,blue!60!black] at (2,-0.1) {$t_0$};
+  \draw[<->,blue!60!black,thick] (0,-0.8) -- (2,-0.8) node[midway,below] {2 Gyr};
+\end{tikzpicture}
+\caption*{Évolution du facteur d'échelle ; en pointillés, l'extrapolation à taux d'expansion constant.}
+\end{figure}
+
+\video{01:22:48} Comme $H_0$ est l'inverse d'un temps, $1/H_0$ est un temps, qui donne directement l'âge de l'univers, à un facteur $2/3$ près dans la théorie d'Einstein :
+\[
+\frac{1}{H_0} .
+\]
+Avec la valeur de Hubble, on trouve 2~Gyr (\emph{giga-years}), soit 2~milliards d'années. C'était déjà problématique, car on savait la Terre plus vieille que cela ; la façon dont on le sait relève de l'astrophysique nucléaire et sera vue plus tard. Lemaître suggère alors très justement que Hubble s'est trompé et a largement surestimé sa valeur : un âge trop petit signifie un $H_0$ trop grand. Avec la valeur actuelle, et de petites modifications dues à la constante cosmologique, on arrive à
+\[
+13{,}7\ \text{Gyr}.
+\]
+
+\section*{Mesure de l'expansion et limites de la description}
+
+\video{01:25:26} Une mesure précise du taux d'expansion est difficile, car elle exige une mesure précise des distances. La parallaxe est vite hors jeu, et les céphéides ne portent que jusqu'à la proche banlieue. Au-delà, on utilise d'autres techniques, dont les supernovae de type~Ia, dites \og chandelles standards \fg : on reconnaît un objet dont on sait qu'il émet toujours la même quantité de lumière, où qu'il soit et quel que soit le moment où il explose, et on déduit sa distance de la lumière reçue. Encore faut-il être sûr qu'il a émis exactement ce que l'on croit.
+
+\video{01:27:07} C'est ainsi que l'on a constaté, à la fin du siècle dernier, que l'expansion était accélérée et non ralentie, ce que l'on a rattaché à la constante cosmologique. Des gens sérieux le contestent encore, et le prix Nobel était peut-être un peu prématuré : ils demandent si l'on a bien mesuré ce que l'on croit avoir mesuré, et si les équations d'Einstein s'appliquent telles qu'on les applique. C'est de la recherche en cours. Ce qui est établi, et que personne ne contestera, c'est que l'univers était chaud et dense dans le passé.
+
+\subsection*{Moyenner puis évoluer, ou évoluer puis moyenner}
+
+\video{01:28:38} Un nœud de cette question est le principe cosmologique. C'est une bonne hypothèse : ses prédictions sont vérifiées, et le fond diffus cosmologique, qui montre l'état de la matière avant que la gravitation ne la condense en grumeaux, est quasiment parfaitement homogène, à des écarts près de l'ordre de $10^{-5}$. Cela donne une confiance très profonde dans le scénario de Big Bang. On sait pourtant que l'univers n'est pas homogène et isotrope à toutes les échelles.
+
+\video{01:30:19} Est-ce alors la même chose de faire la moyenne à grande échelle puis de faire évoluer l'univers moyenné, ou de le faire évoluer selon les mêmes équations d'Einstein puis de faire la moyenne ? On a toujours supposé implicitement que oui, et globalement tout ce que l'on prédit ainsi correspond aux observations. Mais la relativité générale est très non linéaire et, en fait, ces deux opérations ne commutent pas. Toute la question est de savoir à quel niveau de détail cela devient un problème.
+
+\video{01:32:17} Il est important de l'avoir en tête en lisant la presse. Quand on parle de tensions, ce n'est pas que l'on ne comprend plus rien à l'univers : on sait que l'on a fait des approximations lourdes, justifiées mais lourdes, et personne ne serait surpris qu'elles atteignent leurs limites dans les détails fins. Il peut aussi y avoir des ingrédients encore inconnus, ou des observations mal maîtrisées. Il faut distinguer cette recherche en cours des grandes lignes de l'évolution de l'univers, qui sont établies.
+
+\section*{Le temps cosmique}
+
+\subsection*{Il n'y a pas d'instant}
+
+\video{01:34:28} Que veut dire \og les premières galaxies se sont formées quand l'univers avait un milliard d'années \fg, ou \og l'univers a aujourd'hui 13,7~milliards d'années \fg ? On semble parler d'un instant de l'univers, alors que la relativité, même restreinte, enseigne que dire \og maintenant, ailleurs \fg{} n'a aucun sens. Je peux définir un \og maintenant \fg{} dans la galaxie d'Andromède, à 2~millions d'années-lumière, dans mon référentiel ; mais pour quelqu'un qui marche à 2~km/h dans la rue, ce sera peut-être des milliers d'années avant ou après\footnote{NdR : l'écart est $vD/c^2$, soit environ 1,4~jour pour $v = 2$~km/h et $D = 2$~millions d'années-lumière, et environ 4~mois et demi pour 200~millions d'années-lumière. L'effet est réel, mais bien plus petit que les ordres de grandeur annoncés ici et plus bas.}.
+
+\video{01:35:51} On le voit dans un diagramme d'espace-temps $(t,x)$, avec son cône de lumière. Un corps qui se déplace vers la droite a une ligne d'univers inclinée, qui est son axe de temps ; son axe d'espace est le symétrique de celui-ci par rapport au cône de lumière. Deux personnes, l'une assise (en rouge), l'autre en mouvement (en vert), se croisent en un même point de l'univers. L'ensemble des événements qui sont \og maintenant \fg{} n'est pas le même pour l'une et pour l'autre, et loin de ce point l'écart peut atteindre, sur le dessin, une vingtaine d'années.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,-1.5) -- (0,3);
+  \draw[->] (-2.8,0) -- (4.2,0) node[right] {$x$};
+  \node[left] at (0,2.9) {$t$};
+  \draw[red!75!black,thick,dashed] (0,-1.4) -- (0,2.8);
+  \draw[red!75!black,thick,dashed] (-2.6,0) -- (4,0);
+  % cône
+  \foreach \s in {1,-1} {
+    \draw[red!75!black,dash pattern=on 7pt off 7pt] (0,0) -- (2.2*\s,2.2);
+    \draw[red!75!black,dash pattern=on 7pt off 7pt] (0,0) -- (1.4*\s,-1.4);
+  }
+  % référentiel en mouvement
+  \draw[->,green!45!black,thick] (-0.42,-1.5) -- (0.784,2.8);
+  \draw[->,green!45!black,thick] (-2.5,-0.7) -- (4,1.12);
+\end{tikzpicture}
+\caption*{Axes de temps et d'espace de deux observateurs qui se croisent (rouge et vert) ; les diagonales en tirets représentent le cône de lumière.}
+\end{figure}
+
+\noindent Le dessin correspond à une vitesse de l'ordre de 10\,\% de celle de la lumière. À 2~km/h, les axes sont quasiment confondus ; mais très loin, à 2~millions et a fortiori à 200~millions d'années-lumière, la différence peut être de plusieurs années.
+
+\subsection*{Le temps écoulé dépend du chemin}
+
+\video{01:38:16} Le temps écoulé entre deux événements dépend du chemin parcouru dans l'espace-temps, c'est-à-dire de la ligne d'univers. C'est le \og paradoxe \fg{} des jumeaux : l'un reste dans son référentiel supposé galiléen, l'autre fait un détour et revient plus jeune. Chacun étant immobile par rapport à lui-même, la longueur de son trajet est exactement le temps écoulé pour lui. De même que deux chemins différents vers la gare de Lyon n'ont pas la même longueur, deux lignes d'univers entre les mêmes événements n'ont pas la même durée.
+
+\video{01:40:18} Le temps écoulé depuis la singularité initiale, prise comme instant zéro, dépend donc complètement du trajet suivi. Mais sur une trajectoire qui n'est pas une ligne droite de l'espace-temps, c'est-à-dire pas une géodésique, il est toujours plus court. Les deux jumeaux voyagent l'un par rapport à l'autre, mais un seul va tout droit dans l'espace-temps. Entre deux points quelconques, il existe ainsi un temps écoulé maximal.
+
+\video{01:41:37} Le \textbf{temps cosmique} en un point de l'espace-temps est la limite supérieure du temps écoulé, sur tous les trajets possibles menant de la singularité initiale à ce point.
+
+\subsection*{Retour sur le principe cosmologique}
+
+\video{01:42:18} L'hypothèse d'homogénéité et d'isotropie s'appuie sur l'existence de ce temps cosmique, et il y a une circularité dans l'argument. L'espace-temps n'est pas homogène, puisqu'il était plus dense dans le passé ; il est homogène à un instant donné, mais il n'y a pas d'instant. Il faut donc comprendre qu'il est possible de définir un temps cosmique, au sens précédent, tel que tous les événements de même date cosmique voient autour d'eux la même densité. L'homogénéité vaut partout dans l'espace, défini à un temps cosmique donné, et non partout dans l'espace-temps.
+
+\video{01:44:06} C'est donc une hypothèse globale sur l'espace-temps qui permet d'écrire et de résoudre les équations. Si le résultat ne correspondait pas à ce que l'on voit, ce ne serait qu'un bon exercice. Il se trouve qu'il y correspond très bien, mais peut-être pas jusqu'au bout.
+
+\section*{Vers la nucléosynthèse primordiale}
+
+\subsection*{En remontant le temps}
+
+\video{01:44:59} L'univers étant en expansion, il se contracte quand on remonte dans le passé. Aucun aimant central n'attire les choses : c'est la dynamique de l'espace-temps lui-même. La température et la densité augmentent :
+\[
+T \nearrow \qquad\qquad \rho \nearrow
+\]
+et toutes deux divergent à l'approche de la singularité. Toute structure qui peut être dissociée finit donc par l'être.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={align=center}]
+  \node (a) at (0,0) {atomes neutres};
+  \node (b) at (0,-1.4) {plasma ions};
+  \node (c) at (0,-2.8) {noyaux, $e^-$, photons ($\gamma$)};
+  \node (d) at (0,-4.2) {$\nu$, neutrons, protons, $e^-$, $e^+$, $\mu$, $\gamma$};
+  \node (e) at (0,-5.6) {champs fondamentaux};
+  \draw[->] (a) -- (b) node[midway,right] {ionisation};
+  \draw[->] (b) -- (c);
+  \draw[->] (c) -- (d);
+  \draw[->] (d) -- (e);
+  \draw[->,thick] (-4,0.2) -- (-4,-5.8) node[midway,left] {$T$};
+\end{tikzpicture}
+\caption*{Dissociation progressive des structures quand la température augmente.}
+\end{figure}
+
+\video{01:45:45} Les atomes neutres sont d'abord ionisés : un ou deux électrons sont arrachés, puis tous. C'est la situation au cœur du Soleil, où il n'y a pas un seul atome, mais des noyaux et des électrons. On a alors un plasma chaud d'ions, puis de noyaux et d'électrons, avec énormément de photons, et aussi des neutrinos. Quand la température et la densité augmentent encore, les interactions deviennent si énergétiques et si fréquentes que les noyaux sont dissociés à leur tour. Il reste des neutrons, des protons, des électrons et des positons, des photons (notés~$\gamma$ de façon générique, mais qui sont bien ici des photons gamma), des neutrinos et éventuellement d'autres particules élémentaires, comme les muons.
+
+\video{01:48:29} La question devient alors celle du contenu de l'univers en champs fondamentaux. Les équations d'Einstein,
+\[
+G_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu} ,
+\]
+relient le tenseur d'Einstein $G_{\mu\nu}$, qui décrit la géométrie de l'espace-temps, c'est-à-dire le \og contenant \fg, et le tenseur d'énergie-impulsion $T_{\mu\nu}$, qui décrit le contenu énergétique, avec les différents champs de matière. On pose en général $c=1$.
+
+\video{01:49:37} Ni le neutron ni le proton ne sont des particules élémentaires : les champs sous-jacents sont les quarks et les gluons, liés par l'interaction forte en structures stables. Au-delà d'une certaine énergie, ces structures sont dissociées à leur tour et il ne reste que les champs fondamentaux, tels du moins que la physique actuelle les décrit. Les quarks n'étaient pas connus à l'époque de Lemaître, mais peu importe : on peut s'arrêter à la dissociation des noyaux. Indépendamment de toute subtilité ultérieure, il est établi qu'il fut un temps où il n'existait aucun noyau constitué, mais seulement des neutrinos, des neutrons, des protons, des électrons et des photons. (Un proton est certes un noyau d'hydrogène.)
+
+\subsection*{En redescendant le temps}
+
+\video{01:51:54} Or il y a aujourd'hui du carbone, de l'oxygène, du fer, de l'or, du mercure, du plutonium. Pour comprendre comment ils se sont formés, on reprend le fil à l'endroit. L'univers primordial était si dense que les interactions étaient permanentes : il était en gros à l'équilibre thermodynamique, qui est l'état le plus simple à décrire. Comme pour le gaz d'une pièce, on écrit l'équation d'état et la distribution statistique des vitesses (Maxwell-Boltzmann), ou bien les statistiques de Fermi-Dirac pour les fermions et de Bose-Einstein pour les bosons, dont les photons. C'est de la physique connue.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->,red!75!black,thick] (0,-0.2) -- (0,2.4);
+  \draw[->,red!75!black,thick] (-0.3,0) -- (3.6,0);
+  \draw[red!75!black,thick,domain=0:3.3,samples=80,variable=\x] plot ({\x},{4.6*\x*\x*exp(-0.95*\x*\x)});
+  \begin{scope}[shift={(6,0)}]
+    \draw[->,red!75!black,thick] (0,-0.2) -- (0,2.4);
+    \draw[->,red!75!black,thick] (-0.3,0) -- (5,0);
+    \draw[red!75!black,thick,domain=-0.3:4.8,samples=60,variable=\x] plot ({\x},{1.5*exp(-0.65*\x)});
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche, \douteux{distribution de vitesse de Maxwell-Boltzmann} ; à droite, \douteux{décroissance de la densité et de la température au cours de l'expansion}.}
+\end{figure}
+
+\video{01:53:16} Partant de cet équilibre, les équations d'Einstein disent comment l'espace évolue en fonction du temps cosmique, donc à quel rythme décroissent la densité et la température, puisque l'expansion refroidit l'univers. Quand un proton et un neutron se rencontrent, ils peuvent former du deutérium, noyau de l'isotope~2 de l'hydrogène :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,red!75!black]
+  \node (p) at (0,0) {$p + n$};
+  \node (d) at (2.2,0) {$d$};
+  \node (h) at (2.2,1.3) {${}^{2}_{1}\mathrm{H}$};
+  \draw[->,thick] (p) -- (d);
+  \draw[->,thick] (d) -- (h);
+\end{tikzpicture}
+\end{figure}
+
+\video{01:54:35} Au début, le bain thermique est si violent qu'un photon gamma casse aussitôt chaque deutérium formé, et les nucléons restent libres. Avec le refroidissement vient un moment où plus rien ne peut le casser : le deutérium subsiste, un autre proton donne de l'hélium~3, puis on forme de l'hélium~4, et ainsi de suite. Des noyaux ont donc été fabriqués dans l'univers primordial, quand les conditions sont devenues propices.
+
+\video{01:55:54} La nucléosynthèse primordiale sera traitée à la séance suivante. On verra qu'elle s'arrête très tôt : elle ne va pas au-delà de l'hélium, sauf un peu de lithium~7. Pour aller plus loin, il faudra que l'univers invente les étoiles, puis viendront les supernovae et les rayons cosmiques.
+
+\end{document}

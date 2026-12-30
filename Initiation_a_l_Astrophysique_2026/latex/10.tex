@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/WVvVBY6Z7E8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/WVvVBY6Z7E8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,decorations.pathmorphing}
+\newcommand{\nuc}[2]{{}^{#1}\mathrm{#2}}
+\newcommand{\nue}{\nu_{\mathrm e}}
+\newcommand{\Msol}{M_{\odot}}
+\newcommand{\rond}[1]{\tikz[baseline=(c.base)]{\node[draw,circle,inner sep=1.2pt,font=\small] (c) {#1};}}
+
+\title{Initiation à l'Astrophysique (2026) -- Séance 10}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{H.R.}
+
+\video{00:01:46} On reprend la nucléosynthèse stellaire. Les étoiles ont été décrites à la séance précédente à travers le diagramme H.R. (Hertzsprung--Russell, figure~\ref{fig:hr}). En abscisse figure la couleur, c'est-à-dire une différence de flux lumineux reçu à travers différents filtres ; c'est en fait une mesure de la température de l'étoile, puisqu'à chaque température correspond une certaine couleur. En ordonnée figure la luminosité $L_*$ de l'étoile. Presque toutes les étoiles se trouvent dans une toute petite région de ce diagramme, la séquence principale : pour une température donnée, la luminosité ne peut être ni beaucoup plus grande, ni beaucoup plus petite.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=0.95]
+  \draw[->] (0,-0.3) -- (0,5.4) node[left] {$L_*$};
+  \draw[->] (-0.8,0) -- (6,0) node[right] {couleur};
+  \draw[->] (6.8,-0.3) -- (6.8,-0.9) node[below] {$T$};
+  \draw[line width=2.2pt,black!70] (0.8,5.3) -- (4.6,0.5);
+  \draw[dashed,red!75!black] (0,3.78) -- (2,3.78) -- (2,0);
+  \draw[dashed,green!50!black] (0,2.65) -- (2.9,2.65) -- (2.9,0);
+  \fill[red!75!black] (2,3.78) circle (2.2pt);
+  \fill[green!50!black] (2.9,2.65) circle (2.2pt);
+  \node[left,red!75!black] at (0,3.78) {$L'$};
+  \node[left,red!75!black] at (-0.05,3.2) {\rotatebox{90}{$<$}};
+  \node[left,green!50!black] at (0,2.65) {$L_\odot$};
+  \node[below] at (2.45,0) {\textcolor{red!75!black}{$T'>$}\;\textcolor{green!50!black}{$T$}};
+  \node[right] at (2.35,3.75) {\textcolor{red!75!black}{$\tau'<$}\;\textcolor{green!50!black}{$\tau$}};
+  \draw[->,red!75!black,thick] (4.2,-0.95) -- (0.2,-0.95);
+\end{tikzpicture}
+\caption{Diagramme H.R. et séquence principale. La flèche rouge donne le sens des températures croissantes ; en vert, le Soleil ; en rouge, une étoile de plus grande masse.}
+\label{fig:hr}
+\end{figure}
+
+\video{00:02:53} Cela se comprend par le fait que les étoiles de même masse sont essentiellement toutes les mêmes. L'équilibre stellaire est un équilibre hydrostatique, où la pression empêche l'effondrement. Ceci est vrai dans tout le volume de l'étoile : chaque couche intermédiaire subit la gravitation, qui la tire vers le bas, et la pression de ce qui se trouve en dessous, qui l'empêche de tomber ; elle pousse elle-même les couches situées au-dessus. Au premier ordre, on résout le problème avec une équation d'état, qui relie la pression à la densité et à la température, en écrivant que la somme des forces est nulle pour chacune des couches et en supposant la symétrie sphérique. La gravitation étant uniquement pilotée par la masse, on obtient la pression qui doit régner au cœur pour une masse donnée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=0.9]
+  \draw (0,0) circle (2);
+  \draw[dashed] (0,0) circle (0.75);
+  \draw[dashed] (0,0) circle (0.58);
+  \draw (0,0) circle (0.2);
+  \fill (0,0) circle (1.5pt);
+  \draw[->] (0.1,0) -- (1,0);
+  \foreach \a in {40,65,100,138,185,235} \draw[->] (\a:2) -- (\a:2.9);
+  \node[right] at (40:2.95) {$5700$ K};
+  \node[right] at (2.3,-0.4) {$M$};
+  \node[right,align=left] at (3.6,-0.6) {%
+    $\left\|\begin{array}{l}
+      T = 15~\text{millions K} \to \text{réactions nucléaires : fusion } \mathrm{H}\to\mathrm{He}\\[3pt]
+      P = 200~\text{milliards bar}\\[3pt]
+      \rho = \ldots
+    \end{array}\right.$};
+\end{tikzpicture}
+\caption{Structure du Soleil, de masse $M$ : conditions au cœur et température externe.}
+\label{fig:soleil}
+\end{figure}
+
+\video{00:04:14} Pour le Soleil, la température au cœur est typiquement de 15 millions de degrés, alors que la température externe n'est que d'environ $5700$~K, une température que l'on sait produire sur Terre. Le Soleil rayonne simplement parce qu'il est chaud : c'est un rayonnement de corps noir. La pression au cœur, point clé pour résister à l'effondrement, est d'à peu près 200 milliards de bars, soit 200 milliards de fois la pression atmosphérique. La densité y est évidemment aussi très importante. Densité et température, liées par l'équation d'état, pilotent les réactions nucléaires.
+
+\video{00:06:47} Sur la séquence principale, c'est-à-dire pendant au moins 90\,\% de leur durée de vie, les étoiles réalisent la fusion de l'hydrogène en hélium. Cette situation est extrêmement stable. Si, pendant un moment, un peu plus d'énergie est libérée, la température augmente, donc la pression ; les couches centrales, là où a lieu la fusion, se dilatent, la densité diminue, et le taux de fusion devient plus faible. Inversement, s'il y a un peu moins de réactions, le cœur se condense et chauffe, la pression et la densité augmentent, et les réactions reprennent. Pour une masse donnée, tout est donc fixé, et fixé de manière stable, par la nécessité d'empêcher l'effondrement et de compenser l'énergie perdue par rayonnement thermique.
+
+\video{00:09:28} C'est donc le paramètre masse qui fixe la position d'une étoile sur la séquence principale. De petits ajustements dépendent de la composition : plus il y a d'éléments capables d'absorber les photons, plus l'opacité de l'étoile augmente et plus la pression de radiation est importante. Ils dépendent ainsi de la métallicité, c'est-à-dire de la quantité de noyaux au-delà du carbone\footnote{NdR : en astrophysique, la métallicité désigne la fraction d'éléments plus lourds que l'hélium, carbone compris.} présents dans l'étoile. La rotation, par la force centrifuge, introduit aussi quelques subtilités. Mais, pour l'essentiel, toutes les étoiles de même masse se ressemblent.
+
+\video{00:10:51} La durée de vie d'un proton avant fusion est typiquement de 10 milliards d'années :
+\[
+\underline{\underline{10~\text{Gyr}}}
+\]
+C'est essentiellement la durée de vie du Soleil : il faut 10 milliards d'années à une étoile de cette masse pour transformer son hydrogène en hélium.
+
+\section*{Chaîne p--p}
+
+\video{00:11:28} La chaîne p--p est la chaîne principale de fusion de l'hydrogène dans le Soleil. Elle commence par la fusion de deux protons en deutérium. Un proton se transforme en neutron : par conservation de la charge, un positon est émis, accompagné d'un neutrino électronique. Le deutérium reprend ensuite un proton pour donner de l'hélium~3 ; c'est de la fusion pure, sans transformation des nucléons les uns dans les autres. Une fois ces deux étapes réalisées deux fois, on dispose de deux noyaux d'hélium~3. Ils peuvent fusionner, non pas pour faire du lithium~6, qui n'est pas très stable\footnote{NdR : deux noyaux $\nuc{3}{He}$ réunissent 4 protons et 2 neutrons ; le noyau composé serait donc du béryllium~6 (non lié), et non du lithium~6, qui est stable.}, mais pour faire de l'hélium~4 en relibérant deux protons.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{@{}c@{\quad}r@{\;}c@{\;}l@{\qquad}l@{\qquad}l@{}}
+ & & & & \text{MeV} & E_\nu\\
+\rond{a} & \mathrm p+\mathrm p &\longrightarrow& \mathrm d+\mathrm e^{+}+\nue & 1.442 & \leq 0.420~\text{MeV}\\
+\rond{b} & \mathrm d+\mathrm p &\longrightarrow& \nuc{3}{He}+\gamma & 5.493 & \\
+\rond{c} & \nuc{3}{He}+\nuc{3}{He} &\longrightarrow& \nuc{4}{He}+\mathrm p+\mathrm p & 12.859 & \\
+\hline
+ & 4\,\mathrm p &\longrightarrow& \nuc{4}{He}+2\,\mathrm e^{+}+2\,\nue & \multicolumn{2}{l}{\mathbf{26.731~MeV}}
+\end{array}
+\end{equation*}
+
+\video{00:12:14} Les énergies nucléaires de liaison des noyaux sont ainsi de l'ordre du MeV : la fusion de deux protons libère $1{,}4$~MeV. Le bilan est la fusion de 4 protons en hélium, avec 2 positons et 2 neutrinos électroniques, un de chaque par formation de deutérium. L'énergie de $26.731$~MeV produite par la formation d'un noyau d'hélium est la source d'énergie des étoiles, et en particulier du Soleil.
+
+\section*{Puissance massique}
+
+\video{00:14:52} On imagine le cœur du Soleil comme une fournaise, ce qu'il est. Son efficacité énergétique peut cependant être évaluée par une puissance massique, c'est-à-dire la puissance émise par unité de masse, exprimée en erg/s/g, avec $1~\text{erg}=10^{-7}$~J.
+
+\video{00:15:39} Pour un être humain, on prend typiquement $100$~W et, pour avoir des chiffres ronds, $100$~kg :
+\[
+P_m=\frac{10^{9}~\text{erg/s}}{10^{5}~\text{g}}=10^{4}~\text{erg/s/g}.
+\]
+Pour le cerveau, environ $20$~W pour $1{,}4$~kg, on obtient à peu près $10^{5}$~erg/s/g, et le cœur donne à peu près la même valeur. Un muscle actif en plein effort peut monter jusqu'à $10^{6}$~erg/s/g.
+
+\video{00:18:18} Pour le Soleil, la puissance rayonnée du fait de sa température est
+\[
+P_{\text{ray}}=\sigma T_{\text{ext}}^{4}\times 4\pi R_\odot^{2},
+\]
+où $T_{\text{ext}}$ est la température externe et $R_\odot$ le rayon, soit $700\,000$~km. On a donc
+\[
+\left.\begin{array}{l}
+P\simeq 4\,10^{33}~\text{erg/s}\\[2pt]
+\Msol\simeq 2\,10^{33}~\text{g}
+\end{array}\right\}
+\;\longrightarrow\; P_m(\text{soleil})=2~\text{erg/s/g}.
+\]
+Par unité de masse, le Soleil est donc bien moins efficace que le corps humain.
+
+\video{00:19:58} Cet ordre de grandeur aide à comprendre ce qu'est une étoile : un réacteur nucléaire à confinement gravitationnel. Il suffit que les réactions fournissent assez de pression pour empêcher l'effondrement. Sur Terre, la fusion est très difficile, car il faut approcher des noyaux qui se repoussent, avec une force coulombienne en $1/R^2$, jusqu'à ce qu'ils fusionnent par effet tunnel à travers la barrière de potentiel. Il faut les maintenir dans un tout petit volume avec une énergie suffisante, soit par confinement inertiel, avec des lasers qui compriment brutalement la matière, soit par une configuration magnétique qui retient le plasma. Pour une étoile, il suffit de mettre de la masse autour du cœur ; mais il en faut beaucoup, d'où la faible efficacité. Si le Soleil rayonne une quantité d'énergie colossale, c'est essentiellement parce qu'il est gros. Et si la fusion de l'hydrogène y prend beaucoup de temps, c'est qu'il y a beaucoup de masse à traiter.
+
+\video{00:22:54} Si l'on augmente la masse (en rouge sur la figure~\ref{fig:hr}), il faut plus de réactions nucléaires, donc une plus grande pression\footnote{NdR : c'est la température centrale qui augmente avec la masse ; sur la séquence principale, la pression centrale d'une étoile massive est en réalité plus faible que celle du Soleil.}, pour empêcher l'effondrement. La température est supérieure, $T'>T$, la luminosité aussi, $L'>L_\odot$. L'hydrogène doit fusionner (on dit « brûler », bien qu'il ne s'agisse pas de combustion) à un rythme beaucoup plus élevé, et la durée de vie est plus courte, $\tau'<\tau$. Elle varie à peu près en $M^{-2.5}$ : une étoile de 10 masses solaires vit 300 fois moins longtemps.
+
+\video{00:24:52} Une étoile massive observée aujourd'hui est donc née il y a peu de temps. Les étoiles de 40 à 60 masses solaires, à peu près la limite atteinte aujourd'hui (on peut occasionnellement en trouver une de 100 masses solaires, et on pouvait aller plus haut par le passé, en l'absence de métallicité), ne vivent que quelques millions d'années. Le Soleil, lui, est né il y a environ 5 milliards d'années (4,5), dans un environnement très différent de celui où naissent les étoiles massives observées aujourd'hui, et différent aussi de celui qui régnait à la formation de la galaxie, il y a à peu près 10 milliards d'années.
+
+\video{00:26:09} Les premières étoiles se sont formées avec de l'hydrogène et de l'hélium seulement : 90\,\% et 10\,\% en nombre, soit 75\,\% et 25\,\% en masse. Les étoiles ont ensuite fabriqué dans leur cœur des noyaux qui ont pu être rejetés dans le milieu interstellaire, et les suivantes se sont formées à partir d'une matière déjà enrichie : c'est l'évolution chimique de la galaxie. La fusion de l'hydrogène ne produit toutefois que de l'hélium, qui existait déjà ; il faudra aller plus loin et passer au carbone.
+
+\section*{Variantes de la chaîne p--p}
+
+\video{00:27:15} La chaîne écrite plus haut est la chaîne PP1, notée \rond{I}. Elle possède des variantes, qui dépendent de la température et de la composition ambiante. Leur étude conduit à la détection des neutrinos solaires, et montre comment l'astrophysique peut mener à des découvertes de physique fondamentale.
+
+\subsection*{Neutrinos pep}
+
+\video{00:28:28} De temps en temps, bien que très rarement, la première étape \rond{a} est remplacée par la réaction
+\[
+\mathrm p+\mathrm e^{-}+\mathrm p\longrightarrow \mathrm d+\underline{\nue},\qquad E_\nu=1.442~\text{MeV}.
+\]
+L'énergie est la même que pour p\,+\,p : c'est celle que l'on gagne à faire fusionner deux protons en un deutérium, un peu plus stable que les deux protons séparés. Mais les neutrinos pep sont monoénergétiques, alors que ceux de la réaction \rond{a} ont tout un spectre d'énergie, sous une certaine limite.
+
+\video{00:30:30} L'origine de cette différence est aussi ce qui a permis de découvrir le neutrino, postulé par Pauli en 1930 et confirmé seulement dans les années 1950. Dans la désintégration bêta, on pensait au début qu'un neutron se désintégrait en un proton et un électron. Pour un neutron au repos, la conservation de la quantité de mouvement impose alors que les deux particules partent à l'opposé l'une de l'autre (figure~\ref{fig:beta}). Avec la conservation de l'énergie, $E=\text{cte}$ et $p=\text{cte}$, et connaissant les masses $m_p$ et $m_e$, l'énergie de l'électron est exactement fixée : tous les électrons devraient avoir la même.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+  \fill (0,0) circle (2pt);
+  \draw[->,thick] (0,0) -- (-1.7,0);
+  \draw[->,thick] (0,0) -- (1.7,0);
+  \node[above] at (-1.8,0.1) {$\mathrm p$};
+  \node[below] at (-1.8,-0.1) {$m_p$};
+  \node[above] at (1.8,0.1) {$\mathrm e^{-}$};
+  \node[below] at (1.8,-0.1) {$m_e$};
+  \draw[->] (3.1,0) -- (3.9,0);
+  \node[right] at (4.1,0) {$\begin{array}{l}E=\text{cte}\\ p=\text{cte}\end{array}$};
+\end{tikzpicture}
+\caption{Désintégration à deux corps d'un neutron au repos.}
+\label{fig:beta}
+\end{figure}
+
+\video{00:32:33} Or on observe des électrons avec tout un spectre d'énergie. Soit on viole les lois de conservation les plus fondamentales, liées à l'isotropie et à l'homogénéité de l'espace-temps, soit il existe une troisième particule que l'on ne voit pas : c'est ainsi que Pauli a postulé le neutrino (en l'occurrence un antineutrino). L'énergie et la quantité de mouvement se répartissent alors entre trois corps, et l'on obtient tout un spectre. Le nom de « neutrino », petit neutre, vient de Fermi : la particule devait être neutre, sans quoi on la verrait, et très peu massive. On l'a même crue de masse nulle jusqu'à récemment.
+
+\video{00:33:55} Un neutrino produit dans une réaction à trois corps a donc un spectre continu, tandis que, dans une réaction à deux corps, son énergie est bien précise : c'est essentiellement l'énergie libérée par la fusion, car le deutérium, beaucoup plus massif, reste pratiquement au repos.
+
+\subsection*{\texorpdfstring{\rond{II}}{II}}
+
+\video{00:34:45} La deuxième chaîne commence de la même façon, jusqu'à l'hélium~3, mais celui-ci fusionne avec un hélium~4 déjà présent pour donner du béryllium~7. Pour s'y repérer, les premiers éléments et leur nombre de protons sont :
+\[
+\begin{array}{cccccccc}
+\mathrm H&\mathrm{He}&\mathrm{Li}&\mathrm{Be}&\mathrm B&\mathrm C&\mathrm N&\mathrm O\\
+1&2&3&4&5&6&7&8
+\end{array}
+\]
+Les réactions de la chaîne \rond{II} sont :
+\begin{equation*}
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{@{}r@{\;}c@{\;}l@{\qquad}l@{\qquad}l@{}}
+ & & & \text{MeV} & E_\nu\\
+\nuc{3}{He}+\nuc{4}{He}&\longrightarrow&\nuc{7}{Be}+\gamma & 1.586 &\\
+\nuc{7}{Be}+\mathrm e^{-}&\longrightarrow&\nuc{7}{Li}+\nue & 0.861 &
+\longrightarrow\left\{\begin{array}{lll}0.861~\text{MeV}&\sim 90\,\%&\nuc{7}{Li}\\ 0.383~\text{MeV}&\sim 10\,\%&\nuc{7}{Li}^{*}\end{array}\right.\\
+\nuc{7}{Li}+\mathrm p&\longrightarrow&\nuc{4}{He}+\nuc{4}{He} & 17.347 &
+\end{array}
+\end{equation*}
+
+\video{00:36:04} Le béryllium~7, avec 4 protons et 3 neutrons, n'est pas très stable : il a trop de protons, donc trop de répulsion. Le noyau stable à 7 nucléons est le lithium~7, avec 3 protons et 4 neutrons. Un proton du béryllium doit donc se transformer en neutron. On pourrait s'attendre à l'émission d'un positon et d'un neutrino, mais c'est essentiellement une capture électronique qui se produit : un des protons du noyau capture un électron, il y en a partout, et un neutrino est éjecté.
+
+\video{00:38:19} Le neutrino a alors une énergie bien définie, mais il existe deux raies. Dans environ 90\,\% des cas, le lithium~7 est créé dans son niveau fondamental et le neutrino emporte toute l'énergie de la réaction. Dans environ 10\,\% des cas, le lithium~7 est créé dans un état excité, noté $\nuc{7}{Li}^{*}$ ; le neutrino prend ce qui reste, et le lithium se désexcite plus tard en émettant un photon.
+
+\video{00:39:51} L'ajout d'un proton au lithium~7 donnerait du béryllium~8, qui n'est pas du tout stable : on obtient directement deux noyaux d'hélium~4. Cette chaîne \rond{II} est favorisée quand $T\nearrow$. L'efficacité de la chaîne p--p augmente en effet avec la température, ce qui assure la régulation :
+\[
+\text{chaîne p--p}\;\propto\;T^{4},
+\]
+puisqu'il s'agit de passer la barrière coulombienne par effet tunnel.
+
+\subsection*{\texorpdfstring{\rond{III}}{III}}
+
+\video{00:41:44} La troisième chaîne part du béryllium~7. Si la température est suffisante, au lieu de capturer un électron, il fusionne avec un proton :
+\begin{equation*}
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{@{}r@{\;}c@{\;}l@{\qquad}l@{\qquad}l@{}}
+ & & & \text{MeV} & E_\nu\\
+\nuc{7}{Be}+\mathrm p&\longrightarrow&\nuc{8}{B}+\gamma & 0.135 &\\
+\nuc{8}{B}&\longrightarrow&\nuc{8}{Be}^{*}+\mathrm e^{+}+\nue & \longrightarrow & \boxed{E_\nu<16~\text{MeV}}\\
+\nuc{8}{Be}^{*}&\longrightarrow&\nuc{4}{He}+\nuc{4}{He} & &
+\end{array}
+\end{equation*}
+Aucun noyau à 8 nucléons n'est très stable. Mais le bore~8 tient un peu plus longtemps que le béryllium~8, qui n'est autre que deux alphas et se casse immédiatement, car il lui faut d'abord une transformation : il émet un positon et un neutrino.
+
+\video{00:43:32} Le principe est toujours le même, et c'est la température ambiante qui fixe la branche dominante : la chaîne \rond{I} dans le Soleil, puis \rond{II}, puis \rond{III}, elle aussi favorisée quand $T\nearrow$. Cette dernière est importante, car elle émet des neutrinos de beaucoup plus haute énergie que les autres, jusqu'à 16, voire 18~MeV, avec un spectre continu puisqu'il y a trois corps. Suivant l'énergie de seuil d'un détecteur, on sera donc sensible à tels ou tels neutrinos, les moins énergétiques étant toujours les plus difficiles à détecter.
+
+\section*{Flux et spectre des neutrinos solaires}
+
+\video{00:45:30} Si ces réactions ont bien lieu au cœur du Soleil, un flux colossal de neutrinos doit s'en échapper, à raison de deux neutrinos par réaction de fusion. Un calcul d'ordre de grandeur en donne la valeur. On arrondit à 30~MeV l'énergie libérée par une fusion :
+\[
+30~\text{MeV}= 30\times 1.6\,10^{-6}~\text{erg}\simeq 4\,10^{-5}~\text{erg},
+\]
+l'arrondi étant choisi pour faciliter le calcul. Le Soleil rayonnant $4\,10^{33}$~erg/s, il s'y produit
+\[
+\boxed{10^{38}~\text{fusions par seconde}}
+\]
+soit 100 milliards de milliards de milliards de milliards de réactions par seconde. Comme le Soleil contient $10^{57}$ protons, il dure néanmoins 10 milliards d'années. Il émet $2\,10^{38}$ neutrinos par seconde, et même à la distance de la Terre le flux qui nous traverse en permanence est colossal.
+
+\video{00:50:00} On ne voit pas ces neutrinos parce qu'ils interagissent très peu. Avec le développement des modèles solaires s'est posée la question de les détecter malgré tout. Ce serait une confirmation éclatante de la compréhension physique du Soleil, donc des autres étoiles. Leur spectre donnerait en outre la proportion de chaque réaction et, puisque celle-ci est pilotée par la température, une mesure indirecte de la température au cœur du Soleil, inaccessible autrement : on ne voit que la température de l'extérieur. Les modèles solaires donnent, à chaque rayon, la température, la densité, la pression et la quantité de chacun des noyaux, à partir de sections efficaces connues ou extrapolées.
+
+\video{00:52:14} Le spectre attendu est celui de la figure~\ref{fig:spectre}. Il comprend le continuum de la réaction p\,+\,p, par laquelle tout commence, qui s'arrête à $0{,}420$~MeV ; la raie du béryllium~7 à $0{,}383$~MeV, qui s'y superpose ; l'autre raie du béryllium~7, plus importante (90\,\% contre 10\,\%) ; enfin, à partir de 2~MeV\footnote{NdR : le spectre des neutrinos du $\nuc{8}{B}$ est continu et commence en réalité à énergie nulle ; il n'est simplement dominant qu'aux énergies élevées.}, les neutrinos du bore~8, dont le spectre s'étend bien au-delà, jusqu'à 16~MeV. Ce spectre se prédit par la physique nucléaire et la physique des particules, dès lors que l'on connaît la structure interne du Soleil, ou que l'on croit la connaître.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=1]
+  \draw (0,-0.2) -- (0,4);
+  \draw[->] (-0.6,0) -- (7.6,0) node[right] {$E_\nu$};
+  \draw[thick] (0,2.6) .. controls (0.8,3.0) and (1.2,3.15) .. (1.55,3.15)
+     .. controls (2.0,3.1) and (2.2,2.6) .. (2.2,1.9) -- (2.2,0);
+  \node[above] at (1.4,3.2) {$\mathrm p+\mathrm p$};
+  \draw[thick] (1.8,0) -- (1.8,0.7);
+  \node[below] at (1.6,-0.05) {$\nuc{7}{Be}$};
+  \draw[thick] (3,0) -- (3,2.9) node[above right] {$\nuc{7}{Be}$};
+  \draw[dashed] (2.2,-0.1) -- (2.45,-0.95) node[below] {$0{,}420$};
+  \draw (3.8,0.1) -- (3.8,-0.1) node[below] {1 MeV};
+  \draw (5,0.1) -- (5,-0.1) node[below] {2};
+  \draw (5.6,0.1) -- (5.6,-0.1) node[below] {5};
+  \draw (6.8,0.1) -- (6.8,-0.1) node[below] {10};
+  \draw[thick] (5,0) .. controls (5.4,0.7) and (6,0.75) .. (6.4,0.35) .. controls (6.7,0.12) and (6.9,0.06) .. (7.2,0.04);
+  \node[above] at (5.9,0.65) {$\nuc{8}{B}$};
+\end{tikzpicture}
+\caption{Spectre attendu des neutrinos solaires (l'échelle n'est pas respectée).}
+\label{fig:spectre}
+\end{figure}
+
+\section*{Ray Davis, début 1960, à Homestake (Dakota du Sud)}
+
+\video{00:54:20} À partir du début des années 1960, Ray Davis, prix Nobel 2002 partagé avec le physicien japonais Koshiba, qui a travaillé à Kamiokande et Super-Kamiokande, entreprend de détecter ces neutrinos. Ils interagissent très peu, mais ils sont très nombreux : avec un détecteur suffisamment grand, on peut espérer voir quelques interactions. Les enjeux sont gigantesques, puisqu'il s'agit de confirmer la source d'énergie du Soleil et de vérifier les modèles solaires. Bahcall mène les calculs précis du nombre d'interactions attendues ; la modélisation de la structure interne du Soleil est ajustée au fur et à mesure de la construction du détecteur, et prédit finalement moins de neutrinos qu'espéré au début.
+
+\video{00:56:59} L'expérience est installée à Homestake, dans une ancienne mine d'or, à $-1500$~m. Le principe est d'observer l'interaction des neutrinos avec des atomes de chlore. D'autres rayonnements, notamment les rayons cosmiques, peuvent produire le même effet et être pris à tort pour un signal de neutrinos : c'est pour s'en affranchir que l'on se place profondément sous terre.
+
+\video{00:58:36} D'autres détecteurs suivent la même logique : sous l'eau, à 3000~mètres de profondeur, avec Antares\footnote{NdR : le détecteur ANTARES était installé à environ 2500~m de profondeur.} ; dans le laboratoire souterrain du tunnel du Fréjus ; en Italie sous le Gran Sasso, vers Frascati\footnote{NdR : le laboratoire souterrain du Gran Sasso se trouve près de L'Aquila ; Frascati, près de Rome, abrite un autre laboratoire.}, où l'expérience Borexino (« bore » comme le bore ci-dessus) détecte les neutrinos sur un autre principe, avec des scintillateurs ; et au Japon, avec Kamiokande et Super-Kamiokande.
+
+\video{01:00:00} Le détecteur de Homestake contient 615~tonnes de $\mathrm{C_2Cl_4}$ (figure~\ref{fig:c2cl4}), soit $380\,000$~litres. C'est le chlore~37 qui est utile ; compte tenu de l'abondance naturelle de cet isotope, il y en a 130~tonnes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node (a) at (0,0) {C}; \node (b) at (1.4,0) {C};
+  \draw ([yshift=1.5pt]a.east) -- ([yshift=1.5pt]b.west);
+  \draw ([yshift=-1.5pt]a.east) -- ([yshift=-1.5pt]b.west);
+  \node (c) at (-1.1,1) {Cl}; \node (d) at (-1.1,-1) {Cl};
+  \node (e) at (2.5,1) {Cl}; \node (f) at (2.5,-1) {Cl};
+  \draw (a)--(c) (a)--(d) (b)--(e) (b)--(f);
+  \node[right] at (4,0) {$\begin{array}{l}615~\text{tonnes de }\mathrm{C_2Cl_4}\\[3pt] \nuc{37}{Cl}\;\to\;380\,000~\text{litres}\\[3pt] \phantom{\nuc{37}{Cl}}\;\;/\!/\;\;130~\text{tonnes de }\nuc{37}{Cl}\end{array}$};
+\end{tikzpicture}
+\caption{La molécule $\mathrm{C_2Cl_4}$ et le contenu du détecteur.}
+\label{fig:c2cl4}
+\end{figure}
+
+\video{01:01:38} De temps en temps, avec une section efficace extrêmement petite, un neutrino électronique interagit avec un atome de chlore~37. Un neutron du noyau se transforme en proton, ce qui donne de l'argon~37 et libère un électron :
+\[
+\nue+\nuc{37}{Cl}\longrightarrow\nuc{37}{Ar}+\mathrm e^{-}
+\qquad\longrightarrow\qquad 15~\text{atomes/mois}.
+\]
+Compte tenu du flux gigantesque de neutrinos et de la quantité de chlore, on s'attend à ce que 15 atomes de chlore par mois, parmi les 130~tonnes, soient transformés en argon\footnote{NdR : 15 atomes par mois (environ $0{,}5$ par jour) correspond au taux effectivement \emph{mesuré} à Homestake ; le taux \emph{attendu} d'après les modèles solaires était environ trois fois plus élevé (de l'ordre de $1{,}5$ par jour), d'où le déficit décrit plus loin.}.
+
+\video{01:03:20} Il faut ensuite compter ces quelques atomes. On procède d'abord à l'extraction de l'$\nuc{37}{Ar}$ par circulation d'He, un gaz rare, donc sans réaction chimique, qui entraîne les atomes d'argon disséminés dans la cuve. L'efficacité est d'à peu près 95\,\%.
+
+\video{01:04:34} L'argon~37 est ensuite identifié par la réaction inverse. Il capture un électron de son propre cortège et donne un chlore~37 dans un état excité, qui se désexcite en émettant un rayon~X caractéristique de la différence entre les deux niveaux\footnote{NdR : l'excitation est celle du cortège électronique, où la capture laisse une lacune en couche~K, et non celle du noyau. Les $2.82$~keV sont en fait libérés surtout sous forme d'électrons Auger, et c'est ce signal que comptait l'expérience.} :
+\[
+\nuc{37}{Ar}+\mathrm e^{-}\longrightarrow\nuc{37}{Cl}^{*}\longrightarrow\nuc{37}{Cl}+\text{photon X}\quad(2.82~\text{keV}).
+\]
+C'est un comptage passif : la désexcitation se produit « quand elle veut bien », et il faut regarder pendant environ 1~an.
+
+\video{01:06:42} Au bout d'environ 30~ans d'expérience, de 1965 à 1994, Ray Davis conclut qu'il manque des neutrinos :
+\[
+\sim 30~\text{ans},\quad 1965\text{--}1994\;\longrightarrow\;27\text{--}33\,\%~\text{du flux attendu}.
+\]
+Une telle conclusion suppose une confiance extrême dans toutes les étapes, expérimentales comme théoriques, d'autant que les taux de réaction sont en $T^4$ : une petite modification de la température favorise une branche plutôt qu'une autre, et change donc l'énergie des neutrinos.
+
+\video{01:08:47} On sait aujourd'hui que l'on n'en détecte qu'un sur trois parce qu'entre leur émission et leur arrivée dans la mine se produit l'oscillation des neutrinos. Partis neutrinos électroniques, ils arrivent électroniques, muoniques ou tauiques en nombres à peu près égaux, le phénomène ayant lieu essentiellement à la traversée du Soleil\footnote{NdR : l'équirépartition n'est qu'approchée. La probabilité de rester électronique dépend de l'énergie : environ un tiers pour les neutrinos du $\nuc{8}{B}$, mais un peu plus de la moitié à basse énergie, ce qui s'accorde avec les 52\,\% obtenus avec le gallium.}. Or la détection par le chlore n'est sensible qu'à la saveur électronique. La mesure était donc juste.
+
+\video{01:09:41} D'autres expériences ont suivi, dont GALLEX, au Gran Sasso, et SAGE. GALLEX repose sur le même type de processus, avec du gallium :
+\[
+\nue+\nuc{71}{Ga}\longrightarrow\nuc{71}{Ge}+\mathrm e^{-},\qquad 52\,\%~\text{du flux attendu},
+\]
+la capacité d'extraire le germanium produit ayant été démontrée à l'aide de sources artificielles de neutrinos. En combinant les résultats, qui dépendent des énergies, on trouve en gros 40\,\% du flux attendu.
+
+\video{01:11:07} Pour réconcilier le flux mesuré et le flux prédit, il suffirait de s'être trompé de 5\,\% sur la température au cœur du Soleil. Mais la maîtrise des réactions nucléaires et de l'équilibre hydrodynamique du Soleil était telle qu'une erreur de 5\,\% était exclue. De nombreux groupes ont cherché des effets oubliés. Au bout de 10 ou 20 ans, toutes les autres prédictions se confirmant, il a fallu admettre qu'il manquait bien des neutrinos.
+
+\video{01:12:44} C'est la découverte de l'oscillation des neutrinos, qui prouve qu'ils ont une masse, encore inconnue aujourd'hui. De même que la nucléosynthèse primordiale avait indiqué l'existence de 3 familles de neutrinos, et 3 seulement, avant la physique des particules, c'est l'astrophysique qui a établi que les neutrinos ont une masse. Le prix Nobel 2002 a récompensé Davis et Koshiba pour la détection des neutrinos solaires et le déficit ; celui de 2015, McDonald (SNO, Sudbury, Canada) et Kajita pour l'oscillation elle-même, confirmée avec les neutrinos atmosphériques.
+
+\video{01:14:03} À Kamiokande, la détection ne se fait pas par un processus chimique, mais par effet Tcherenkov (figure~\ref{fig:tcherenkov}). Le neutrino éjecte un électron qui, s'il va plus vite que la lumière dans l'eau, émet un rayonnement à un angle bien précis : c'est l'équivalent du mur du son pour la lumière. La détection de cette lumière permet de remonter à la direction du neutrino, donc de vérifier qu'il vient bien du Soleil et de séparer les neutrinos solaires des neutrinos atmosphériques, produits par l'interaction des rayons cosmiques.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=0.95]
+  \node at (0.7,2) {$\nu$}; \draw[->] (1.1,2) -- (2,2); \node at (3,1.95) {$\mathrm e^{-}$};
+  \draw[->,thick] (0,0) -- (2.4,0);
+  \draw[thick] (2.4,0) -- (4,0);
+  \foreach \x in {2.8,3.4,4} {
+    \draw (\x,0) -- (\x-1.15,1.0);
+    \draw (\x,0) -- (\x-1.15,-1.0);}
+  \draw[->,thick] (2.7,0.25) -- (4.85,1.45);
+  \draw[->,thick] (2.7,-0.25) -- (4.85,-1.45);
+  \draw (5.4,0) ellipse (0.85 and 1.5);
+\end{tikzpicture}
+\caption{Rayonnement Tcherenkov émis par l'électron.}
+\label{fig:tcherenkov}
+\end{figure}
+
+\video{01:15:42} D'autres neutrinos astrophysiques viennent des supernovæ. En 1987, une poignée de neutrinos a été détectée pour la première fois en association avec l'explosion d'une supernova, dans le nuage de Magellan. C'était aussi la première supernova visible à l'œil nu depuis Kepler, à condition d'être dans l'hémisphère sud.
+
+\video{01:16:57} Tout ceci relève du domaine des astroparticules. Les techniques de la physique des particules y servent à observer le cosmos à travers d'autres rayonnements que l'optique (neutrinos, rayons cosmiques, ondes gravitationnelles, rayons~X, photons gamma jusqu'aux très hautes énergies). En retour, les observations astrophysiques contraignent la physique fondamentale, car elles donnent accès à des conditions physiques très différentes de celles que l'on peut réaliser sur Terre.
+
+\section*{Cycle CNO}
+
+\video{01:18:46} En plus de la chaîne p--p et de ses trois versions, il existe une autre façon de fusionner l'hydrogène en hélium au cœur des étoiles : le cycle CNO, qui commence par le carbone~12 au lieu de p\,+\,p.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{r@{\;}c@{\;}l@{\qquad}l}
+\nuc{12}{C}+\mathrm p&\longrightarrow&\nuc{13}{N}+\gamma+E&\\
+\nuc{13}{N}&\longrightarrow&\nuc{13}{C}+\mathrm e^{+}+\nue+E&\tau_{1/2}\sim 10~\text{min}\\
+\nuc{13}{C}+\mathrm p&\longrightarrow&\nuc{14}{N}+\gamma+E&\\
+\nuc{14}{N}+\mathrm p&\longrightarrow&\nuc{15}{O}+\gamma+E&\\
+\nuc{15}{O}&\longrightarrow&\nuc{15}{N}+\mathrm e^{+}+\nue+E&\tau_{1/2}\sim 2~\text{min}\\
+\nuc{15}{N}+\mathrm p&\longrightarrow&\rond{$\nuc{12}{C}$}+\nuc{4}{He}+E&\\
+&|&\nuc{16}{O}&
+\end{array}
+\end{equation*}
+
+\video{01:19:41} L'azote~13, qui a trop de protons, transforme en neutron celui qu'il vient de recevoir et devient du carbone~13. Un nouveau proton donne l'azote~14, isotope stable de l'azote, puis un autre l'oxygène~15. Celui-ci a de nouveau trop de protons et, pour des raisons de stabilité, préfère un neutron de trop à un proton de trop : il devient de l'azote~15. Un dernier proton redonne enfin du carbone~12 et un noyau d'hélium~4, ou, de temps en temps, de l'oxygène~16.
+
+\video{01:21:48} Le bilan est exactement le même que celui de la chaîne p--p :
+\[
+\boxed{4\,\mathrm p\longrightarrow\nuc{4}{He}+2\,\mathrm e^{+}+2\,\nue}
+\]
+On a collé quatre fois un proton, les noyaux C, N et O servant de catalyseurs : le carbone~12 est rendu à la fin, et le cycle peut recommencer.
+
+\video{01:22:30} Le cycle CNO se produit un peu dans le Soleil, et il est favorisé quand la température augmente : son taux est \douteux{proportionnel à une puissance très élevée de $T$}. Très marginal à la température du Soleil, il domine dès que l'étoile est un peu plus massive, déjà pour deux masses solaires, car elle doit être plus chaude pour empêcher l'effondrement.
+
+\video{01:23:30} Encore faut-il qu'il y ait du carbone. Le Big Bang n'a fait que de l'hydrogène, de l'hélium et un peu de lithium : il n'y a pas de carbone dans les étoiles primordiales. Le cycle CNO ne fonctionne donc que dans des étoiles de deuxième ou troisième génération au moins, et surtout dans les plus massives.
+
+\section*{Fusion de l'Hélium}
+
+\video{01:24:16} Puisqu'il existe manifestement du carbone, de l'azote et de l'oxygène, il faut franchir le trou entre l'hélium et le carbone. Fred Hoyle a prédit un niveau excité du $\nuc{12}{C}$ qui vient favoriser la réaction triple alpha, $3\alpha$, à la manière d'une résonance :
+\[
+3\times 4=12,\qquad \nuc{4}{He}+\nuc{4}{He}+\nuc{4}{He}\longrightarrow\nuc{12}{C}.
+\]
+
+\video{01:25:29} Une fois le carbone~12 atteint, on peut continuer (12 plus 1, 13, etc.) et gagner de l'énergie à chaque étape, jusqu'à arriver autour du fer. Au-delà, ajouter des nucléons fait perdre de l'énergie : on passe sur la partie descendante de l'énergie de liaison en fonction du numéro atomique, c'est-à-dire du nombre de nucléons\footnote{NdR : le nombre de nucléons $A$ est le nombre de masse ; le numéro atomique est le nombre de protons $Z$. La grandeur qui présente un maximum autour du fer est l'énergie de liaison \emph{par nucléon}.} (figure~\ref{fig:liaison}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=0.95]
+  \draw[->] (0,-0.3) -- (0,3.6) node[above] {$E_{\text{liaison}}$};
+  \draw[->] (-0.4,0) -- (5.2,0) node[right] {$A$};
+  \draw[thick] (0,0.2) .. controls (0.5,0.9) and (0.8,2.4) .. (1.8,2.5) .. controls (2.4,2.4) and (3.4,1.5) .. (5,0.9);
+  \draw[dashed] (1.8,2.5) -- (1.8,0);
+  \node[below] at (1.8,-0.05) {\douteux{Fe}};
+\end{tikzpicture}
+\caption{Énergie de liaison en fonction du nombre de nucléons.}
+\label{fig:liaison}
+\end{figure}
+
+\video{01:26:07} Strictement parlant, le pic est le nickel~62, un petit peu plus stable que le fer~56. Mais c'est le fer~56 qui est largement majoritaire, parce que 56 est un multiple de 4 ($4\times 14$). Dans la phase où ces éléments sont produits, on assemble en effet des alphas, ce qui favorise les noyaux pair-pair multiples du noyau d'hélium. On forme en fait du nickel~56, dans l'explosion de la supernova ou dans les dernières phases de fusion des étoiles.
+
+\video{01:27:18} Si le Soleil fusionne des protons en hélium et non de l'hélium en carbone, c'est qu'il faut vaincre la répulsion coulombienne et surtout réaliser une réaction à trois corps, très peu probable. Pendant le temps très court où existe le béryllium~8 formé par deux alphas, un troisième alpha doit venir interagir pour faire du carbone~12. Il faut pour cela une densité et une température bien supérieures à celles du cœur du Soleil. Et s'il n'y fait pas plus chaud, c'est encore à cause de l'équilibre stable de la séquence principale.
+
+\section*{Fin de la Main Sequence}
+
+\video{01:28:27} Quand le Soleil aura fini de brûler dans son cœur l'hydrogène en hélium, il n'y aura plus de source d'énergie, donc plus rien pour empêcher l'effondrement du cœur. À la fin de la séquence principale (MS, \emph{main sequence}) :
+\[
+\begin{array}{l}
+\longrightarrow\ \text{H a disparu, remplacé par He}\\[3pt]
+\longrightarrow\ \text{plus de source d'énergie}\\[3pt]
+\longrightarrow\ \text{effondrement du cœur}
+\end{array}
+\]
+
+\video{01:29:32} Lorsque le cœur s'effondre, l'énergie se conserve : la température et la densité augmentent. Si l'étoile est suffisamment massive, ce qui est le cas du Soleil, l'hélium finit par s'allumer :
+\[
+T\nearrow,\ \rho\nearrow\;\longrightarrow\;\text{allumage de l'}\nuc{4}{He}:\ 3\alpha.
+\]
+
+\section*{Pression de dégénérescence des électrons}
+
+\video{01:30:27} On considère d'abord une étoile de faible masse, où cet allumage ne se produit pas. Jusque-là, la pression thermique empêchait l'effondrement. Une fois les réactions nucléaires terminées, et si aucune autre ne peut prendre le relais, c'est une autre pression qui se met en place : la pression de dégénérescence des électrons, phénomène purement quantique, tout à fait central dans la vie des étoiles. Le même principe vaut pour les neutrons, mais dans un tout autre type d'étoile.
+
+\video{01:32:04} Les électrons étant des fermions, ils sont soumis au principe d'exclusion de Pauli : deux électrons ne peuvent pas être dans le même état quantique (deux électrons de spins opposés ne sont pas dans le même état). Quand la densité croît considérablement, les longueurs d'onde de Compton\footnote{NdR : la longueur pertinente est la longueur d'onde de de~Broglie des électrons, qui dépend de leur quantité de mouvement ; la longueur d'onde de Compton $h/(m_e c)$ est une constante. Même remarque au paragraphe suivant.} des électrons commencent à se recouvrir, et il en résulte une pression qui résiste à l'effondrement.
+
+\video{01:33:26} De façon simplifiée, des électrons placés dans une boîte occupent un certain volume dans l'espace des phases, avec
+\[
+\Delta p\cdot\Delta x\sim\frac{\hbar}{2}.
+\]
+Si on cherche à les confiner dans une boîte de la taille de leur longueur d'onde de Compton avec la même énergie, ils seraient dans le même état, ce qui est impossible. La seule façon d'en mettre beaucoup au même endroit est d'augmenter l'énergie : ce n'est alors plus le même état, et la longueur d'onde diminue.
+
+\video{01:35:46} Dans la statistique de Boltzmann, la distribution est en $e^{-\frac{E}{kT}}$ : plus la température est élevée, plus les niveaux d'énergie élevée peuvent être occupés, et si l'on refroidit, toutes les particules s'accumulent vers les basses énergies. Pour des fermions, la statistique est celle de Fermi--Dirac (figure~\ref{fig:fermi}), et le taux d'occupation d'un niveau plafonne à 1.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=1]
+  \draw[thick] (-3.6,1.1) rectangle (-1.9,1.75);
+  \draw[->] (0,0) -- (0,3);
+  \draw[->] (0,0) -- (5.6,0) node[below] {$E$};
+  \node[left] at (0,2.5) {1};
+  \draw[very thick] (0,2.5) -- (3,2.5) -- (3,0);
+  \draw[thick,blue!60!black] (0,2.46) -- (1.4,2.44) .. controls (2.5,2.4) and (2.65,1.9) .. (3,1.25) .. controls (3.4,0.5) and (4,0.15) .. (5.2,0.06);
+  \node[below] at (3,0) {$E_F$};
+\end{tikzpicture}
+\caption{À gauche, la boîte où l'on confine les électrons. À droite, taux d'occupation des niveaux en fonction de l'énergie : à température nulle (marche) et à température non nulle (courbe).}
+\label{fig:fermi}
+\end{figure}
+
+\video{01:37:13} Quand on diminue la température, on ne peut donc pas mettre tous les fermions dans le niveau le plus bas : au mieux, on les empile dans tous les niveaux accessibles. La dernière particule a une énergie appelée énergie de Fermi, $E_F$ : c'est l'énergie minimale, même à température nulle, qu'il faut donner à une particule supplémentaire pour qu'elle puisse être là, à moins d'augmenter le volume. Mettre beaucoup d'électrons dans un petit volume coûte donc de l'énergie. Or la pression est $-\mathrm dU/\mathrm dV$ : c'est l'origine de la pression de dégénérescence.
+
+\video{01:39:05} On peut toujours comprimer davantage les électrons, mais cela coûte d'autant plus d'énergie. Même quand les réactions nucléaires sont éteintes, il reste ainsi une pression, qui n'est pas liée à la chaleur mais au fait que les particules sont des fermions. Si la masse de l'étoile n'est pas trop grande, elle suffit à empêcher l'effondrement.
+
+\section*{Naines blanches}
+
+\video{01:40:03} C'est ce qui se passe dans les naines blanches : il n'y a plus de réaction nucléaire et l'étoile est extrêmement comprimée. Dans le diagramme H.R. (figure~\ref{fig:hr2}), elles occupent la région en bas à gauche. Leur température est très élevée, jusqu'à $30\,000$~K, mais elles sont très peu lumineuses, au contraire des étoiles chaudes de la séquence principale, massives et tenues par la pression thermique, où les réactions nucléaires sont très nombreuses.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=1.1]
+  \draw[->] (0,-0.2) -- (0,5.3) node[left] {$L$};
+  \draw[->] (-0.5,0) -- (6,0);
+  \draw[->] (0,-0.4) -- (-1.2,-0.4) node[midway,below] {$T$};
+  \draw[thick,blue!60!black,fill=blue!8,rotate around={-53.3:(2.52,2.5)}] (2.52,2.5) ellipse (3 and 0.16);
+  \draw[thick,blue!60!black,fill=blue!25,rotate around={-51:(0.9,1.2)}] (0.9,1.2) ellipse (0.95 and 0.12);
+  \draw[->,blue!60!black] (1.42,0.55) -- (1.62,0.3);
+  \draw[red!75!black,thick] (2.7,4.95) ellipse (1.15 and 0.2);
+  \draw[red!75!black,thick] (3.4,4.4) ellipse (1.6 and 0.3);
+  \draw[red!75!black,thick] (3.5,3.65) ellipse (1.35 and 0.33);
+  \fill[green!50!black] (2.2,2.95) circle (2.5pt);
+  \draw[green!50!black,thick] (2.2,2.95) .. controls (2.1,3.4) and (2.4,3.65) .. (2.9,3.67) -- (4.2,3.7)
+    .. controls (4.9,3.8) and (4.8,4.4) .. (3.9,4.5) .. controls (3.0,4.6) and (2.6,4.1) .. (3.2,3.95)
+    .. controls (3.9,3.85) and (4.2,4.3) .. (3.4,4.4);
+  \draw[green!50!black,thick,->] (3.4,4.4) .. controls (2.4,4.55) and (1.9,4.2) .. (1.7,3.4) .. controls (1.5,2.5) and (1.4,1.6) .. (0.98,1.25);
+\end{tikzpicture}
+\caption{Diagramme H.R. En bleu, la séquence principale et, en bas à gauche, les naines blanches ; en rouge, les géantes et supergéantes rouges ; en vert, la vie du Soleil.}
+\label{fig:hr2}
+\end{figure}
+
+\video{01:41:51} La luminosité s'écrit
+\[
+L=\sigma T^{4}\times 4\pi R^{2}.
+\]
+À même température, des luminosités différentes traduisent donc des rayons différents. Les naines blanches sont à $0{,}001$ luminosité solaire, contre des centaines, des milliers, voire des dizaines de milliers pour les étoiles de même température situées en haut du diagramme : leur rayon est beaucoup plus faible, d'où le nom de naines.
+
+\video{01:42:54} Si elles sont si petites, c'est que rien n'a empêché leur effondrement, sinon la pression de dégénérescence, qui n'intervient que lorsque les fonctions d'onde de tous les électrons se chevauchent. Leur densité est colossale, typiquement
+\[
+10^{6}~\text{g/cm}^3,
+\]
+soit 1000~tonnes par centimètre cube\footnote{NdR : $10^{6}$~g/cm$^3$ correspond à 1~tonne, et non 1000~tonnes, par centimètre cube.}, et il ne s'agit pas encore d'étoiles à neutrons.
+
+\video{01:43:56} L'étoile est chaude parce qu'elle a récupéré l'énergie gravitationnelle de l'effondrement. Une grande partie a servi à placer les électrons dans des niveaux d'énergie de plus en plus élevés, ce qui n'est pas une agitation thermique ; le reste a chauffé la matière, dont la distribution s'étale alors au-delà de $E_F$. Sans production de chaleur interne, la naine blanche rayonne et se refroidit. Elle glisse le long de sa branche dans le diagramme H.R., devient naine brune\footnote{NdR : le terme « naine brune » désigne en réalité un objet trop peu massif pour avoir fusionné l'hydrogène ; une naine blanche refroidie devient une naine noire.}, puis naine noire, et on ne la voit plus. Cela prend énormément de temps.
+
+\section*{He flash}
+
+\video{01:46:29} Pour des étoiles d'un peu plus grande masse, à partir de peut-être la moitié de la masse du Soleil, la compression est telle que l'hélium peut s'allumer. La réaction triple alpha produit du carbone, auquel peut s'ajouter un alpha pour donner de l'oxygène~16, puisque le cœur ne contient plus que des alphas :
+\[
+3\alpha\longrightarrow\underbrace{\nuc{12}{C}}_{\douteux{30\,\%}}+\alpha\longrightarrow\underbrace{\nuc{16}{O}}_{\douteux{70\,\%}}
+\]
+Ces chiffres ne sont donnés que comme ordre de grandeur : il y a en réalité plus d'oxygène que de carbone, mais les quantités restent comparables.
+
+\video{01:48:03} Quand la masse n'est pas trop grande, comme pour le Soleil, cet allumage donne lieu à l'hélium flash. La stabilisation décrite pour la fusion de l'hydrogène n'opère plus : la fusion libère de l'énergie et accroît la température, mais la pression, qui est une pression de dégénérescence bien supérieure à la pression thermique, n'en dépend pas. Le cœur ne se dilate pas et la réaction s'emballe. En quelques secondes, tout le cœur d'hélium\footnote{NdR : le flash ne consomme en réalité qu'une petite fraction (quelques pour cent) de l'hélium du cœur ; il lève la dégénérescence, après quoi l'hélium brûle de façon stable pendant de l'ordre de 100 millions d'années.} fusionne en carbone, et au passage en oxygène et un peu de néon.
+
+\video{01:50:16} La quantité d'énergie libérée est gigantesque, mais on ne la voit pas directement : elle est absorbée puis retraitée par les couches externes de l'étoile.
+
+\section*{Géantes rouges et vie du Soleil}
+
+\video{01:51:57} Le diagramme H.R. comporte aussi les géantes rouges, les supergéantes rouges et la branche asymptotique des géantes (\emph{asymptotic giant branch}). Dans le cas du Soleil, seul l'hydrogène du cœur s'est transformé en hélium ; il en reste à l'extérieur, où la température ne suffisait pas à le faire fusionner. Après l'effondrement du cœur, retenu ensuite par la pression de dégénérescence, les couches situées au contact du cœur d'hélium sont portées à une température colossale : l'hydrogène se met à fusionner en hélium à la périphérie du cœur (figure~\ref{fig:geante}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.5mm]},scale=0.9]
+  \begin{scope}[xshift=-6.2cm]
+    \draw[thick] (0,0) circle (0.55); \node at (0,0) {He};
+    \draw[thick,dashed] (0,0) circle (0.75);
+    \node at (0.95,0.8) {H};
+  \end{scope}
+  \draw[black!35] (0,0) circle (3.1);
+  \draw[thick] (0,0) circle (1.6);
+  \draw[red!75!black,line width=3pt,decorate,decoration={random steps,segment length=3pt,amplitude=1pt}] (0,0) circle (0.75);
+  \node at (0,0) {He};
+  \foreach \a in {20,55,100,140,180,240,290} \draw[->,green!50!black,thick] (\a:1.6) -- (\a:2.7);
+\end{tikzpicture}
+\caption{Cœur d'hélium entouré d'hydrogène. À droite, la fusion de l'hydrogène en périphérie du cœur (en rouge) provoque l'expansion de l'étoile (flèches vertes).}
+\label{fig:geante}
+\end{figure}
+
+\video{01:54:03} L'essentiel de la masse d'une étoile est vers le cœur : la densité moyenne du Soleil n'est que de $1{,}4$. L'énergie injectée dans les couches intermédiaires n'a donc que peu de masse à soulever, et l'étoile gonfle considérablement. En gonflant, elle se refroidit et devient beaucoup plus rouge, mais aussi beaucoup plus lumineuse, parce que beaucoup plus grande. Température et taille pilotent ensemble la luminosité : les naines blanches sont très chaudes mais rayonnent peu car elles sont très petites, les géantes et supergéantes rouges sont froides mais rayonnent beaucoup car elles sont gigantesques.
+
+\video{01:55:52} La vie du Soleil (en vert sur la figure~\ref{fig:hr2}) se résume ainsi. Pendant 10 milliards d'années, parfaitement stable, il brûle l'hydrogène en hélium sur la séquence principale. Puis le cœur s'effondre, la fusion de l'hydrogène s'allume sur son bord, et le Soleil gonfle : il rougit tout en gagnant en luminosité. Le cœur continue de s'effondrer, la triple alpha démarre et dure très peu, et l'étoile devient un peu plus petite. Suivent des phases très instables, avec de la convection et du vent ; de la matière est éjectée, formant une nébuleuse planétaire. Le cœur finit par se condenser, tout petit et très chaud, en une naine blanche qui perd son énergie par rayonnement en des dizaines de milliards d'années.
+
+\video{01:57:24} Pour une étoile de plus grande masse, de nombreux autres types de fusion sont possibles ; ils n'ont pas pu être abordés au cours de cette séance.
+
+\end{document}
