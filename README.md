@@ -23,4 +23,3 @@ README.md
   latex/<séance>.tex source LaTeX
 ```
 
-_Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._

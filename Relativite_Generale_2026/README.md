@@ -42,5 +42,3 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 | Séance 15 : MÉTRIQUE DE SCHWARZSCHILD : COMPLÉMENTS | 24/05/2026 | [vidéo](https://www.youtube.com/watch?v=PasvuuAIJKA) | [PDF](pdf/15.pdf) | [LaTeX](latex/15.tex) |
 
 Source LaTeX : `latex/<séance>.tex` ; `latexmk -pdf <séance>.tex` dans `latex/`.
-
-_Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._

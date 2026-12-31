@@ -19,4 +19,3 @@ Le cours, son contenu et les vidéos sont la propriété du professeur Étienne 
 
 Source LaTeX : `latex/<séance>.tex` ; `latexmk -pdf <séance>.tex` dans `latex/`.
 
-_Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._
