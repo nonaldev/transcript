@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/kte58JSOU9o?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/kte58JSOU9o}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+% --- Ajouts pour cette séance
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\providecommand{\og}{«~}
+\providecommand{\fg}{~»}
+\newcommand{\qv}[1]{\overset{\mathclap{\scriptscriptstyle\Rightarrow}}{#1}}% quadrivecteur
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\evE}{\mathbb{E}}
+\newcommand{\evF}{\mathbb{F}}
+\newcommand{\evO}{\mathbb{O}}
+
+\title{Relativité restreinte\\[4pt]\large Séance 5}
+\author{}
+\date{2022}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chapitre 3}
+\section*{II -- Découverte de l'espace-temps}
+
+\video{00:01:21}La notion de \og distance directionnelle \fg{} a été introduite pour préparer celle d'espace-temps. Entre deux points $A$ et $B$ de l'espace, on peut parler de la distance, mais aussi de la distance \emph{dans une certaine direction}, par exemple celle d'un vecteur unitaire $\vec u$ :
+\[
+  d_{\vec u}(A,B)=\overrightarrow{AB}\cdot\vec u .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+  % axes
+  \draw[->] (-4,-1.6) -- (-4,0.2);
+  \draw[->] (-4,-1.6) -- (-2,-1.6);
+  % bâton AB
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,1.7);
+  \draw[thick] (A) to[bend left=7] (B);
+  \draw[thick] (A) to[bend right=7] (B);
+  \draw (A) -- (B);
+  \node at (A) {$\times$};
+  \node at (B) {$\times$};
+  \node[above left] at (A) {$A$};
+  \node[above right] at (B) {$B$};
+  % projection
+  \draw (B) -- (3,-0.15);
+  \draw[->] (0,-0.15) -- (3,-0.15);
+  \draw[->,thick] (0,0) -- (1.2,0);
+  \node[below] at (0.8,-0.2) {$\vec u_x$};
+  \draw[->,thick] (A) -- (0.75,1.1) node[above left] {$\vec v$};
+  % direction u
+  \draw[->] (0.3,-1.5) -- (1.6,-1.5) node[midway,below] {$\vec u$};
+  \node at (4.1,-1.4) {$d_{\vec u}(A,B)=\overrightarrow{AB}\cdot\vec u$};
+\end{tikzpicture}
+\caption{Le corps $AB$ et sa longueur dans une direction donnée.}
+\end{figure}
+
+Cette grandeur n'a pas d'intérêt particulier : on projette couramment des vecteurs sur des axes pour résoudre des problèmes de physique, mais la distance entre $A$ et $B$ dans une certaine direction ne représente rien de physique, puisqu'elle dépend du choix de la direction. Dans la direction d'un autre vecteur unitaire $\vec v$, elle vaudrait $\overrightarrow{AB}\cdot\vec v$. Ce qui a un sens, c'est la distance entre $A$ et $B$.
+
+\video{00:03:43}Ce qui permet de parler d'un \emph{espace}, à deux dimensions ici, à trois dimensions pour l'espace usuel, c'est justement que les distances dans une direction et dans une autre sont de même nature. Si l'on matérialise un corps $AB$, un bâton qui va de $A$ à $B$, on peut le tourner : sa longueur dans la direction $\vec u_x$ change, sa longueur dans la direction $\vec u_y$ change aussi, mais la longueur du corps ne change pas. Il faut deux coordonnées pour repérer un point, d'où les deux dimensions ; mais si l'on associe ces deux dimensions en un espace, c'est parce qu'elles sont de même nature et que l'orientation est arbitraire.
+
+\video{00:05:23}Il en va exactement de même pour la distance spatiale et la distance temporelle entre deux événements : l'intervalle de temps entre deux événements n'a pas plus de sens que la distance entre $A$ et $B$ dans une certaine direction. Il existe néanmoins un équivalent de la longueur du corps qui relie $A$ à $B$ : une longueur spatio-temporelle entre deux événements, derrière laquelle il y a une réalité physique. C'est ce qui fait dire que l'on n'a pas affaire à l'espace et au temps, mais à un espace-temps. De même que l'espace à deux dimensions n'est pas la juxtaposition d'une direction horizontale et d'une direction verticale, mais un seul ensemble solidaire dans lequel on peut faire des rotations, l'espace-temps est géométriquement cohérent, et l'on peut y faire des rotations. Changer de référentiel, par exemple passer du référentiel du quai à celui du train, n'est rien d'autre que faire une rotation dans l'espace-temps : c'est une autre façon de lire le même espace-temps, avec un axe temporel qui n'est pas orienté dans la même direction. Tout cela est déjà contenu dans la transformation de Lorentz.
+
+\video{00:07:07}Avec les conventions choisies pour les axes et les origines dans les référentiels $\R$ et $\R'$, $v_0$ étant la vitesse de $\R'$ par rapport à $\R$ le long de l'axe $x$, la transformation de Lorentz (c'est un \emph{boost} de Lorentz) s'écrit
+\[
+  \left\{
+  \begin{aligned}
+    x' &= \gamma\,(x-v_0t)\\
+    y' &= y\\
+    z' &= z\\
+    t' &= \gamma\left(t-\frac{v_0x}{c^2}\right)
+  \end{aligned}
+  \right.
+  \qquad\text{où}\qquad
+  \gamma=\frac{1}{\sqrt{1-\dfrac{v_0^2}{c^2}}}
+\]
+est le facteur de Lorentz. La constante $c$ est apparue lorsqu'on a traduit les contraintes spatio-temporelles, par l'intermédiaire de la grandeur\footnote{NdR : le tableau porte $k=\frac{1}{c^2}$, mais le professeur dit que $k$ \og valait $-1/c^2$ \fg{} ; le signe écrit et le signe énoncé ne concordent pas.}
+\[
+  k=\frac{1}{c^2},\qquad k \text{ constante}.
+\]
+Cette constante aurait pu être nulle : on aurait alors eu $\gamma=1$ et un temps universel.
+
+\subsection*{2) Intervalle spatiotemporel}
+
+\video{00:09:02}Il existe un invariant \emph{géochronométrique}, c'est-à-dire géométrique, mais en incluant le temps. À deux événements $\evE_1$ et $\evE_2$, on peut associer un \emph{intervalle}, l'équivalent d'une distance, qui ne dépend pas du référentiel :
+\[
+  2 \text{ événements } \evE_1 \text{ et } \evE_2 \;\longmapsto\; \text{intervalle } f(\evE_1,\evE_2)\ \text{ indépendante du référentiel}.
+\]
+Autrement dit, si l'on exprime cette grandeur en fonction des coordonnées choisies dans un référentiel, on obtient la même chose qu'en l'exprimant en fonction des coordonnées choisies dans un autre.
+
+\video{00:10:48}Entre deux événements, seule compte la distance relative : l'espace étant homogène, l'origine est arbitraire, et l'on peut prendre pour premier événement l'événement origine $\evO$. Avec les coordonnées choisies, il a pour coordonnées $(0,0,0,0)$ dans les deux référentiels. Soit par ailleurs un événement quelconque $\evE$, dont les coordonnées dans $\R'$ sont obtenues par la transformation spéciale de Lorentz :
+\begin{align*}
+  \text{événement } \evO &= (\overset{x}{0},\overset{y}{0},\overset{z}{0},\overset{t}{0})_{\R}=(\overset{x'}{0},\overset{y'}{0},\overset{z'}{0},\overset{t'}{0})_{\R'},\\
+  \text{événement } \evE &= (x,y,z,t)_{\R}=\left(\gamma(x-v_0t),\,y,\,z,\,\gamma\Bigl(t-\frac{v_0x}{c^2}\Bigr)\right)_{\R'}.
+\end{align*}
+
+\video{00:12:32}Il suffit alors de calculer
+\begin{align*}
+  \boxed{x'^2+y'^2+z'^2-c^2t'^2}
+  &=\gamma^2(x-v_0t)^2+y^2+z^2-c^2\gamma^2\left(t-\frac{v_0x}{c^2}\right)^2\\
+  &=\gamma^2\left(1-\frac{v_0^2}{c^2}\right)x^2+y^2+z^2-c^2\gamma^2\left(1-\frac{v_0^2}{c^2}\right)t^2\\
+  &=\boxed{x^2+y^2+z^2-c^2t^2}\qquad\text{(intervalle d'espace-temps).}
+\end{align*}
+Les doubles produits, $-2v_0\gamma^2xt$ et $+2v_0\gamma^2xt$, se compensent, et la dernière égalité vient de ce que $\gamma^2\left(1-\frac{v_0^2}{c^2}\right)=1$.\footnote{NdR : à l'oral (\vlien{00:15:18}), le professeur dit que \og $\gamma^2$, c'est $1-v_0^2/c^2$ \fg{} ; il s'agit de l'inverse, $\gamma^2=1/(1-v_0^2/c^2)$, conformément à la formule du tableau.}
+
+\video{00:15:44}La grandeur $x^2+y^2+z^2-c^2t^2$ ne dépend donc pas du référentiel. Les coordonnées sont ici cartésiennes, pour l'espace comme pour le temps : la différence entre deux dates correspond à la durée. La forme de la transformation de Lorentz porte ainsi en elle une propriété remarquable : cette combinaison des coordonnées est invariante. C'est elle que l'on appelle \emph{intervalle d'espace-temps}.
+
+\video{00:17:08}On y reconnaît deux parties. La première, $x^2+y^2+z^2$, n'est autre que le carré de la distance spatiale entre les événements $\evO$ et $\evE$ ; la seconde fait intervenir leur distance temporelle :
+\[
+  \text{\og}\,I^2(\evO,\evE)\,\text{\fg}=\underbrace{d^2_{\text{spatiale}}(\evO,\evE)}-c^2\,\underbrace{d^2_{\text{temporelle}}(\evO,\evE)} .
+\]
+Les guillemets portent sur le carré : cette quantité n'est pas nécessairement positive, car le second terme peut être plus grand que le premier. On la note néanmoins comme un carré, parce qu'elle est associée à une forme bilinéaire, introduite plus loin.
+
+\video{00:19:25}Que la distance spatiale entre deux événements dépende du référentiel est une évidence, dès lors qu'ils n'ont pas lieu au même instant. Si l'on monte dans le métro et que l'on en descend à une autre station, la distance entre ces deux événements est, dans le référentiel de Paris, la distance entre les deux stations ; dans le référentiel du wagon, elle est nulle. En revanche, on avait toujours considéré que la durée entre deux événements bien identifiés, par exemple un claquement de doigts ici et un autre à Tokyo une heure plus tard, était la même pour tous. Il n'en est rien : il n'y a pas de temps universel, et $\Delta t$ et $\Delta t'$ diffèrent. Mais ils diffèrent exactement de telle façon que la variation de la distance temporelle compense celle de la distance spatiale.
+
+La situation est donc plus contrainte et plus riche que dans la perspective newtonienne, où la distance spatiale dépend du référentiel sans que rien ne se conserve. Ici, chacune des deux parties dépend du référentiel, mais leur combinaison, non. C'est ce qui permet de dire que l'on a affaire à un espace-temps, entité géométrique dont le statut est indépendant de ce que l'on y appelle espace et temps.
+
+\video{00:22:35}De la même façon, la longueur d'un bâton $AB$ est ce qu'elle est, 12~cm par exemple, tandis que sa longueur dans une certaine direction dépend de la direction choisie. Dans l'espace-temps, la longueur spatiale dépend de ce que l'on appelle espace et la longueur temporelle de ce que l'on appelle temps, mais la longueur spatio-temporelle est ce qu'elle est.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.5,1.4);
+  \draw[thick] (A) to[bend left=8] (B);
+  \draw[thick] (A) to[bend right=8] (B);
+  \draw (A) -- (B);
+  \node at (A) {$\times$};
+  \node at (B) {$\times$};
+  \node[above left] at (A) {$A$};
+  \node[right=2pt] at (B) {$B$};
+  \draw (-2.8,-1.15) -- (-0.1,-0.2);
+\end{tikzpicture}
+\caption{Le bâton $AB$ et une direction quelconque.}
+\end{figure}
+
+\video{00:23:51}Par invariance par translation, le résultat se généralise à deux événements quelconques. Entre $\evE_1$ et $\evE_2$,
+\[
+  \Delta s^2=\underbrace{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-y_1)^2}_{\substack{\downarrow\\ \text{m}}}
+  -\bigl(c\underset{\substack{\downarrow\\ \text{s}}}{t_2}-c\underset{\substack{\downarrow\\ \text{s}}}{t_1}\bigr)^2
+  =\underset{\substack{\uparrow\\ \text{inv. par chgt de réf.}}}{\text{c}^{\text{te}}}
+\]
+où \og constante \fg{} signifie invariant par changement de référentiel.\footnote{NdR : le tableau porte $(z_2-y_1)^2$ ; il faut lire $(z_2-z_1)^2$, comme le professeur le dit.} En coordonnées cartésiennes, les trois premiers termes sont les longueurs dans les directions $x$, $y$ et $z$, et le dernier la longueur dans la direction $t$, qu'il faut multiplier par $c$, qui a la dimension d'une vitesse, parce que les premières sont en mètres et les temps en secondes.
+
+\video{00:25:27}Si le langage commun traite différemment les distances spatiales et temporelles, c'est qu'on ne savait pas qu'il s'agissait de la même chose. Or on peut convertir des secondes en mètres, puisqu'il existe une constante universelle qui a la dimension d'une vitesse. La situation est la même que pour le travail et la quantité de chaleur, avant que Joule ne découvre leur équivalence :
+\[
+  \underset{\substack{\downarrow\\ 1\ \text{J}}}{\underline{\underline{W}}}\;+\;\underset{\substack{\downarrow\\ 1\ \text{cal}\,=\,4{,}18\ldots\ \text{J}}}{\underline{\underline{Q}}}
+\]
+On avait une unité d'énergie mécanique, le joule, et une unité de quantité de chaleur, la calorie, définie comme la quantité de chaleur nécessaire pour élever d'un degré, de 14,5 à 15,5, la température d'un gramme d'eau. Ces deux grandeurs se sont révélées être une seule et même chose, à un facteur de conversion près. De même pour les secondes et les mètres : le facteur de conversion est $c$, et il est universel. Chaque fois qu'intervient un temps, il suffit de le multiplier par $c$ pour obtenir une longueur. Bien souvent, en physique, on supprime même le $c$, ce qui revient à mesurer les distances en secondes-lumière.
+
+\video{00:28:39}L'intervalle entre deux événements est donc une réalité physique. Dans un référentiel $\R$, une partie de cet intervalle est la distance spatiale ; dans un autre référentiel $\R'$, cette distance change, et le temps aussi, mais pas la distance spatio-temporelle. L'espace et le temps ne sont que des directions particulières dans l'ensemble géométrique qu'est l'espace-temps, et changer de référentiel, c'est changer ce que l'on appelle direction de l'espace et direction du temps.
+
+\video{00:29:45}On retrouve par là que, pour donner un sens à des positions dans l'espace, il faut choisir un référentiel. On ne peut pas identifier un point de l'espace sans dire à quel moment, car un point de l'espace d'un référentiel décrit une trajectoire par rapport à un autre référentiel. On ne peut parler d'espace que si on le construit, et il faut pour cela un référentiel. Il n'y a donc ni espace ni temps, comme la déconstruction de ces idées l'avait déjà montré ; mais il y a un espace-temps. Dire que l'on est à tel événement et à tel autre a un sens absolu, et il y a entre les deux une certaine distance d'espace-temps, que l'on peut mesurer en mètres, en années-lumière ou en secondes-lumière, peu importe. En revanche, dire que deux événements sont séparés de tant de secondes ou de tant de mètres n'a pas de réalité physique, pas plus que n'en a la distance entre deux points dans la direction~$x$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node at (0,0.35) {$\times$};
+  \node (P) at (1.8,0) {$\times$};
+  \draw[->] (1.95,-0.12) to[bend right=8] (3.4,-0.2);
+\end{tikzpicture}
+\caption{\douteux{Un point de l'espace d'un référentiel décrit une trajectoire par rapport à un autre.}}
+\end{figure}
+
+\subsection*{3) Genre des intervalles d'espace-temps entre 2 événements distincts}
+
+\video{00:32:48}L'intervalle
+\[
+  \Delta s^2=\underbrace{\Delta x^2+\Delta y^2+\Delta z^2}_{\Delta\vec r^{\,2}}-\Delta(ct)^2
+\]
+peut être positif, nul ou négatif. Comme c'est un invariant, son signe ne dépend pas du référentiel, ce qui permet de classer les intervalles selon leur genre. On suppose implicitement les deux événements distincts : l'intervalle entre un événement et lui-même est trivialement nul.
+
+\subsubsection*{a) Genre espace}
+
+\video{00:34:55}Un intervalle de genre espace est du même genre que s'il n'y avait que de l'espace entre les deux événements. Dire qu'il n'y a que de l'espace entre eux n'a pas de sens absolu, mais il existe au moins un référentiel dans lequel c'est le cas :
+\[
+  \exists\ 1 \text{ référentiel dans lequel les 2 événements ont lieu au même instant}
+  \;\longrightarrow\;\Delta t=0
+\]
+\[
+  \longrightarrow\;\boxed{\Delta s^2=\Delta x^2+\Delta y^2+\Delta z^2=\Delta\vec r^{\,2}}
+  \qquad\qquad \boxed{\Delta s^2>0}
+\]
+Dans ce référentiel, la distance spatio-temporelle est la distance spatiale ordinaire, et l'on retrouve le théorème de Pythagore.
+
+\video{00:36:19}Dans un autre référentiel, ces deux événements peuvent parfaitement ne pas avoir lieu au même instant. Il existe même une infinité de référentiels dans lesquels $\Delta t\neq0$ ; $\Delta\vec r^{\,2}$ change alors aussi, de telle sorte que $\Delta s^2$ ne change pas. Il en résulte qu'\og avoir lieu au même instant \fg{} ne veut rien dire : c'est complètement arbitraire.
+
+\subsubsection*{b) Genre temps}
+
+\video{00:37:24}C'est le cas contraire : il existe un référentiel dans lequel il n'y a que du temps entre les deux événements.
+\[
+  \exists\ 1 \text{ référentiel dans lequel les 2 événements ont lieu au même point}
+  \;\longrightarrow\;\Delta\vec r^{\,2}=0
+\]
+\[
+  \Longrightarrow\;\boxed{\Delta s^2=-c^2\Delta t^2}
+  \qquad\qquad \boxed{\Delta s^2<0}
+\]
+Il s'agit à chaque fois d'un référentiel galiléen, c'est-à-dire matérialisable par un objet physique. Sans cette exigence, l'énoncé ne dirait rien : on peut toujours choisir des coordonnées telles qu'une même ligne de coordonnées passe par deux points quelconques. L'expression de $\Delta s^2$ utilisée ici suppose des coordonnées cartésiennes, construites de façon cohérente sur l'ensemble de l'espace par rapport à un référentiel matérialisable.
+
+\video{00:39:56}Les événements \og entrer dans le métro \fg{} et \og en sortir à une autre station \fg{} sont ainsi séparés par un intervalle de genre temps, puisqu'ils ont lieu au même point dans le référentiel du métro. Dans tout autre référentiel, ils n'ont pas lieu au même point, mais leur intervalle est ce qu'il est : il sera toujours strictement négatif.
+
+\subsubsection*{c) Genre lumière}
+
+\video{00:41:20}C'est le seul cas restant :
+\[
+  \Delta s^2=\Delta\vec r^{\,2}-c^2\Delta t^2=0
+  \qquad\qquad \underline{\underline{\Delta s^2=0}}
+\]
+Il peut paraître troublant : dans l'espace, deux points distincts sont toujours séparés par une distance non nulle, alors qu'ici deux événements distincts ont un intervalle spatio-temporel nul. Il suffit pour cela que
+\[
+  \frac{\Delta\vec r^{\,2}}{\Delta t^2}=c^2 .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node at (0,0) {$\times$};
+  \node[below left] at (0,0) {$\evE_1$};
+  \node at (1.6,1.2) {$\times$};
+  \node[above right] at (1.6,1.2) {$\evE_2$};
+\end{tikzpicture}
+\caption{Deux événements distincts séparés par un intervalle de genre lumière.}
+\end{figure}
+
+\video{00:43:03}Pour qu'un corps passe du premier événement au second, il doit donc aller à la vitesse de la lumière, ce qui est impossible pour un corps massif, mais pas pour un photon. D'où le nom : deux événements séparés par un intervalle de genre lumière peuvent être reliés par un rayon lumineux. Si $\Delta r$ était un peu plus grand que $c\,\Delta t$, il faudrait aller plus vite que $c$ ; s'il était un peu plus petit, un photon ne pourrait pas non plus relier les deux événements, puisqu'il va à la vitesse $c$ dans tous les référentiels.
+
+\video{00:43:57}L'intervalle étant invariant, cette relation est vraie dans tous les référentiels : la vitesse $c$ est elle aussi invariante par changement de référentiel. L'invariance de $c$ et celle de l'intervalle sont liées, sans que l'une serve à justifier l'autre : c'est la même transformation de Lorentz qui donne les deux. En elle est écrite la structure de l'espace-temps, avec des distances spatio-temporelles invariantes dont on peut choisir arbitrairement ce qui en est la partie spatiale et la partie temporelle.
+
+\subsection*{4) L'espace-temps de Minkowski (1908)}
+
+\video{00:46:32}L'espace-temps révélé par la transformation de Lorentz a une structure géométrique fondée sur l'intervalle : c'est une entité géométrique munie d'une notion de distance. Comme l'espace euclidien, c'est un espace affine ; il est à quatre dimensions, mais la manière dont on y définit les distances n'est pas la façon euclidienne : au lieu de $dx^2+dy^2+dz^2+c^2dt^2$, on a $-c^2dt^2$ pour le dernier terme.
+
+\video{00:48:17}L'article d'Einstein sur la relativité date de 1905 ; c'est Minkowski qui, en 1908, a compris le plus profondément que la relativité révèle l'existence d'un espace-temps doté d'une structure géométrique bien particulière, dont tous les effets de la physique relativiste sont des conséquences. Il ne s'agit pas seulement de mettre ensemble l'espace et le temps, avec une transformation un peu spéciale qui sauve l'invariance des lois de Maxwell, mais de découvrir une entité que l'on n'avait jamais imaginée.
+
+\video{00:49:32}Mêler une direction d'espace et une direction temporelle en un tout dans lequel on peut faire des rotations est quelque chose de très fort. On peut représenter sur un diagramme la position en fonction de la température, mais cela ne fait pas un espace : il n'y a pas de solidarité entre les deux directions, et l'on ne peut pas pivoter en transformant de la longueur en température. Dans l'espace-temps, on peut changer de la distance spatiale en durée, l'intervalle restant constant, de même qu'une rotation change les distances dans les directions $x$ et $y$ sans changer la distance entre les points.
+
+\subsubsection*{a) Structure mathématique}
+
+\video{00:51:03}L'espace-temps de Minkowski est défini par :
+\[
+  \text{espace affine : }\ \underset{\substack{\downarrow\\ \text{événements}}}{\text{ensemble de points}}
+  \ \ \textbf{ET}\ \ \underline{\underline{\text{espace vectoriel } \mathbb{R}^4}}
+  \ \ \textbf{ET}\ \ \text{pseudo-métrique minkowskienne.}
+\]
+Les points sont les événements de la réalité physique. On parle de \emph{pseudo}-métrique, d'où l'on tire une pseudo-norme, parce que l'intervalle peut être négatif.
+
+\video{00:52:36}La structure affine signifie que, si l'on se donne un point $A$ et un vecteur $\vec v$, il existe un unique point $B$ tel que $\overrightarrow{AB}=\vec v$, et que l'on a la relation de Chasles $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node at (-2.6,0.8) {$A,\ \vec v$};
+  \node at (0,0) {$\times$};
+  \node[left=3pt] at (0,0) {$A$};
+  \draw[->,thick] (0,0) -- (1.2,1.25) node[right] {$B$};
+  \node at (2.7,0.3) {$\overrightarrow{AB}=\vec v$};
+\end{tikzpicture}
+\caption{Espace affine : un point et un vecteur déterminent un unique point.}
+\end{figure}
+
+Jusque-là, rien ne distingue cet espace d'un espace euclidien à quatre dimensions, dont la distance serait donnée par $\Delta x^2+\Delta y^2+\Delta z^2+c^2\Delta t^2$. Mais ce n'est pas le cas\footnote{NdR : le membre de droite est homogène au carré d'une longueur ; il faut lire $d^2$ au lieu de $d$.} :
+\[
+  d\bigl((x_1,y_1,z_1,t_1),(x_2,y_2,z_2,t_2)\bigr)=\Delta x^2+\Delta y^2+\Delta z^2-c^2\Delta t^2 .
+\]
+\noindent C'est cette expression qui définit la pseudo-métrique minkowskienne, détaillée au~c).
+
+\subsubsection*{b) Quadrivecteur}
+
+\video{00:54:18}Un élément de l'espace vectoriel en question est appelé \og \emph{quadrivecteur} \fg. On le note souvent avec deux flèches : $\qv{v}$. Il se distingue des vecteurs à trois dimensions, ou vecteurs spatiaux, que l'on ne peut définir qu'après avoir choisi un référentiel, alors que le quadrivecteur existe dans l'absolu. Il a quatre composantes : trois composantes spatiales, relatives à l'espace construit dans le référentiel en question, et une composante temporelle. Ces composantes ne sont que des coordonnées, qui varient si l'on change d'orientation.
+
+\subsubsection*{c) Pseudo-métrique}
+
+\video{00:55:42}Le nom de métrique suggère un lien avec la mesure des distances. C'est simplement une forme bilinéaire, qui à deux vecteurs associe un nombre censé représenter une longueur.
+
+\medskip
+\noindent\underline{Déf.} \emph{Métrique} sur un espace vectoriel $\mathcal{E}$ : application bilinéaire
+\[
+  \begin{aligned}
+    g:\ \mathcal{E}\times\mathcal{E}&\longrightarrow\mathbb{R}\\
+    (a,b)&\longmapsto g(a,b)
+  \end{aligned}
+\]
+symétrique, définie, positive :
+\begin{itemize}
+  \item symétrique : $\forall a,b\quad g(a,b)=g(b,a)$ ;
+  \item positive : $\forall a\quad g(a,a)\geq0$ ;
+  \item définie : si $g(a,a)=0$, alors $a=0$.
+\end{itemize}
+
+\video{00:58:00}La situation est ici tout à fait générale, d'où l'absence de flèches sur $a$ et $b$. Il s'agit tout simplement d'un produit scalaire ; bilinéaire signifie linéaire par rapport à chacune des deux variables. Le caractère défini signifie que tous les vecteurs ont une norme non nulle, sauf le vecteur nul. À la métrique est en effet associée une norme,
+\[
+  \longrightarrow\ \|a\|^2=g(a,a),
+\]
+qui doit vérifier les propriétés d'une norme, essentiellement l'inégalité triangulaire.
+
+\video{01:00:06}Dans l'espace-temps, les deux dernières propriétés ne sont pas toujours vraies, puisque certains vecteurs ont une norme négative. On parle alors de \emph{pseudo-métrique} : l'application est toujours bilinéaire et symétrique, mais n'a pas forcément les deux dernières propriétés. Rien n'empêche de considérer malgré tout
+\[
+  \longrightarrow\ \text{pseudo-norme}\qquad g(a,a)=\text{\og}\,\|a\|\,\text{\fg}^{\douteux{2}}
+\]
+mais on ne peut pas en faire tout ce que l'on fait avec une norme ; en particulier, un vecteur de pseudo-norme nulle n'est pas nécessairement nul.
+
+\video{01:03:06}C'est une nouveauté par rapport à l'espace euclidien, où la norme de tout vecteur est positive, et nulle uniquement pour le vecteur nul. Dans l'espace-temps, il y a trois types de vecteurs différents : de genre espace si leur norme est positive, de genre temps si elle est négative, de genre lumière si elle est nulle sans qu'ils soient nuls eux-mêmes.
+
+\video{01:03:58}La métrique de Minkowski est notée $\eta$ par habitude. Pour deux quadrivecteurs, dont la dernière coordonnée est prise égale à $ct$ par homogénéité,
+\[
+  \left.
+  \begin{aligned}
+    \qv{r}_1&=(x_1,y_1,z_1,ct_1)\\
+    \qv{r}_2&=(x_2,y_2,z_2,ct_2)
+  \end{aligned}
+  \right\}
+  \ \Longrightarrow\
+  \eta(\qv{r}_1,\qv{r}_2)=x_1x_2+y_1y_2+z_1z_2-ct_1\,ct_2 .
+\]
+C'est le produit scalaire de deux vecteurs, avec un signe moins sur la dernière coordonnée. En physique, on pose souvent $c=1$ : ce n'est qu'un facteur de conversion, et il suffit de changer les unités.
+
+\subsubsection*{d) Convention et notation}
+
+\video{01:06:02}La convention adoptée ici, que tout le monde ne suit pas, consiste à mettre en premier la coordonnée temporelle, puis les coordonnées spatiales dans un ordre qui forme un trièdre direct, et à garder le signe plus pour les coordonnées spatiales et le signe moins pour la coordonnée temporelle :
+\[
+  \qv{r}=(ct,x,y,z),\qquad
+  \|\qv{r}\|_p^2=-(ct)^2+x^2+y^2+z^2 ,
+\]
+où l'indice $p$ rappelle qu'il s'agit d'une pseudo-norme. C'est la quantité conservée. Par convention également, la double flèche indique un quadrivecteur, la flèche simple étant réservée aux vecteurs spatiaux.
+
+\video{01:06:24}Selon les livres et les articles, la coordonnée temporelle peut être placée en quatrième position, ou le signe plus mis sur le temps et le signe moins sur l'espace. Dans ce dernier cas, ce sont les intervalles négatifs qui sont de genre espace et les positifs qui sont de genre temps. Il ne faut donc pas apprendre par cœur que \og positif \fg{} veut dire genre espace : le genre espace est celui qui est comme s'il n'y avait que de l'espace, le genre temps celui qui est comme s'il n'y avait que du temps.
+
+\video{01:08:48}La transformation de Lorentz n'a fourni que la pseudo-norme, qui est conservée. Cela impose-t-il la forme du produit scalaire ? Une forme bilinéaire donne évidemment la norme, mais l'inverse est vrai aussi. Par linéarité,
+\[
+  g(a+b,a+b)=g(a,a)+g(a,b)+g(b,a)+g(b,b),
+\]
+et, par symétrie\footnote{NdR : au tableau, l'exposant du deuxième terme est à l'intérieur des barres ; il faut lire $\|a\|^2$.},
+\[
+  \underline{\underline{g(a,b)=\frac12\left(\|a+b\|^2-\|a^2\|-\|b\|^2\right)}} .
+\]
+\noindent Connaître la norme, c'est donc connaître le produit scalaire, et celui-ci est le seul possible. Plusieurs conventions existent, mais la réalité physique sous-jacente est la même.
+
+\video{01:12:05}Dans l'espace vectoriel $\mathbb{R}^4$, muni de cette pseudo-norme, on peut choisir la base que l'on veut. On prend une base \emph{pseudo-orthonormée}
+\[
+  \text{base pseudo-orthonormée}\quad(\qv{e}_0,\qv{e}_1,\qv{e}_2,\qv{e}_3),
+\]
+c'est-à-dire orthonormée pour une pseudo-norme : on ne peut pas imposer que tous les vecteurs soient de norme $1$, puisque certains ont une norme négative. Ils sont de norme $+1$ ou $-1$ suivant leur genre, et tous orthogonaux entre eux. Les indices vont de $0$ à $3$ plutôt que de $1$ à $4$ : l'espace reste $1,2,3$, comme d'habitude, et le temps est $0$. Cela présente l'avantage que, si l'on veut travailler avec plus de dimensions, on ajoute une quatrième, une cinquième dimension, mais le $0$ reste $0$ : il n'y a qu'un temps.
+
+\video{01:14:24}Tout quadrivecteur se développe sur cette base\footnote{NdR : au tableau, les vecteurs de base portent une flèche simple dans la somme ; ce sont les mêmes quadrivecteurs $\qv{e}_i$.} :
+\[
+  \qv{r}=r^0\,\qv{e}_0+r^1\,\qv{e}_1+r^2\,\qv{e}_2+r^3\,\qv{e}_3
+  =\sum_{i=0}^{3}r^i\,\vec e_i=r^i\,\qv{e}_i
+  \qquad\text{(convention d'Einstein)}
+\]
+\[
+  \qv{r}\;\longrightarrow\;\begin{pmatrix}r^0\\ r^1\\ r^2\\ r^3\end{pmatrix}
+  \;\longrightarrow\;\boxed{\text{coordonnées contravariantes}}
+\]
+\noindent Les exposants ne sont pas des puissances : $r^2$ n'est pas \og $r$ au carré \fg, c'est un indice. Les vecteurs de base étant numérotés en bas, on place l'indice des coordonnées en haut pour pouvoir appliquer la convention suivante.
+
+\video{01:16:26}La \emph{convention d'Einstein} consiste à ne pas écrire le signe somme : lorsqu'un même indice non spécifié figure une fois en haut et une fois en bas, la somme est sous-entendue. Si l'indice est un nombre, il est ce qu'il est : $r^1\qv{e}_1$ désigne ce seul terme, et $r^2\qv{e}_2$ cet autre. Il n'y a là aucun mystère, seulement une façon d'éviter d'écrire des sommes partout.
+
+\video{01:17:57}Avec ces notations, la forme bilinéaire $\eta$, pseudo-métrique de Minkowski, s'écrit
+\begin{align*}
+  \eta(\qv{r}_1,\qv{r}_2)
+  &=-r_1^0r_2^0+r_1^1r_2^1+r_1^2r_2^2+r_1^3r_2^3\\[4pt]
+  &=\underbrace{\bigl[r_2^0,\,r_2^1,\,r_2^2,\,r_2^3\bigr]}_{\text{\og}\,{}^t\qv{r}_2\,\text{\fg}}
+  \underbrace{\begin{bmatrix}-1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}}_{\substack{\text{matrice représentant }\eta\\ \text{pour la base choisie}}}
+  \begin{bmatrix}r_1^0\\ r_1^1\\ r_1^2\\ r_1^3\end{bmatrix}.
+\end{align*}
+Le premier vecteur est sous forme de colonne ; le second, transposé, sous forme de ligne : c'est le \emph{bra} associé au \emph{ket}. En notant $[\eta]$ la matrice de $\eta$,
+\[
+  \boxed{\eta(\qv{r}_1,\qv{r}_2)=\text{\og}\,{}^t\qv{r}_2\,\text{\fg}\;[\eta]\;\qv{r}_1}
+\]
+soit une matrice ligne, une matrice carrée et une matrice colonne. L'ordre des deux vecteurs importe peu, puisque $\eta$ est symétrique. La structure de l'espace-temps est tout entière dans cette matrice.
+
+\video{01:23:28}Les nombres de cette matrice dépendent du choix de la base. Si l'on remplace $\qv{e}_1$ par $4\,\qv{e}_1$, la base n'est plus orthonormée et la coordonnée $r^1$ de chaque vecteur devient le quart de ce qu'elle était ; pour que le produit scalaire garde la même valeur, le coefficient correspondant de la matrice doit valoir $16$. Plus généralement, multiplier un vecteur de base par $\alpha$ divise la coordonnée par $\alpha$ et fait apparaître $\alpha^2$ dans la matrice. Or $\alpha^2$ est positif, quel que soit le signe de $\alpha$ : un coefficient positif reste positif, un coefficient négatif reste négatif.
+
+\video{01:25:07}Lorsque la matrice est diagonale, c'est-à-dire dans une base orthogonale, même non orthonormée, le nombre de signes moins et de signes plus est donc toujours le même. C'est ce que l'on appelle la signature de la métrique. Dans la convention adoptée,
+\[
+  \text{signature de la métrique}\equiv(-,+,+,+).
+\]
+Avec l'autre convention, on aurait $(+,-,-,-)$, et l'on pourrait même glisser le temps entre $y$ et $z$. Ce qui ne dépend de personne, c'est qu'il y a un signe d'une sorte et trois de l'autre : telle est la structure de l'espace-temps de Minkowski.
+
+\video{01:27:22}Les coordonnées $r^i$ sont dites \emph{contravariantes} parce que, si l'on multiplie un vecteur de base par $4$, il faut diviser la coordonnée par $4$ pour obtenir le même vecteur : elle varie à l'inverse. Les coordonnées \emph{covariantes} sont celles des formes linéaires associées aux vecteurs, dans la base duale ; au contraire des précédentes, elles sont multipliées par $4$ lorsque le vecteur de base l'est. On passe des unes aux autres en passant du \emph{ket} au \emph{bra} : indice en haut pour les coordonnées covariantes, indice en bas pour les coordonnées contravariantes.\footnote{NdR : c'est l'inverse. Les coordonnées contravariantes portent l'indice en haut ($r^i$), comme au tableau, et les coordonnées covariantes l'indice en bas.}
+
+\video{01:29:55}En notation d'Einstein, le produit scalaire s'écrit simplement
+\[
+  \boxed{\qv{r}_1\cdot\qv{r}_2=\eta_{\mu\nu}\,r_1^\mu\,r_2^\nu}
+  =\sum_{\mu=0}^{3}\sum_{\nu=0}^{3}\eta_{\mu\nu}\,r_1^\mu\,r_2^\nu ,
+\]
+où $\eta_{\mu\nu}$ est la matrice $\eta$. Par convention, on emploie des lettres grecques lorsque l'indice va de $0$ à $3$, et l'on réserve plutôt les lettres latines \douteux{aux indices spatiaux}.
+
+\video{01:30:38}Cette écriture est vraie dans toutes les bases, y compris non orthonormées. Dans une base orthonormée, la matrice ne contient que des zéros hors de la diagonale et le développement est facile ; si l'on mélange les vecteurs de base, des termes non diagonaux apparaissent et les sommes explicites deviennent vite pénibles, alors que l'expression $\eta_{\mu\nu}r_1^\mu r_2^\nu$ reste la même. On applique une forme bilinéaire à deux vecteurs, indépendamment du système de coordonnées. Ce genre de raccourci servira surtout en relativité générale, ou en mécanique analytique.
+
+\video{01:33:15}En résumé, la transformation de Lorentz, conséquence des propriétés de l'espace-temps, porte en elle une structure à quatre dimensions, trois d'espace et une de temps, définie par un produit scalaire qu'elle impose : la pseudo-métrique de Minkowski $\eta$. Elle prend la forme diagonale ci-dessus lorsque l'on choisit une base orthonormée de la partie spatiale et un vecteur normé dans la direction temporelle.
+
+\video{01:34:29}Si l'on change de coordonnées par une transformation de Lorentz spéciale, en gardant les mêmes axes, on obtient de nouveaux $x'$, $y'$, $z'$, $t'$, donc de nouveaux vecteurs de base, puisque ce n'est plus le même espace ni le même temps :
+\[
+  \bigl(\underset{\substack{\downarrow\\ \text{temps}}}{\qv{e}_0{}'},\;\underbrace{\qv{e}_1{}',\;\qv{e}_2{}',\;\qv{e}_3{}'}_{\text{B.O.N. espace}}\bigr).
+\]
+Ce n'est qu'une autre façon d'orienter la base dans l'espace-temps, et la métrique s'écrit toujours de la même manière.
+
+\video{01:34:57}Rien n'empêche de faire ensuite, dans l'espace d'arrivée, une rotation, qui mélange les $x$ et les $y$ par
+\[
+  \begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix} ;
+\]
+on peut alors avoir des $\cos\theta$, etc., dans la matrice de la métrique, qui dépend du système de coordonnées.\footnote{NdR : une rotation des axes spatiaux transforme une base orthonormée de l'espace en une base orthonormée et laisse donc inchangée la matrice de $\eta$. Le professeur se reprend d'ailleurs aussitôt (\vlien{01:35:25}).} Si l'on choisit des coordonnées non cartésiennes, en particulier non orthonormées, apparaissent des termes non diagonaux. Cela n'a pas d'importance : la métrique reste la même fonction, qui à deux vecteurs associe un nombre. Il en va comme d'un opérateur, qui est ce qu'il est et qu'un tableau de nombres représente dans une base donnée.
+
+\section*{III -- Géométrie de l'espace-temps}
+\subsection*{1) Diagrammes d'espace-temps}
+
+\video{01:37:07}Un diagramme d'espace-temps est simplement un diagramme qui représente l'espace et le temps. Comme il y a quatre dimensions et qu'une feuille ou un tableau n'en a que deux, on supprime en général deux dimensions spatiales : on ne garde que $x$ et la dimension temporelle, portée sous la forme $ct$ pour que les deux axes aient la même dimension. On pourrait ajouter un axe $y$ en perspective.
+
+\video{01:37:44}On appelle \og \emph{ligne d'univers} \fg{} d'un point matériel sa trajectoire dans l'espace-temps, c'est-à-dire l'ensemble des positions qu'il y occupe. Une fois l'espace et le temps construits par rapport à un certain référentiel, le point matériel est à la coordonnée $x$ (ou $x,y,z$) à l'instant $t$, puis ailleurs un instant plus tard, et ainsi de suite : la ligne d'univers est la ligne qu'il trace dans l'espace des événements.
+
+\video{01:39:41}La vitesse d'un corps ne peut pas dépasser celle de la lumière, et cela restreint les lignes d'univers possibles. Dans le référentiel $\R$,
+\[
+  v_{\R}=\frac{\Delta x}{\Delta t},\qquad \frac{v}{c}=\frac{\Delta x}{\Delta ct} ,
+\]
+de sorte que $v/c$ mesure l'inclinaison de la ligne d'univers : le décalage en $x$ divisé par le décalage en $ct$. On note systématiquement
+\[
+  \beta=\frac{v}{c} ,
+\]
+ce qui évite de traîner des $c$, simples facteurs de conversion, et revient à poser $c=1$.
+
+\video{01:41:21}Si $\beta=0$, le corps reste à la même coordonnée au cours du temps ; plus $\beta$ augmente, plus il parcourt de chemin en $x$ en un temps donné. Mais, puisqu'il s'agit d'un corps physique,
+\[
+  v<c,\qquad \frac{\Delta x}{\Delta t}<c,\qquad \frac{\Delta x}{\Delta ct}<1 ,
+\]
+et l'inclinaison a donc une limite absolue, qui est de $45$ degrés si l'on prend la même échelle sur les deux axes. En chaque point, la ligne d'univers est ainsi contrainte de rester à l'intérieur d'un cône, comme on le voit en rajoutant une dimension $y$ : le corps peut aller dans n'importe quelle direction jusqu'à la vitesse $c$, mais pas plus.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+    univers/.style={green!55!black,very thick}]
+  % axes
+  \draw[->] (0,-0.3) -- (0,4.9) node[left] {$ct$};
+  \draw[->] (-0.5,0) -- (4.9,0) node[below] {$x$};
+  \draw[->] (0,0) -- (-1.1,-0.75) node[left] {$y$};
+  \node[below right] at (0,0) {$O$};
+  \draw (1.7,0.1) -- (1.7,-0.1) node[below] {$x$};
+  \draw (0.1,1.2) -- (-0.1,1.2) node[left] {$t$};
+  % premier événement et ligne d'univers
+  \coordinate (P) at (1.7,1.2);
+  \coordinate (S) at (1.7,3.1);
+  \coordinate (T) at (2.45,5.2);
+  \node at (P) {$\ast$};
+  \draw[thick,->] (P) .. controls (2.15,1.75) and (1.95,2.1) .. (1.78,2.5) -- (1.73,2.75);
+  \draw[thick] (1.73,2.75) -- (S);
+  % cône de lumière en S
+  \draw (S) -- ++(-2.5,2.5);
+  \draw[blue!60!cyan,thick] (S) -- ++(2.5,2.5) coordinate (Cd);
+  \draw[gray] (1.7,5.6) ellipse (2.5 and 0.42);
+  \draw[gray] (S) -- ++(0,2.2);
+  \draw[gray] (S) -- ++(-0.3,1.1);
+  \draw[gray] (S) -- ++(-0.65,1);
+  \draw[gray] (S) -- ++(0.3,1);
+  % ligne d'univers
+  \draw[univers,->] (S) .. controls (2.35,3.9) and (2.5,4.2) .. (2.46,4.8);
+  \draw[univers] (2.46,4.8) -- (T);
+  \draw[univers,->] (T) .. controls (2.95,5.95) and (2.8,6.3) .. (2.75,6.9);
+  \draw[univers] (2.75,6.9) -- (2.78,7.3);
+  % second cône
+  \draw (T) -- ++(-1.5,1.5);
+  \draw (T) -- ++(1.5,1.5);
+  % Delta x, Delta ct
+  \draw (S) -- ++(0.55,0) node[midway,below=1pt] {\footnotesize$\Delta x$}
+        -- ++(0,0.72) node[pos=0.25,right] {\footnotesize$\Delta ct$};
+  % légende
+  \draw[->] ($(S)!0.8!(Cd)$) -- ++(1.1,0) node[right] {cône de lumière};
+\end{tikzpicture}
+\caption{Ligne d'univers d'un point matériel, à l'intérieur du cône de lumière en chacun de ses points.}
+\end{figure}
+
+\video{01:43:14}La ligne d'univers a en outre une orientation : le temps s'écoule, sans que personne sache ce que cela veut dire, et les événements sont ordonnés de sorte que le futur fait suite au passé. Cette orientation définit une structure causale sur l'espace-temps.
+
+\video{01:43:54}Ce cône est appelé \emph{cône de lumière}, parce qu'il est formé par les trajectoires des photons émis à cet instant dans toutes les directions. Soit un événement $\evE$, à la position $x$ et à l'instant $t$, d'où l'on envoie de la lumière dans toutes les directions, c'est-à-dire vers la droite et vers la gauche si l'on ne considère qu'une dimension spatiale. Les événements par lesquels passe chacun de ces photons forment sa ligne d'univers, de pente $1$ si l'on prend les mêmes unités sur $x$ et sur $ct$ ; avec une dimension de plus, ces lignes dessinent un cône. C'est le cône de lumière \emph{futur}.
+
+\video{01:46:06}Le cône de lumière \emph{passé} est l'ensemble de tous les points que peut occuper un photon qui passe par l'événement $\evE$, c'est-à-dire qui arrive en ce point à cet instant.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+  \coordinate (E) at (0,0);
+  \coordinate (F) at (1.35,2.34);
+  % futur de E
+  \fill[green!35] (E) -- (-3,3) .. controls (-1.6,3.5) and (1.6,3.5) .. (3,3) -- cycle;
+  \node[green!40!black] at (-0.7,2.5) {FUTUR de $\evE$};
+  % cône
+  \draw[gray] (0,3.1) ellipse (3.1 and 0.45);
+  \draw[green!50!black,thick,->] (E) -- (3,3);
+  \draw[green!50!black,thick,->] (E) -- (-3,3);
+  \draw[blue!60!cyan,thick] (E) -- (-3,-3);
+  \draw[blue!60!cyan,thick] (E) -- (3,-3);
+  % axes de R
+  \draw[->] (-3.9,-1.7) -- (2.9,-1.7) node[below] {$x$};
+  \draw[->,green!60!black,thick] (-2.2,-2.3) -- (-2.2,3.9);
+  \node[left] at (-2.25,3.85) {$ct$};
+  % axes de R'
+  \draw[->,red!75!black,very thick] (E) -- (2.5,4.33) node[right] {$ct'$};
+  \draw[->,blue!50!gray,thick] (E) -- (4.33,2.5) node[right] {$x'$};
+  % ligne d'univers non droite de E à F
+  \draw[gray,thick] (E) .. controls (1.0,1.1) and (1.25,1.5) .. (F);
+  % directions d'émission
+  \draw[->,red!60] (0.95,0) -- (1.6,0);
+  \draw[->,red!60] (-0.75,0) -- (-1.4,0);
+  % événements
+  \node at (E) {$\times$};
+  \node[right=5pt] at (0.05,-0.05) {$\evE$};
+  \node at (F) {$\times$};
+  \node[above left] at (F) {$\evF$};
+  % légendes
+  \draw[->] (2.75,2.7) to[bend left=12] (4.3,3.3) node[right,align=left] {cône de lumière\\ futur};
+  \draw[->] (1.2,-1.1) to[bend left=18] (3.6,-0.8) node[right,align=left] {cône de lumière\\ passé};
+\end{tikzpicture}
+\caption{Cônes de lumière futur et passé de l'événement $\evE$, futur de $\evE$, et axes $ct'$ et $x'$.}
+\end{figure}
+
+\video{01:46:45}Le cône de lumière est l'une des trois régions que l'on peut définir ; en voici une autre.
+
+\begin{itemize}
+  \item \textbf{FUTUR de l'événement $\evE$}
+  \[
+    \longrightarrow\ \text{tous les événements } \evF\ \text{ tels que } I(\evE,\evF)\ \text{ est de genre temps, avec } t_{\evF}>t_{\evE}.
+  \]
+\end{itemize}
+
+\video{01:48:11}Dire que c'est le futur a le sens suivant : pour tout événement $\evF$ de cette région, il existe un référentiel dans lequel $\evF$ a lieu au même point que $\evE$, simplement plus tard. C'est le référentiel d'un corps dont la ligne d'univers relie $\evE$ à $\evF$, ce qui est parfaitement possible puisque cette ligne est à l'intérieur du cône de lumière. Pour ce corps, les deux événements ont lieu là où il est, donc au même point : il n'y a entre eux que du temps, et la longueur $\evE\evF$ est le temps écoulé dans son référentiel.
+
+\video{01:49:57}\og Le même point de l'espace \fg{} ne veut rien dire, puisque cela dépend du référentiel ; le même point de l'espace-temps, en revanche, a un sens : c'est un événement. Ici, $\evE$ et $\evF$ sont deux événements distincts, qui ont lieu au même point dans un certain référentiel et pas dans un autre. De même, $\evE$ et un événement situé sur son cône de lumière ne sont pas le même événement, bien que leur distance spatio-temporelle soit nulle : $\Delta\vec r^{\,2}-c^2\Delta t^2=0$ n'implique pas que le vecteur soit nul, puisque l'on a affaire à une pseudo-métrique.
+
+\video{01:51:30}Dans les coordonnées $x$ et $ct$, construction arbitraire d'un espace et d'un temps relative à un certain référentiel, le corps qui va de $\evE$ à $\evF$ s'est déplacé. Mais, pour lui, il est toujours là où il est : dans son référentiel, il ne se déplace pas dans l'espace, il ne se déplace que dans le temps. Sa ligne d'univers est donc l'axe du temps de son référentiel, l'axe $ct'$, tout aussi valable que l'axe $ct$ du premier.
+
+\video{01:52:57}Demander quelle est la direction du temps dans l'espace-temps n'a pas plus de sens que demander quelle est la direction $x$ dans l'espace : chaque référentiel a la sienne. La direction du temps est la direction dans laquelle on se déplace dans l'espace-temps quand on ne se déplace pas dans l'espace.
+
+\video{01:53:52}Il en va de même si la ligne d'univers n'est pas droite, c'est-à-dire si le corps est accéléré ou freiné. Son référentiel n'est alors pas galiléen, mais il reste toujours, pour lui, au même point, et son temps évolue : le temps s'écoule le long de la ligne d'univers d'un corps. La longueur de cette ligne dans l'espace-temps, parcourue petit bout par petit bout, est l'intervalle de temps qu'il a vécu. Entre deux mêmes événements, on peut aller en ligne droite, ou bien aller d'abord plus vite puis ralentir, ou encore s'écarter davantage, sans aller trop loin, faute de quoi on ne pourrait plus revenir à temps, même à la vitesse de la lumière. Selon la trajectoire empruntée, on ne vit pas la même durée, simplement parce que la longueur de la trajectoire n'est pas la même.
+
+\video{01:55:32}Quant à l'axe $x'$, c'est le symétrique de l'axe $ct'$ par rapport à la ligne d'univers de la lumière : l'axe $x'$ a pour pente $\beta$ et l'axe $ct'$ a pour pente $1/\beta$. Ce point sera repris à la séance suivante.
+
+\end{document}

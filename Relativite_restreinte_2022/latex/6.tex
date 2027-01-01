@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/jbgXYUkCj6s?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/jbgXYUkCj6s}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+% --- Notations du tableau
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\evt}[1]{\mathbb{#1}}                          % événement (lettre à double barre)
+\newcommand{\quadri}[1]{\overset{\Longrightarrow}{#1}}     % quadrivecteur (double flèche)
+\newcommand{\pnorme}[1]{\text{``}\bigl\|\quadri{#1}\bigr\|\text{''}^{\,2}} % pseudo-norme au carré
+\newcommand{\colonne}[1]{\text{\scriptsize$\begin{pmatrix}#1\end{pmatrix}$}}         % coordonnées dans un schéma
+% --- Couleurs et styles des schémas
+\definecolor{cjaune}{rgb}{0.70,0.56,0.00}
+\definecolor{crouge}{rgb}{0.80,0.16,0.20}
+\definecolor{cbleu}{rgb}{0.05,0.45,0.72}
+\definecolor{cviolet}{rgb}{0.45,0.28,0.68}
+\definecolor{cvert}{rgb}{0.30,0.52,0.10}
+\definecolor{cgris}{rgb}{0.55,0.55,0.55}
+\definecolor{cfond}{rgb}{0.86,0.93,0.98}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  axe/.style={->,semithick},
+  pt/.style={circle,fill,inner sep=1.3pt},
+  every node/.append style={font=\small}
+}
+
+\title{Relativité restreinte (2022) --- Séance 6}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{III\quad Géométrie de l'espace-temps}
+
+\subsection*{1) Diagrammes d'espace-temps (diagrammes de Minkowski)}
+
+\video{00:00:52}Le diagramme d'espace-temps s'appelle aussi \textbf{diagramme de Minkowski}. La convention générale est de porter le temps verticalement et l'espace horizontalement. En perspective, on peut représenter deux dimensions spatiales (figure~\ref{fig:persp}) ; trois, c'est exclu. Le plus souvent on se limite à une seule, parce que c'est plus simple, et parce que l'espace construit sur un référentiel garde ses propriétés euclidiennes standard, avec l'invariance par rotation et par translation. Ce qui se passe sur l'espace est clair ; ce qui se passe sur le temps aussi, puisque c'est une droite euclidienne en un sens trivial. C'est la correspondance entre l'espace et le temps qui est spécifique.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[semithick] (-2.3,-0.7) -- (-0.8,0.9) -- (3.3,0.5);
+  \draw[semithick] (-2.3,-0.7) -- (1.6,-1.1) -- (3.5,0.2);
+  \draw[axe] (0,0) -- (0,2.5) node[above] {$ct$};
+  \draw[->] (0,0) -- (1,-0.2) node[below] {$x$};
+  \draw[->] (0,0) -- (0.8,0.32) node[right] {$y$};
+\end{tikzpicture}
+\caption{Diagramme d'espace-temps avec deux dimensions spatiales.}
+\label{fig:persp}
+\end{figure}
+
+\video{00:01:57}Avec les conventions adoptées, l'intervalle d'espace-temps s'écrit
+\[
+\boxed{\,ds^2 = -c^2dt^2 + dx^2 + dy^2 + dz^2\,}
+\]
+C'est la pseudo-norme au carré d'un quadrivecteur, c'est-à-dire d'un vecteur de l'espace à quatre dimensions. Il est naturel de multiplier la première composante par $c$, de sorte que toutes les composantes aient la même dimension, celle d'une longueur :
+\[
+\left(\begin{array}{c} c\,dt\\ dx\\ dy\\ dz\end{array}\right)
+\begin{array}{l}
+\bigr\}\ \text{temps}\\[2pt]
+\left.\rule{0pt}{5.2ex}\right\}\ \text{espace}
+\end{array}
+\]
+La constante $c$ établit la conversion entre les secondes et les mètres. On suppose souvent ensuite que $c=1$, c'est-à-dire qu'on choisit des unités de temps et d'espace qui réalisent cette égalité ; pour démarrer, il vaut mieux garder le $c$ explicitement.
+
+\video{00:03:19}Ce n'est pas une vraie norme, car $ds^2$ peut parfaitement être négatif : il suffit que $c\,dt$ soit plus grand que la composante spatiale. On pourrait dire que $ds$ est alors imaginaire pur, mais cela n'a pas de signification particulière. Le choix de signe est lui aussi une convention : on pourrait définir $ds'^2$ comme l'opposé de $ds^2$ sans rien changer, chacun des deux pouvant être positif, négatif ou nul. Il n'y a ni bonne ni mauvaise raison de préférer l'un à l'autre.
+
+\video{00:04:20}Appeler « espace » trois des composantes et « temps » l'autre est complètement arbitraire. C'est le point clé : la direction du temps dans l'espace-temps dépend du choix du référentiel.
+
+\video{00:04:47}Avec une seule dimension spatiale, on se heurte immédiatement à un problème : le dessin est fait dans le plan du tableau, qui est euclidien, alors que l'espace à représenter ne l'est pas, à cause du signe moins. Soit (figure~\ref{fig:OAB}) l'événement $\evt{O}$, de coordonnées $(0,0,0,0)$, et l'événement $\evt{A}$, qui a lieu à $t=0$ en $x_A$, avec $y=z=0$. La pseudo-distance entre les deux est donnée par
+\[
+\pnorme{\evt{OA}} = x_A^2 .
+\]
+Soit ensuite l'événement $\evt{B}$, à l'instant $t_B$ et de même abscisse $x_B=x_A$. Par définition,
+\[
+\pnorme{\evt{OB}} = x_A^2 - c^2t_B^2 .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[cjaune,thick] (0,0) -- (1.9,1.9);
+  \draw[cjaune,thick] (0,0) -- (-1.9,1.9);
+  \draw[semithick] (-1.9,0) -- (0,0);
+  \draw[semithick] (0,-1) -- (0,0);
+  \draw[axe,crouge] (0,0) -- (0,2.4) node[above,black] {$ct$};
+  \draw[axe,crouge] (0,0) -- (4.1,0) node[below right,black] {$x$};
+  \draw[->,cbleu,thick] (0,0) -- (1.9,0.75) node[above right] {$\evt{B}$
+     $\colonne{t_B\\ x_B=x_A\\ 0\\ 0}$};
+  \draw[dashed,cgris] (0,0.75) -- (1.9,0.75) -- (1.9,0);
+  \node[left] at (0,0.75) {$t_B$};
+  \draw[crouge,thick] (1.9,-0.08) -- (1.9,0.08);
+  \node[crouge,below] at (1.9,-0.05) {$\evt{A}$ $\colonne{t=0\\ x_A\\ 0\\ 0}$};
+  \node[crouge,below left] at (0,0) {$\evt{O}$ $\colonne{0\\ 0\\ 0\\ 0}$};
+  \draw[cjaune,thick] (3.4,-0.08) -- (3.4,0.08);
+  \node[cjaune,below] at (3.4,-0.05) {$\evt{C}$};
+\end{tikzpicture}
+\caption{Les événements $\evt{O}$, $\evt{A}$, $\evt{B}$ et $\evt{C}$.}
+\label{fig:OAB}
+\end{figure}
+
+\video{00:07:52}L'intervalle d'espace-temps entre $\evt{O}$ et $\evt{B}$ est donc plus petit que l'intervalle entre $\evt{O}$ et $\evt{A}$ : c'est la même chose, moins quelque chose de positif. Sur le dessin, c'est le contraire. Ce n'est pas parce qu'une longueur est plus grande sur le dessin qu'elle est plus grande en vrai. Certaines choses y restent vraies néanmoins : pour un autre point $\evt{C}$, la distance d'espace-temps entre $\evt{O}$ et $\evt{C}$ est effectivement plus grande qu'entre $\evt{O}$ et $\evt{A}$.
+
+\video{00:08:48}Une translation ne change pas la taille d'un vecteur, ni sur le tableau ni dans l'espace-temps, puisque $dt$, $dx$, $dy$ et $dz$ restent les mêmes (figure~\ref{fig:ortho}, à gauche). En revanche, si l'on fait tourner un vecteur sur le tableau par une rotation qui implique l'espace et le temps, sa norme d'espace-temps change. C'est à cela que sont liées la contraction des longueurs et la dilatation des temps. Et faire une rotation dans l'espace-temps, c'est précisément changer de référentiel : changer de référentiel, c'est s'orienter différemment dans l'espace-temps.
+
+\video{00:10:04}Représenter l'espace-temps sur un plan qui n'a pas la même géométrie que lui implique donc que certaines choses ne seront pas correctes, en particulier l'orthogonalité. Les axes $ct$ et $x$ sont orthogonaux, et cela saute aux yeux. Il est moins visible que les deux droites jaunes de la figure~\ref{fig:OAB} ne sont pas orthogonales, et que les deux droites de la figure~\ref{fig:ortho} (à droite) le sont : elles sont orthogonales dans l'espace-temps, mais pas sur le tableau. Les diagrammes de Minkowski sont probablement la meilleure façon de représenter l'espace-temps non euclidien sur un tableau euclidien, à condition de ne pas toujours croire ses yeux.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \begin{scope}
+    \draw[->,cjaune,thick] (0,1.1) -- (0.6,1.7);
+    \draw[->,cjaune,thick] (1.7,1.4) -- (2.3,2.0);
+    \draw[->,cjaune,thick] (2.2,0) -- (2.8,0.6);
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[cjaune,thick] (0,0) -- (1.05,2.1);
+    \draw[cjaune,thick] (0,0) -- (2.1,1.05);
+    \draw[dashed] (0,0) -- (1.6,1.6);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, un même vecteur translaté. À droite, deux droites orthogonales dans l'espace-temps.}
+\label{fig:ortho}
+\end{figure}
+
+\video{00:11:23}Cette forme est retenue parce que c'est cette grandeur, la taille dans l'espace au carré moins la taille dans le temps au carré, qui est invariante par changement de référentiel ; en géométrie euclidienne, ce serait un plus. Si l'on passe de $(x,y,z,t)$ à $(x',y',z',t')$ par la transformation de Lorentz spéciale
+\[
+\left\{
+\begin{aligned}
+x' &= \gamma\,(x - v_0t)\\
+y' &= y\\
+z' &= z\\
+t' &= \gamma\left(t-\frac{v_0}{c^2}\,x\right)
+\end{aligned}
+\right.
+\]
+cette quantité reste la même. C'est la structure de l'espace-temps : on peut y définir une pseudo-norme, qui n'est pas toujours positive et dont la forme traduit une géométrie particulière. Cette géométrie est responsable de tous les effets relativistes que l'on prédit et que l'on constate dans la nature, sans que ses prédictions aient jamais été prises en défaut.
+
+\video{00:13:22}Un corps physique quelconque occupe des positions dans l'espace-temps : il est là où il est au moment où il l'est, puis ailleurs à un nouvel instant. Pour repérer ces positions, il faut des coordonnées spatiales et temporelles, donc un référentiel : un corps solide à partir duquel on construit un espace et un temps. On choisit arbitrairement un référentiel galiléen $\R$, pour que cette construction soit convenable et donne la géométrie de l'espace de Minkowski. Le corps est en $x$ à l'instant $t$, puis ailleurs à l'instant suivant ; il peut bouger, s'arrêter, revenir en arrière. La courbe $x(t)$, ou $t(x)$, ainsi tracée est sa \textbf{ligne d'univers} (figure~\ref{fig:lu}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \node at (-1.8,2.6) {$\underline{\underline{\R}}$};
+  \draw[axe] (0,-0.8) -- (0,3.3) node[left] {$ct$};
+  \draw[axe] (-1.1,0) -- (3.6,0) node[below] {$x$};
+  \draw (0.95,-0.07) -- (0.95,0.07);
+  \draw[cjaune,thick] (0.75,-0.55) -- (3.35,2.65);
+  \node[right] at (2.95,2.0) {$x(t)$};
+  \draw[thick] (1.0,-0.75) .. controls (1.15,-0.25) and (1.3,0.13) .. (1.55,0.4346)
+     .. controls (1.85,0.80) and (1.75,1.0) .. (1.6,1.4)
+     .. controls (1.35,1.9) and (1.6,2.1) .. (1.2,2.6)
+     .. controls (0.85,3.0) and (1.15,3.2) .. (1.1,3.6);
+  \fill (1.0,-0.75) circle (1.6pt);
+\end{tikzpicture}
+\caption{Ligne d'univers d'un corps et sa tangente en un point.}
+\label{fig:lu}
+\end{figure}
+
+\video{00:15:03}Ce corps n'est pas forcément un référentiel galiléen : sur la figure, il est accéléré vers la droite, puis freiné, puis il va vers la gauche. Rien n'oblige à s'en tenir à des corps de vitesse constante. Si le corps constituait lui-même un référentiel galiléen, il serait en translation uniforme par rapport au référentiel galiléen de départ et l'on aurait
+\[
+x = v_{\text{corps}}\,t + x_0 .
+\]
+Sa ligne d'univers serait alors une droite.
+
+\video{00:16:24}À chaque point de la trajectoire d'un corps quelconque, il existe un référentiel galiléen qui coïncide avec lui, c'est-à-dire dans lequel il est au repos à ce moment-là. Il correspond à la tangente à la ligne d'univers en ce point : si le corps gardait la vitesse qu'il a à cet instant dans $\R$, il continuerait tout droit dans l'espace-temps et serait un référentiel galiléen.
+
+\video{00:17:41}Quand un corps se déplace dans l'espace-temps, il ne se déplace pas dans l'espace par rapport à lui-même ; pour lui, c'est juste que le temps s'écoule. On définit donc le \textbf{temps propre} comme la longueur de la trajectoire parcourue dans l'espace-temps. Pour un corps au repos dans $\R$, placé à l'origine, la ligne d'univers est l'axe temporel. Entre l'événement $\evt{O}$ et l'événement $\evt{A}$ de coordonnées $(ct,0,0,0)$, l'intervalle est
+\[
+ds^2 = -c^2dt^2 .
+\]
+Cette distance, une fois divisée par $c$, est simplement le temps écoulé.
+
+\video{00:19:48}Il en va de même pour tout corps immobile dans $\R$ : il reste à la même coordonnée $x$, sa ligne d'univers est verticale (figure~\ref{fig:repos}) et seul le temps évolue le long de celle-ci. La longueur de la trajectoire parcourue est la durée ; avec la convention choisie, c'est moins le temps que cela prend, et avec l'autre ce serait directement ce temps, $c$ assurant la conversion\footnote{NdR : le signe moins porte sur le carré de l'intervalle, $ds^2=-c^2dt^2$, et non sur la longueur elle-même ; la durée est $\sqrt{-ds^2}/c$.}. Le temps écoulé pour un objet au repos se lit donc sur le diagramme comme une longueur.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[semithick] (-1,0) -- (0,0);
+  \draw[axe] (0,0) -- (5.6,0) node[below] {$x$};
+  \draw (-1.6,2) -- (5.6,2);
+  \draw[axe,cvert,thick] (0,-0.5) -- (0,3.8) node[left,black] {$ct$};
+  \draw[->,crouge,thick] (2.4,0) -- (2.4,3.6);
+  \draw[->,cbleu,thick] (4,0) -- (4,3.6);
+  \node[pt] at (0,0) {};
+  \node[pt,crouge] at (2.4,0) {};
+  \node[pt,cbleu] at (4,0) {};
+  \node[pt,cvert] at (0,2) {};
+  \node[pt,crouge] at (2.4,2) {};
+  \node[pt,cbleu] at (4,2) {};
+  \node[below left] at (0,0) {$\evt{O}$};
+  \node[below right] at (0,0) {$\left(\begin{smallmatrix}0\\0\\0\\0\end{smallmatrix}\right)$};
+  \node[cvert,above left] at (0,2) {$\evt{A}$};
+  \node[below right] at (0,2) {$\left(\begin{smallmatrix}ct\\0\\0\\0\end{smallmatrix}\right)$};
+  \node[crouge,above left] at (2.4,2) {$\evt{B}$};
+  \node[cbleu,above left] at (4,2) {$\evt{C}$};
+  \node at (-1.9,0.9) {$ds^2=-c^2dt^2$};
+\end{tikzpicture}
+\caption{Lignes d'univers de corps au repos dans $\R$ ; $\evt{A}$, $\evt{B}$ et $\evt{C}$ sont simultanés dans $\R$.}
+\label{fig:repos}
+\end{figure}
+
+\video{00:21:13}On peut alors définir la simultanéité : les événements $\evt{A}$, $\evt{B}$ et $\evt{C}$ sont simultanés parce qu'ils ont lieu à la même coordonnée temporelle. Mais c'est la coordonnée temporelle de ce référentiel-là ; ils n'ont pas lieu à la même coordonnée temporelle d'un autre référentiel.
+
+\video{00:22:04}On considère maintenant un corps qui se déplace dans $\R$ à la vitesse $v$ vers les $x$ croissants. Sa ligne d'univers est une droite, donc il constitue un référentiel galiléen $\R'$. En le faisant partir de $x=0$ à l'instant $0$ (le faire partir d'ailleurs ne changerait rien), son équation dans $\R$ est
+\[
+x = v\,t,\qquad y=0,\qquad z=0 .
+\]
+Ses coordonnées dans $\R'$ s'obtiennent par la transformation de Lorentz :
+\[
+(\text{dans }\R')\quad
+\left\{
+\begin{aligned}
+ct' &= \gamma\left(ct-\frac{v}{c}\,x\right)\\
+x' &= \gamma\,(x-vt)\\
+y' &= y\\
+z' &= z
+\end{aligned}
+\right.
+\qquad\text{d'où}\qquad
+\left\{
+\begin{aligned}
+t' &= \gamma\left(t-\frac{v^2}{c^2}\,t\right)\\
+x' &= \gamma\,(vt-vt)=0
+\end{aligned}
+\right.
+\]
+en remplaçant $x$ par $vt$.
+
+\video{00:24:58}On retrouve trivialement que le corps ne se déplace pas dans son propre référentiel : s'il était en $x'=0$ au début, il y reste. Quant au temps, puisque $\gamma = 1/\sqrt{1-v^2/c^2}$ est le facteur de Lorentz,
+\[
+t' = \frac{1}{\sqrt{1-\frac{v^2}{c^2}}}\left(1-\frac{v^2}{c^2}\right)t = \sqrt{1-\frac{v^2}{c^2}}\;t .
+\]
+En résumé :
+\[
+\boxed{\;x'=0,\qquad t'=\frac{t}{\gamma}\;}
+\]
+
+\video{00:26:29}Tous les points de cette ligne d'univers, c'est-à-dire la succession des événements occupés par le corps, ont donc la même coordonnée spatiale $x'=0$ et des coordonnées $t'$ différentes : cette droite est l'axe $t'$. Le point de cette droite qui a la même coordonnée temporelle que $\evt{A}$ dans $\R$ a pour coordonnées $(ct, x=vt, 0, 0)$ dans $\R$. L'intervalle entre $\evt{O}$ et ce point a, dans $\R$, une composante temporelle et une composante spatiale ; dans $\R'$, il n'a qu'une composante temporelle. Le même intervalle entre deux événements bien définis peut donc être purement du temps dans un référentiel, et du temps et de l'espace dans un autre : ce qu'on appelle temps et ce qu'on appelle espace est complètement relatif.
+
+\video{00:29:52}En passant de $\R$ à $\R'$, on ne change pas les événements du monde : ils sont ce qu'ils sont, on les repère seulement avec des coordonnées différentes. Ce que l'on change, c'est la direction que l'on appelle temps dans l'espace-temps. Reste à savoir quelle est la direction de l'espace.
+
+\video{00:30:38}La direction de l'espace sera la direction orthogonale au temps ; on y reviendra. Par définition, l'espace à un instant donné est l'ensemble de tous les événements qui correspondent au même instant. Dans $\R$, l'espace à l'instant $t$ est la droite horizontale qui porte $\evt{A}$, $\evt{B}$ et $\evt{C}$ : tous ces points coexistent en des lieux différents au même instant de $\R$. Il faut maintenant trouver les événements qui ont lieu en différents endroits, mais au même instant dans $\R'$.
+
+\video{00:31:50}Il suffit d'écrire que $t'$ est constant. Avec
+\[
+\left\{
+\begin{aligned}
+t' &= \gamma\left(t-\frac{v}{c^2}\,x\right)\\
+x' &= \gamma\,(x-vt)
+\end{aligned}
+\right.
+\]
+et puisque $\gamma$ est constant, les événements simultanés dans $\R'$ sont tels que
+\[
+t'=\text{c}^{\text{te}}\ \Rightarrow\ \boxed{\,ct-\frac{v}{c}\,x = K\,}
+\qquad\text{soit}\qquad
+\boxed{\,ct=\frac{v}{c}\,x+K\,}
+\]
+où $K$ est une constante. C'est l'équation d'une droite de pente $v/c=\beta$.
+
+\video{00:33:57}La ligne d'univers du corps, elle, vérifie $x=vt$, donc
+\[
+ct=\frac{c}{v}\,x ,
+\]
+et sa pente est $\dfrac{c}{v}=\dfrac{1}{\beta}$. Les deux droites sont donc exactement symétriques par rapport à la bissectrice. La droite de pente $\beta$ issue de $\evt{O}$ est l'ensemble des points simultanés à l'événement $\evt{O}$ dans $\R'$, et ses parallèles sont les autres droites de simultanéité : tous les événements de l'une d'elles ont la même coordonnée $t'$ (figure~\ref{fig:simul}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % axes de R et droite de simultanéité de R
+  \draw[semithick] (-1,0) -- (0,0);
+  \draw[axe] (0,0) -- (6.2,0) node[below] {$x$};
+  \draw (-1.6,2) -- (6.2,2);
+  \draw[axe,cvert,thick] (0,-0.5) -- (0,4.8) node[left,black] {$ct$};
+  \draw[->,crouge,thick] (2.4,0) -- (2.4,4.4);
+  \draw[->,cbleu,thick] (4.4,0) -- (4.4,4.8);
+  % corps solidaires de R'
+  \draw[cgris] (0.9,-0.6) -- (3.1,3.8);
+  \draw[->,crouge,thick] (2.4,0) -- (4.55,4.3);
+  \draw[->,cbleu,thick] (4.4,0) -- (6.6,4.4);
+  % axe temporel de R'
+  \draw[->,cviolet,very thick] (0,0) -- (2.45,4.9) node[above left,black] {$\R'$} node[right,black] {$ct'$};
+  \node[fill=white,inner sep=1pt] at (5.55,5.0) {pente $\dfrac{c}{v}=\dfrac{1}{\beta}$};
+  % droites de simultanéité de R'
+  \draw[->] (0,0) -- (6.2,3.1);
+  \draw (-1.8,0.6) -- (5.6,4.3);
+  % points
+  \node[pt] at (0,0) {};
+  \node[pt,crouge] at (2.4,0) {};
+  \node[pt,cbleu] at (4.4,0) {};
+  \node[pt,cvert] at (0,2) {};
+  \node[pt,cviolet] at (1,2) {};
+  \draw[cviolet,thick] (2.4,2.7) circle (3pt);
+  \draw[cviolet,thick] (4.4,3.7) circle (3pt);
+  \node[below left] at (0,0) {$\evt{O}$};
+  \node[cvert,above left] at (0,2) {$\evt{A}$};
+  \node[crouge,below left,inner sep=2pt] at (2.4,2) {$\evt{B}$};
+  \node[cbleu,below left,inner sep=2pt] at (4.4,2) {$\evt{C}$};
+  \node[inner sep=0pt] at (1.31,1.36) {$\left(\begin{smallmatrix}ct\\ vt\\ 0\\ 0\end{smallmatrix}\right)$};
+\end{tikzpicture}
+\caption{Axe temporel de $\R'$ et droites de simultanéité de $\R$ (horizontales) et de $\R'$ (obliques, de pente $\beta$). Les flèches rouge et bleue inclinées sont les lignes d'univers de corps au repos dans $\R'$ ; les points entourés sont simultanés dans $\R'$.}
+\label{fig:simul}
+\end{figure}
+
+\video{00:35:20}Ces événements existent, mais on ne peut pas passer de l'un à l'autre : un corps qui se trouve en l'un d'eux ne sera jamais en l'autre. Les seuls points atteignables par un corps physique qui est quelque part sont ceux qui sont dans le \textbf{cône de lumière}.
+
+\video{00:37:44}Soit en effet un corps qui passe par l'événement $t=0$, $x=0$ et qui va à la vitesse $v$ vers les $x$ croissants. À l'instant $t$, il est en $x=vt$, et sa ligne d'univers est la droite
+\[
+x=vt,\qquad x=\frac{v}{c}\,ct,\qquad ct=\frac{x}{\beta} ,
+\]
+de pente $c/v$. Comme $v$ est forcément plus petit que $c$, cette pente est toujours plus grande que~$1$. La pente~$1$ est celle de la ligne d'univers d'un photon émis de ce point à la vitesse $c$. Le corps peut s'approcher d'aussi près qu'il veut de cette droite, mais jamais la dépasser, et il en va de même vers les $x$ négatifs : pendant un intervalle de temps $\Delta t$, il ne peut pas parcourir un $\Delta x > c\,\Delta t$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % plan (x,y)
+  \draw[semithick] (-3.6,-0.5) -- (-1.9,1.05) -- (3.6,0.7);
+  \draw[semithick] (-3.6,-0.5) -- (1.8,-1.25) -- (4.2,0.1);
+  \draw[semithick] (-2.3,0) -- (0,0);
+  \draw[semithick] (0,-2) -- (0,0);
+  \draw[axe] (0,0) -- (4.1,0) node[below right] {$x$};
+  \draw[->] (0,0) -- (1.5,0.55) node[right] {$y$};
+  \draw[axe] (0,0) -- (0,3.9) node[left] {$ct$};
+  % cône
+  \draw[crouge,thick] (0,0) -- (3.9,3.9);
+  \draw[crouge,thick] (0,0) -- (-3.9,3.9);
+  % directions permises
+  \foreach \x/\y in {-2/3.1,-0.9/2.3,-0.45/2.5,0.35/2.8,0.75/2.8}
+    \draw[->] (0,0) -- (\x,\y);
+  \draw[->,very thick] (0,0) -- (1.75,3.9);
+  \node at (2.95,4.1) {$\dfrac{c}{v}>1$};
+  % second cône
+  \draw (0,0) -- (1.55,2.0);
+  \draw[crouge] (1.55,2.0) -- (-0.1,3.65);
+  \draw[crouge] (1.55,2.0) -- (3.2,3.65);
+  \foreach \x/\y in {1.2/2.75,1.45/2.9,1.7/2.9,1.95/2.75}
+    \draw[->,cjaune] (1.55,2.0) -- (\x,\y);
+  \node[pt,cjaune] at (1.55,2.0) {};
+  \draw[->] (0.05,-0.14) -- (1.5,-0.14);
+  \node[below] at (1.35,-0.2) {$\Delta x>c\,\Delta t$};
+  \node[draw,circle] at (5.2,2.4) {$\R$};
+\end{tikzpicture}
+\caption{Cône de lumière. En chaque point de sa trajectoire, un corps est contraint à rester à l'intérieur du cône de lumière issu de ce point.}
+\label{fig:cone}
+\end{figure}
+
+\video{00:39:59}On parle de cône parce que, avec une deuxième dimension $y$ en perspective, ceci est vrai quelle que soit la direction. La trajectoire d'espace-temps d'un corps est contenue à l'intérieur du cône de lumière défini par le point où il se trouve à un certain instant, et ceci est vrai tout le temps (figure~\ref{fig:cone}). Le corps peut continuer tout droit, accélérer encore, revenir en arrière, mais il ne peut pas sortir du cône, sans quoi il irait plus vite que la lumière, ce dont on a montré que ce n'était pas possible. Les lignes d'univers ne peuvent donc jamais trop s'incliner par rapport à l'axe temporel, et cela pour n'importe quel référentiel.
+
+\video{00:41:11}Pour résumer, tous les référentiels se valent, et on en choisit un, $\R$, pour faire le dessin. Tous les événements du monde y figurent, ceux du passé, ceux du futur, ceux d'ailleurs. Les corps au repos dans $\R$ ne s'y déplacent que dans le temps : la direction verticale est la direction du temps de $\R$. La ligne d'univers du corps de vitesse $v$ est l'axe temporel du référentiel $\R'$ qu'il constitue. Un autre corps, solidaire de $\R'$, suit une droite de même pente et trace son propre axe temporel, qui est le même. Tous les corps dont les distances mutuelles ne varient pas définissent ainsi un même référentiel et un même temps.
+
+\video{00:43:48}Les événements marqués sur des corps au repos dans $\R$ à la même coordonnée temporelle de $\R$ n'ont pas la même coordonnée temporelle dans $\R'$. Ceux qui sont simultanés dans $\R'$ sont les points entourés de la figure~\ref{fig:simul}.
+
+\video{00:44:39}La limite en question est une propriété de la géométrie de l'espace-temps, indépendante de l'électromagnétisme. Que la lumière se déplace à cette vitesse vient de ce que le photon est de masse nulle. Dire qu'on ne peut pas aller plus vite que la vitesse de la lumière sous-entend « dans le vide ». Dans l'eau, la lumière va moins vite et l'on peut la dépasser ; cela émet alors de la lumière, comme le dépassement de la vitesse du son dans l'air produit un grand bang. C'est l'\textbf{effet Tcherenkov}, qui sert à détecter les particules de haute énergie avec une cuve d'eau. Il se produit aussi dans l'œil : une particule relativiste qui le traverse émet une lumière qui arrive sur la rétine, et les astronautes voient de temps en temps de tels petits flashs bleus.
+
+\video{00:47:33}On refait le dessin en plus aéré (figure~\ref{fig:axes}), en délimitant le cône de lumière. Toute droite située à l'intérieur de ce cône peut être un axe temporel, celui d'un corps qui va à la vitesse voulue, plus petite que $c$. On cherche l'axe spatial de ce référentiel, c'est-à-dire l'axe $t'=0$ (en toute rigueur un hyperplan, réduit à un axe parce qu'il n'y a ici qu'une dimension spatiale). Avec
+\[
+x'=\gamma\,(x-vt),\qquad t'=\gamma\left(t-\frac{v}{c^2}\,x\right),
+\]
+le tableau porte\footnote{NdR : il faut lire $t'=0\iff ct=\frac{v}{c}\,x$ ; la condition $x'=0$ donne $x=vt$, c'est-à-dire l'axe $ct'$.}
+\[
+x'=0\iff ct=\frac{v}{c}\,x
+\]
+soit $ct=\beta x$, droite qui réunit tous les points où $t'=0$. C'est l'axe $x'$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  % cône
+  \draw[very thick] (0,0) -- (3.9,3.9);
+  \draw[very thick] (0,0) -- (-3.3,3.3);
+  \draw[dashed] (0,0) -- (1.9,-1.9);
+  \draw[dashed] (0,0) -- (-1.3,-1.3);
+  % R
+  \draw[axe] (0,-0.6) -- (0,3.9) node[above] {$ct$};
+  \draw[axe] (-2.8,0) -- (4.9,0) node[below] {$x$};
+  % R'
+  \draw[->,cjaune,thick] (0,0) -- (2.05,4.1) node[right,black] {$ct'$};
+  \draw[->,cjaune,thick] (-2,-1) -- (4.3,2.15) node[right,black] {$x'$};
+  % R''
+  \draw[->,crouge,thick] (0,0) -- (-1.6,4) node[left] {$ct''$};
+  \draw[crouge,thick] (0,0) -- (4.1,-1.64) node[below] {$x''$};
+  % vecteurs
+  \draw[->,cvert,very thick] (0,0) -- (2.4,1.2);
+  \node[cvert] at (1.9,0.5) {$\quadri{V_1}$};
+  \draw[->,cviolet,very thick] (0,0) -- (1.4,2.8);
+  \node[cviolet] at (1.72,2.3) {$\quadri{V_2}$};
+  \draw[dashed,cgris] (2.4,1.2) -- (2.4,0) (1.4,2.8) -- (1.4,0);
+  \draw[dashed,cgris] (2.4,1.2) -- (0,1.2) (1.4,2.8) -- (0,2.8);
+  \node[below] at (2.4,0) {$x_1$};
+  \node[below] at (1.4,0) {$x_2$};
+  \draw (-0.07,1.2) -- (0.07,1.2) (-0.07,2.8) -- (0.07,2.8);
+  \node[left] at (-1.3,1.2) {$\dfrac{vx_1}{c^2}=t_1$};
+  \node[left,inner sep=1pt] at (-1.25,2.8) {$\dfrac{x_2}{v}=t_2$};
+  \node at (0.17,-0.45) {$O$};
+\end{tikzpicture}
+\caption{Axes de $\R$, de $\R'$ et d'un référentiel allant vers les $x$ négatifs ($ct''$, $x''$). L'axe spatial et l'axe temporel d'un même référentiel sont symétriques par rapport au cône de lumière.}
+\label{fig:axes}
+\end{figure}
+
+\video{00:50:06}Tous les événements de l'axe $x'$ sont simultanés dans $\R'$, alors que dans $\R$ ils ont lieu à des instants différents. Il n'y a pas d'instant dans l'univers : il y a des événements qui sont quelque part et à un certain instant, mais d'un certain référentiel. Il n'y a pas d'espace et il n'y a pas de temps ; il y a un espace-temps.
+
+\video{00:50:40}À partir d'un corps pris comme référence, on peut construire un espace, en repérant les points par leur distance à ce corps, et un temps, par la succession des événements des points qui constituent le référentiel. Dire que l'on est quelque part sans préciser par rapport à quoi ne veut rien dire. Si l'on change de corps de référence, on construit encore un espace et un temps, mais pas les mêmes, et aucun n'est meilleur que l'autre. Il y a donc autant d'espaces et autant de temps que l'on veut, et il n'y a aucune réalité physique derrière ces deux notions prises séparément.
+
+\video{00:51:54}Il y en a une, en revanche, derrière la notion d'espace-temps, avec sa métrique. Entre deux événements donnés, la longueur d'espace-temps est ce qu'elle est. Selon le référentiel, elle sera un peu de temps et un peu d'espace, ou beaucoup plus des deux, ou que du temps, ou que de l'espace, suivant la nature de l'intervalle. Seule la distance spatio-temporelle entre deux événements a un sens ; la distance spatiale et la distance temporelle n'en ont pas.
+
+\video{00:52:40}Pour représenter l'espace-temps sur le tableau, on choisit arbitrairement un référentiel $\R$ et on porte ses axes $x$ et $ct$ selon deux droites orthogonales. Pour ce référentiel-là, l'orthogonalité dans l'espace-temps est aussi visible sur le tableau ; pour un autre, elle ne se voit pas, mais l'axe temporel est néanmoins orthogonal à l'axe spatial.
+
+\video{00:53:53}Pour le montrer, on prend deux quadrivecteurs, $\quadri{V_1}$ le long de l'axe spatial de $\R'$ et $\quadri{V_2}$ le long de son axe temporel, pas forcément de même taille, et on calcule leur produit scalaire. Celui-ci est indépendant du système de coordonnées ; on peut donc prendre les coordonnées dans $\R$. Sur l'axe $x'$, de pente $v/c$, on a $t_1=vx_1/c^2$ ; sur l'axe $ct'$, de pente $1/\beta$, on a $x_2=vt_2$. Donc
+\[
+\quadri{V_1}=\left|\begin{array}{c}\dfrac{vx_1}{c^2}\\[2mm] x_1\\ 0\\ 0\end{array}\right.
+\qquad\qquad
+\quadri{V_2}=\left|\begin{array}{c}\dfrac{x_2}{v}\\[2mm] x_2\\ 0\\ 0\end{array}\right.
+\]
+
+\video{00:56:13}Le produit scalaire se calcule en appliquant la métrique : $-c^2$ fois le produit des composantes temporelles, plus les produits des composantes spatiales. D'où
+\[
+\quadri{V_1}\cdot\quadri{V_2} = -c^2\,\frac{x_1x_2}{c^2}+x_1x_2 = 0 .
+\]
+L'espace construit sur un référentiel est donc orthogonal au temps construit sur le même référentiel, et c'est toujours vrai. Sur le tableau, qui est euclidien, cela ne se voit pas directement, mais un critère est pratique : deux directions sont orthogonales dès lors qu'elles sont symétriques par rapport au cône de lumière. Cette propriété est universelle : si l'on avait choisi $x'$ et $ct'$ comme axes orthogonaux du tableau, $x$ et $ct$ seraient eux aussi symétriques par rapport au cône.
+
+\video{00:58:06}Il en va de même pour un corps qui se déplace vers les $x$ négatifs : son axe temporel est $ct''$, et son axe spatial $x''$ en est le symétrique par rapport au cône de lumière.
+
+\video{00:58:51}On peut ainsi choisir la direction temporelle que l'on veut à l'intérieur du cône de lumière. Une direction qui relie deux événements séparés par un intervalle de genre espace ne peut pas être un axe temporel ; si l'intervalle est de genre temps, elle le peut, ce qui veut dire que les deux événements peuvent se produire au même endroit. Toutes ces directions se valent absolument. Une fois la direction temporelle choisie, la direction de l'espace est ce qui lui est orthogonal au sens du produit scalaire de l'espace-temps.
+
+\video{01:00:16}Changer de référentiel, c'est donc faire une rotation dans l'espace-temps : on fait pivoter le temps, et l'espace aussi. Sur le tableau, l'espace a l'air de pivoter dans l'autre sens, parce que la géométrie n'est pas euclidienne. L'invariance par changement de référentiel n'est rien d'autre qu'une invariance par rotation dans l'espace-temps. À cause du signe moins sur le temps, ce n'est toutefois pas tout à fait une rotation au sens habituel : on l'appelle \textbf{rotation hyperbolique}, et on y reviendra.
+
+\video{01:01:22}Sur les pentes : le corps qui va à la vitesse $v$ dans $\R$ se déplace sur la ligne $x=vt$, c'est-à-dire
+\[
+x=\frac{v}{c}\,ct,\qquad ct=\frac{1}{\frac{v}{c}}\,x ,
+\]
+ce qui est de la forme $y=p\,x$, avec une pente $p=1/\beta$ toujours plus grande que $1$ puisque $\beta=v/c$ est toujours plus petit que $1$.
+
+\video{01:02:25}Changer de référentiel, c'est donc tout simplement changer de repère dans l'espace-temps. Dans un espace euclidien comme le plan du tableau, on repère des points $A$ et $B$ par leurs coordonnées dans un repère que l'on choisit (figure~\ref{fig:reperes}, à gauche). On peut le translater, le faire tourner : cela ne change rien à la géométrie, et rien ne peut dépendre du repère. On n'est même pas obligé de prendre des vecteurs orthogonaux ; c'est juste plus simple, parce que la métrique a alors la forme euclidienne standard.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \begin{scope}
+    \draw[axe] (0,0) -- (0,1.7) node[right] {$y$};
+    \draw[axe] (0,0) -- (1.6,-0.1) node[below] {$x$};
+    \draw[->] (1.5,2.3) -- (1.45,3.4);
+    \draw[->] (1.5,2.3) -- (2.6,2.3);
+    \begin{scope}[shift={(4.6,-0.1)},rotate=28]
+      \draw[->] (0,0) -- (0,1.7);
+      \draw[->] (0,0) -- (1.4,0);
+    \end{scope}
+    \node at (3.1,1.5) {$\times$};
+    \node[above] at (3.1,1.55) {$A\left(\begin{smallmatrix}x\\y\end{smallmatrix}\right)$};
+    \node at (4.4,2.3) {$\times$};
+    \node[right] at (4.5,2.4) {$B\left(\begin{smallmatrix}x\\y\end{smallmatrix}\right)$};
+  \end{scope}
+  \begin{scope}[xshift=9.6cm,scale=0.85]
+    \draw[axe] (0,-0.4) -- (0,3.7) node[left] {$ct$};
+    \draw[axe] (-1.7,0) -- (4,0) node[below] {$x$};
+    \foreach \d in {0,1.15,2.3}{
+      \draw[cviolet] ($(-1.4,0.3)+(\d,0)$) .. controls ($(-0.5,1.1)+(\d,0)$) and ($(-1.2,1.7)+(\d,0)$) .. ($(-0.1,2.3)+(\d,0)$)
+         .. controls ($(0.5,2.7)+(\d,0)$) and ($(0.3,3.1)+(\d,0)$) .. ($(1.2,3.5)+(\d,0)$);
+    }
+    \foreach \d in {0,0.95,1.9}{
+      \draw[cbleu] ($(-1.5,1.3)+(0.4*\d,\d)$) .. controls ($(-0.3,1.3)+(0.4*\d,\d)$) and ($(0.1,0.9)+(0.4*\d,\d)$) .. ($(0.9,0.8)+(0.4*\d,\d)$)
+         .. controls ($(1.6,0.7)+(0.4*\d,\d)$) and ($(1.6,0.2)+(0.4*\d,\d)$) .. ($(2.5,0.1)+(0.4*\d,\d)$);
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, plusieurs repères pour les mêmes points du plan. À droite, un système de coordonnées quelconque dans l'espace-temps (au tableau, ces lignes sont tracées par-dessus la figure~\ref{fig:axes}).}
+\label{fig:reperes}
+\end{figure}
+
+\video{01:04:27}On distingue d'habitude changer de repère et changer de référentiel : au sein d'un même référentiel, on peut avoir plein de repères différents, et changer de référentiel semble être une autre réalité physique. Mais dans l'espace-temps, un changement de référentiel n'est rien d'autre qu'un changement de repère. C'est juste décider que telle direction est le temps, l'espace étant alors ce qui lui est orthogonal. On pourrait même prendre un système de coordonnées aux lignes quelconques (figure~\ref{fig:reperes}, à droite) : le produit scalaire serait plus compliqué à écrire, mais les événements seraient les mêmes.
+
+\video{01:05:57}On doit donc pouvoir exprimer les lois de la physique indépendamment du système de coordonnées, donc du référentiel. On récupère là le principe de relativité : les lois de la physique ne dépendent pas du référentiel. Comment pourraient-elles dépendre de ce qu'on a décidé d'appeler $x$, $t$, etc. ?
+
+\video{01:06:55}Le cône de lumière, en revanche, n'est pas arbitraire. En chaque point de l'espace-temps, il y a un cône de lumière, qui est la trajectoire des photons, et tous les vecteurs qu'il porte ont une norme nulle. Soit en effet un corps parti de l'événement $\evt{O}$ vers la droite à la vitesse $c$, et $\evt{B}$ un événement de sa ligne d'univers $x=ct$ (figure~\ref{fig:lumiere}) :
+\[
+\evt{B}\begin{pmatrix}ct\\ x=ct\\ 0\\ 0\end{pmatrix}
+=\begin{pmatrix}ct\\ ct\\ 0\\ 0\end{pmatrix}
+\qquad\qquad
+\pnorme{\evt{OB}} = -c^2t^2+c^2t^2 = 0 .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \begin{scope}
+    \draw[semithick] (0,0) -- (0,2.3);
+    \node[left] at (0,1.4) {$ct=x$};
+    \draw[->] (0.25,0) -- (1.5,0) node[below] {$x$};
+    \draw[thick] (0,0) -- (2.3,2.3);
+    \draw[->,very thick] (0,0) -- (1.4,1.4) node[right] {$\evt{B}$};
+    \node[below] at (0,-0.05) {$\evt{O}$};
+    \node[pt] at (0,0) {};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \draw[axe] (0,-0.5) -- (0,2.9) node[left] {$ct$};
+    \draw[axe] (-1.9,0) -- (3.2,0) node[below] {$x$};
+    \draw[dashed] (0,0) -- (2.3,2.3);
+    \draw[dashed] (0,0) -- (-2.3,2.3);
+    \draw[->] (0,0) -- (1.35,2.0);
+    \draw[->] (0,0) -- (-0.95,2.0);
+    \draw[->] (0,0) -- (1.8,0.35);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, un vecteur porté par le cône de lumière. À droite, le cône de lumière (en pointillés) et des directions de genre temps et de genre espace.}
+\label{fig:lumiere}
+\end{figure}
+
+\video{01:08:35}Être un intervalle de genre temps, de genre lumière ou de genre espace est donc quelque chose d'objectif, parce que l'intervalle d'espace-temps est invariant : s'il vaut $3$, il vaut $3$ ; s'il vaut $-12$, il vaut $-12$, indépendamment du système de coordonnées. Toutes les directions ne se valent donc pas dans l'espace-temps, mais toutes les directions de genre temps se valent, toutes celles de genre espace se valent et toutes celles de genre lumière se valent. L'axe temporel peut être pris dans n'importe quelle direction pour laquelle l'intervalle est négatif avec la convention choisie, et l'axe spatial dans n'importe quelle direction de genre espace.
+
+\video{01:09:56}D'où vient cette structure ? Un même événement a des coordonnées différentes dans $\R$ et dans $\R'$, référentiel qui se déplace à la vitesse $v$ le long de l'axe $x$ :
+\[
+\evt{E}=\begin{pmatrix}x\\ y\\ z\\ t\end{pmatrix}_{\!\R}
+=\begin{pmatrix}x'\\ y'\\ z'\\ t'\end{pmatrix}_{\!\R'}
+\]
+On demande que l'espace soit homogène et isotrope, que le temps soit uniforme, et que passer de $\R$ à $\R'$ puis revenir à $\R$ redonne le point de départ. On en a déduit qu'il n'y avait qu'une seule façon de relier les deux jeux de coordonnées : il existe une certaine grandeur $c$ ($\exists\,\underline{\underline{c}}$), qui a la dimension d'une vitesse, telle que
+\[
+\left\{
+\begin{aligned}
+x' &= \gamma\,(x-vt)\\
+y' &= y\\
+z' &= z\\
+t' &= \gamma\left(t-\frac{v}{c^2}\,x\right)
+\end{aligned}
+\right.
+\qquad\text{avec}\quad
+\gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}} .
+\]
+
+\video{01:11:35}On constate alors, par un calcul qui tient en deux lignes et où l'expression de $\gamma$ amène des simplifications, que
+\[
+x'^2+y'^2+z'^2-c^2t'^2 = x^2+y^2+z^2-c^2t^2 .
+\]
+Qu'on le veuille ou non, cette grandeur reste la même quand on change de référentiel. Pour un vecteur quelconque allant de $0$ à $(x,y,z,t)$, cette pseudo-longueur est donc un objet objectif, qui appartient à l'espace-temps : il y a là une structure métrique sous-jacente.
+
+\video{01:13:37}Dans l'écriture de $\quadri{V_1}$ et $\quadri{V_2}$ donnée plus haut, la première composante est un temps, d'où le facteur $c^2$ dans le produit scalaire. Le tableau est ensuite corrigé pour que la première composante soit multipliée par $c$ : elle devient $\tfrac{vx_1}{c}$ pour $\quadri{V_1}$ et \douteux{$c\,\tfrac{x_2}{v}$} pour $\quadri{V_2}$.
+
+\video{01:14:27}On reprend le diagramme où figurent tous les événements de l'univers, à tous les instants et à toutes les positions, donnés d'un bloc. En chaque point, il y a un cône de lumière, objectif. On appelle \textbf{futur} du point $\evt{O}$, qui est n'importe quel événement, la région intérieure au cône située au-dessus de lui (figure~\ref{fig:fpa}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.98]
+  % région des chemins de P à O
+  \fill[cfond] (0,0) -- (-0.45,-0.45) -- (1.3,-2.2) -- (1.75,-1.75) -- cycle;
+  \draw[cbleu,dashed] (1.3,-2.2) -- (-0.45,-0.45) (1.3,-2.2) -- (1.75,-1.75);
+  % hachures du futur
+  \foreach \a/\b/\l in {-3.0/3.3/0.7,-2.3/2.6/1.5,-1.45/1.75/2.35,-0.35/0.9/2.9}
+    \draw[cgris] (\a,\b) -- ++(\l,\l);
+  % cône
+  \draw[crouge,thick] (-2.9,-2.9) -- (3.6,3.6);
+  \draw[crouge,thick] (2.9,-2.9) -- (-3.6,3.6);
+  % axes
+  \draw[axe] (0,0) -- (0,3.9) node[left] {$ct$};
+  \draw[axe] (-2.6,0) -- (4.4,0) node[below] {$x$};
+  % axes R' et R''
+  \draw[->,cjaune,thick] (0,0) -- (1.79,4.25) node[above] {$ct'$};
+  \draw[->,cbleu,thick] (0,0) -- (2.27,4.2) node[right] {$ct''$};
+  \draw[->,cbleu,thick] (0,0) -- (5.0,2.69) node[right] {$x''$};
+  % F, A
+  \node[pt] at (1.05,2.5) {};
+  \node at (0.8,2.78) {$\evt{F}$};
+  \node at (2.6,1.4) {$\times$};
+  \node[below right] at (2.6,1.4) {$\evt{A}$};
+  \draw[dashed,cgris] (0,2.5) -- (1.05,2.5) -- (1.05,0);
+  \draw[dashed,cgris] (0,1.4) -- (2.6,1.4);
+  \draw (-0.07,2.5) -- (0.07,2.5) (-0.07,1.4) -- (0.07,1.4);
+  \node[left,fill=white,inner sep=1pt] at (-0.1,2.5) {$\Delta t$};
+  \node[left,fill=white,inner sep=1pt] at (-0.1,1.4) {$\Delta t_A$};
+  \draw[->] (0.15,-0.12) -- (1.05,-0.12);
+  \node[below] at (0.95,-0.12) {$\Delta x$};
+  % P
+  \draw[cbleu,thick] (1.3,-2.2) -- (0,0);
+  \node[pt,cjaune] at (1.3,-2.2) {};
+  \node[cjaune,below] at (1.3,-2.25) {$\evt{P}$};
+  % textes
+  \node[left] at (-0.12,-0.18) {$\evt{O}$};
+  \node[pt] at (0,0) {};
+  \node[align=center,fill=white,inner sep=1pt] at (-1.5,3.55) {FUTUR\\ du point $\evt{O}$};
+  \node[cjaune] at (4.7,0.8) {\large\underline{AILLEURS}};
+  \node[crouge] at (-0.35,-2.4) {\large PASSÉ};
+  \node at (-2.6,-1.25) {$v=\dfrac{\Delta x}{\Delta t}<c$};
+\end{tikzpicture}
+\caption{Futur, passé et ailleurs de l'événement $\evt{O}$. La région bleutée est celle des chemins possibles de $\evt{P}$ à $\evt{O}$.}
+\label{fig:fpa}
+\end{figure}
+
+\video{01:15:35}Un point $\evt{F}$ de cette région est séparé de $\evt{O}$ par un intervalle de genre temps :
+\[
+\text{``}\,\quadri{\evt{OF}}\cdot\quadri{\evt{OF}}\,\text{''} < 0\qquad\text{de genre temps.}
+\]
+Cela se voit sur le schéma : il y a plus de distance dans la direction du temps que dans celle de l'espace. Il est alors possible que les deux événements aient lieu au même endroit : il existe un référentiel, et même un référentiel galiléen, dans lequel c'est le cas. Dans un autre, ce sera plus tard et ailleurs. C'est pour cela qu'on parle du futur : $\evt{F}$ peut très bien être le même point d'un corps physique, mais plus tard. En toute rigueur, il faut parler d'événements, car « point » se dit de l'espace, mais on glisse facilement.
+
+\video{01:18:27}Ce référentiel est celui qui va à la vitesse
+\[
+v=\frac{\Delta x}{\Delta t}<c ,
+\]
+c'est-à-dire tel qu'un point partant de $\evt{O}$ se retrouve en $\evt{F}$ après l'intervalle de temps $\Delta t$.
+
+\video{01:19:42}Si le point, noté maintenant $\evt{A}$, est au-delà du cône de lumière, ce n'est plus possible : pour passer de $\evt{O}$ à $\evt{A}$ pendant $\Delta t_A$, un corps devrait aller plus vite que la lumière. Le mieux qu'il puisse faire pendant ce temps est de se retrouver sur le cône. Le point $\evt{A}$ est donc forcément un autre endroit, et toute cette région s'appelle l'\textbf{ailleurs}. Sur la figure, il y a un ailleurs à droite et un ailleurs à gauche ; avec deux dimensions spatiales ou plus, c'est une région continue, l'espace moins un cône ou un hypercône.
+
+\video{01:21:02}Où que soit $\evt{A}$ dans l'ailleurs, il existe un référentiel dans lequel il est simultané avec $\evt{O}$. Ce n'est pas $\R$, où $\evt{A}$ arrive après $\evt{O}$ ; c'est celui dont l'axe spatial $x''$ passe par $\evt{A}$, et dont l'axe temporel $ct''$ est le symétrique de $x''$ par rapport au cône. Les deux événements y ont lieu au même instant $t''=0$. Tous les points de l'ailleurs pourraient donc très bien être « ailleurs maintenant ».
+
+\video{01:22:38}La région intérieure au cône située au-dessous de $\evt{O}$ est le \textbf{passé}. Un événement $\evt{P}$ de cette région peut être le passé de $\evt{O}$ pour un même corps : il existe un référentiel pour lequel les deux événements ont eu lieu au même point de l'espace, l'un avant, l'autre après. Si $\evt{P}$ est dans le passé de $\evt{O}$, alors $\evt{O}$ est dans le futur de $\evt{P}$.
+
+\video{01:24:25}Le cône définit ainsi les régions de l'espace-temps que l'on peut atteindre et celles d'où l'on peut venir. Si l'on impose à un corps d'être passé par $\evt{P}$ et d'être en $\evt{O}$, seuls lui sont permis les chemins compris entre le cône du futur de $\evt{P}$ et le cône du passé de $\evt{O}$.
+
+\video{01:25:26}À chaque événement correspondent donc son passé, son futur, son ailleurs et son cône de lumière. Le cône est l'ensemble des trajectoires de tous les photons issus de ce point : si l'on y allume une lampe qui émet dans toutes les directions, les positions de ces photons en fonction du temps tracent le cône de lumière futur de l'événement « allumage ». Avec deux dimensions spatiales, c'est vraiment un cône ; avec trois, un hypercône. Du côté du passé, le cône est le lieu de tous les événements qui ont pu envoyer un photon que l'on reçoit maintenant. Tous les événements du passé sont susceptibles d'influencer ce qui se passe en $\evt{O}$, et $\evt{O}$ est susceptible d'influencer ceux de son futur. Entre $\evt{O}$ et l'ailleurs, aucune influence n'est possible, dans un sens ni dans l'autre.
+
+\video{01:27:06}Que se passe-t-il pour un référentiel qui tourne, où un objet très éloigné semble aller plus vite que la lumière ? L'objet ne va pas plus vite que la lumière ; c'est sa coordonnée, dans un système fixé sur l'observateur qui tourne, qui varie avec
+\[
+\frac{dx}{dt}>c .
+\]
+Un tel observateur n'est pas un référentiel galiléen. Rien n'empêche de définir un système de coordonnées comme on veut, avec les dérivées que l'on veut. L'interdiction ne porte que sur le cas où $dx$ correspond physiquement à une longueur en mètres et $dt$ à une durée en secondes. Une ligne de coordonnées issue de la tête de l'observateur et entraînée par sa rotation balaierait les lointains à une vitesse folle : on peut fabriquer ce système de coordonnées, mais il n'est pas physique. Dans un référentiel galiléen, en revanche, on peut construire pour l'espace un système de coordonnées euclidien, dans lequel la distance entre deux coordonnées est la longueur physique en mètres.
+
+\video{01:30:29}Voici maintenant de quoi donner un peu de vertige (figure~\ref{fig:vertige}). L'événement $\evt{A}$ est simultané avec $\evt{O}$, non pas dans $\R$, mais dans un autre référentiel $\R'$. Et $\evt{A}$ est simultané avec $\evt{F}$ dans $\R$. Donc $\evt{O}$ a lieu au même instant que $\evt{A}$, qui a lieu au même instant que $\evt{F}$, mais $\evt{O}$ n'a pas lieu au même instant que $\evt{F}$, et cela dans aucun référentiel, puisque l'intervalle entre eux est de genre temps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  % passé hachuré
+  \foreach \a/\b/\l in {-1.9/-2.5/2.1,-1.75/-3.5/2.7,-0.5/-3.9/2.1}
+    \draw[cgris] (\a,\b) -- ++(\l,0.72*\l);
+  % cône
+  \draw[dashed] (0,0) -- (3,3);
+  \draw[dashed] (0,0) -- (-3,3);
+  \draw[cjaune,thick] (0,0) -- (-3.4,-3.4);
+  \draw[cjaune,thick] (0,0) -- (3.4,-3.4);
+  % horizontale passée
+  \draw[cgris] (-2.6,-1.2) -- (2.9,-1.2);
+  % axes
+  \draw[axe] (-2.9,0) -- (4.2,0) node[below] {$x$};
+  \draw[axe] (0,-1) -- (0,3.5) node[left] {$ct$};
+  % axes de R'
+  \draw[crouge] (0,0) -- (1.2,3.43);
+  \draw[crouge] (0,0) -- (4.6,1.61);
+  % corps immobiles
+  \draw[cjaune,thick] (1.2,-1.2) -- (1.2,3.2);
+  \draw[cjaune,thick] (-2.4,0) -- (-2.4,3.2);
+  \draw[cjaune,dotted,thick] (-2.4,0) -- (-2.4,-2.4);
+  \foreach \p in {(1.2,0),(1.2,-1.2),(-2.4,0),(-2.4,-2.4)} \node[pt,cjaune] at \p {};
+  % lignes d'univers
+  \draw[cviolet] (-0.5,-1.5) .. controls (-0.3,-0.8) and (-0.2,-0.5) .. (0,0)
+      .. controls (0.5,0.8) and (0.15,1.3) .. (0.5,2.0) .. controls (0.7,2.5) and (0.9,2.7) .. (1.1,3.3);
+  \draw[cviolet] (1.5,-3.2) .. controls (1.2,-2.2) and (0.4,-1.4) .. (0,0)
+      .. controls (-0.6,0.8) and (-0.1,1.3) .. (-0.3,2.0) .. controls (-0.4,2.5) and (-0.6,2.6) .. (-0.9,3.2);
+  % événements
+  \draw[dashed,cgris] (0,1.05) -- (3,1.05);
+  \node[pt] at (0,0) {};
+  \node[below left,fill=white,inner sep=1pt] at (-0.12,-0.12) {$\evt{O}$};
+  \node[pt,cviolet] at (0,1.05) {};
+  \node[cbleu,left] at (-0.32,1.05) {$\evt{F}$};
+  \node[cviolet] at (3,1.05) {$\times$};
+  \node[above right] at (3,1.1) {$\evt{A}$};
+  \node[pt,cviolet] at (3,0) {};
+\end{tikzpicture}
+\caption{$\evt{A}$ est simultané avec $\evt{O}$ dans $\R'$ (axes rouges) et avec $\evt{F}$ dans $\R$. En jaune, les lignes d'univers d'objets immobiles dans $\R$ et les événements vus depuis $\evt{O}$, situés sur le cône de lumière passé.}
+\label{fig:vertige}
+\end{figure}
+
+\video{01:32:55}La relation « avoir lieu au même instant que » n'est donc pas une relation transitive, simplement parce que ce n'est pas une relation du tout : sans préciser le référentiel, la phrase n'a pas de sens.
+
+\video{01:33:06}Cela heurte la vision intuitive selon laquelle la réalité existe dans l'instant, le passé n'existant plus et le futur n'existant pas encore. Si l'on admet qu'il se passe maintenant quelque chose à Tokyo et que cela existe vraiment, alors on est obligé de dire que ce qui se passera ici dans cinq ans existe aussi, puisque c'est le maintenant de ce maintenant-là, dans un autre référentiel. De même pour ce qui s'est passé il y a cinq milliards d'années, avant la naissance de la Terre. Ce n'est pas « en même temps », ce qui ne veut rien dire, mais c'est le même statut d'existence. Ou alors on maintient que le passé n'existe plus et que le futur n'existe pas encore, mais il ne faut plus dire que quelque chose existe maintenant ailleurs.
+
+\video{01:35:32}Ce que dit la relativité, c'est que le monde est là. Il n'y a pas de temps là-dedans : on peut choisir la direction du temps, mais tous les événements sont donnés d'un bloc.
+
+\video{01:35:57}Pourquoi, alors, perçoit-on du temps ? On est renvoyé au problème de la conscience : pourquoi a-t-on conscience d'une tranche temporelle ? Encore faut-il remarquer qu'on ne voit pas ce qui est simultané. Un observateur en $\evt{O}$, avec une table et une fenêtre immobiles dans son référentiel, ne voit pas les événements de la table et de la fenêtre qui ont lieu au même instant que $\evt{O}$ ; il voit ceux d'où sont partis les photons qui lui parviennent maintenant, c'est-à-dire son cône de lumière. C'est pourquoi on voit une étoile lointaine telle qu'elle était quand la lumière en est partie. Les événements du passé sont accessibles par des signaux qui vont au plus à la vitesse de la lumière ; tout ce qui est dans l'ailleurs est, par définition, inaccessible.
+
+\video{01:37:38}Si tout est donné d'un bloc, comment s'établit le découpage de l'espace-temps en une séquence d'espaces, instant après instant ? Si l'on admet qu'à Tokyo quelqu'un est en train de boire un thé, au même instant que $\evt{O}$ dans $\R$, et que cela a la même réalité physique que $\evt{O}$, alors l'événement où cette personne a fini son thé fait lui aussi déjà partie de la réalité du monde, sans que l'on puisse dire qu'il existera. On ne peut pas dire qu'il pourrait ne pas être. C'est en ce sens que tout est donné.
+
+\video{01:40:12}On peut après coup lire l'ensemble des événements comme des séquences temporelles, en suivant une ligne d'univers. Mais d'où vient cette lecture, et d'où vient la conscience d'un instant plutôt que de tout d'un coup ? Il n'y a pas ici de réponse. Du point de vue de la relativité, il n'y a pas de présent, il y a les événements, et rien dans la physique ne dit qu'on doit avoir une perception du présent. Que s'y manifestent des chemins avec du sens, et l'illusion ou non de pouvoir modifier les choses, est extérieur à la description de la physique, ce qui ne veut pas dire extérieur à la réalité.
+
+\video{01:42:25}La physique quantique achoppe sur le même problème, avec la mesure. Si l'on mesure une grandeur sur un système dont l'état n'a pas de valeur bien définie pour elle, la théorie décrit sans difficulté une évolution unitaire où toutes les composantes se manifestent ; mais quand on prend conscience du résultat, quelque chose d'aléatoire se manifeste. Cela ne permet pas pour autant d'introduire du libre arbitre, qui est en quelque sorte le contraire de l'aléatoire. Dans les deux cas, il y a un problème avec le temps, avec l'actualisation de quelque chose.
+
+\video{01:43:37}La relativité casse en tout cas l'idée naïve que le passé n'existe plus, que le futur n'existe pas encore et que la réalité est instantanée, tout simplement parce qu'il n'y a pas d'instant : l'instant d'un référentiel n'est pas celui d'un autre. Que l'intervalle de temps entre deux événements dépende du référentiel est vérifié tous les jours depuis cent ans, et il en dépend exactement de la manière que dit la relativité, jusqu'à la \douteux{22\textsuperscript{e}} décimale.
+
+\subsection*{n+1) « Dilatation du temps » : temps propre}
+
+\video{01:45:22}La dilatation des temps a en fait déjà été vue ; on la reprend un peu plus formellement. Les guillemets du titre sont importants, parce que l'expression ne veut pas dire grand-chose.
+
+\video{01:46:07}Soit l'événement $\evt{O}$ et un événement $\evt{E}$ de son futur (figure~\ref{fig:dilat}). Il existe un référentiel galiléen $\R'$ pour lequel ces deux événements ont lieu au même point de l'espace : celui dont la ligne d'univers les relie en ligne droite. L'événement $\evt{E}$ est sur la ligne d'univers de l'origine $O'$ de $\R'$, donc $x'=0$ :
+\[
+\evt{E}\begin{pmatrix}ct\\ x\\ 0\\ 0\end{pmatrix}_{\!\R}
+=\begin{pmatrix}ct'\\ x'=0\\ 0\\ 0\end{pmatrix}_{\!\R'}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[axe] (0,0) -- (0,3.2) node[left] {$ct$};
+  \draw[axe] (-1.7,0) -- (3.1,0) node[below] {$x$};
+  \draw[dashed] (0,0) -- (-2.0,2.0);
+  \draw[->,cviolet,thick] (-0.1,-0.25) -- (1.44,3.6);
+  \draw (-0.07,2.2) -- (0.07,2.2);
+  \node[left] at (-0.08,2.2) {$t$};
+  \draw[->,cjaune,thick] (0.1,0.02) -- (0.96,2.14);
+  \node[cjaune,right] at (0.6,1.05) {$c\tau$};
+  \node[pt,cjaune] at (0,0) {};
+  \node[pt] at (0.88,2.2) {};
+  \node[right] (E) at (0.95,2.2) {$\evt{E}\colonne{ct\\ x\\ 0\\ 0}_{\R}
+     =\colonne{ct'\\ x'=0\\ 0\\ 0}$};
+  \draw[->] (0.95,2.35) .. controls (1.5,3.5) and (2.9,3.5) .. (3.5,3.05);
+  \node[right] at (3.6,3.1) {$t'=\dfrac{t}{\gamma}$};
+  \node[below left] at (0,0) {$\evt{O}$};
+\end{tikzpicture}
+\caption{Les événements $\evt{O}$ et $\evt{E}$ et l'intervalle de temps propre $\tau$ qui les sépare.}
+\label{fig:dilat}
+\end{figure}
+
+\video{01:47:12}Comme $x=vt$, la transformation de Lorentz donne
+\[
+ct'=\gamma\left(ct-\frac{v}{c}\,x\right)=\gamma\,ct\left(1-\frac{v^2}{c^2}\right)=\frac{ct}{\gamma}.
+\]
+Entre les deux mêmes événements, il s'écoule donc un certain $\Delta t$ dans $\R$ et un certain $\Delta t'$ dans $\R'$, avec $\Delta t'=\Delta t/\gamma$ :
+\[
+\boxed{\,\Delta t\neq\Delta t'\,}
+\]
+
+\video{01:48:59}L'intervalle de temps entre deux événements bien définis dépend du référentiel. C'est la grande nouveauté par rapport à la physique newtonienne, où il y a un temps universel. Du point de vue de l'espace-temps, c'est tout à fait naturel : l'intervalle d'espace-temps entre deux événements est ce qu'il est, mais l'intervalle de temps n'en est que la composante temporelle, et celle-ci change avec la direction du temps que l'on choisit.
+
+\video{01:50:03}\textbf{Définition.} L'\textbf{intervalle de temps propre} entre deux événements séparés par un intervalle de genre temps est l'intervalle de temps mesuré dans le référentiel galiléen dans lequel les deux événements ont lieu au même point (de l'espace). Il est souvent noté $\tau$.
+
+\video{01:51:28}Ici, c'est $\R'$ qui est le référentiel propre relativement à ces deux événements, et $c\tau=ct'$. On a donc
+\[
+\boxed{\,\Delta\tau=\frac{\Delta t}{\gamma}\,}
+\]
+et c'est pour cela qu'on parle de contraction du temps\footnote{NdR : le terme employé partout ailleurs, dans le titre du tableau comme à l'oral, est « dilatation du temps » ; c'est $\Delta t=\gamma\,\Delta\tau\geq\Delta\tau$ qu'il désigne.}, ou, si l'on préfère,
+\[
+\boxed{\,\Delta t=\gamma\,\Delta\tau\,}\ \geq\ \Delta\tau,
+\qquad \gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}} .
+\]
+L'intervalle de temps entre deux événements mesuré dans un référentiel quelconque, de vitesse $v$ par rapport au référentiel propre, est toujours supérieur ou égal à l'intervalle de temps propre.
+
+\video{01:54:52}La définition dit « le » référentiel galiléen, parce qu'il n'y en a qu'un : des corps qui vont à la même vitesse dans la même direction constituent le même référentiel. Dans l'espace-temps, l'axe temporel d'un référentiel galiléen est une ligne droite, et c'est cela qui compte. On pourrait faire tourner le référentiel dans l'espace, mais il ne serait plus galiléen ; avec une seule dimension spatiale, il n'y a de toute façon pas de rotation possible.
+
+\video{01:55:44}Les muons détectés sur Terre, alors qu'ils sont produits en altitude dans l'atmosphère, en donnent une illustration. La durée de vie moyenne d'une particule qui se désintègre est définie dans son référentiel à elle : sa création et sa désintégration y ont lieu au même endroit, là où est la particule. Le temps écoulé entre les deux y est le temps propre, toujours le plus petit de tous. Un muon vit en moyenne $2$ microsecondes dans son référentiel ; s'il est en mouvement par rapport à nous, il a pu s'écouler dans le nôtre $2$ ans, ou $2000$ ans. Si la particule va à la vitesse $v$ par rapport à notre référentiel, sa durée de vie y est simplement $\gamma$ fois plus grande.
+
+\video{01:57:35}Ce facteur peut valoir $100$, $1000$, $10\,000$, $100\,000$. Les particules connues dans l'univers qui ont les plus grands facteurs de Lorentz atteignent des valeurs de l'ordre de $10^{11}$ : une seconde de leur temps fait alors $10^{11}$ secondes, soit $3500$~ans\footnote{NdR : $10^{11}$ secondes font environ $3200$~ans (une année compte $3{,}16\times10^{7}$ secondes).}.
+
+\video{01:58:04}Pour la lumière, le facteur de Lorentz n'est pas défini : il est infini. L'intervalle d'espace-temps entre l'événement où un photon est émis et celui où il est absorbé est nul (figure~\ref{fig:photon}). Ce n'est pas pour autant le même point de l'espace-temps, justement parce qu'on a une pseudo-norme : dans un espace euclidien, une distance nulle signifie que le vecteur est nul, mais pas ici. Pour un point juste à côté du cône, l'intervalle de temps propre tend vers $0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[semithick] (0,-0.4) -- (0,1.9);
+  \draw[semithick] (-1.5,0) -- (2,0);
+  \draw[very thick] (0,0) -- (1.6,1.6);
+  \node[pt] at (0,0) {};
+  \node[pt] at (1.6,1.6) {};
+\end{tikzpicture}
+\caption{Émission et absorption d'un photon : l'intervalle entre les deux événements est nul.}
+\label{fig:photon}
+\end{figure}
+
+\video{01:59:14}Pour un déplacement qui n'est pas porté par le seul axe $x$, il faut écrire la transformation de Lorentz sur chaque composante, avec des subtilités qui seront vues plus tard, de même que la composition des vitesses. Au sens de la contraction des longueurs, abordée la prochaine fois, la composante dans la direction du boost de Lorentz est comprimée, la composante perpendiculaire ne l'est pas.
+
+\end{document}

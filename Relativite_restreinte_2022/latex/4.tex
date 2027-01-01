@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/vaNo69Vz-HE?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/vaNo69Vz-HE}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+\newcommand{\Rf}{\mathcal{R}}
+\newcommand{\Ev}{\mathbb{E}}
+
+\title{Relativité restreinte, 2022 : séance 4}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Chap. II (fin) : la transformation de Lorentz}
+
+\subsection*{Composition des changements de référentiel}
+
+\video{00:00:51} On considère trois référentiels galiléens : $\Rf$ ; $\Rf'$, en translation uniforme le long de l'axe $x$ commun à la vitesse $v_1$ par rapport à $\Rf$ ; $\Rf''$, muni de son propre système de coordonnées, en translation uniforme à la vitesse $v_2$ par rapport à $\Rf'$. Une translation uniforme par rapport à une translation uniforme est encore une translation uniforme.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1]
+  \foreach \X/\p in {0/{},4.5/{'},9/{''}}{
+    \begin{scope}[shift={(\X,0)}]
+      \draw[->] (0,0)--(0,1.3) node[left] {$z\p$};
+      \draw[->] (0,0)--(0.7,0.35) node[right] {$y\p$};
+      \draw[->] (0,0)--(1.2,0) node[below] {$x\p$};
+      \node[below left] at (0,0) {$O\p$};
+      \node at (0.75,1.35) {$\Rf\p$};
+    \end{scope}}
+  \draw[->] (2,0) -- node[below] {$v_1$} (3.3,0);
+  \draw[->] (6.5,0) -- node[below] {$v_2$} (7.8,0);
+  \draw[->] (1.8,-0.55) to[bend right=14] (8.6,-0.55);
+  \node at (10.9,0) {$\cdots$};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:02:06} La transformation a déjà été entièrement simplifiée : il ne reste qu'une seule fonction inconnue, $a_1$, qu'il s'agit de caractériser. Le passage de $\Rf'$ à $\Rf''$, à la vitesse $v_2$, et celui de $\Rf$ à $\Rf'$, à la vitesse $v_1$, s'écrivent
+\[
+\left\{
+\begin{aligned}
+x''&=a_1(v_2)\,(x'-v_2t')\\
+t''&=a_1(v_2)\left(t'-\frac{a_1^2(v_2)-1}{a_1^2(v_2)\,v_2}\,x'\right)
+\end{aligned}
+\right.
+\qquad
+\left\{
+\begin{aligned}
+x'&=a_1(v_1)\,(x-v_1t)\\
+t'&=a_1(v_1)\left(t-\frac{a_1^2(v_1)-1}{a_1^2(v_1)\,v_1}\,x\right)
+\end{aligned}
+\right.
+\]
+C'est la même formule de transformation, la même relation entre les «~seconde~» et les «~prime~» qu'entre les «~prime~» et les «~non prime~» ; seule change la vitesse relative des deux référentiels.
+
+\video{00:03:53} En reportant les secondes relations dans les premières, on trouve\footnotemark
+\begin{align*}
+x''&=\underbrace{a_1(v_1)\,a_1(v_2)\left(1+\frac{a_1^2(v_1)-1}{a_1^2(v_1)}\,\frac{v_2}{v_1}\right)}_{a_1(v_3)}
+\left[x-\frac{v_1+v_2}{1+\dfrac{a_1^2(v_1)-1}{a_1^2(v_1)}\,\dfrac{v_2}{v_1}}\;t\right]\\[1ex]
+t''&=\underbrace{a_1(v_1)\,a_1(v_2)\left(1+\frac{a_1^2(v_2)-1}{a_1^2(v_2)}\,\frac{v_1}{v_2}\right)}_{a_1(v_3)}
+\left[t-\frac{v_1+v_2}{1+\dfrac{a_1^2(v_2)-1}{a_1^2(v_2)}\,\dfrac{v_1}{v_2}}\;x\right]
+\end{align*}
+\footnotetext{NdR : dans l'expression de $t''$, le numérateur $v_1+v_2$ écrit au tableau est inexact (le terme n'est d'ailleurs pas homogène à un temps). Le calcul donne $\frac{a_1^2(v_1)-1}{a_1^2(v_1)\,v_1}+\frac{a_1^2(v_2)-1}{a_1^2(v_2)\,v_2}$, qui vaut $k(v_1+v_2)$ avec la constante $k$ introduite plus loin ; le facteur $k$ figure bien dans la version récrite ensuite au tableau.}
+
+\video{00:07:05} Le résultat a l'air horrible, mais il se simplifie dès qu'on réalise que le lien entre $(x,t)$ et $(x'',t'')$ doit être de la même forme que le lien entre $(x',t')$ et $(x'',t'')$, et que le lien entre $(x,t)$ et $(x',t')$. C'est en effet exactement la même opération : le passage d'un référentiel à un autre en translation uniforme à une certaine vitesse. L'homogénéité de l'espace, l'isotropie, etc. ont déjà montré que cette transformation ne peut avoir que cette forme, avec une certaine fonction de la vitesse et la vitesse qui convient, ici la vitesse de translation $v_3$ de $\Rf''$ par rapport à $\Rf$.
+
+Or ce qui caractérise ces transformations, c'est que le coefficient placé devant $(x-\cdots t)$ et celui placé devant $(t-\cdots x)$ sont les mêmes : c'est la fonction $a_1$ de la vitesse en question. Les deux préfacteurs ci-dessus doivent donc être égaux entre eux, et égaux à $a_1(v_3)$. Sinon, la relation obtenue ne serait pas une loi de changement de référentiel.
+
+\video{00:10:30} Cela contraint terriblement la fonction $a_1$. Les facteurs $a_1(v_1)\,a_1(v_2)$ étant communs, les deux parenthèses doivent être égales, donc
+\[
+\frac{a_1^2(v_1)-1}{a_1^2(v_1)}\,\frac{v_2}{v_1}=\frac{a_1^2(v_2)-1}{a_1^2(v_2)}\,\frac{v_1}{v_2}.
+\]
+Passer d'un référentiel à un autre est toujours la même opération, quels que soient le référentiel de départ et celui d'arrivée : il n'y a pas de référentiel privilégié.
+
+\video{00:12:10} En regroupant d'un côté ce qui dépend de $v_1$ et de l'autre ce qui dépend de $v_2$, on obtient
+\[
+\frac{a_1^2(v_1)-1}{a_1^2(v_1)\,v_1^2}=\frac{a_1^2(v_2)-1}{a_1^2(v_2)\,v_2^2}=k.
+\]
+Les vitesses $v_1$ et $v_2$ sont en effet quelconques : une fonction de $v_1$ est égale à une fonction de $v_2$ quelles que soient ces deux vitesses. Ce qui a l'air de dépendre de $v_1$ n'en dépend donc pas ; c'est une constante, notée $k$, dont la valeur est inconnue à ce stade.
+
+\video{00:13:53} La fonction $a_1$ elle-même ne peut pas être constante : si elle l'était, la combinaison ci-dessus serait de la forme d'une constante divisée par $v_1^2$ et dépendrait de $v_1$. C'est la combinaison qui est constante, et il suffit de résoudre l'équation correspondante pour obtenir $a_1$ :
+\[
+a_1^2(v_1)-1=k\,a_1^2(v_1)\,v_1^2
+\qquad\text{d'où}\qquad
+\boxed{a_1^2(v_1)=\frac{1}{1-kv_1^2}}>0
+\]
+
+\video{00:15:46} Le point de départ était $x'$, $y'$, $z'$, $t'$ fonctions quelconques de $x,y,z,t$. Par homogénéité, ces fonctions doivent être linéaires, avec des coefficients dépendant de la vitesse :
+\[
+x'=a_1(v)\,x+b_1y+c_1z+d_1t,
+\]
+et de même pour les autres coordonnées. Les contraintes successives n'ont laissé qu'une fonction de la vitesse, $a_1$, dernière liberté de la formule, et l'on vient d'en trouver la forme : il existe une constante $k$ telle que $a_1$ soit nécessairement de cette forme. Sinon, l'espace n'est pas homogène, le temps n'est pas uniforme, l'espace n'est pas isotrope, ou il y a des référentiels privilégiés.
+
+\video{00:17:17} Aucune autre physique n'a été mise dans ce raisonnement que l'intuition spatiale et temporelle d'uniformité, etc., et le principe de relativité : les lois ne dépendent pas du référentiel, donc en particulier la loi de changement de référentiel n'en dépend pas. Les lois physiques elles-mêmes n'interviennent pas. L'hypothèse habituelle est celle d'un temps universel : l'intervalle de temps entre deux événements serait ce qu'il est, indépendamment de quoi que ce soit. On sait construire l'espace au sein d'un référentiel, par les distances au corps de référence ; on sait aussi fabriquer un temps commun au sein d'un référentiel, en synchronisant des horloges par l'envoi de signaux. Mais on ne sait pas comment définir un temps commun à un référentiel et à un autre : on s'est donc contenté de ne pas supposer que c'est possible, puis on a déroulé le raisonnement.
+
+\subsection*{La transformation de Lorentz}
+
+\video{00:18:46} On arrive ainsi à la seule formule de passage d'un référentiel à un autre qui satisfasse les propriétés élémentaires de l'espace et du temps : homogénéité, etc., avec des distances euclidiennes, que traduit l'emploi des coordonnées cartésiennes. Pour $\Rf\underset{v_0}{\to}\Rf'$, où $v_0$ est la vitesse du second référentiel par rapport au premier, on reporte $a_1$ dans
+\[
+t'=a_1(v_1)\left(t-\frac{a_1^2(v_1)-1}{a_1^2(v_1)\,v_1}\,x\right),
+\]
+où le facteur de $x$ n'est autre que $k$ fois la vitesse. D'où la \emph{transformation de Lorentz} :
+\[
+\boxed{
+\begin{aligned}
+x'&=\frac{1}{\sqrt{1-kv_0^2}}\,(x-v_0t) &\qquad y'&=y\\
+t'&=\frac{1}{\sqrt{1-kv_0^2}}\,(t-kv_0x) & z'&=z
+\end{aligned}}
+\]
+
+\video{00:23:27} La racine ne pose pas de problème : $a_1^2(v_1)\,(1-kv_1^2)=1$ et $a_1^2(v_1)$ est un carré, celui d'un nombre réel puisque les coordonnées cartésiennes sont des distances, donc des réels ; par conséquent $1-kv_1^2$ est positif. On pourrait aussi envisager un signe moins devant la racine. Mais la formule est vraie quelle que soit la vitesse, en particulier à vitesse nulle, c'est-à-dire quand on prend le même référentiel : on doit alors avoir $x'=x$ et non $x'=-x$. Le bon choix est donc le signe plus.
+
+\video{00:25:34} On peut maintenant récrire la transformation composée. Comme $\frac{a_1^2(v_1)-1}{a_1^2(v_1)}\frac{v_2}{v_1}=kv_1v_2$, et de même pour l'autre parenthèse, les deux préfacteurs sont bien égaux et
+\[
+\left\{
+\begin{aligned}
+x''&=a_1(v_1)\,a_1(v_2)\,(1+kv_1v_2)\left[x-\frac{v_1+v_2}{1+kv_1v_2}\,t\right]\\
+t''&=a_1(v_1)\,a_1(v_2)\,(1+kv_1v_2)\left[t-k\,\frac{v_1+v_2}{1+kv_1v_2}\,x\right]
+\end{aligned}
+\right.
+\]
+On retrouve la seule forme possible : un préfacteur multipliant $x-v_0t$ pour $x$, et le même préfacteur multipliant $t-kv_0x$ pour $t$.
+
+\video{00:28:10} La formule de composition des vitesses se lit directement sur cette transformation. Le terme placé devant $t$ dans l'expression de $x''$ est la vitesse $v_3$ de $\Rf''$ par rapport à $\Rf$ : si un corps va à cette vitesse, $x''$ reste égal à $0$ ; c'est l'origine du repère. Donc
+\[
+\boxed{v_3=\frac{v_1+v_2}{1+kv_1v_2}}
+\]
+En physique newtonienne, $v_3=v_1+v_2$ se démontre en une ligne, en dérivant, puisqu'il n'y a qu'un temps universel. Ici, ce n'est plus le cas : la composition des vitesses n'est pas additive, sauf si $k$ vaut $0$.
+
+\subsection*{Les valeurs possibles de $k$}
+
+\video{00:30:12} Toutes les propriétés de l'espace ont été exploitées, y compris l'idée que revenir au référentiel de départ revient à faire une transformation avec la vitesse $-v$, et l'on n'arrive pas à contraindre $k$ davantage. Aucun argument physique connu aujourd'hui ne le permet.
+
+\subsubsection*{\textbullet\ Si $k=0$}
+
+\video{00:30:47} La fonction $a_1$ vaut alors $1$ et
+\[
+\left\{
+\begin{aligned}
+x'&=x-v_0t\\
+&\boxed{t'=t}\\
+y'&=y\\
+z'&=z
+\end{aligned}
+\right.
+\qquad\text{(Galilée, Newton)}
+\]
+C'est la transformation galiléenne, celle de la physique newtonienne, avec son temps universel : $\Delta t'=\Delta t$, et l'intervalle de temps entre deux événements est le même dans tous les référentiels. Cette transformation respecte toutes les symétries voulues ; pendant les trois cents ans qui séparent Galilée d'Einstein, on n'a pas fait n'importe quoi. Mais ce n'est qu'un cas possible parmi une infinité.
+
+\video{00:32:36} Il importe de remarquer que $k$ est une grandeur dimensionnée : elle a la dimension de l'inverse d'une vitesse au carré. Sa valeur numérique ne veut donc rien dire, puisqu'elle change avec les unités (mètres par seconde, coudées par heure, années-lumière par microseconde\dots), dont le choix est complètement arbitraire. Il est inutile de chercher un argument montrant que $k$ doit valoir $12$ : $12$ quoi ? En revanche, si $k$ vaut $0$ dans un système d'unités, il vaut $0$ dans tous ; et aucun changement d'unités ne fait passer de $3$ à $-3$, alors qu'il peut faire passer de $3$ à $27$. Il y a donc exactement trois cas : $k$ nul, $k$ positif ou $k$ négatif.
+
+\subsubsection*{\textbullet\ Si $k<0$}
+
+\video{00:34:48} Ce cas s'élimine. Si $k$ est négatif, il existe $V$ tel que $k=-\dfrac{1}{V^2}$, et la composition des vitesses devient
+\[
+v_3=\frac{v_1+v_2}{1-\dfrac{v_1v_2}{V^2}}.
+\]
+Prenons $v_1>0$ et $v_2>0$. Si $v_1v_2>V^2$, c'est-à-dire si $v_1>\dfrac{V^2}{v_2}$, alors $v_3<0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \foreach \X/\p in {0/{},2/{'},4/{''}}{
+    \draw[->] (\X,0)--(\X,1);
+    \draw[->] (\X,0)--(\X+0.9,0);
+    \node at (\X+0.55,0.85) {$\Rf\p$};}
+  \draw (0.9,-0.25) to[bend right=12] node[below] {$v_1$} (1.9,-0.25);
+  \draw (2.9,-0.25) to[bend right=12] node[below] {$v_2$} (3.9,-0.25);
+  \draw (0.1,-0.6) to[bend right=22] node[below] {$v_3$} (4.4,-0.6);
+\end{tikzpicture}
+\end{figure}
+
+\noindent Le référentiel $\Rf'$ s'éloigne de $\Rf$ dans un sens, $\Rf''$ s'éloigne de $\Rf'$ dans le même sens, et pourtant $\Rf''$ se rapprocherait de $\Rf$. Cela n'a pas le moindre sens.
+
+\video{00:38:08} On peut objecter que la condition $v_1v_2>V^2$ n'est peut-être jamais réalisable, s'il existe une vitesse limite. Pour l'examiner, notons $\oplus$ la composition des vitesses (symbole arbitraire, qui évite de récrire chaque fois tout le développement) : $v_1\oplus v_2$ est la vitesse de $\Rf''$ par rapport à $\Rf$ quand $\Rf''$ va à $v_2$ par rapport à $\Rf'$ et $\Rf'$ à $v_1$ par rapport à $\Rf$. En galiléen, $v_1\oplus v_2=v_1+v_2$ ; ici
+\[
+v_3=v_1\oplus v_2=\frac{v_1+v_2}{1-\dfrac{v_1v_2}{V^2}},
+\qquad
+v\oplus v=\frac{2v}{1-\dfrac{v^2}{V^2}}>2v
+\]
+si $v$ est plus petit que $V$. Composer une vitesse avec elle-même donne donc plus que son double. Il ne peut pas y avoir de vitesse limite, puisqu'en la composant avec elle-même on obtiendrait plus qu'elle-même ; et en recommençant, d'où que l'on parte, on va jusqu'à l'infini. Il arrive donc un moment où $v_1v_2$ dépasse $V^2$, ce qui est absurde. Le cas $k<0$ est exclu.
+
+\subsubsection*{\textbullet\ Si $k>0$}
+
+\video{00:41:48} Il existe $c$ tel que $k=\dfrac{1}{c^2}$ (la lettre $c$ étant choisie «~tout à fait par hasard~»), et la loi de composition des vitesses est
+\[
+\boxed{v_3=\frac{v_1+v_2}{1+\dfrac{v_1v_2}{c^2}}}
+\]
+La constante $c$ a la dimension d'une vitesse, mais sa valeur numérique ne peut pas être contrainte, puisqu'elle dépend du système d'unités.
+
+\video{00:43:05} Ainsi, pour un univers physique dont l'espace est euclidien, affine, à trois dimensions, et le temps à une dimension, avec les propriétés d'homogénéité, d'isotropie, etc., il y a deux possibilités : l'univers de Galilée et Newton, celui de la physique classique, et celui de la relativité. Il se trouve que nous sommes dans le second. Le cas $k=0$ ne contredit aucune idée qu'on peut se faire de l'espace ni du temps, mais c'est un cas très particulier ; $k$ non nul paraît être le cas le plus général, et il faudrait plutôt une bonne raison pour que $k$ soit nul. Chacun peut se faire sa propre idée sur ce point. Ce qui est sûr, c'est qu'il fallait cesser de supposer un temps universel, faute de savoir comment le construire. La réponse est finalement expérimentale : dans notre monde, y a-t-il un temps universel, de sorte que la durée entre deux événements soit indépendante du référentiel ? Non.
+
+\video{00:46:03} L'univers n'est pas obligé d'être homogène et isotrope : c'est l'intuition que tout le monde a de l'espace. Cette intuition est même plus forte, puisqu'on imagine l'espace euclidien, associé à $\mathbb{R}^3$ avec la métrique de Pythagore ; il est alors homogène et infini. Le travail de la physique consiste à explorer cette intuition, à voir ce qu'elle implique et, éventuellement, à découvrir qu'elle est fausse, comme celle d'un temps universel. L'homogénéité peut aussi se justifier ainsi : parler d'un point n'a pas de sens, c'est toujours un point par rapport à un autre. L'espace se construit par rapport à une référence, et si l'on change de référence en construisant l'espace de la même façon, on doit obtenir la même chose. Cet espace infini, homogène et isotrope n'est pas compatible avec l'idée du Big Bang.
+
+\video{00:48:06} Ce résultat décrit un espace-temps dont la partie spatiale est l'espace euclidien ordinaire et dont le temps est un temps \douteux{universel}\footnote{NdR : tel que transcrit ; or, pour $k\neq0$, il n'y a précisément pas de temps universel, comme il vient d'être établi.}, mais dans une combinaison très spécifique, qui n'est pas du tout celle qu'on croyait, à savoir un temps indépendant de l'espace. Dire qu'il y a de l'espace et du temps n'est pas la même chose que dire qu'il y a un espace-temps formant une entité géométrique, avec une structure géométrique particulière : c'est une nouveauté absolue, qu'il s'agit maintenant de mettre au jour. La structure obtenue est partout la même ; \douteux{ce n'est plus le cas quand on met la gravitation}, mais on fait ici de la relativité restreinte.
+
+Ainsi s'achève le chapitre~II : la transformation de Lorentz est la transformation la plus générale qui respecte les propriétés intuitives de l'espace, d'une part, et du temps, d'autre part, tels qu'ils sont construits sur un référentiel galiléen lui-même arbitraire.
+
+\section*{Chap. III : Propriétés de l'espace-temps}
+
+\video{00:50:57} L'appellation «~espace-temps~» recouvre une véritable substance. On peut toujours parler d'un «~espace-température~», en repérant l'état d'un système par sa position et sa température, ou travailler dans l'espace des phases, où le système a telle position et telle vitesse. Mais l'espace-temps est bien plus que le fait d'être à tel endroit à tel instant : il possède une structure géométrique.
+
+\section*{I- Transf. de Lorentz et vitesse horizon}
+
+\video{00:51:45} On examine d'abord certaines propriétés de la transformation de Lorentz, et en quoi elle implique l'existence d'une vitesse limite. On note
+\[
+\gamma=\frac{1}{\sqrt{1-kv^2}}=\frac{1}{\sqrt{1-\dfrac{v^2}{c^2}}},
+\]
+où $k$ est toujours la même constante, qui se trouve être non pas nulle mais positive, et qu'on écrit par convention $k=1/c^2$. La transformation de Lorentz (T.L.) s'écrit alors
+\[
+\text{T.L.}\quad
+\left\{
+\begin{aligned}
+x'&=\gamma\,(x-vt)\\
+t'&=\gamma\left(t-\frac{vx}{c^2}\right)
+\end{aligned}
+\right.
+\]
+
+\subsection*{1) Composition des vitesses}
+
+\video{00:53:33} Il n'y a rien à démontrer, puisqu'on est passé par là pour obtenir la transformation de Lorentz :
+\[
+\forall v_1,v_2\qquad v_1\oplus v_2=\frac{v_1+v_2}{1+\dfrac{v_1v_2}{c^2}}.
+\]
+Cette loi est non additive.
+
+\subsection*{2) Invariance de $c$}
+
+\video{00:54:19} La vitesse $c$ joue un rôle remarquable dans cette loi. Considérons un objet qui va à la vitesse $c$ par rapport à un autre, lequel va à la vitesse $v$ par rapport à la référence. La vitesse du premier par rapport à la référence est
+\[
+v\oplus c=\frac{v+c}{1+\dfrac{vc}{c^2}}=\frac{v+c}{\dfrac{c(v+c)}{c^2}}=c,
+\qquad\text{soit}\qquad
+\boxed{\forall v,\quad v\oplus c=c}
+\]
+
+\video{00:56:06} La formule étant symétrique (une somme au numérateur, un produit au dénominateur), $v_1\oplus v_2=v_2\oplus v_1$ : se déplacer à $30$~km/h par rapport à un objet qui va à $20$~km/h, ou à $20$~km/h par rapport à un objet qui va à $30$~km/h, c'est pareil, ce qui n'est pas forcément évident. N'importe quelle vitesse composée à $c$ redonne donc $c$, dans un ordre ou dans l'autre. Autrement dit, si un corps se déplace à la vitesse $c$ par rapport à un référentiel galiléen, il se déplace à la vitesse $c$ par rapport à \emph{tous} les référentiels galiléens.
+
+\video{00:57:24} Cette vitesse invariante n'a ici rien à voir avec la vitesse de la lumière. Il se trouve que la lumière va à cette vitesse, mais rien dans le développement n'a fait appel à une quelconque propriété de la lumière : s'il n'y avait pas de lumière dans l'univers, le résultat resterait vrai. C'est une conséquence des propriétés de l'espace et du temps. Quant à savoir s'il y a des corps qui vont à la vitesse $c$, le raisonnement ne le dit pas ; il dit seulement qu'il existe, dans la réalité physique, une certaine vitesse qui, composée à n'importe quelle autre, reste invariante.
+
+\subsection*{3) Vitesse indépassable}
+
+\video{00:58:22} Cette vitesse invariante est aussi indépassable. On a vu, en prenant la racine, que $a_1^2(v)$ est positif par construction, donc
+\[
+\boxed{1-kv^2>0}
+\qquad\text{d'où}\qquad
+v^2<\frac1k=c^2.
+\]
+Il n'est pas possible que deux référentiels en translation uniforme l'un par rapport à l'autre le soient à une vitesse plus grande que $c$.
+
+\video{01:00:00} Ce résultat est un peu troublant : si l'on va déjà presque à la vitesse $c$ et qu'on y ajoute la même vitesse, ne va-t-on pas dépasser $c$ ? Non :
+\[
+\text{si } v_1<c \text{ et } v_2<c,\qquad v_1\oplus v_2=\frac{v_1+v_2}{1+\dfrac{v_1v_2}{c^2}}\not> c.
+\]
+Supposons en effet que ce soit plus grand que $c$. On aurait
+\[
+\frac{v_1}{c}+\frac{v_2}{c}>1+\frac{v_1}{c}\,\frac{v_2}{c},
+\]
+soit, en multipliant tout par $c^2$,
+\[
+c^2-(v_1+v_2)\,c+v_1v_2\overset{?}{<}0.
+\]
+
+\video{01:04:02} On reconnaît une équation du second degré, avec la somme et le produit de $v_1$ et $v_2$ :
+\[
+(c-v_1)(c-v_2)\not<0,
+\]
+puisque $c$ est plus grand que $v_1$ et plus grand que $v_2$. L'hypothèse est donc impossible : $v_1\oplus v_2$ reste plus petit que $c$.
+
+\video{01:05:50} L'intuition en est choquée : on se dit qu'aller à la moitié de $c$, puis encore à la moitié de $c$, devrait amener à $c$, et que $\frac34c$ et $\frac34c$ devraient dépasser $c$. Ce n'est pas le cas avec cette loi de composition des vitesses.
+
+\medskip
+\noindent\underline{Ex.}\quad $v_1=\dfrac c2$, $v_2=\dfrac c2$ :
+\[
+\frac c2\oplus\frac c2=\frac{c}{1+\frac14}=\frac45\,c.
+\]
+La loi étant associative, on peut composer une troisième fois :
+\[
+\frac c2\oplus\frac c2\oplus\frac c2=\frac{\frac45+\frac12}{1+\frac4{10}}\,c=\frac{13}{14}\,c.
+\]
+
+\video{01:09:18} On se rapproche de plus en plus de $c$. Une petite formule de récurrence montre qu'en composant $n$ fois $c/2$, on obtient $c$ multiplié par une fraction dont le numérateur est le dénominateur moins $1$, avec un dénominateur de plus en plus grand. La vitesse $c$ est donc invariante et indépassable, mais on peut s'en approcher d'aussi près qu'on veut, par simple changement de référentiel.
+
+\subsection*{4) Remarques}
+
+\video{01:10:56} \textbf{Première remarque.} Appelons $c$ «~vitesse de la lumière~», puisque c'est son nom, même si l'on ne parle ici que d'espace-temps et pas d'électromagnétisme. Le fait qu'elle soit finie, et que rien ne puisse se déplacer plus vite, gêne souvent : on trouve sur Internet quantité de gens qui affirment qu'on peut la dépasser. Si cette vitesse était infinie, personne n'expliquerait qu'on peut aller plus vite que l'infini. Or c'est exactement de cela qu'il s'agit : on confond la valeur numérique d'une vitesse et la notion qui est derrière, qui est une notion infinie (on le verra apparaître avec l'énergie, etc.). Un simple changement de variable transformerait cette vitesse finie en vitesse infinie et ne gênerait plus personne, alors que ce serait la même chose. Il n'y a pas là un mur, une espèce d'interdit.
+
+\video{01:12:50} Un exemple, dû à Jean-Marc Lévy-Leblond, l'illustre. Soit un espace à une dimension, muni d'une origine et d'une variable $x$ allant de $-\infty$ à $+\infty$ : cet espace n'est pas limité, on peut aller aussi loin qu'on veut. Changeons la façon de repérer les points : on monte en haut d'une tour de hauteur $h$ et on repère chaque point par l'angle $\theta$ sous lequel on le voit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.95]
+  \draw (-3.4,0)--(8.2,0);
+  \draw (-0.07,0)--(-0.07,1.5) (0.07,0)--(0.07,1.5);
+  \node[left] at (-0.1,0.8) {$h$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (-3.2,0) {$-\infty$};
+  \draw (0,1.5)--(1.75,0) (0,1.5)--(2.05,0);
+  \draw (2.05,0.1)--(2.05,-0.1) node[below] {$x_1$};
+  \draw (0,1.5)--(4.1,0);
+  \draw (4.1,0.1)--(4.1,-0.1) node[below] {$x_2$};
+  \draw[->] (0,1.5)--(7.1,0);
+  \draw[->] (0,1.5)--(8.1,0.02);
+  \node[below] at (7.3,0) {$+\infty$};
+  \draw (0,1.5)--(6.8,1.35);
+  \draw (0,0.95) arc[start angle=-90,end angle=-41,radius=0.55];
+  \node at (0.38,0.72) {$\theta$};
+  \node[fill=white,inner sep=1pt] at (3.3,0.84) {$\Delta\theta$};
+\end{tikzpicture}
+
+\bigskip
+\begin{tikzpicture}[>=stealth,scale=0.95]
+  \draw[->] (-3.8,0)--(3.9,0) node[below] {$x$};
+  \draw (0,-1.4)--(0,1.5) node[right] {$\theta$};
+  \draw (-0.15,1.2)--(0.15,1.2);
+  \draw[domain=-3.6:3.6,samples=80,smooth] plot (\x,{1.1*rad(atan(1.3*\x))/1.5708});
+\end{tikzpicture}
+\end{figure}
+
+\noindent D'un seul coup, l'espace est limité : on ne peut pas aller à un angle plus grand que $\pi/2$, puisque $\pi/2$ correspond à $x$ infini. On a $\tan\theta=x/h$, et au tableau\footnotemark
+\[
+x=h\,\operatorname{Arctan}\theta.
+\]
+\footnotetext{NdR : il faut lire $x=h\tan\theta$, comme le professeur le dit d'ailleurs oralement ; c'est $\theta=\operatorname{Arctan}(x/h)$ qui est tracé sur la courbe.}%
+En fonction de $x$, l'angle $\theta$ est limité de $-\pi/2$ à $+\pi/2$. Dire qu'on ne peut pas aller à plus que $\pi/2$ ne traduit qu'un changement de variable, qui ramène la droite réelle entière à un segment.
+
+\video{01:15:46} Une limitation aux vitesses est comme cette limitation aux angles. Il n'y aurait pas de sens à vouloir aller plus loin que $\theta=\pi/2$ ; de la même façon, il n'y en a pas à dire qu'on peut aller plus vite que la vitesse de la lumière. Cela n'a rien de choquant, à condition que la vitesse $v$ corresponde en fait à une notion infinie, comme le $\theta$ fini correspond à la coordonnée $x$, infinie.
+
+\video{01:17:06} Il faut alors se garder d'attribuer des propriétés métriques à la vitesse. La différence entre $x_2$ et $x_1$ est une longueur, donc une réalité physique : c'est ainsi que l'espace a été construit. La différence entre deux $\theta$, elle, ne veut rien dire : un même petit $\delta\theta$ correspond à des distances différentes selon le $\theta$ dont on part. De la même façon, la différence de deux vitesses mesurées au sein d'un référentiel a un sens dans ce référentiel, mais n'a pas de sens physique en général. Cela laisse entrevoir que la vitesse définie dans un référentiel comme la longueur parcourue par unité de temps n'est pas la bonne notion. On le verra avec la quantité de mouvement et l'énergie, quand on étudiera comment la relativité modifie l'expression de l'énergie cinétique en fonction de la vitesse : la bonne notion de vitesse, si l'on insiste pour en définir une, définie de façon générale et non au sein d'un référentiel particulier, est sans limitation et peut aller jusqu'à l'infini.
+
+\subsubsection*{\textbullet\ Paradoxe}
+
+\video{01:20:08} Soit $k=0$, et la vitesse limite est infinie ; soit $k\neq0$, et il y a une vitesse invariante qu'on ne peut pas dépasser. Voici pourtant un paradoxe. Un observateur fait face à Jupiter, à quelques centaines de millions de kilomètres. Il constitue un référentiel et construit l'espace rapporté à lui, avec des axes $x$, $y$, $z$. Si l'axe $x$ est orienté vers Jupiter, la planète se trouve en
+\[
+x=+D_{T\text{-}J},
+\]
+où $D_{T\text{-}J}$ est la distance Terre-Jupiter. L'observateur fait demi-tour. Jupiter se trouve maintenant en
+\[
+x=-D_{T\text{-}J}.
+\]
+En deux secondes, Jupiter a parcouru de l'ordre du milliard de kilomètres : dans ce référentiel, elle s'est déplacée plus vite que la lumière. Où est le problème ?
+
+\video{01:23:01} Une première remarque est que l'observateur qui tourne n'est pas un référentiel galiléen. C'est juste, et cela va jouer un rôle ; mais comment cela intervient-il ? Traçons, à deux dimensions, la grille des coordonnées $x$, $y$ : c'est elle qui tourne, et à l'endroit où se trouve Jupiter elle défile à une vitesse supraluminique.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \foreach \y in {-0.8,1.1,2}{\draw (-1,\y)--(4.3,\y);}
+  \foreach \x in {1.1,2.5,3.9}{\draw (\x,-1.9)--(\x,3);}
+  \draw (0,-2.1)--(0,3.1);
+  \draw (-0.8,0)--(7,0);
+  \draw[->,very thick] (0,0)--(2,0) node[below left] {$\vec u_x$};
+  \draw[->,very thick] (0,0)--(0,2) node[below left] {$\vec u_y$};
+  \fill (0,0) circle (2pt) node[below left] {$T$};
+  \draw (7,-0.6)--(7,0.9);
+  \node at (6.65,0.45) {$x$};
+  \foreach \a in {0,45,90,135}{\draw (7,0)++(\a:0.16)--++(\a+180:0.32);}
+  \node[below right] at (7.1,-0.05) {$J$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:24:56} On peut dire quelle est la position de Jupiter à chaque instant, bien définie dans ce référentiel, et en déduire une vitesse :
+\[
+\vec r_J=\left\{\begin{array}{l}x_J(t)\\[1ex] y_J(t)\end{array}\right.
+\quad\to\quad
+\vec v_J=\left\{\begin{array}{l}\dfrac{dx_J}{dt}>c\\[2ex] \dfrac{dy_J}{dt}>c\end{array}\right.
+\]
+Le trouble vient de ce que, en mouvement relatif, dire que l'observateur tourne ou dire que Jupiter tourne semble revenir au même. Or, si c'est Jupiter qui fait le tour, cela pose un problème.
+
+\video{01:26:39} Lorsque l'observateur tourne, les vecteurs $\vec u_x,\vec u_y$ deviennent $\vec u_{x'},\vec u_{y'}$, et les coordonnées dans le référentiel tournant sont
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,baseline=(c.base)]
+  \node (c) at (0,0.6) {};
+  \draw[->] (0,0)--(1.6,0) node[below] {$\vec u_x$};
+  \draw[->] (0,0)--(0,1.6) node[above] {$\vec u_y$};
+  \draw[->] (0,0)--(32:1.6) node[right] {$\vec u_{x'}$};
+  \draw[->] (0,0)--(122:1.6) node[left] {$\vec u_{y'}$};
+  \draw[->] (122:1.35) arc[start angle=122,end angle=150,radius=1.35];
+\end{tikzpicture}
+\qquad\qquad
+$\displaystyle\boxed{\left\{
+\begin{aligned}
+x'&=x\cos\omega t+y\sin\omega t\\
+y'&=-x\sin\omega t+y\cos\omega t
+\end{aligned}\right.}$
+\end{figure}
+
+\noindent La vitesse, comme dérivée des coordonnées dans ce référentiel, est de la forme
+\[
+\boxed{\vec v=\vec\Omega\wedge\vec r}
+\]
+et, si $r$ est suffisamment grand, il y a toujours un moment où elle est plus grande que $c$.
+
+\video{01:28:21} Jupiter voit donc ses coordonnées changer à un rythme plus grand que $c$. Mais les coordonnées ne sont pas la distance physique. La question est de savoir si l'on peut matérialiser ce système de coordonnées en l'emportant avec soi, c'est-à-dire avoir un corps physique qui soit l'axe des $x$. En tournant sur soi-même, on a l'impression que oui ; mais avec un bras de $3$~km de long, il faudrait déjà une sacrée énergie, et il y a un moment où ce n'est plus possible, parce qu'une rotation rigide irait, suffisamment loin, plus vite que la lumière. Un tel système de coordonnées peut toujours être défini ; cela ne veut pas dire qu'un corps physique puisse le matérialiser.
+
+\video{01:29:51} Il faut se rappeler que l'espace a été construit à partir des distances : ce qui a un sens physique, c'est la distance, en mètres, entre deux corps. Or la distance entre l'observateur et Jupiter est restée exactement la même pendant le demi-tour. La vitesse de Jupiter par rapport à nous est
+\[
+v_{J/\text{nous}}=\frac{dD_{JN}}{dt},
+\]
+si on la mesure dans notre référentiel, et elle est nulle. La vitesse limite n'a absolument pas été violée : la vitesse est une variation de distance, pas une variation de coordonnées. La dérivée de la distance entre deux corps, elle, ne peut pas être plus grande que la vitesse de la lumière\footnote{NdR : cet énoncé vaut pour la distance mesurée dans le référentiel galiléen lié à l'un des deux corps. Dans un référentiel galiléen tiers, la distance entre deux corps qui s'éloignent en sens opposés peut croître à un taux allant jusqu'à $2c$, sans qu'aucun des deux dépasse $c$.}. Certes, on attribue au point de coordonnée $x$ la distance $x$ : un corps posé là est à la distance $x$. Mais si l'on tourne, on ne peut pas l'entraîner avec soi.
+
+\video{01:31:58} On peut choisir les coordonnées qu'on veut, et une ligne de coordonnées peut balayer un objet plus vite que la lumière, puisqu'elle n'est pas matérielle. C'est la fameuse expérience du laser pointé vers la Lune, à $400\,000$~km : en le tournant d'un tout petit angle, on fait sortir le spot de la Lune en un quart de seconde, et l'on peut balayer ainsi tout le système solaire. Le spot se déplace à une vitesse supraluminique, mais rien ne va physiquement d'un endroit à l'autre : ce sont d'autres photons qui arrivent un peu plus loin. De même, une ligne de coordonnées peut balayer un corps physique à la vitesse de la lumière et bien plus et, inversement, un corps physique peut balayer une ligne de coordonnées à la vitesse qu'on veut.
+
+\video{01:33:41} L'analyse précédente portait sur deux référentiels en translation uniforme. Un corps est en translation quand tous ses points ont la même vitesse : c'est à cette condition qu'on peut parler de \emph{la} vitesse d'un corps, ou d'un référentiel, par rapport à un autre. S'il tourne, chaque point a une vitesse différente, et l'on ne peut parler que de la vitesse de tel ou tel point. Ce qui ne peut pas dépasser la vitesse de la lumière, c'est la vitesse d'un corps physique ou d'un point matériel par rapport à un autre, pas celle d'une ligne de coordonnées. L'entourloupe est là : on ne peut pas dire «~la vitesse de Jupiter par rapport à mon référentiel~», car par rapport à quel point du référentiel ? Par rapport à l'observateur, elle est nulle ; par rapport à la ligne de coordonnées qui balaye Jupiter, elle est supraluminique, mais il n'y a aucun corps physique à cet endroit.
+
+\video{01:35:36} On ne peut donc pas matérialiser un système de coordonnées dans un référentiel tournant par rapport à un référentiel galiléen : aussi petit que soit $\omega$, puisque l'espace est infini, il y a toujours un endroit suffisamment loin où la vitesse serait plus grande que $c$. La vitesse physique est la dérivée de la distance physique, entre deux corps, par unité de temps physique.
+
+\video{01:36:31} Pour la même raison, un corps étendu ne peut pas avoir n'importe quelle vitesse angulaire : une rotation rigide ferait aller trop vite les points trop éloignés. Ce problème se rencontre en astrophysique avec les pulsars, qui tournent très vite sur eux-mêmes et ont un très fort champ magnétique. Les lignes de champ proches de l'étoile à neutrons sont entraînées en rotation rigide, avec la magnétosphère. Mais au-delà d'une certaine distance, qui définit le \emph{cylindre de lumière}, une ligne de champ ainsi entraînée irait plus vite que la lumière dans le référentiel physique, galactique par exemple. Ce n'est pas possible : la ligne de champ traîne de plus en plus et s'enroule. Il se produit alors des phénomènes compliqués, dont des reconnexions magnétiques. Il y a là une limite physique dont on peut observer les effets.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw (0,0) circle (0.85);
+  \draw[->] (0,-1.35)--(0,2.1);
+  \draw[->] (-0.6,1.55) to[out=-35,in=215] (0.65,1.65);
+  \foreach \s in {1,-1}{
+    \begin{scope}[xscale=\s]
+      \draw (0.3,0.8) .. controls (0.7,1.5) and (1.75,1.1) .. (1.75,0) .. controls (1.75,-1) and (0.9,-1.4) .. (0.25,-1.3);
+      \draw (0.1,0.9) .. controls (0.5,2.4) and (2.3,2.1) .. (2.3,0) .. controls (2.3,-1.7) and (1.1,-2.5) .. (0.1,-1.2);
+      \draw (3.1,-2.1)--(3.1,2.4);
+      \draw[->] (2.85,-1.5)--(2.85,1.8);
+    \end{scope}}
+\end{tikzpicture}
+\caption*{Pulsar : axe de rotation et lignes de champ ; \douteux{les traits verticaux figurent le cylindre de lumière et une ligne de champ qui le longe}.}
+\end{figure}
+
+\video{01:38:32} On reste libre de choisir les coordonnées qu'on veut, et elles sont parfaitement bien définies, quel que soit $\omega$. Mais il ne faut pas s'étonner si des dérivées de coordonnées, et non de distances entre deux corps physiques, sont parfois plus grandes que $c$ : rien ne l'interdit.
+
+\section*{II- Découverte de l'espace-temps}
+
+\subsection*{1) Relativité des distances}
+
+\noindent\textbf{- Rappel : relativité des «~distances directionnelles~»}
+
+\medskip
+\video{01:41:00} On appelle distance directionnelle la distance entre deux points $A$ et $B$ dans une certaine direction ; cette notion est introduite à des fins purement pédagogiques. Soit, à deux dimensions, un repère $(O,x,y)$ et deux points $A$ et $B$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (0,0)--(1.2,0) node[right] {$x$};
+  \node[below] at (0.55,0) {$\vec u_x$};
+  \draw[->] (0,0)--(0,1.2) node[right] {$y$};
+  \node at (0,0) {$\times$};
+  \node[below left] at (0,0) {$O$};
+  \node (A) at (2.8,0.8) {$\times$};
+  \node[left] at (2.75,0.9) {$A$};
+  \node at (5,1.9) {$\times$};
+  \node[right] at (5.05,1.95) {$B$};
+  \draw[<->] (2.8,0.8)-- node[below] {$\Delta x$} (5,0.8);
+  \draw[<->] (5,0.8)-- node[right] {$\Delta y$} (5,1.9);
+\end{tikzpicture}
+\end{figure}
+
+\noindent La distance entre $A$ et $B$ est la norme du vecteur $\overrightarrow{AB}$, vecteur de l'espace vectoriel associé à l'espace euclidien :
+\[
+d(A,B)=\bigl\|\overrightarrow{AB}\bigr\|.
+\]
+En coordonnées cartésiennes, la distance entre $A$ et $B$ dans la direction $\vec u_x$ et celle dans la direction $y$ sont, par définition,
+\[
+d_x(A,B)=x_B-x_A,\qquad d_y(A,B)=y_B-y_A.
+\]
+
+\video{01:42:53} Plus généralement, la distance entre $A$ et $B$ dans la direction $\vec u$, où $\vec u$ est un vecteur unitaire, est
+\[
+d_{\vec u}(A,B)=\overrightarrow{AB}\cdot\vec u.
+\]
+Si l'on prenait $\vec u$ comme axe, ce serait la coordonnée de $B$ le long de cet axe moins celle de $A$. Bien évidemment, \emph{la distance directionnelle entre $A$ et $B$ dépend de la direction}.
+
+\video{01:44:11} Il n'y aura pas lieu d'être surpris que ce soit vrai aussi pour la distance temporelle entre deux événements. On a l'habitude de penser que le temps est le temps et qu'il s'écoule ; mais on vient de voir avec Lorentz que le temps dépend du référentiel. L'intervalle de temps entre deux événements va dépendre de la direction qu'on choisit pour le temps. Qu'on puisse choisir la direction du temps, comme on choisit ici la direction $x$, n'a rien de naturel a priori, mais va le devenir, et c'est ce qui donnera sa structure à l'espace-temps.
+
+\medskip
+\noindent\underline{Changement de repère cartésien}
+
+\medskip
+\video{01:45:26} Reprenons le changement de repère précédent :
+\[
+\left\{
+\begin{aligned}
+x'&=x\cos\theta+y\sin\theta\\
+y'&=-x\sin\theta+y\cos\theta
+\end{aligned}
+\right.
+\]
+Pour les deux mêmes points $A$ et $B$ que précédemment,
+\begin{align*}
+d_{x'}(A,B)&=x'_B-x'_A=\overbrace{(x_B-x_A)}^{d_x(A,B)}\cos\theta+\overbrace{(y_B-y_A)}^{d_y(A,B)}\sin\theta\\
+d_{y'}(A,B)&=y'_B-y'_A=-(x_B-x_A)\sin\theta+(y_B-y_A)\cos\theta
+\end{align*}
+
+\video{01:47:26} La distance dans la direction $x'$ dépend bien sûr de ce qu'on appelle direction $x'$, et de même pour $y'$. Mais une quantité n'en dépend pas, et c'est le cœur de la structure de l'espace euclidien : la somme des carrés des distances dans deux directions orthogonales. Il suffit de l'écrire :
+\[
+d_{x'}^2(A,B)+d_{y'}^2(A,B)=d_x^2(A,B)+d_y^2(A,B).
+\]
+On pourrait y ajouter une troisième direction.
+
+\video{01:49:23} À deux points $A$ et $B$, on peut ainsi associer un vecteur de l'espace vectoriel sous-jacent,
+\[
+A,B\longmapsto\overrightarrow{AB}\in\mathbb{R}^3,
+\]
+et la vraie distance, la distance totale entre $A$ et $B$, est
+\[
+d(A,B)=\bigl\|\overrightarrow{AB}\bigr\|,
+\]
+où la norme est la norme canonique dans $\mathbb{R}^3$. C'est la définition de l'espace affine euclidien.
+
+\video{01:50:01} On verra à la prochaine séance que, de la même façon, dans la réalité physique, qui est quadridimensionnelle (4D : 3D d'espace, 1D de temps), on peut associer à deux événements $\Ev_1$ et $\Ev_2$ bien définis un vecteur, noté avec une double flèche pour rappeler qu'il appartient à un nouvel espace vectoriel :
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node at (0,0) {$\times$};
+  \node[left] at (-0.05,0.15) {$\Ev_1$};
+  \node at (1.2,0.8) {$\times$};
+  \node[right] at (1.25,0.85) {$\Ev_2$};
+  \draw[->] (2.3,0.4)--(3.3,0.4);
+  \node[right] at (3.5,0.4) {$\overset{\Longrightarrow}{\Ev_1\Ev_2}\in\mathbb{R}^4$};
+\end{tikzpicture}
+\end{figure}
+
+\noindent et définir une distance spatio-temporelle entre $\Ev_1$ et $\Ev_2$ :
+\[
+\boxed{d_{\text{sp-tp}}(\Ev_1,\Ev_2)=\Bigl\|\overset{\Longrightarrow}{\Ev_1\Ev_2}\Bigr\|}
+\quad\to\ \text{pseudo-norme}.
+\]
+Ce n'est en effet pas une norme mais une pseudo-norme, dite de Minkowski, et non la norme canonique euclidienne : des vecteurs non nuls peuvent avoir une norme nulle. L'espace-temps n'est donc pas $\mathbb{R}^4$ muni du produit scalaire euclidien standard à quatre dimensions ; c'est néanmoins un espace géométrique de plein droit, avec une norme bien définie.
+
+\video{01:52:22} L'espace physique construit sur n'importe quel référentiel a la structure de l'espace euclidien. L'espace-temps reste, lui, un espace affine, à quatre dimensions : c'est un ensemble de points, les événements, et un espace vectoriel ; à chaque paire de points on peut associer un unique vecteur, et à un point et un vecteur quelconque on peut associer un unique point. Il possède aussi une structure métrique, et c'est la clé : même si, dans telle ou telle direction, la distance dépend de la direction, la combinaison des distances dans toutes les directions donne une distance absolue, bien définie, entre deux points. Il y a de même une réalité physique à la distance d'espace-temps entre deux événements. Seulement, cette distance n'est pas la distance canonique euclidienne $x^2+y^2+z^2+t^2$ ; elle vient d'une norme un peu différente, la norme de Minkowski ou de Lorentz, dont il sera question à la prochaine séance.
+
+\end{document}

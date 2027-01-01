@@ -1,0 +1,622 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/f4B-pu24-6g?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/f4B-pu24-6g}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric}
+\newcommand{\Rr}{\mathcal{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\OO}{\mathbb{O}}
+\tikzset{axe/.style={-{Stealth[length=2mm]}},fl/.style={-{Stealth[length=2mm]}}}
+
+\title{Relativité restreinte, 2022 : séance 3}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{CHAP. II : Transformation de Lorentz}
+
+\video{00:00:25} L'espace en soi n'existe pas, et le temps non plus. Un point de l'espace rapporté à un certain référentiel est toute une trajectoire dans un autre référentiel par rapport auquel le premier se déplace. On ne peut donc pas désigner un point dans l'absolu : il faut un référentiel, c'est-à-dire un corps physique. En s'appuyant sur la notion de distance, on construit alors un espace, en parlant du point qui est à telle distance de l'ensemble des points du référentiel en question.
+
+L'espace que l'on construit ainsi sur un corps solide quelconque est un espace euclidien affine à trois dimensions. Cela ne s'explique pas : c'est notre intuition physique et géométrique. Elle ne nous est sans doute pas venue par hasard et doit avoir quelque chose à voir avec une certaine réalité physique.
+
+\video{00:02:00} Puisqu'il faut se rapporter à un référentiel pour construire l'espace, une question se pose : si l'on refait la même procédure avec un autre référentiel, quel est le rapport entre les deux espaces obtenus ? On ne peut pas relier un point d'un référentiel à un point d'un autre sans dire à quel instant on parle, puisque les deux référentiels bougent l'un par rapport à l'autre. On n'identifie un élément de la réalité physique qu'en spécifiant une position \emph{et} un instant.
+
+\video{00:03:13} Un \textbf{événement} est caractérisé et entièrement défini par sa position dans l'espace et sa position dans le temps, c'est-à-dire l'instant auquel il se produit. Cela n'a de sens qu'après avoir choisi un référentiel.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+  \node (ev) at (0,0) {\large\underline{événement}};
+  \node[anchor=west] (pe) at (0.4,-0.9) {position dans l'espace};
+  \node[anchor=west] (pt) at (1.72,-1.6) {dans le temps};
+  \draw[double] (0.3,-0.55) -- (0.3,-1.95);
+  \node[align=center] (e3) at (6.4,0.35) {3D euclidien affine\\ \underline{$\mathbb{R}^3$}};
+  \node (r) at (5.2,-3) {\underline{\underline{$\mathbb{R}$}}};
+  \draw[fl] (pe.east) -- (e3.south west);
+  \draw[fl] (pt.south east) -- (r);
+  \node[draw,ellipse,inner sep=2pt] (dt) at (0.1,-3) {$\Delta t$};
+  \node at (0.85,-3) {$=$};
+  \node[draw,ellipse,inner sep=2pt] (tt) at (2.2,-3) {$t_2-t_1$};
+  \draw[fl] (pt.south) -- (tt);
+\end{tikzpicture}
+\end{center}
+
+Les événements sont réels, en tout cas dans cette représentation du monde : quand on claque des doigts, cela a lieu quelque part, à un certain moment. La question n'est pas de savoir ce que l'on «~voit~» dans un autre référentiel, mais comment \emph{repérer} l'événement. D'un référentiel à l'autre, ce ne sera pas forcément le même endroit ni le même instant, mais ce sera le même événement. Comme on ne peut repérer les événements que relativement à un référentiel, et que le choix de celui-ci est arbitraire, il faut savoir comment passer d'un référentiel à un autre.
+
+\video{00:04:39} L'espace est un espace 3D euclidien affine, associé à l'espace vectoriel sous-jacent $\mathbb{R}^3$. Le temps est aussi un espace euclidien affine, mais à une dimension, associé à $\mathbb{R}$. L'espace est construit à partir de la notion de distance, le temps à partir de la notion de durée.
+
+L'hypothèse, simple traduction de notre intuition physique, est que ces deux espaces sont euclidiens. Cela signifie que, parmi tous les systèmes de coordonnées possibles, il en existe qui traduisent les propriétés intrinsèques de l'espace et du temps :
+\begin{itemize}
+  \item on peut choisir une coordonnée $t$ telle que l'intervalle de temps entre deux événements, qui a un sens physique au sein du référentiel, soit la différence des coordonnées : $\Delta t=t_2-t_1$ (d'autres coordonnées temporelles, sans battement régulier pour le dire de façon un peu imprécise, conviendraient aussi) ;
+  \item on peut choisir des coordonnées cartésiennes $x,y,z$ telles que la distance soit donnée par le théorème de Pythagore à trois dimensions.
+\end{itemize}
+
+\video{00:06:39} Puisqu'on a le choix, on prend ces coordonnées, qui reflètent déjà les propriétés de l'espace d'une part, du temps d'autre part. Reste à savoir si, mis ensemble, ils donnent un espace-temps qui possède une structure. La réponse est oui : c'est la structure de l'espace de Minkowski. Le programme est de l'établir et de voir que ce ne peut pas être autre chose.
+
+\subsection*{I/ Formalisation}
+
+\video{00:07:42} On considère deux référentiels galiléens $\Rr$ et $\Rr'$. S'ils n'étaient pas galiléens, ils ne seraient pas équivalents du point de vue de la mécanique, et les lois ne s'y écriraient pas de la même façon : il y a par exemple des \douteux{forces d'inertie} dans un référentiel non galiléen. Les référentiels galiléens sont tous équivalents, mais peuvent avoir une vitesse de translation uniforme les uns par rapport aux autres :
+\[
+  v_{\Rr'/\Rr}=v_0 .
+\]
+Il y a ainsi une direction privilégiée, la direction de translation de l'un par rapport à l'autre. On lui attribue la coordonnée $x$ dans $\Rr$ et la coordonnée $x'$ dans $\Rr'$.
+
+\begin{center}
+\begin{tikzpicture}
+  \node at (-1.6,0.7) {$\Rr$};
+  \draw[axe] (0,0) -- (2,0) node[below right] {$x$};
+  \draw[axe] (0,0) -- (0,1.7) node[left] {$z$};
+  \draw[axe] (0,0) -- (0.95,0.75) node[right] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \begin{scope}[xshift=5.5cm]
+    % plaque horizontale (hachurée) et plaque verticale
+    \fill[gray!30] (-1,-0.45) -- (0.85,-0.45) -- (1.35,0.4) -- (-0.4,0.4) -- cycle;
+    \foreach \s in {0,0.2,...,1.65}
+      \draw[gray] ({-1+\s},-0.45) -- ({-0.4+\s},0.4);
+    \draw (-1,-0.45) -- (0.85,-0.45) -- (1.35,0.4) -- (-0.4,0.4) -- cycle;
+    \draw (-0.5,-0.5) rectangle (0.8,1);
+    \draw[axe] (0,0) -- (2.3,0) node[below right] {$x'$};
+    \draw[axe] (0,0) -- (0,2) node[right] {$z'$};
+    \draw[axe] (0,0) -- (0.95,0.75) node[right] {$y'$};
+  \end{scope}
+  \node at (9.3,1.5) {$\times\ \EE$};
+\end{tikzpicture}
+\end{center}
+
+L'origine $O'$ est choisie sur l'axe $Ox$, de telle sorte que les origines (celle du repère d'espace et celle des temps) soient le même événement dans les deux référentiels :
+\[
+  \OO=(\underset{x}{0},\underset{y}{0},\underset{z}{0},\underset{t}{0})_{\Rr}
+     =(\underset{x'}{0},\underset{y'}{0},\underset{z'}{0},\underset{t'}{0})_{\Rr'} .
+\]
+
+\video{00:10:01} On voudrait dire que l'axe $Ox$ est l'axe $O'x'$, mais il faut faire attention : ce n'est pas le même espace, puisque l'un est construit au sein de $\Rr$ et l'autre au sein de $\Rr'$. Un petit corps solide placé en $O'$ est, vu de $\Rr$, en translation uniforme : sa trajectoire est une droite, que l'on appelle $Ox$. De même, vu de $\Rr'$, $O$ parcourt une droite, que l'on appelle $O'x'$ :
+\begin{itemize}
+  \item $O'$ parcourt la droite $Ox$ dans $\Rr$ ;
+  \item $O$ parcourt la droite $O'x'$ dans $\Rr'$.
+\end{itemize}
+Ce choix d'axes ne restreint pas la généralité : une fois connue la transformation qui fait passer de $(x,y,z,t)$ à $(x',y',z',t')$, on peut faire au sein de chaque référentiel toutes les rotations et translations que l'on veut.
+
+\video{00:11:49} Il reste à spécifier les axes $y$ et $z$. On imagine une plaque au repos dans $\Rr'$ et contenant l'axe $x'$. Comme $\Rr'$ est en translation uniforme par rapport à $\Rr$, tous ses points ont des trajectoires rectilignes et parallèles, à la vitesse $v_0$ : vu de $\Rr$, ce plan glisse sur lui-même. C'est donc un plan bien défini dans $\Rr'$ comme dans $\Rr$. Il contient l'axe $Ox$, et donc un autre axe qui lui est orthogonal, appelé $y$ dans $\Rr$ et $y'$ dans $\Rr'$.
+
+On prend ensuite une autre plaque contenant l'axe $x$, orthogonale à la première. Par le même raisonnement, elle définit l'axe appelé $z$ dans $\Rr$ et $z'$ dans $\Rr'$. Le système d'axes est alors bien défini ; c'est un repère particulier, on pourrait en choisir un autre.
+
+\video{00:14:09} L'instant $0$ étant celui où $O'$ coïncide avec $O$, le système de coordonnées est entièrement spécifié. On peut repérer n'importe quel événement $\EE$ :
+\[
+  \EE=(x_{E},y_{E},z_{E},t_{E})_{\Rr}=(x'_{E},y'_{E},z'_{E},t'_{E})_{\Rr'} .
+\]
+Ce sont les coordonnées du même événement. Elles dépendent de l'événement dont il s'agit, et celui-ci est caractérisé par $(x,y,z,t)$ ; les coordonnées primées sont donc des fonctions de $(x,y,z,t)$, inconnues pour l'instant :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=f(x,y,z,t)\\
+    y'&=g(x,y,z,t)\\
+    z'&=h(x,y,z,t)\\
+    t'&=\ell(x,y,z,t)
+  \end{aligned}
+  \right.
+\]
+
+\video{00:15:44} C'est tout ce que l'on peut dire sans avoir introduit ni mathématiques ni physique. On cherche maintenant les restrictions qu'imposent sur ces fonctions, \emph{a priori} quelconques, les propriétés de l'espace et du temps que l'on souhaite implémenter : l'homogénéité de l'espace, l'isotropie de l'espace et l'uniformité du temps, c'est-à-dire l'invariance par translation dans l'espace, par rotation dans l'espace et par translation dans le temps. Ces propriétés sont vraies dans chaque référentiel.
+
+\subsection*{II Implémentation des symétries}
+
+\subsubsection*{1) Homogénéité de l'espace et du temps}
+
+\video{00:17:29} Pour le temps, on parle en général d'uniformité. On considère deux événements voisins, séparés par $dx$, $dy$, $dz$ et $dt$ dans chacune des directions de l'espace et du temps :
+\[
+  \EE_1=(x,y,z,t)_{\Rr},\qquad \EE_2=(x+dx,\,y+dy,\,z+dz,\,t+dt).
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \node at (0,0) {$\times$}; \node[left] at (-0.1,0) {$\EE_1$};
+  \node at (1.1,0.45) {$\times$}; \node[right] at (1.2,0.45) {$\EE_2$};
+\end{tikzpicture}
+\end{center}
+
+On s'interroge sur les écarts correspondants $dx',dy',dz',dt'$ dans $\Rr'$. L'écart $dx'$ est la différence entre les coordonnées $x'$ des deux événements :
+\[
+  dx'=x'(\EE_2)-x'(\EE_1)=f(x+dx,y+dy,z+dz,t+dt)-f(x,y,z,t).
+\]
+
+\video{00:20:56} Comme on fera tendre les écarts vers zéro, on peut développer au premier ordre :
+\[
+  \begin{aligned}
+  dx'={}&dx\,\underbrace{\frac{\partial f}{\partial x}(x,y,z,t)}_{=\,\text{cte}}
+  +dy\,\underbrace{\frac{\partial f}{\partial y}(\EE)}_{=\,\text{cte}}
+  +dz\,\underbrace{\frac{\partial f}{\partial z}(\EE)}_{=\,\text{cte}}
+  +dt\,\underbrace{\frac{\partial f}{\partial t}(\EE)}_{=\,\text{cte}}\\
+  &+\underbrace{O(dx,dy,\douteux{dz,dt})}_{\text{ordre 2 ou }+}
+  \end{aligned}
+\]
+où l'indication «~$=$ cte~» résulte de l'argument suivant.
+
+\video{00:22:31} L'écart $dx'$ dépend évidemment de $dx,dy,dz,dt$, mais, puisque l'espace est homogène et le temps uniforme, il \textbf{NE DÉPEND PAS} de $x,y,z,t$. En effet, les deux événements sont caractérisés par leur position relative. Si l'on prend le même écart $(dx,dy,dz,dt)$ en partant d'un autre point $(x_3,y_3,z_3,t_3)$, cela ne doit faire absolument aucune différence sur l'écart à l'arrivée dans l'autre référentiel ; sinon, ce point-là ne serait pas équivalent au premier.
+
+Rien dans le développement, ordres supérieurs compris, ne peut donc dépendre de $x,y,z,t$. En particulier, les dérivées premières de $f$ sont des constantes et ses dérivées secondes sont nulles :
+\[
+  \Longrightarrow\quad \underline{\underline{f\ \text{est linéaire}}}\ \text{ en } x,y,z,t .
+\]
+
+\video{00:25:22} L'homogénéité est puissante : on n'a rien supposé sur $f$, en particulier pas que $t'=t$, et le simple fait que partir d'un point ou d'un autre ne change rien réduit énormément les possibilités. C'est la traduction mathématique de l'homogénéité de l'espace et du temps.
+
+\video{00:27:48} Que tous les points se valent est inscrit dans la structure d'espace euclidien. Plus profondément, dans notre construction de la réalité géométrique, ce qui est premier n'est pas les points, mais les distances. Un point n'est défini que par rapport à un autre : dire «~je suis là~» ne veut rien dire, dire «~je suis là par rapport à lui~» veut dire quelque chose. L'espace est donc homogène par construction. C'est pourquoi il importe de réaliser que l'on a besoin de construire l'espace, et de réfléchir à la manière dont on le construit. En relativité générale, on pourrait objecter que ce n'est pas le cas, mais c'est parce que des masses influent sur la géométrie de l'espace ; si l'on décale aussi toutes les masses, rien ne dépend de l'endroit où l'on est.
+
+\video{00:30:09} Le même raisonnement s'applique à $g$, $h$ et $\ell$, qui sont aussi linéaires. Pour le temps, on ne dit pas que $dt'=dt$ (c'est vrai d'après Newton, mais on a vu que l'on ne savait pas synchroniser les horloges) ; on dit que $dt'$ peut dépendre de $dt$, mais pas de l'instant d'où l'on est parti : le même $dt$ pris plus tard donnera le même $dt'$.
+
+\video{00:31:50} Les quatre fonctions s'écrivent donc :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=a_1x+b_1y+c_1z+d_1t\\
+    y'&=a_2x+b_2y+c_2z+d_2t\\
+    z'&=a_3x+b_3y+c_3z+d_3t\\
+    t'&=a_4x+b_4y+c_4z+d_4t
+  \end{aligned}
+  \right.
+  \qquad a_i,\,b_i,\,c_i,\,d_i\ :\ \text{constantes dépendant de } v_0 .
+\]
+Il pourrait y avoir des termes constants ; il n'y en a pas parce que les événements origines ont été choisis coïncidents, et c'est la seule raison de ce choix.
+
+\video{00:33:32} Les $a_i,b_i,c_i,d_i$ sont de simples nombres. Ils ne dépendent pas des positions. Une seule chose caractérise le mouvement d'un référentiel par rapport à l'autre, leur vitesse relative : ils peuvent donc dépendre de $v_0$, sans y être obligés. On ne suppose rien d'autre ; on impose seulement les contraintes constitutives des notions d'espace et de temps.
+
+\subsubsection*{2) Isotropie}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axe] (0,0) -- (1.7,0) node[below] {$x$};
+  \draw[axe] (0,0) -- (0,1.4) node[left] {$z$};
+  \draw[axe] (0,0) -- (0.7,0.45) node[right] {$y$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:34:58} Soit l'événement tel que $y=0$ : il appartient au plan $xOz$. Il \textbf{DOIT} alors être aussi dans le plan $x'O'z'$, et donc $y'=0$. C'est une conséquence du choix des axes : un plan qui contient $x$ glisse le long de lui-même et désigne aussi un plan pour $\Rr'$, et le plan $xOz$ vu de $\Rr'$ a justement été choisi comme plan $x'O'z'$.
+
+Ainsi, si $y=0$, alors $y'=0$, et ce $\forall(x,z,t)$. La somme $a_2x+c_2z+d_2t$ doit donc être nulle quelles que soient ces valeurs :
+\[
+  \Longrightarrow\quad \boxed{a_2=c_2=d_2=0}
+\]
+Le résultat tombe si facilement parce que l'on a pris un bon système de coordonnées au départ, qui est par ailleurs le système naturel.
+
+\video{00:38:40} Idem si $z=0$ (plan $xOy$) : quels que soient $x$, $y$ et $t$, l'événement est aussi dans le plan $x'O'y'$, donc $z'=0$ :
+\[
+  \Longrightarrow\quad \boxed{a_3=b_3=d_3=0}
+\]
+
+\subsubsection*{3) Homogénéité et isotropie}
+
+\video{00:41:17} On considère maintenant deux événements symétriques par rapport à $O$, le long de l'axe $z$ : $\EE_1$ à une distance $l$ en dessous du plan $xOy$, $\EE_2$ à une distance $l$ au-dessus. On les prend à l'instant $t=0$, mais peu importe l'instant, puisqu'il y a invariance par translation dans le temps.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[axe] (0,-1) -- (0,1.9) node[above] {$z$};
+  \draw[axe] (-0.2,0) -- (2.2,0) node[below] {$x$};
+  \node[below left] at (0,0) {$O$};
+  \draw (-0.12,1.2) -- (0.12,1.2); \draw (-0.12,-1) -- (0.12,-1);
+  \node[right] at (0,0.55) {$l$};
+  \node[right] at (0,-0.5) {$l$};
+  \node[left] at (-0.15,1.2) {$\EE_2=$};
+  \node[right] at (0.1,1.2) {$(0,0,z_2=l,0)_{\Rr}$};
+  \node[left] at (-0.15,-1.3) {$\EE_1=$};
+  \node[right] (e1) at (0.1,-1.5) {$(0,0,z_1=-l,\underset{\underset{t}{\uparrow}}{0})_{\Rr}$};
+  \begin{scope}[red!60!black]
+    \draw (0.12,-1) -- (5,-1);
+    \draw[axe] (5,-1) -- (7.2,-1) node[below] {$x'$};
+    \node[below] at (5,-1.05) {$O'$};
+  \end{scope}
+  \draw[axe] (5,-1) -- (5,1.1);
+  \draw[axe] (4.8,0.85) -- (6.1,1.3);
+\end{tikzpicture}
+\end{center}
+
+\video{00:43:25} Dans $\Rr'$, compte tenu de ce que l'on sait déjà et puisque $x=y=t=0$ :
+\[
+  \left\{
+  \begin{aligned}
+    x'_1&=c_1z_1=-c_1l\\
+    x'_2&=c_1z_2=c_1l
+  \end{aligned}
+  \right.
+\]
+On a donc $x'_2=-x'_1$, ce qui traduit la linéarité.
+
+\video{00:45:02} Or $\EE_2$ et $\EE_1$ se déduisent l'un de l'autre par une rotation autour de $Ox$, ce qui ne doit faire \textbf{AUCUN EFFET} :
+\[
+  \Longrightarrow\quad \boxed{x'_2=x'_1}
+\]
+On pourrait objecter que l'isotropie est brisée, puisque les deux référentiels bougent l'un par rapport à l'autre. Mais il n'y a qu'une direction privilégiée, celle de la translation, et l'invariance par rotation autour de cet axe est préservée. Les deux relations donnent $x'_2=x'_1=0$.
+
+\video{00:47:22} On ne peut pas éliminer $d_1$ de la même façon, en disant que $x=0$ implique $x'=0$ comme $y=0$ implique $y'=0$. Il faut en effet spécifier l'instant : $O'$ bouge, donc deux événements situés en $x=0$ à des instants différents n'ont pas le même $x'$ ; plus tard, $x'$ sera plus grand\footnote{NdR : plus grand en valeur absolue seulement. Pour $v_0>0$, un point fixe en $x=0$ a une coordonnée $x'$ négative qui décroît au cours du temps.}. Pour $y$ et $z$, la conclusion valait quel que soit $t$ ; pour $x$, elle ne vaut qu'au même $t$. C'est déjà le cas dans la transformation de Galilée, où ce terme en $t$ est présent.
+
+\video{00:50:57} Autrement dit, l'écart entre $\EE_1$ et $O$ est l'opposé de l'écart entre $\EE_2$ et $O$ ; mais, par isotropie, s'écarter d'autant de l'axe, dans quelque direction que ce soit, doit produire le même effet. Le raisonnement vaut pour n'importe quelle direction orthogonale à $x$, donc pour $y$ comme pour $z$ : si $t=0$ et $x=0$, alors $x'=0$ quels que soient $y$ et $z$, d'où
+\[
+  \Longrightarrow\quad \boxed{b_1=c_1=0}
+\]
+
+\video{00:56:51} Avec les deux mêmes événements, on peut raisonner sur $t'$. Comme $x=y=t=0$ :
+\[
+  t'_1=c_4z_1=-c_4l,\qquad t'_2=c_4z_2=c_4l,
+\]
+donc $t'_1=-t'_2$. Mais, par exactement le même raisonnement, on s'est seulement décalé de l'axe dans une direction perpendiculaire à $x$, et toutes ces directions se valent :
+\[
+  \Longrightarrow\ t'_1=t'_2\ (=0)\quad\Longrightarrow\quad \boxed{b_4=c_4=0}
+\]
+
+\video{01:01:55} En effet, $\Delta t'$ peut dépendre de $\Delta x,\Delta y,\Delta z,\Delta t$, mais pas de la direction orthogonale à $x$ dans laquelle les deux événements sont séparés. Sinon, on pourrait identifier une direction privilégiée, par exemple celle qui donne le plus petit $\Delta t'$, et toutes les directions ne se vaudraient pas. Il n'y a pas besoin d'invoquer une information ou un temps de propagation quelconque : on compare seulement les coordonnées temporelles de deux événements identifiés par leurs coordonnées dans un certain référentiel.
+
+\video{01:05:23} Enfin, toujours par isotropie, ce qui se passe suivant $y$ et ce qui se passe suivant $z$ est pareil, donc
+\[
+  \boxed{c_3=b_2}
+\]
+Maintenant qu'il reste moins de coefficients, en notant leur dépendance possible en $v_0$, la transformation s'écrit\footnote{NdR : dans la troisième ligne, il faut lire $z'=b_2(v_0)\,z$. L'erreur reste au tableau jusqu'à \vlien{01:41:46}, où le professeur la relève ; elle est sans conséquence sur la suite.} :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=a_1(v_0)\,x+d_1(v_0)\,t\\
+    y'&=b_2(v_0)\,y\\
+    z'&=b_2(v_0)\,y\\
+    t'&=a_4(v_0)\,x+d_4(v_0)\,t
+  \end{aligned}
+  \right.
+\]
+
+\subsubsection*{4) Définition de $\Rr'$}
+
+\video{01:06:50} Jusqu'ici, seules l'homogénéité et l'isotropie ont servi. À aucun moment on n'a utilisé le fait que $\Rr'$ n'est pas n'importe quoi : c'est le référentiel qui va à la vitesse $v_0$ par rapport à $\Rr$ dans la direction des $x$ croissants. Autrement dit, $O'$ est le point tel que, dans $\Rr$, on ait
+\[
+  \forall t,\quad
+  \left\{
+  \begin{aligned}
+    x_{O'}&=v_0t\\ y_{O'}&=0\\ z_{O'}&=0
+  \end{aligned}
+  \right.
+  \qquad\text{et}\qquad
+  \begin{aligned}
+    x'_{O'}&=0\\ y'_{O'}&=0\\ z'_{O'}&=0
+  \end{aligned}
+\]
+
+\video{01:09:26} On exprime $x'_{O'}$ de deux façons :
+\begin{center}
+\begin{tikzpicture}
+  \node (a) at (0,0) {$x'_{O'}$};
+  \node (e) at (0.55,0) {$=$};
+  \node (b) at (1.8,0) {$a_1v_0t+d_1t$};
+  \node (f) at (3.15,0) {$=$};
+  \node (c) at (3.6,0) {$0$};
+  \node[anchor=west] at (4.2,0) {$\Longrightarrow\ \forall t,\quad a_1v_0+d_1=0$};
+  \node[anchor=west] at (4.2,-0.8) {$\Longrightarrow\ d_1=-v_0a_1$};
+  \node[align=center,blue!60!black] (p) at (0.9,-1.5) {par application\\ de la transformation};
+  \node[align=center,blue!60!black] (q) at (3.9,-2.1) {car $O'$ est\\ l'origine de $\Rr'$};
+  \draw[fl,blue!60!black] (e.south) -- (p);
+  \draw[fl,blue!60!black] (f.south) -- (q);
+\end{tikzpicture}
+\end{center}
+
+\video{01:11:39} En mettant $a_1$ en facteur, la transformation devient\footnote{NdR : même erreur dans la troisième ligne, lire $z'=b_2(v_0)\,z$.}
+\[
+  \left\{
+  \begin{aligned}
+    x'&=a_1(v_0)\,(x-v_0t)\\
+    y'&=b_2(v_0)\,y\\
+    z'&=b_2(v_0)\,y\\
+    t'&=a_4(v_0)\,x+d_4(v_0)\,t
+  \end{aligned}
+  \right.
+\]
+
+\subsubsection*{5) Renversement des axes}
+
+\video{01:12:46} Les deux référentiels sont ce qu'ils sont, mais le système d'axes est un choix : on peut orienter l'axe $x$ de $\Rr$ et l'axe $x'$ de $\Rr'$ dans l'autre sens. C'est un simple changement de variable :
+\begin{center}
+\begin{tikzpicture}
+  \draw[axe] (0,0) -- (-1.2,0) node[below] {$x$};
+  \draw[axe] (0,0) -- (0,1.4) node[right] {$z$};
+  \draw[axe] (0,0) -- (0.8,0.4) node[right] {$y$};
+  \node[below] at (0,0) {$O$};
+  \begin{scope}[xshift=3.3cm]
+    \draw[axe] (0,0) -- (-1.2,0) node[below] {$x'$};
+    \draw[axe] (0,0) -- (0,1.4) node[right] {$z'$};
+    \draw[axe] (0,0) -- (0.8,0.4) node[right] {$y'$};
+    \node[below] at (0,0) {$O'$};
+  \end{scope}
+  \node[align=center] at (7.3,0.5) {changement de variable\\[2pt] $x\to-x$\\ $x'\to-x'$};
+\end{tikzpicture}
+\end{center}
+On réécrit la même transformation avec ces nouvelles coordonnées :
+\[
+  \left\{
+  \begin{aligned}
+    -x'&=a_1(v_0)\,(-x-v_0t)\\
+    y'&=b_2(v_0)\,y\\
+    z'&=b_2(v_0)\,z\\
+    t'&=-a_4(v_0)\,x+d_4(v_0)\,t
+  \end{aligned}
+  \right.
+\]
+
+\video{01:15:11} Dans le nouveau système de coordonnées, $\Rr'$ va à la vitesse $-v_0$ dans la direction des $x$ croissants. Changer $x$ en $-x$ et $x'$ en $-x'$ revient donc à changer $v_0$ en $-v_0$. Or rien de ce qui précède n'a utilisé le signe de $v_0$. La seule propriété de $v_0$ employée est qu'il caractérise le mouvement de $O'$, $x_{O'}=v_0t$, ce qui reste vrai pour $v_0$ négatif. On peut donc écrire la même relation avec $-v_0$, et les deux systèmes doivent être exactement les mêmes :
+
+\begin{center}
+\begin{tikzpicture}
+  \node[draw,rounded corners,inner sep=6pt] (A) at (0,0) {$\begin{aligned}
+    x'&=a_1(-v_0)\,(x+v_0t)\\ y'&=b_2(-v_0)\,y\\ z'&=b_2(-v_0)\,z\\ t'&=a_4(-v_0)\,x+d_4(-v_0)\,t\end{aligned}$};
+  \node[draw,rounded corners,inner sep=6pt] (B) at (8.4,0) {$\begin{aligned}
+    -x'&=a_1(v_0)\,(-x-v_0t)\\ y'&=b_2(v_0)\,y\\ z'&=b_2(v_0)\,z\\ t'&=-a_4(v_0)\,x+d_4(v_0)\,t\end{aligned}$};
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}] (A) -- node[above] {MÊME} node[below] {SYSTÈME} (B);
+\end{tikzpicture}
+\end{center}
+
+\video{01:18:20} En remettant des signes $+$ de part et d'autre, la première ligne du système de droite devient $x'=a_1(v_0)(x+v_0t)$. Par identification :
+\[
+  \left[
+  \begin{aligned}
+    a_1(-v_0)&=a_1(v_0)\\
+    b_2(-v_0)&=b_2(v_0)\\
+    d_4(-v_0)&=d_4(v_0)\\[4pt]
+    a_4(-v_0)&=-a_4(v_0)
+  \end{aligned}
+  \right.
+\]
+Les fonctions $a_1$, $b_2$ et $d_4$ de $v_0$ sont paires ; $a_4$ est impaire.
+
+\subsubsection*{6) Transformation inverse}
+
+\video{01:20:09} Si l'on passe de $\Rr$ à $\Rr'$ par un changement de référentiel à la vitesse $v_0$, on doit pouvoir revenir à $\Rr$, c'est-à-dire exprimer $x,y,z,t$ en fonction de $x',y',z',t'$. Or $\Rr$ se déplace par rapport à $\Rr'$ à la vitesse $-v_0$, suivant le même axe : la transformation inverse est la transformation à $-v_0$.
+
+\begin{center}
+\begin{tikzcd}[column sep=large]
+  \Rr \arrow[r,bend right=35,"v_0"'] & \Rr' \arrow[r,bend right=35,"-v_0"'] & \Rr
+\end{tikzcd}
+\end{center}
+
+\video{01:21:45} On remplace les primes par des non-primes et inversement, et $v_0$ par $-v_0$ ; on utilise ensuite les parités :
+\[
+  \left|
+  \begin{aligned}
+    x&=a_1(-v_0)\,(x'+v_0t')\\
+    y&=b_2(-v_0)\,y'\\
+    z&=b_2(-v_0)\,z'\\
+    t&=a_4(-v_0)\,x'+d_4(-v_0)\,t'
+  \end{aligned}
+  \right.
+  \qquad\text{soit}\qquad
+  \left|
+  \begin{aligned}
+    x&=a_1(v_0)\,(x'+v_0t')\\
+    y&=b_2(v_0)\,y'\\
+    z&=b_2(v_0)\,z'\\
+    t&=-a_4(v_0)\,x'+d_4(v_0)\,t'
+  \end{aligned}
+  \right.
+\]
+
+\video{01:23:25} On a ainsi les primes en fonction des non-primes et les non-primes en fonction des primes. En remplaçant les uns dans les autres, on doit retomber sur les valeurs de départ, puisque c'est le même événement. En regroupant les termes en $x$ et les termes en $t$, on obtient\footnote{NdR : le tableau a d'abord porté $t=-a_4(v_0)\bigl[(a_1+d_4a_4)\,x-(a_1v_0-d_4^2)\,t\bigr]$, qui est faux, $-a_4$ n'étant pas en facteur du terme en $d_4$. Le professeur le corrige à \vlien{01:35:28}.} :
+\[
+  \begin{aligned}
+    x&=\underbrace{a_1(v_0)\Bigl[\bigl(a_1(v_0)+v_0\,a_4(v_0)\bigr)}_{=\,1}\,x
+       -\underbrace{\bigl(a_1(v_0)\,v_0-v_0\,d_4(v_0)\bigr)}_{=\,0}\,t\Bigr]\\
+    y&=b_2^2(v_0)\,y\\
+    z&=b_2^2(v_0)\,z\\
+    t&=-a_4(v_0)\,a_1(v_0)\,(x-v_0t)+d_4(v_0)\bigl[a_4(v_0)\,x+d_4(v_0)\,t\bigr]\\
+     &=\underbrace{\bigl(-a_4(v_0)\,a_1(v_0)+d_4\,a_4\bigr)}_{=\,0}\,x
+       +\underbrace{\bigl(a_1a_4v_0+d_4^2\bigr)}_{=\,1}\,t
+  \end{aligned}
+\]
+
+\video{01:31:36} Du point de vue des dimensions, $a_4$ est l'inverse d'une vitesse et $a_1$, qui relie $x'$ à $x$, est sans dimension.
+
+\video{01:32:17} La première conséquence\footnote{NdR : $b_2^2(v_0)=1$ laisse seulement $b_2(v_0)=\pm1$ pour chaque $v_0$. Pour en déduire que $b_2$ est constante, il faut supposer en plus que $b_2$ est une fonction continue de $v_0$, ce qui n'est pas dit.} porte sur $b_2$ :
+\[
+  \Longrightarrow\ b_2^2(v_0)=1\ \Longrightarrow\ b_2(v_0)=\text{cte}.
+  \quad\text{Or } b_2(0)=1\ \Longrightarrow\ b_2(v_0)=1\ \ \forall v_0 .
+\]
+Le carré de $b_2$ valant $1$, $b_2$ pourrait valoir $1$ ou $-1$. Mais, s'il ne dépend pas de $v_0$, il vaut ce qu'il vaut pour $v_0=0$ ; or, pour $v_0=0$, c'est le même référentiel et $y'=y$. Donc $y'=y$ et $z'=z$.
+
+Ce n'était pas garanti, mais c'était un peu intuitif : quand deux référentiels se déplacent l'un par rapport à l'autre suivant $x$, les coordonnées \douteux{orthogonales à $x$} ne sont pas affectées. Les longueurs ne changent pas dans la direction orthogonale à la direction de déplacement.
+
+\video{01:33:57} Par ailleurs, on doit avoir $x=x$ quel que soit $t$ : le coefficient de $t$ dans la première ligne est nul et celui de $x$ vaut $1$. De même, dans la dernière ligne, le coefficient de $x$ est nul et celui de $t$ vaut $1$. L'annulation du terme en $t$, où $v_0$ est en facteur, donne
+\[
+  \Longrightarrow\quad \boxed{a_1=d_4}
+\]
+On a ainsi relié le coefficient entre $x'$ et $x$ au coefficient entre $t'$ et $t$.
+
+\video{01:36:39} L'annulation du terme en $x$ dans l'expression de $t$ est alors garantie : c'est la même condition. Elle n'apporte pas d'information supplémentaire, mais elle est compatible. Les deux coefficients égaux à $1$ donnent
+\[
+  a_1^2+v_0a_1a_4=1,\qquad d_4^2+v_0a_4d_4=1,
+\]
+et, comme $a_1=d_4$, c'est à nouveau la même condition :
+\[
+  \boxed{a_1a_4v_0+a_1^2=1}
+\]
+
+\video{01:40:42} On peut donc exprimer $a_4$ en fonction de $a_1$ :
+\[
+  \boxed{a_4=\frac{1-a_1^2}{a_1v_0}}
+\]
+
+\video{01:41:07} Il ne reste plus qu'un seul nombre inconnu, $a_1$, en fonction duquel tout le reste est exprimé. En mettant $a_1$ en facteur dans $t'=\dfrac{1-a_1^2}{a_1v_0}\,x+a_1t$ :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=a_1(v_0)\,(x-v_0t)\\
+    y'&=y\\
+    z'&=z\\
+    t'&=a_1(v_0)\left(t-\frac{a_1^2-1}{a_1^2\,v_0}\,x\right)
+  \end{aligned}
+  \right.
+\]
+On vérifie au passage que le coefficient de $x$ dans $t'$ est bien impair en $v_0$ : $a_1$ est paire, et le facteur $v_0$ au dénominateur change de signe avec $v_0$.
+
+\subsubsection*{7) Composition des transformations}
+
+\video{01:44:09} C'est la dernière étape, où l'on implémente en quelque sorte le principe de relativité. On passe de $\Rr$ à $\Rr'$ par une transformation de vitesse $v_1$, puis de $\Rr'$ à $\Rr''$ avec une vitesse $v_2$ dans la même direction, les axes $x'',y'',z''$ étant définis par la même procédure. Les coordonnées d'un même événement sont successivement :
+
+\begin{center}
+\begin{tikzpicture}
+  \node (R) at (0,0) {$\Rr$};
+  \node (Rp) at (3,0) {$\Rr'$};
+  \node (Rs) at (6,0) {$\Rr''$};
+  \draw[fl] (R) to[bend right=30] node[below] {$v_1$} (Rp);
+  \draw[fl] (Rp) to[bend right=30] node[below] {$v_2$} (Rs);
+  \draw[fl,red!60!black] (R) to[bend left=35] node[above=2pt,draw,circle,inner sep=1.5pt] {$v_3$} (Rs);
+  \node at (0,-2.1) {$\begin{pmatrix}x\\y\\z\\t\end{pmatrix}$};
+  \node at (3,-2.1) {$\begin{pmatrix}x'\\y'\\z'\\t'\end{pmatrix}$};
+  \node at (6,-2.1) {$\begin{pmatrix}x''\\y''\\z''\\t''\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:45:55} On aurait pu aussi bien passer directement de $\Rr$ à $\Rr''$. Il n'y a pas de référentiel privilégié : les lois de la physique, en particulier les lois de changement de référentiel, ne doivent pas dépendre des référentiels. La loi qui fait passer de $\Rr$ à $\Rr'$ doit être la même que celle qui fait passer de $\Rr'$ à $\Rr''$, et la même que celle qui fait passer de $\Rr$ à $\Rr''$, avec à chaque fois la vitesse qui correspond.
+
+\video{01:46:49} Mais quelle est la vitesse de $\Rr''$ par rapport à $\Rr$ ? On ne le sait pas. Il semblerait évident de répondre $v_1+v_2$, parce que l'on est habitué à la loi additive de composition des vitesses, à la Galilée, à la Newton : si l'on marche à $5$~km/h dans un train qui va à $100$~km/h, on va à $105$~km/h par rapport au rail. Voici comment on le démontre. Soit $O$ l'origine de $\Rr$, $O'$ celle de $\Rr'$ et $M$ le point dont on considère la vitesse. On part de la relation de Chasles et l'on dérive :
+
+\begin{center}
+\begin{tikzpicture}
+  \node (OM) at (0,0) {$\overrightarrow{OM}$};
+  \node at (1.5,0) {$=$};
+  \node (OO) at (3,0) {$\overrightarrow{OO'}$};
+  \node at (4.5,0) {$+$};
+  \node (OpM) at (6,0) {$\overrightarrow{O'M}$};
+  \node (r1) at (-0.9,-0.9) {$\Rr$};
+  \node (r2) at (3.9,-0.9) {$\Rr'$};
+  \draw[fl] (OM) -- (r1);
+  \draw[fl] (OO) -- (r2);
+  \begin{scope}[red!60!black]
+    \node[draw,ellipse,black,draw=red!60!black,inner sep=1pt] (d1) at (0,-2.2) {$\dfrac{d\overrightarrow{OM}}{dt}$};
+    \node[draw,ellipse,black,draw=red!60!black,inner sep=1pt] (d2) at (3,-2.2) {$\dfrac{d\overrightarrow{OO'}}{dt}$};
+    \node[draw,ellipse,black,draw=red!60!black,inner sep=1pt] (d3) at (6,-2.2) {$\dfrac{d\overrightarrow{O'M}}{dt}$};
+  \end{scope}
+  \node at (1.5,-2.2) {$=$};
+  \node at (4.5,-2.2) {$+$};
+  \node (v1) at (0,-4.1) {$\vec v_{M/\Rr}$};
+  \node (v2) at (3,-4.1) {$\vec v_{O'/\Rr}$};
+  \node at (3,-4.8) {$\vec v_{\Rr'/\Rr}$};
+  \node (v3) at (6,-4.1) {$\vec v_{M/\Rr'}$};
+  \draw[fl] (d1) -- (v1);
+  \draw[fl] (d2) -- (v2);
+  \draw[fl] (d3) -- node[red!60!black] {\Large$\times$} (v3);
+  \node[red!60!black,anchor=west] at (6.6,-4.1) {$=\dfrac{d\overrightarrow{O'M}}{dt'}$};
+\end{tikzpicture}
+\end{center}
+On en déduirait
+\[
+  \boxed{\vec v_{M/\Rr}=\vec v_{M/\Rr'}+\vec v_{\Rr'/\Rr}}
+\]
+
+\video{01:49:21} Mais, ce faisant, on fait une hypothèse implicite que l'on s'est interdit de faire. Par définition, $d\overrightarrow{OM}/dt$, dérivée de la position dans $\Rr$ par rapport au temps dans $\Rr$, est bien la vitesse de $M$ par rapport à $\Rr$ ; de même, $d\overrightarrow{OO'}/dt$ est bien la vitesse de $O'$, donc de $\Rr'$, par rapport à $\Rr$ (en supposant $\Rr'$ en translation). En revanche, $d\overrightarrow{O'M}/dt$ est la dérivée de la position de $M$ par rapport à $O'$ selon le temps de $\Rr$, alors que la vitesse de $M$ dans $\Rr'$ est $d\overrightarrow{O'M}/dt'$, selon le temps du référentiel en question. Les deux sont égales si $dt=dt'$, ce que l'on a cessé de supposer, faute de pouvoir le prouver.
+
+\video{01:50:45} La loi additive est donc évidente s'il y a un temps universel, mais sinon elle n'est pas sûre. On définit $v_1$ comme la vitesse de $\Rr'$ par rapport à $\Rr$ et $v_2$ comme la vitesse de $\Rr''$ par rapport à $\Rr'$. Il y a bien une vitesse qui fait passer de $\Rr$ à $\Rr''$ : on l'appelle $v_3$, sans prétendre que $v_3=v_1+v_2$.
+
+\video{01:51:48} On applique donc deux fois de suite la transformation, avec $v_1$ puis avec $v_2$ ; seule la vitesse change :
+\[
+  \left\{
+  \begin{aligned}
+    x'&=a_1(v_1)\,(x-v_1t)\\
+    y'&=y\\
+    z'&=z\\
+    t'&=a_1(v_1)\left(t-\frac{a_1^2-1}{a_1^2\,v_1}\,x\right)
+  \end{aligned}
+  \right.
+  \qquad
+  \begin{aligned}
+    x''&=a_1(v_2)\,(x'-v_2t')\\
+    y''&=y'\\
+    z''&=z'\\
+    t''&=a_1(v_2)\left(t'-\frac{a_1^2(v_2)-1}{a_1^2(v_2)\,v_2}\,x'\right)
+  \end{aligned}
+\]
+Dans le système de gauche, $a_1$ est pris en $v_1$. Il ne se passe rien sur les directions orthogonales à l'axe de translation.
+
+\video{01:53:20} En reportant les expressions de $x'$ et de $t'$ dans le second système, on aura $x''$ en fonction de $x$ et $t$.
+
+\end{document}

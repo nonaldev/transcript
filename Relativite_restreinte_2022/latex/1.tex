@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/UUdRIbidJRM?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/UUdRIbidJRM}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric}
+\ifdefined\frenchsetup\frenchsetup{og=«,fg=»}\fi
+% Numérotation du tableau : CHAP. I, puis I, II, puis 1), 2)
+\renewcommand{\thesection}{CHAP. \Roman{section}.}
+\renewcommand{\thesubsection}{\Roman{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection})}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+
+\title{Relativité restreinte\\[2pt]\large Séance 1 (2022)}
+\author{Étienne Parizot, APC}
+\date{}
+
+\begin{document}
+\predisplaypenalty=10000
+\maketitle
+\videotitre
+
+\video{00:00:59} La théorie de la relativité est une théorie de l'espace-temps. Tout ce qui s'inscrit dans l'espace-temps, c'est-à-dire tous les phénomènes physiques que l'on connaît, la fait donc intervenir.
+
+\video{00:03:36} On doit cette théorie à \underline{Einstein}. Aucun travail humain n'est certes le travail d'une seule personne : c'est toute une évolution de l'histoire de la physique, de la pensée et de la philosophie qui y conduit. Elle est venue remettre en question des choses extrêmement profondes et centrales dans la manière dont on se représente la réalité physique. Cette révolution majeure a eu lieu essentiellement en \textbf{1905}, avec quelques prémices auparavant.
+
+\video{00:04:43} Historiquement, la relativité fait suite à la découverte des lois de l'électromagnétisme. L'unification des phénomènes électriques et des phénomènes magnétiques, développée tout au long du \textsc{xix}\textsuperscript{e} siècle avec les travaux de Faraday notamment, mène aux équations de \textbf{Maxwell}. L'une de leurs conséquences est l'existence d'ondes électromagnétiques :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node[anchor=west] (M) at (-4.6,1.3) {Maxwell};
+  \node[anchor=west] (O) at (-3.9,0.45) {ondes EM};
+  \draw[->] (-4.4,1.05) |- (O.west);
+  \node (L) at (0,-0.4) {$\Delta\vec E$};
+  \node at (0.75,-0.4) {$-$};
+  \node[draw,ellipse,inner sep=1pt] (em) at (1.6,-0.4) {$\varepsilon_0\mu_0$};
+  \node (d) at (2.8,-0.4) {$\dfrac{\partial^2\vec E}{\partial t^2}$};
+  \node at (3.75,-0.4) {$=\vec 0$};
+  \draw[rounded corners=4pt] (-0.55,-1.05) rectangle (4.25,0.3);
+  \node at (0,-1.35) {$\vec B$};
+  \node at (2.8,-1.35) {$\vec B$};
+  \node[draw,ellipse,inner sep=1pt] (c) at (1.6,-2.2) {$\dfrac{1}{c^2}$};
+  \draw[->] (em) -- (c);
+\end{tikzpicture}
+\end{center}
+En mélangeant les équations de Maxwell, on tombe en deux lignes sur cette équation d'ondes. Le champ $\vec B$ vérifie exactement la même, de même que le potentiel vecteur $\vec A$ et le potentiel électrostatique $V$ si l'on choisit la bonne jauge.
+
+\video{00:06:28} Une vitesse apparaît donc dans cette équation. C'est une constante,
+\[
+  c=\frac{1}{\sqrt{\varepsilon_0\mu_0}},
+\]
+où $\varepsilon_0$ est la perméabilité du vide\footnote{NdR : $\varepsilon_0$ est la \emph{permittivité} du vide ; la perméabilité (magnétique) est $\mu_0$.} et $\mu_0$ la perméabilité magnétique du vide. C'est un nombre dimensionné, dont la valeur numérique dépend du choix du système d'unités, mais qui ne dépend de rien d'autre, et en particulier pas du référentiel dans lequel on se trouve.
+
+\video{00:07:28} C'est assez troublant, car la vitesse d'un corps ou d'une onde dépend en général du référentiel : une personne qui marche dans la rue n'a pas la même vitesse par rapport au sol et par rapport au bus qui passe. Une onde peut certes avoir un référentiel privilégié : une onde à la surface d'un lac a une vitesse bien particulière par rapport à l'eau, parce que l'eau en est le support. Mais les équations de Maxwell ne font référence à aucun milieu particulier : les ondes qu'elles décrivent se propagent dans le vide. Par rapport à quoi ont-elles alors cette vitesse ?
+
+\video{00:08:46} D'où l'idée que ce que l'on croit être le vide n'en est pas un, et qu'il existe un milieu, l'\underline{\textbf{éther}}, support des champs électromagnétiques, dans lequel ces ondes se propagent. Reste à savoir ce qu'est ce milieu et quelles sont ses propriétés. Il devrait se trouver partout où la lumière se propage, y compris à l'intérieur d'une vitre.
+
+\video{00:09:25} Admettons son existence. De même que la vitesse des vagues par rapport à un observateur change selon qu'il se déplace ou non par rapport à l'eau, la vitesse des ondes électromagnétiques, égale à $c$ par rapport à l'éther, devrait être différente par rapport à la Terre, qui se déplace autour du Soleil. Elle devrait dépendre de la direction et être plus grande pour des ondes allant à l'opposé du déplacement. La Terre, à 150 millions de kilomètres du Soleil, parcourt sa circonférence en un an seulement, soit à peu près $30$~km/s. Devant les $300\,000$~km/s de la lumière, ce n'est pas rien, et l'effet doit pouvoir se mesurer. Or, quand on essaie de le mesurer, on trouve toujours la même vitesse, quel que soit le moment de l'année et dans toutes les directions : comme s'il n'y avait pas d'éther.
+
+\video{00:11:48} Il y a un autre problème, théorique celui-là. Les équations de Maxwell ne sont pas invariantes par changement de référentiel lorsqu'on applique les lois de changement de référentiel galiléennes, qui paraissent évidentes depuis toujours. Or le principe de relativité, énoncé par Galilée et que celui d'Einstein reprend pour la relativité restreinte, dit que « se déplacer » ne veut rien dire en soi : on ne se déplace que par rapport à quelque chose. Quel que soit l'état de mouvement d'un observateur ou d'un laboratoire, et quelle que soit l'expérience, le résultat ne doit pas dépendre du mouvement par rapport à une référence donnée, puisque cette référence est complètement arbitraire (à condition de s'en tenir à des référentiels galiléens).
+
+\video{00:13:37} Les lois de la physique ne doivent donc pas dépendre du référentiel au sein duquel on se place pour décrire le monde : ce qui se passe est ce qui se passe, de quelque point de vue qu'on le regarde. Or, si l'on décrit la même réalité dans un autre référentiel, les équations de Maxwell n'ont plus la même forme. Il faudrait que la nature sache dans quel référentiel on se place pour la décrire, ce qui n'a aucun sens. Une théorie qui n'est pas invariante par changement de référentiel galiléen doit être fausse\ldots
+
+\video{00:15:00} \ldots\ sauf si ce sont les lois de changement de référentiel elles-mêmes, la manière dont on passe des coordonnées dans un référentiel aux coordonnées dans un autre, qui sont fausses. À la fin du \textsc{xix}\textsuperscript{e} siècle, on est ainsi face à un dilemme, car ces lois semblent parfaitement évidentes. Il paraît évident à tout le monde que cela a un sens de dire : « en ce moment, à New York, il se passe quelque chose ». Et en fait, non. L'une des conséquences de l'examen, par Einstein et quelques autres, de la structure de l'espace-temps est que la notion de simultanéité, le fait que deux événements puissent avoir lieu en même temps, n'a aucune réalité physique. Cela contredit toute notre intuition.
+
+\video{00:16:28} Les lois de changement de référentiel galiléennes s'appuient essentiellement sur l'existence d'un \underline{\textbf{temps absolu}}. Ce n'était même pas une question, tant l'idée est consubstantielle à notre représentation du monde. Si quelqu'un lève la main au loin, on le voit avec un peu de retard, le temps que la lumière parvienne jusqu'à nous ; mais, qu'on le découvre plus tard ou jamais, il semble bien que quelque chose se passe là-bas \emph{maintenant}. Pour abandonner une idée aussi ancrée, il faut des preuves solides ; aujourd'hui, on les a.
+
+\video{00:17:47} Trois choses, qui paraissent toutes trois extrêmement profondes, sont donc incompatibles : les équations de Maxwell, les lois de changement de référentiel et le principe de relativité. Si ce dernier était faux, il y aurait un référentiel absolu, et l'on pourrait à nouveau dire que l'on se déplace sans préciser par rapport à quoi.
+
+\video{00:18:39} Il pourrait être tentant d'incriminer les dernières venues, les équations de Maxwell. Mais elles sont redoutablement efficaces et décrivent énormément de choses ; surtout, la théorie est extraordinairement cohérente et simple dans sa structure, ce qui est en général un bon critère de vérité. Elle porte sur des phénomènes très généraux : une charge que l'on déplace, un aimant que l'on approche d'un fil et qui y crée un courant, la lumière qui se propage. Elle a même permis d'expliquer ce que l'on ne soupçonnait pas : c'est après coup que l'on a découvert l'existence d'ondes électromagnétiques et constaté que leur vitesse était précisément celle mesurée pour la lumière. Cette théorie n'est peut-être pas le dernier mot, mais on ne peut pas la balayer. Au moins dans les limites où elle est juste, elle doit pouvoir s'appliquer ; or, quelles que soient ces limites, elle n'est pas invariante par changement de référentiel. Si le principe de relativité et les lois galiléennes sont corrects, elle n'est jamais juste : le conflit est réel.
+
+\video{00:21:25} On pourrait encore supposer que l'éther est entraîné avec la Terre. Mais celle-ci aurait alors quelque chose de très spécial, puisque cela ne serait plus vrai sur une autre planète, sur le Soleil ou ailleurs dans l'univers. Toute l'histoire de la physique a plutôt montré le contraire : ni la Terre, ni le Soleil, ni la galaxie ne sont au centre de l'univers.
+
+\video{00:22:36} C'est donc par la considération des phénomènes lumineux et de l'électromagnétisme que l'on est historiquement arrivé à la relativité. Ce n'est pas l'approche suivie ici. Il est plus instructif, et plus profond d'un point de vue physique, d'aborder la relativité restreinte (il ne sera pas question de relativité générale) sous l'angle d'une réflexion sur l'espace et le temps. Que la vitesse particulière qui intervient dans la structure de l'espace-temps soit celle de la lumière est au fond une anecdote. On l'appelle « vitesse de la lumière » parce que c'est pour les ondes lumineuses qu'on l'a mesurée la première fois, mais toute particule de masse nulle va à cette vitesse : c'est une conséquence de la relativité. Tant que l'on croyait nulle la masse des neutrinos, on aurait pu parler de « vitesse du neutrino » ; et le graviton, pour autant qu'on puisse s'y référer, a une masse nulle et va aussi à cette vitesse. Il s'agit vraiment d'une propriété de l'espace-temps.
+
+\video{00:24:54} La relativité restreinte n'est pas la théorie d'un phénomène physique particulier. Ce n'est même pas une théorie de l'espace-temps au sens où elle dirait ce que sont l'espace et le temps, ce que l'on ne sait toujours pas ; c'est une théorie de la \emph{structure} de l'espace-temps. Il ne suffit pas de mettre ensemble l'espace et le temps et d'appeler cela « l'espace-temps » : Platon aurait pu le dire. Certes, les deux sont indispensables : sans temps, il ne se passe rien ; sans espace, si tout est au même point, on ne peut même pas identifier des choses. Mais la découverte fondamentale est qu'une structure géométrique à quatre dimensions les mêle de façon indissociable, et que d'une certaine façon ils sont de même nature.
+
+\video{00:27:10} On peut parfaitement démontrer la relativité restreinte à partir de la seule réflexion sur l'espace et le temps, en examinant le contenu réel de notre intuition physique. On a en effet des idées très fortes, très difficiles à contredire, sur leurs propriétés :
+\begin{itemize}
+  \item l'\emph{homogénéité de l'espace} : ici ou ailleurs, c'est pareil ;
+  \item l'\emph{uniformité du temps} : la même expérience, faite maintenant ou dans dix minutes, donne la même chose si les circonstances n'ont pas changé ;
+  \item l'\emph{isotropie de l'espace} : si l'on tourne vraiment tout, rien ne change ; il n'y a de direction que par rapport à autre chose.
+\end{itemize}
+
+\video{00:28:12} Jamais « maintenant » n'intervient dans les lois de la physique. Dans l'équation de Newton
+\[
+  m\,\frac{d\vec v}{dt}=\vec f,
+\]
+il y a un $dt$ : ce qui compte est l'intervalle de temps, et peu importe où l'on met le zéro de l'horloge.
+
+\video{00:29:20} En acceptant cette intuition d'isotropie, d'uniformité et d'homogénéité, on démontrera la transformation de Lorentz : il n'y a pas d'autre façon de respecter ces propriétés fondamentales que celle de la relativité restreinte, avec l'apparition d'une constante de structure de l'espace-temps. Sa valeur numérique dépend des unités et n'importe pas ; ce qui compte, c'est qu'il y en ait une. Cette constante pourrait être infinie ou, plus exactement, son inverse $1/c$ pourrait être nul : on serait alors en physique galiléenne. La géométrie de l'espace-temps galiléen, ou newtonien, avec un temps absolu, n'est donc pas absurde. C'est une possibilité, mais juste une possibilité : sans hypothèse particulière, la possibilité la plus générale qui satisfasse ces principes est la relativité restreinte.
+
+\video{00:31:59} L'électromagnétisme est la théorie des phénomènes électromagnétiques, la physique des fluides celle de leurs mouvements et de leur comportement (pression, température, écoulements), la mécanique celle des mouvements et de la manière dont ils répondent aux forces. La relativité, elle, n'est la théorie ni d'un phénomène particulier, ni de deux, trois ou douze : c'est une théorie du cadre général de description des phénomènes physiques, une \underline{\textbf{théorie cadre}}. Tous les phénomènes que la physique est aujourd'hui capable de décrire s'inscrivent dans l'espace-temps ; ils y sont donc tous soumis.
+
+\video{00:33:52} On introduit souvent la relativité à partir de l'électromagnétisme, ou en postulant la transformation de Lorentz. Ici, cette transformation, qui décrit comment les coordonnées d'un événement particulier se modifient quand on passe d'un référentiel à un autre, sera démontrée.
+
+\section{Espace, mouvement, Relativité}
+
+\video{00:35:14} Ce premier chapitre ne contient que des choses déjà connues, mais il faut bien les poser pour parler de la relativité. C'est la meilleure façon d'en voir la généralité et surtout l'inévitabilité : on ne peut pas y échapper dès lors que l'on considère l'espace et le temps conformément à notre intuition.
+
+\subsection{Cadre général de la réalité physique intuitive}
+
+\video{00:35:59} Il s'agit de la réalité physique \emph{intuitive}, telle qu'elle se présente à notre intuition. Celle-ci peut se tromper, comme nos sens (les illusions d'optique le montrent), mais elle est issue de l'expérience que l'on fait de l'espace et du temps. Peut-être découvrira-t-on un jour la vraie nature de l'espace, et comment émerge cette idée, ou cette illusion, d'espace. Même alors, l'illusion restera ce qu'elle est. L'ambition de la physique est, pour l'instant, de décrire la façon dont les choses se manifestent, les régularités de ces manifestations et les lois sous-jacentes.
+
+\video{00:38:24} Essentiellement, notre intuition de la réalité physique tient dans la phrase suivante : des choses, distribuées dans l'espace, qui évoluent dans le temps, selon des lois quantitatives.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},every node/.style={align=center}]
+  \definecolor{vertt}{RGB}{0,125,75}
+  \node[draw=gray,ellipse,inner sep=3pt] (ch) at (0,0) {choses};
+  \node at (1.15,-0.1) {,};
+  \node (obj) at (0,-1.6) {objets};
+  \draw[->] (ch) -- (obj);
+  \node[vertt,font=\small] at (1.15,-1.55) {masse};
+  \node (es) at (3.5,0) {\underline{distribuées}\\ dans l'\textcolor{vertt}{\underline{\textcolor{black}{espace}}}};
+  \node[vertt,font=\small] at (3.95,0.95) {\underline{longueur}};
+  \node (ec) at (3.5,-1.9) {qui les tient\\ à l'écart\\ les unes des autres};
+  \draw[->] (es) -- (ec);
+  \node at (3.5,-3.75) {espace : distingue des « choses »\\ qui coexistent};
+  \node at (5.45,-0.1) {,};
+  \node (tp) at (7.9,0) {qui évoluent\\ dans le temps};
+  \node[vertt,font=\small,draw,ellipse,inner sep=1pt] at (8.5,0.95) {durée};
+  \node (td) at (8.9,-2.45) {temps : distingue\\ des « choses »\\ qui ne coexistent pas};
+  \draw[->] (tp) -- (7.9,-1.7);
+  \node at (8.9,-3.75) {\underline{réalité instantanée}};
+  \node at (9.6,-0.1) {,};
+  \node (lo) at (12.1,-0.2) {selon des lois\\ \underline{quantitatives}};
+  \node (re) at (12.1,1.4) {régularité};
+  \draw[->] (lo) -- (re);
+\end{tikzpicture}
+\end{figure}
+
+Le mot « chose », en lui-même, ne dit rien, et on ne peut le définir autrement que par le langage ; tout le monde le comprend pourtant. Il s'agit de choses objectives, d'objets. Elles sont distribuées dans l'espace : elles peuvent se trouver ici ou là, et ce n'est pas le même endroit. On peut les considérer ensemble sans qu'elles soient au même point ; si elles y étaient, on ne pourrait d'ailleurs pas les distinguer.
+
+\video{00:40:16} Ces choses évoluent dans le temps : l'état du monde peut changer, les objets peuvent se déplacer, changer de forme, de couleur, de nature. On peut alors formuler les rôles de l'espace et du temps de la façon suivante :
+\begin{itemize}
+  \item l'\textbf{espace} distingue des « choses » qui coexistent ;
+  \item le \textbf{temps} distingue des « choses » qui ne coexistent pas.
+\end{itemize}
+
+\video{00:42:11} Ne pas coexister, c'est ne pas exister ensemble : le passé n'existe plus, le futur n'existe pas encore, ce qui existe, c'est maintenant. Il y a donc l'idée que la \underline{réalité} est \underline{instantanée}. C'est la notion d'état du monde (état, du verbe \emph{être}), qui porte le caractère objectif que l'on attribue à la réalité physique. Ce à quoi l'on se réfère en parlant du temps, c'est que cette réalité n'est pas figée : il y a différents états, dans un ordre de succession, avec un avant, un après et un maintenant.
+
+\video{00:44:26} Cette réalité instantanée sera au cœur de la remise en question relativiste, et c'est ce qui rend la théorie parfois troublante. Avoir été, être et être à venir ne semblent pas du tout avoir le même statut. Or la notion d'instant n'a rien d'objectif ni d'absolu : on peut donner un sens au mot « maintenant » au sein d'un référentiel particulier ; si l'on change de référentiel, on le peut à nouveau, mais ce n'est pas le même sens. Toutes les conséquences de la théorie, aussi extravagantes soient-elles, sont vérifiées, tandis que les conséquences directes de l'hypothèse d'un temps absolu sont prises en défaut à chaque seconde, partout dans l'univers. On peut donc affirmer que la notion d'instant n'a pas le moindre sens absolu.
+
+\video{00:47:06} Les choses évoluent enfin selon des lois, et c'est pour cela que l'on peut faire de la physique. Une loi est une \emph{régularité} : quand on fait deux fois la même chose, il se passe deux fois la même chose ; sinon, c'est que quelque chose a changé. Si on lâche un corps, il tombe, et si on le lâche encore, il tombe encore. Ces régularités comportent une notion de quantité : lâché de la même hauteur, le corps met toujours le même temps à tomber. On sait mesurer des quantités en rapport avec l'espace, avec le temps, et aussi avec la quantité de matière, via la masse. Cette dernière notion est un peu plus complexe : on attribue une même grandeur physique à des objets qui n'ont rien à voir entre eux. La matière est comme un support des choses, la substance qui se tient dessous.
+
+\video{00:49:33} Il existe d'abord une notion de quantité purement arithmétique, celle du comptage. Dire que l'on a quatre stylos, deux rouges, un vert et un bleu, c'est faire abstraction de leur couleur, de leur longueur, de leur constitution, de leur orientation, jusqu'à identifier une entité que l'on peut compter. On peut alors comparer, et même mettre des nombres : les entiers naturels, ainsi nommés parce qu'ils nous sont naturels. On ne sait pas ce qu'ils sont vraiment, mais il faut bien partir de quelque chose : « Dieu nous a donné les nombres entiers, tout le reste, c'est l'œuvre de l'homme », selon un mathématicien (Dedekind\footnote{NdR : ce mot, cité de mémoire et attribué avec hésitation pendant le cours, est de Kronecker.} ?).
+
+\video{00:51:42} Il existe ensuite une notion de quantité beaucoup plus délicate. On est capable de quantifier l'espace, le temps et la matière : une quantité d'espace est une \textbf{longueur}, une quantité de temps une \textbf{durée}, une quantité de matière une \textbf{masse}. La difficulté est qu'on ne peut pas \emph{compter} l'espace. La quantité d'espace entre deux points n'est pas le nombre de points qui les séparent : il y en a une infinité, ne serait-ce que le milieu, le milieu du milieu, etc. Néanmoins, dire qu'il y a plus d'espace entre $C$ et $D$ qu'entre $A$ et $B$ ne choque personne.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[croix/.pic={\draw (-0.08,-0.08)--(0.08,0.08) (-0.08,0.08)--(0.08,-0.08);}]
+  \pic at (0,0) {croix}; \node[above left] at (0,0) {$A$};
+  \pic at (1.7,-0.1) {croix}; \node[above right] at (1.7,-0.1) {$B$};
+  \pic at (-0.9,-1.5) {croix}; \node[below left] at (-0.9,-1.5) {\douteux{$C$}};
+  \pic at (3.1,-1.7) {croix}; \node[below right] at (3.1,-1.7) {$D$};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:52:48} Ce n'est là qu'une relation d'ordre. Mais on peut aussi attribuer des nombres à ces quantités d'espace : il y a un sens à dire qu'une longueur est deux fois, trois fois ou $3{,}5$ fois plus grande qu'une autre. Cela pose un problème à la fois de définition et de concept, puisque l'on attribue un nombre sans pouvoir compter. C'est donc une notion de quantité numérique, mais non arithmétique.
+
+\video{00:54:22} Il faut pour cela une procédure. Dire qu'un objet est deux fois plus grand qu'un autre signifie qu'en reportant le second au bout de lui-même, bien aligné, on couvre le premier. Dans l'exemple dessiné, l'objet se reporte quatre fois (ou $3{,}8$ fois).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \draw (0,0.35) rectangle (5.7,1.05);
+  \foreach \i in {0,1,2,3} \draw (1.45*\i-0.1,-0.45) rectangle ++(1.45,0.5);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:55:02} C'est l'origine des unités : ne pouvant compter un par un, on choisit une certaine longueur et l'on \emph{postule} que c'est $1$, puis on la reporte bout à bout. Cette procédure, physique, suppose beaucoup de choses, que l'on accepte spontanément parce qu'elles relèvent de notre intuition de la réalité géométrique : lorsqu'on le déplace, ou qu'on l'emploie dans une autre direction pour mesurer autre chose, l'objet pris comme unité ne se rétrécit pas ; un corps solide garde par définition la même longueur. Aucun corps n'est certes absolument solide. Mais, conceptuellement, on donne un sens à la distance entre deux points, et un sens quantitatif : on peut attribuer un nombre à la grandeur sous-jacente.
+
+\video{00:56:46} On touche ici à une notion absolument capitale en physique, celle de grandeur physique : température, longueur, durée, masse, viscosité, quantité de mouvement, énergie, etc. C'est une propriété d'un corps, d'un ensemble de corps ou d'un système physique, qui a une composante numérique que l'on peut mesurer au moins en principe. Encore faut-il que cette valeur ait un sens quantitatif précis, essentiellement que l'on puisse faire des rapports entre deux valeurs :
+\begin{center}
+\fcolorbox{red!70!black}{white}{\ \textbf{Grandeur physique} : la valeur attribuée a un sens quantitatif objectif.\ }
+\end{center}
+
+\video{00:59:16} Ce n'est pas juste un label. Dans une bibliothèque, à chaque livre correspond un numéro ; mais qu'un livre ait un numéro plus grand qu'un autre ne veut pas dire qu'il est plus gros, plus massif ou plus chaud. Ce nombre est un simple repérage, sans réalité physique sous-jacente. Pour en faire une grandeur physique, il faudrait que cela ait un sens physique de dire que tel livre a un nombre deux fois plus grand.
+
+\video{01:00:13} La température en est un exemple très important. On a d'abord une simple sensation de chaud et de froid. On objective ensuite cette différence avec un thermomètre : plus c'est chaud, plus le mercure se dilate. Mais mesurer un nombre ne suffit pas à définir une grandeur physique. La température en degrés Celsius n'est qu'un label : on met $0$ là où l'eau se solidifie, $100$ là où elle bout à la pression atmosphérique, puis des traits réguliers entre les deux.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[y=0.027cm]
+  \draw (0,-6) -- (0,106);
+  \foreach \t in {0,80,100} \draw (0.1,\t) -- (-0.1,\t) node[left] {$\t$};
+  \draw (0.1,40) -- (-0.1,40) node[left] {\douteux{$40$}};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:02:01} De l'eau à $80$ degrés n'est pas « deux fois plus quelque chose » que de l'eau à $40$ degrés. Dire qu'il fait deux fois plus chaud qu'hier parce qu'il faisait $3$ degrés et qu'il en fait $6$, c'est comme dire que le livre numéro $412$ est deux fois plus on ne sait quoi que le livre numéro $206$.
+
+\video{01:02:48} Tout change avec la thermodynamique, le travail sur les gaz, la dilatation, la pression, les lois de Mariotte. On dispose alors d'une vraie grandeur physique température, mesurée en kelvins. L'unité n'importe pas ; ce qui compte est le zéro, dit absolu parce qu'il a un sens physique : pour un gaz, la température est liée à l'agitation des molécules, et l'on ne peut pas bouger moins qu'au repos. Il y a désormais un sens à dire qu'une température est deux fois plus grande qu'une autre. S'il fait $3\,^\circ$C et que demain il fait deux fois plus chaud, il ne fera pas $6\,^\circ$C :
+\[
+  3\,^\circ\mathrm{C}\ :\qquad 276 \longrightarrow 552 ,
+\]
+dont il faut retrancher $273$ : ce serait beaucoup plus chaud.
+
+\video{01:04:31} Il ne s'agit pas d'un changement d'unité. L'intervalle d'un kelvin est le même que celui d'un degré Celsius, mais on ne part pas du même endroit, et c'est ce qui fait la différence. Le « deux fois plus » a un sens physique, comme le montre la loi des gaz parfaits :
+\[
+  PV=nRT .
+\]
+Si l'on multiplie $T$ par $2$ sans changer le volume ni la quantité de matière, la pression est multipliée par $2$ : la force sur une même surface est deux fois plus grande. On peut le constater objectivement, car elle provoque une accélération deux fois plus grande, que l'on mesure par un changement de vitesse. Passer de $40\,^\circ$C à $80\,^\circ$C ne multiplie pas du tout la pression par $2$.
+
+\video{01:05:33} On ne pourrait pas non plus s'en tirer en recalibrant la pression sur l'échelle Celsius. La pression est une force par unité de surface, et la surface n'est pas un nombre choisi à volonté. Si le carré hachuré vaut $1$, un rectangle trois fois plus grand dans un sens et deux fois plus grand dans l'autre vaut $6$ : on y reporte six fois l'unité. Le rapport numérique correspond à une réalité sous-jacente.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \definecolor{vertt}{RGB}{0,125,75}
+  \fill[vertt!45] (0,0) rectangle (1,1);
+  \foreach \k in {0.2,0.4,0.6,0.8} \draw[vertt] (0,\k) -- (\k,0) (\k,1) -- (1,\k);
+  \draw[vertt] (0,1) -- (1,0);
+  \draw[vertt,thick] (0,0) grid (3,2);
+  \node[vertt,below] at (1.5,0) {$3$};
+  \node[vertt,left] at (0,1) {$2$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:07:42} C'est dans la mesure de l'espace et du temps que s'ancrent toutes les grandeurs physiques. En physique classique, viscosité, énergie, force, pression s'expriment uniquement avec des mètres, des kilogrammes et des secondes, à des puissances différentes. Les ampères sont des coulombs par seconde ; or la charge électrique est quantifiée, comme on l'a découvert beaucoup plus tard avec la physique quantique, et l'on pourrait donc se contenter de compter les charges, en multiples entiers de la charge élémentaire. Toutes ces grandeurs ont un sens quantitatif réel parce que les trois unités de base en ont un.
+
+\video{01:10:27} Comme la longueur mesure une quantité d'espace, la durée est une grandeur physique liée à une distance temporelle entre deux états du monde, que l'on estime par des procédures (pendule, chronomètre) fondées sur d'autres phénomènes physiques. Puisque ce n'est pas du comptage d'entités, il faut définir une unité. Mais seuls comptent les rapports : qu'une chose soit deux fois, $2{,}7$ fois ou $\pi$ fois plus grande qu'une autre est vrai indépendamment de l'unité.
+
+\video{01:11:33} De là vient l'importance, avant même les unités, de la dimensionnalité. Une relation qui égale une pression à une force, ou une somme comme
+\[
+  \underline{P}+\underline{f},
+\]
+est forcément fausse, parce que les deux termes n'ont pas la même dimension. Ce que l'on décide d'appeler $1$ est parfaitement arbitraire, et changer d'unités ne doit rien changer à rien. Or, si l'on divise par deux l'unité de chacun des deux termes, les nombres sont multipliés par deux chacun, mais la somme ne fait pas deux fois ce que l'on avait avant\footnote{NdR : si les deux nombres sont chacun multipliés par deux, leur somme l'est aussi. L'incohérence vient de ce qu'un changement des unités de base (de longueur, par exemple) multiplie $P$ et $f$ par des facteurs \emph{différents}, leurs dimensions étant différentes.}. Seuls ont un sens les rapports de deux choses de même nature.
+
+\subsection{Espace et positions}
+
+\subsubsection{« Ce point-ci » \mbox{?{}?}}
+
+\video{01:15:03} Voici une chose absolument cruciale, même si on ne fait pas de relativité : « ce point-ci » ne veut rien dire. On ne peut pas désigner un point d'une façon qui ait un sens réel. Montrer un point du tableau semble dire quelque chose, mais uniquement parce qu'un raccourci mental nous fait considérer le point qui coïncide avec cet élément de matière du tableau, comme si c'était un point de l'espace. De quel espace ? Depuis qu'on en parle, ce point s'est énormément déplacé, puisque la Terre tourne sur elle-même ; et pourtant il est toujours là. Mais que veut dire « là » ?
+
+\video{01:17:56} On ne peut désigner un point qu'en disant « ce point, maintenant ». Un claquement de doigts, à un certain endroit et à un certain instant, est un \emph{événement} qui a eu lieu. Il est ce qu'il est, qu'on le considère du point de vue de la Terre, de Vénus ou de la galaxie d'Andromède. Chacun choisit son système de coordonnées pour le repérer, mais tous sont d'accord sur ce dont on parle : on peut lui associer une réalité physique.
+
+\video{01:18:56} « Ce point-là », en revanche, ne dit rien si l'on ne précise pas par rapport à quoi. Par rapport aux murs de la pièce, il n'a pas bougé : il est toujours à la même distance du sol, du mur, du plafond, et sa trajectoire se réduit à un point. Mais, par rapport à n'importe quoi d'autre, il décrit toute une trajectoire. Il n'y a donc pas de point en tant qu'élément d'un espace objectif. De même, on ne dit pas d'un corps en train de se déplacer qu'il est « là » sans dire quand.
+
+\video{01:20:50} On ne peut pas identifier une position de manière univoque si l'on ne précise pas en même temps un instant : il n'y a pas d'espace sans temps. C'est une évidence, connue depuis toujours, qui n'a pas besoin de la relativité. Le point clé est que l'on ne peut désigner des positions, des lieux, des points que par rapport à un certain référentiel.
+
+\video{01:21:44} La notion clé est donc celle de \textbf{référentiel}. Par définition, un référentiel est un ensemble de points physiques dont les distances de l'un à l'autre ne varient pas au cours du temps. Il est important que ces points soient physiques : c'est un corps ou un ensemble de corps, éventuellement un seul point\footnote{NdR : un point unique, ou des points alignés, ne suffisent pas pour identifier les autres points par leurs distances comme ci-dessous ; il faut au moins trois points non alignés.}. Autrement dit, c'est un solide, ou un ensemble de solides rigidement liés les uns aux autres, sans déformation ni mouvement relatif. Qu'en réalité aucun corps ne soit vraiment solide n'empêche pas cette définition : on peut toujours considérer une situation idéalisée, sans qu'elle soit matérialisée.
+
+\video{01:23:41} Un référentiel permet de construire l'espace. Cela suppose qu'il y ait une réalité physique sous-jacente à la notion de distance ; sans elle, dire que deux points restent à distance fixe n'aurait pas de sens. Chaque point de l'espace construit sur le référentiel est alors défini de manière univoque par l'ensemble de ses distances aux points du référentiel. On peut le désigner sans ambiguïté, même au téléphone, sans le voir ni le montrer, pourvu que l'interlocuteur connaisse le référentiel.
+\begin{center}
+$\longrightarrow$\quad construction d'\textbf{un} espace à partir des \textcolor{red!80!black}{\underline{\textcolor{black}{distances}}}
+\end{center}
+L'espace n'existe donc pas, mais \emph{un} espace peut être construit relativement à un référentiel. Pour l'instant, on ne sait pas construire autre chose.
+
+\video{01:26:38} Cet espace a une propriété absolument remarquable, essentielle aussi pour la relativité. Pour spécifier un point, il n'est pas besoin de donner l'infinité de ses distances à tous les autres : trois nombres suffisent. Si l'on donne trois distances, on n'a plus le choix pour une quatrième\footnote{NdR : pas tout à fait. Les distances à trois points non alignés déterminent en général \emph{deux} points, symétriques par rapport au plan des trois premiers ; une indication supplémentaire est nécessaire pour trancher. L'énoncé est en revanche exact pour trois coordonnées $x,y,z$.}. De même, une origine et trois axes étant choisis, la donnée de $x,y,z$ caractérise un point, et l'on peut calculer sa distance à tous les autres points, désignés eux aussi par leurs trois coordonnées.
+
+\video{01:28:15} Une propriété métrique est donc sous-jacente à cet espace. La distance n'est pas une notion qui se surajoute à un espace préexistant : l'espace est construit à partir d'elle, et un point n'est rien d'autre que l'élément qui se trouve à telle distance des autres. Que trois nombres suffisent, c'est ce que veut dire « espace à trois dimensions » ; dans un plan, il en suffit de deux, sur une ligne, d'un.
+
+\video{01:30:00} Pourquoi trois dimensions, et pas $2$, $4$ ou $18$ ? On n'en sait rien. Il serait extraordinaire de trouver une intuition plus profonde, plus immédiate encore, qui implique par un raisonnement que l'espace doive avoir trois dimensions. On le cherche, mais il n'y a peut-être pas de réponse : il existe des théories physiques à $10$ dimensions, et si l'espace n'en a pas trois, il est vain de vouloir le démontrer.
+
+\video{01:31:38} Le propos n'est pas ici d'expliquer l'espace, mais d'examiner comment il se manifeste à notre intuition. On ne sait, ni mathématiquement ni philosophiquement, justifier réellement le temps et l'espace ; on ne peut pas, par exemple, imaginer un monde sans temps, puisque la pensée elle-même en a besoin pour se déployer. On les prend donc tels qu'ils sont. L'examen montre qu'il n'y a aucune réalité objective à la notion de point, sinon de point à un instant donné.
+
+\subsubsection{Structure de l'espace (ainsi construit)}
+
+\video{01:33:16} Les mots « ainsi construit » sont importants : cet espace n'existe que relativement à un référentiel. Il n'a pas d'existence absolue, mais il a une existence dès lors que l'on a la procédure pour le construire. Sa structure est la suivante :
+\begin{center}
+\fcolorbox{red!70!black}{white}{\ espace affine \underline{euclidien} à 3D\ }
+\qquad\textcolor{red!80!black}{espace vectoriel, $\mathbb{R}^3$}
+\end{center}
+La relativité générale dépasse cette intuition, plus encore que la relativité restreinte ; mais telle est bien la structure, dans notre intuition, de l'espace géométrique où s'inscrivent les phénomènes.
+
+\video{01:34:36} Un espace affine est un ensemble de points associé à une structure d'espace vectoriel. Ici, l'espace vectoriel est $\mathbb{R}^3$ muni d'une structure euclidienne, c'est-à-dire du produit scalaire euclidien canonique.
+
+\video{01:35:45} Mathématiquement, un espace affine est la donnée
+\begin{itemize}
+  \item d'un espace vectoriel $\mathcal V$ sur un corps $K$ (au sens de la structure algébrique), ici $\mathcal V=\mathbb{R}^3$ et $K=\mathbb{R}$ ;
+  \item d'un ensemble non vide $\mathcal E$ ;
+  \item d'une application
+  \[
+    \begin{array}{rccl}
+      \phi : & \mathcal E\times\mathcal E & \longrightarrow & \mathcal V\\
+             & (A,B) & \longmapsto & \vect{AB}
+    \end{array}
+  \]
+\end{itemize}
+qui vérifie les deux propriétés énoncées ci-dessous. L'espace à proprement parler est $\mathcal E$, ensemble des points, des positions ; ces positions existent parce que l'on a un référentiel. À deux points quelconques, l'un de départ, l'autre d'arrivée, l'application associe un vecteur.
+
+\video{01:37:55} L'application $\phi$ est d'abord telle que
+\[
+  \forall A,B,C\in\mathcal E :\quad \vect{AB}+\vect{BC}=\vect{AC}.
+\]
+C'est la loi de Chasles. Ce n'est justement pas un théorème, mais une caractéristique de l'espace. Elle paraît complètement évidente et est au cœur de notre compréhension de l'espace géométrique standard ; c'est pourtant une propriété qui pourrait ne pas être.
+
+\video{01:39:43} L'espace n'est pas juste un ensemble de points. Un simple ensemble de points est une « poudre » : des points mis en tas, sans cohésion ni relation entre eux, que l'on peut mélanger sans rien changer. Notre espace, lui, a une structure, en particulier une structure métrique qui établit des distances et donne un sens au fait que deux lieux soient proches. Cette remarque resservira pour la structure de l'espace-temps.
+
+\video{01:40:51} Il peut y avoir une notion de distance dans un espace qui n'est pas euclidien. À la surface de la Terre, les distances se mesurent et ont une vraie réalité, mais on ne peut pas y appliquer la construction précédente. Dire que l'espace est affine euclidien à 3D est donc une caractérisation très forte et très particulière. Il se trouve qu'elle correspond à notre intuition et qu'elle est vérifiée avec une précision colossale tant qu'il n'y a pas de champs gravitationnels gigantesques.
+
+\video{01:41:46} En présence de champs gravitationnels très intenses, l'espace n'est plus euclidien : c'est une découverte ultérieure à la relativité restreinte. En relativité restreinte, en revanche, l'espace que l'on peut construire sur n'importe quel référentiel reste l'espace plat, affine et euclidien, avec les mêmes propriétés métriques que celui de toujours.
+
+\video{01:43:01} On pourrait objecter que la distance entre deux points va changer quand on change de référentiel (contraction des longueurs). Mais les points n'existent qu'au sein d'un référentiel, où on les a construits : dans un autre référentiel, ce ne sont plus les mêmes deux points. Ce que l'un appelle deux points, l'autre l'appelle deux trajectoires, et la distance entre deux trajectoires n'a pas de raison d'être la même. On ne peut donc pas comparer ces distances ; dans le second référentiel, on construit un autre espace.
+
+\video{01:45:04} On peut en revanche parler de deux événements. Il n'y a pas de points spatiaux, mais il y a des points d'espace-temps, des « points-instants », qui sont des événements physiques. Dès que l'on parle d'un point, on présuppose, implicitement au moins, un référentiel. Le gros travail consistera à cesser de penser à des points pour penser à des événements. On peut bien dire qu'un corps qui tombe passe par tel point puis par tel autre, mais en gardant en tête que c'est dans tel référentiel, et à tel instant.
+
+\video{01:47:07} Qu'entre deux événements donnés la distance spatiale dépende du référentiel est une évidence absolue. Un voyageur monte dans le métro, ligne 14, à Bibliothèque François-Mitterrand, et en descend à Saint-Lazare : deux événements parfaitement identifiés, à un endroit précis et à un moment précis, sur lesquels tout le monde est d'accord. Quelle est la distance spatiale entre eux ? Dans le référentiel de Paris, c'est la distance entre les deux stations ; dans celui de la rame, zéro : on en est sorti au point où l'on y est entré.
+
+\video{01:48:49} On découvrira en relativité qu'il en va de même de l'intervalle de temps entre ces deux événements : il dépend du référentiel. On peut bien reculer son horloge d'une heure, mais on a l'habitude de penser que la date d'arrivée moins la date de départ est ce qu'elle est. Elle ne l'est pas plus que la distance spatiale. C'est très contre-intuitif, et pourtant inévitable.
+
+\video{01:50:06} La seconde propriété que doit vérifier l'application $\phi$ est
+\[
+  \forall A\in\mathcal E,\ \forall \vec v\in\mathcal V,\ \exists!\, B\in\mathcal E,\quad \vect{AB}=\vec v .
+\]
+
+\video{01:51:00} À deux points $A$ et $B$ de l'espace, on peut attribuer un vecteur $\vect{AB}$, au sens ordinaire du collège. Inversement, si l'on se donne un vecteur $\vec v$ quelconque, c'est-à-dire trois nombres, et un point $A$ quelconque, il existe un unique point $B$ tel que $\vect{AB}$ soit justement ce vecteur. C'est vrai quel que soit le point : à partir d'un autre point $C$, le même vecteur donne un unique autre point $D$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},croix/.pic={\draw (-0.08,-0.08)--(0.08,0.08) (-0.08,0.08)--(0.08,-0.08);}]
+  % deux points donnent un vecteur
+  \pic at (2.6,2.9) {croix}; \node[above left] at (2.6,2.9) {$A$};
+  \pic at (4.35,3.9) {croix}; \node[right=2pt] at (4.35,3.9) {$B$};
+  \draw[->] (2.6,2.9) -- (4.35,3.9) node[midway,below right] {$\vect{AB}$};
+  % vecteur abstrait
+  \draw[->] (-0.6,1.3) -- (1.2,-0.25);
+  \node at (0.75,0.75) {$\vec v$};
+  \node at (0.2,-1.3) {$\vec v=\begin{pmatrix}\alpha\\ \beta\\ \gamma\end{pmatrix}$};
+  % A + v
+  \pic at (3.4,0.6) {croix}; \node[above] at (3.4,0.65) {$A$};
+  \pic at (5.2,-0.95) {croix}; \node[above right] at (5.2,-0.95) {$B$};
+  \draw[->] (3.4,0.6) -- (5.2,-0.95) node[midway,below left] {$\vect{AB}=\vec v$};
+  % C + v
+  \pic at (6.9,3.1) {croix}; \node[above] at (6.9,3.15) {$C$};
+  \pic at (8.7,1.55) {croix}; \node[right=2pt] at (8.7,1.55) {$D$};
+  \draw[->] (6.9,3.1) -- (8.7,1.55) node[midway,above right] {$\vect{CD}=\vec v=\vect{AB}$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:53:01} À cela est associée la notion de \emph{transport parallèle}, notion clé en relativité générale et qui pose souvent problème. On peut prendre un vecteur, matérialisé géométriquement à un endroit, et l'emmener ailleurs parallèlement à lui-même : il reste le même vecteur. S'il s'agissait de bouts de bois, ce ne serait pas \emph{a priori} le même objet, puisqu'il ne part pas du même endroit et n'arrive pas au même endroit. On est donc capable de relier les vecteurs en un point aux vecteurs en un autre point, de dire s'ils sont les mêmes ou non, et de prendre leur produit scalaire : c'est la structure affine qui les rend de même nature. Tout cela nous est très naturel, mais il y a là une véritable structure.
+
+\video{01:55:09} L'espace étant ainsi structuré, on repère la position des points par des coordonnées, que l'on peut choisir : sphériques, cylindriques, cartésiennes ou n'importe quoi d'autre. À deux dimensions, on peut par exemple prendre le système ci-dessous. Le point de position $2$ suivant $x$ et $1$ suivant $y$ est parfaitement désigné par ces deux nombres.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.0048cm,y=-0.0048cm,>={Stealth[length=2.5mm]}]
+  \draw plot[smooth] coordinates {(945,70)(880,210)(815,330)(700,440)(540,490)(470,560)(440,690)(465,800)(510,890)};
+  \draw plot[smooth] coordinates {(1130,55)(1083,135)(1000,320)(900,485)(765,525)(655,605)(610,740)(625,840)(665,905)};
+  \draw[->] plot[smooth] coordinates {(808,910)(787,820)(800,740)(850,630)(930,555)(1070,525)(1150,460)(1210,375)(1240,300)};
+  \draw[->] plot[smooth] coordinates {(1000,843)(900,820)(797,755)(655,605)(560,560)(470,560)(320,620)};
+  \draw plot[smooth] coordinates {(610,315)(700,298)(815,330)(900,485)(930,555)(1010,630)(1140,675)};
+  \draw plot[smooth] coordinates {(822,110)(835,82)(945,70)(1030,85)(1083,135)(1130,260)(1210,375)(1300,420)(1415,462)};
+  \fill (1083,135) circle (2pt);
+  \node[right] at (1250,300) {$x$};
+  \node[below left] at (320,620) {$y$};
+  \node[right,inner sep=5pt] at (800,755) {$0$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:55:42} De telles coordonnées ne sont généralement pas très astucieuses pour faire de la physique, mais ce choix est complètement indépendant de ce qui se passe. Les lois de la physique ne peuvent pas en dépendre ; ainsi la loi
+\[
+  m\,\vec a=\vec f
+\]
+est-elle écrite de façon indépendante du système de coordonnées. Seules les composantes de ces vecteurs dépendent du système choisi.
+
+\video{01:56:31} Les coordonnées cartésiennes sont celles qui manifestent de la façon la plus directe la structure métrique sous-jacente. Si
+\[
+  A=\left|\begin{array}{l}x_A\\ y_A\\ z_A\end{array}\right.
+  \qquad
+  B=\left|\begin{array}{l}x_B\\ y_B\\ z_B\end{array}\right.
+\]
+la distance entre $A$ et $B$, au carré, s'écrit
+\[
+  \douteux{d^2}(A,B)=(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2 .
+\]
+
+\video{01:57:22} Cela reste vrai en relativité, puisque la partie spatiale de l'espace-temps, l'espace que l'on construit sur un référentiel, y a la même structure que l'espace intuitif. Dans d'autres systèmes, la distance ne s'écrirait pas ainsi ; l'important est qu'il existe des systèmes de coordonnées pour lesquels elle s'écrit ainsi, et il y en a beaucoup. On peut prendre l'origine où l'on veut : une translation ajoute le même nombre aux coordonnées des deux points. On peut aussi orienter les axes n'importe comment : les valeurs des coordonnées sont modifiées, mais, avec des coordonnées cartésiennes $x',y',z'$, la distance s'écrit encore de la même façon.
+
+\video{01:58:31} Pour établir la structure générale de l'espace-temps, lors de la prochaine séance, on s'appuiera donc sur des coordonnées cartésiennes, qui manifestent directement les propriétés métriques de l'espace. C'est plus simple, mais on pourrait le faire avec n'importe quelles autres.
+
+\end{document}

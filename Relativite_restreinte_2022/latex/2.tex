@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/d7KTzM2i7oU?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/d7KTzM2i7oU}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns,shapes.geometric}
+\tikzset{>={Stealth[length=2mm]},
+  pt/.pic={\draw (-.07,-.07)--(.07,.07) (-.07,.07)--(.07,-.07);}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rf}{\mathcal{R}}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\norme}[1]{\lVert #1\rVert}
+\setcounter{secnumdepth}{-1}
+
+\title{Relativité restreinte\\[2pt]\large Notes de cours (2022) --- séance 2}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section{\texorpdfstring{\douteux{II --- Espace et position}}{II --- Espace et position}}
+
+\video{00:00:30}\douteux{En physique relativiste et en physique quantique}, un cadre général est donné à l'ensemble des phénomènes physiques par l'espace et le temps. Dans notre compréhension intime du monde, les phénomènes se rapportent à des objets, ou plus généralement à des systèmes physiques, qui existent en eux-mêmes, sont distribués dans l'espace (ils entretiennent entre eux des relations spatiales), et dont l'état, qui définit ce qu'ils sont à un instant donné, évolue dans le temps.
+
+\video{00:01:41}Un point est absolument crucial : la notion de point de l'espace n'a aucun sens si l'on ne précise pas le référentiel dans lequel on se place. Désigner un point, c'est désigner un lieu dont la distance à tous les autres points d'une référence (par exemple la pièce) reste fixe. Il n'y a donc pas de point de l'espace dans l'absolu, précisément parce qu'il existe un temps et que des états du monde se succèdent : ce qui est un point pour un référentiel est, du point de vue d'un autre référentiel, non pas un point mais une trajectoire.
+
+Pour être un référentiel, il faut être un corps solide, c'est-à-dire un corps dont chacun des éléments garde une distance fixe par rapport aux autres : si ces distances changeaient, on ne pourrait pas désigner un point par sa distance aux autres points.
+
+\video{00:03:33}De même, il n'y a pas de mouvement dans l'absolu. Chaque corps, par rapport à lui-même, est toujours là où il est. En revanche, deux corps sont en mouvement l'un par rapport à l'autre, et cela de façon complètement absolue, dès lors que leur distance varie au cours du temps.
+
+\video{00:04:18}Une fois choisi un référentiel, on peut construire un espace en désignant les points par leur distance à l'ensemble des points du référentiel considéré. Que cet espace soit pertinent du point de vue de la physique n'est pas évident \emph{a priori}, mais c'est le cas, et la notion de distance reste pertinente dans toutes les théories physiques établies à ce jour. Dire que la distance entre $A$ et $C$ est deux fois plus grande que la distance entre $A$ et $B$ a un sens, car il existe une procédure physique claire de mesure : on choisit une unité, on la reporte bout à bout et l'on compte. Il en va de même des durées.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \foreach \x/\n in {0/A,1.5/B,3/C} {\pic at (\x,0) {pt}; \node[above] at (\x,.08) {$\n$};}
+\end{tikzpicture}
+\caption{Trois points d'un même référentiel : la distance de $A$ à $C$ est double de celle de $A$ à $B$.}
+\end{figure}
+
+\video{00:06:17}On peut ainsi faire de la physique dans un référentiel et y trouver des relations simples. Si un corps est lâché d'une hauteur $h$ dans un champ de pesanteur, l'intervalle de temps qu'il met à rejoindre le sol dépend de $h$ :
+\[ \Delta t=\sqrt{\frac{2h}{g}}\,. \]
+Si l'on part de deux fois plus haut, il faut deux fois plus de temps pour tomber\footnote{NdR : d'après la formule du tableau, $\Delta t$ varie comme $\sqrt h$ ; une hauteur double donne une durée multipliée par $\sqrt2$, et non par $2$.}. Il y a donc bien une réalité physique derrière les notions de distance et d'intervalle de temps ; mais cette réalité n'a \emph{a priori} de sens qu'au sein d'un référentiel, puisqu'on ne peut parler du point de départ et du point d'arrivée que si l'on a spécifié un référentiel.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0)--(0,1.9); \pic at (0,1.9) {pt}; \pic at (0,0) {pt};
+  \draw (0,1.9)--(.35,1.9) (0,0)--(.45,0);
+  \node[left] at (-.1,1.3) {$h$};
+  \fill (1.1,1.9) circle (1.8pt);
+  \draw[->] (1.1,1.9)--(1.1,1.1);
+  \draw (1.1,.75)--(1.1,.35);
+  \draw (.95,0)--(1.3,0);
+\end{tikzpicture}
+\caption{Chute d'un corps lâché d'une hauteur $h$.}
+\end{figure}
+
+\subsection{Structure de l'espace}
+
+\video{00:08:45}L'espace construit à partir des distances a une structure particulière, qui est, dans notre intuition physique, celle de l'\fbox{espace affine euclidien 3D}. À chaque paire de points $A$ et $B$ on peut attribuer un vecteur
+\[ \vec v=\vect{AB}\in\R^3, \]
+repéré par trois coordonnées, avec l'exigence
+\[ \vect{AB}+\vect{BC}=\vect{AC}. \]
+Par ailleurs, si l'on se donne un vecteur $\vec u\in\R^3$ et un point $C$, il existe un unique point $D$ tel que
+\[ \vect{CD}=\vec u . \]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \pic at (0,0) {pt}; \node[above left] at (0,0) {$A$};
+  \pic at (1.7,.8) {pt}; \node[above right] at (1.7,.8) {$B$};
+  \draw[->] (.05,.02)--(1.65,.77);
+  \node (v) at (1.5,-1) {$\vec v=\vect{AB}$};
+  \draw[->] (1,.35)--(1.35,-.65);
+  \node (r) at (.1,-2.4) {$\in\R^3$};
+  \draw[->] (1.05,-1.3)--(.3,-2.1);
+  \node (u) at (-3.2,-1.5) {$\vec u$};
+  \draw[->] (-3,-1.2) to[out=50,in=110] (-.25,-2.1);
+  \pic at (-2.1,-2.4) {pt}; \node[above right] at (-2.1,-2.4) {$D$};
+  \pic at (-3.1,-3.3) {pt}; \node[above left] at (-3.1,-3.3) {$C$};
+  \node at (-1.9,-3.8) {$\vect{CD}=\vec u$};
+\end{tikzpicture}
+\caption{Structure affine : un vecteur pour chaque paire de points ; un point $D$ unique pour $C$ et $\vec u$ donnés.}
+\end{figure}
+
+\video{00:10:41}On sait maintenant, par la relativité générale, que ce n'est pas rigoureusement vrai ; mais tant qu'il n'y a pas de champs gravitationnels très intenses, cela l'est quasi parfaitement. C'est en tout cas le cadre de notre intuition physique : lorsque Euclide écrit la géométrie euclidienne, il n'a pas la moindre idée que cela pourrait être autrement, et ce n'est qu'au \textsc{xix}\textsuperscript{e}~siècle que l'on découvre d'autres géométries.
+
+\video{00:11:21}La relativité restreinte élargit la notion d'espace à celle d'espace-temps, mais l'espace que l'on construit sur un référentiel donné (on se limitera aux référentiels galiléens) reste cet espace-là ; sa structure n'est pas modifiée. La structure de l'espace est la même dans chaque référentiel, et celle du temps aussi. L'inattendu se trouve dans la \emph{correspondance} entre l'espace et le temps construits au sein d'un référentiel et ceux construits au sein d'un autre.
+
+On croyait que cette correspondance se faisait avec le même temps pour tous les référentiels, conformément à l'intuition selon laquelle la réalité est instantanée : des choses ont existé et n'existent plus, d'autres n'existent pas encore, et ce qui existe « maintenant » serait un ensemble d'événements ayant la propriété de coexister. Cela est faux.
+
+\video{00:13:45}L'idée préconçue d'un temps universel, indépendant du référentiel, est en fait très fragile. Il suffira de cesser de la supposer et de reprendre tranquillement ce que dit notre intuition de l'espace et du temps. Le temps construit au sein de chaque référentiel aura bien toutes les propriétés du temps intuitif ; c'est le lien entre les temps de deux référentiels qui n'est pas ce que l'on croit spontanément. Il n'y a donc pas \emph{un} espace et \emph{un} temps : il faut construire l'espace et construire le temps sur un référentiel.
+
+\subsection{3) Système de coordonnées}
+
+\video{00:16:55}Un référentiel étant choisi, l'espace se construit à partir des distances ; il a la structure de l'espace affine euclidien standard. Il lui est associé une structure métrique, c'est-à-dire une notion de distance, qui correspond au produit scalaire et à la norme canoniques de
+\[ \R^3=\{(x,y,z),\ x\in\R,\ y\in\R,\ z\in\R\}. \]
+En tant qu'espace vectoriel, $\R^3$ est muni d'une addition, coordonnée par coordonnée, et d'une multiplication par un scalaire réel : $a$ fois le vecteur $(x,y,z)$ donne $(ax,ay,az)$. Cet espace vectoriel a un point privilégié, zéro, qui n'est pas n'importe quel nombre, puisque zéro fois n'importe quoi donne zéro.
+
+\video{00:18:55}L'espace affine, au contraire, n'a pas d'origine privilégiée. C'est à la fois un ensemble de points et l'espace vectoriel en question,
+\[ \{\mathcal E,\R^3\}, \]
+l'idée étant qu'en chaque point on dispose de cet espace vectoriel. On prend un point $O$ quelconque (qui n'a rien à voir avec zéro) et l'on peut construire tout l'espace, $M_1, M_2,\dots,M_i$, en disant que $M_i$ est le point unique tel que
+\[ \vect{OM_i}=\vec v_i , \]
+où $\vec v_i$ est le vecteur choisi. Tous les vecteurs possibles peuvent ainsi être matérialisés à partir de $O$, mais aussi bien à partir de n'importe quel autre point $A$ : il existe un point unique $B_i$ tel que $\vect{AB_i}$ soit égal au même $\vec v_i$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \pic at (0,0) {pt}; \node[below] at (0,-.12) {$O$};
+  \draw[->] (0,0)--(-.5,1.5);
+  \draw[->,thick] (0,0)--(1.05,.85); \node[right] at (1.1,.85) {$M_1$};
+  \draw[->] (0,0)--(1.5,-.55); \node[right] at (1.5,-.6) {$M_2$};
+  \draw[->] (0,0)--(-2.8,.05); \node[above] at (-2.8,.1) {$M_i$};
+  \node at (-1.6,-.7) {$\vect{OM_i}=\vec v_i$};
+  \begin{scope}[xshift=4.2cm]
+    \pic at (2.6,-.3) {pt}; \node[below] at (2.6,-.4) {$A$};
+    \pic at (0,.6) {pt}; \node[above] at (0,.7) {$B_i$};
+    \draw[->] (2.55,-.28)--(.08,.57);
+  \end{scope}
+\end{tikzpicture}
+\caption{Construction de l'espace à partir d'un point $O$, ou de tout autre point $A$.}
+\end{figure}
+
+\video{00:20:36}En chaque point il y a donc le même espace vectoriel, et l'on peut établir une correspondance entre un vecteur partant d'un point et un vecteur partant d'un autre : dire que c'est le même, ou transporter un vecteur parallèlement à lui-même. Par suite, on peut aussi faire le produit scalaire de deux vecteurs attachés à des points différents, par exemple $\vect{AA'}$ et $\vect{BB'}$. Normalement ces vecteurs n'appartiennent pas au même espace ; mais dans l'espace affine, l'idée est que c'est le même partout. Cette structure, à laquelle on est habitué, mérite d'être explicitée, car on en a besoin. On dispose ainsi d'une forme bilinéaire symétrique, le produit scalaire :
+\[ (\vec a,\vec b)\longmapsto\vec a\cdot\vec b,\qquad \norme{\vec a}^2=\vec a\cdot\vec a . \]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \pic at (0,0) {pt}; \node[above left] at (0,.02) {$A$};
+  \draw[->,thick] (0,0)--(1,.65); \node[above] at (1,.68) {$A'$};
+  \pic at (2.6,.5) {pt}; \node[above] at (2.6,.58) {$B$};
+  \draw[->] (2.6,.5)--(3.9,-.1); \node[right] at (3.95,-.1) {$B'$};
+\end{tikzpicture}
+\caption{Deux vecteurs attachés à des points différents.}
+\end{figure}
+
+\video{00:23:11}Le produit scalaire canonique de $\R^3$ est donné par
+\[ \vec v_1\cdot\vec v_2=\begin{pmatrix}x_1\\y_1\\z_1\end{pmatrix}\cdot\begin{pmatrix}x_2\\y_2\\z_2\end{pmatrix}=x_1x_2+y_1y_2+z_1z_2 . \]
+Autrement dit, la base canonique
+\[ \begin{pmatrix}1\\0\\0\end{pmatrix},\ \begin{pmatrix}0\\1\\0\end{pmatrix},\ \begin{pmatrix}0\\0\\1\end{pmatrix} \]
+est orthonormée pour ce produit scalaire. Ce sont là des propriétés abstraites de l'espace vectoriel, que l'on pourrait munir d'un autre produit scalaire.
+
+\video{00:24:24}Quel est alors le lien entre ce produit scalaire et la vraie distance physique ? Il est en fait déjà établi, puisque l'espace a été construit à partir de la notion de distance : il est possible, à partir d'une origine $O$ choisie, d'attribuer à chaque point des coordonnées telles que
+\[ \norme{\vect{OM}}^2=d^2(O,M)=\vect{OM}\cdot\vect{OM}. \]
+Chaque point $M$ est repéré par l'unique vecteur $\vect{OM}$ ; les trois nombres qui désignent ce vecteur dans $\R^3$ deviennent les coordonnées du point.
+
+\video{00:26:41}D'autres systèmes de coordonnées sont évidemment possibles. On pourrait multiplier toutes les coordonnées par deux. Les prendre au carré ne conviendrait pas pour la moitié de l'espace, mais on peut les prendre au cube : c'est un bon système de coordonnées, puisque trois nombres donnés désignent un point et qu'un point donné détermine trois nombres. Seulement, il n'est pas très pratique pour calculer des distances. Soit des points $A_1$, $A_2$, $A_3$ de coordonnées $(x_1,y_1,z_1)$, $(x_2,y_2,z_2)$, $(x_3,y_3,z_3)$, l'une des distances étant le double d'une autre : il ne sera pas vrai que $x_3-x_2$ soit deux fois $x_2-x_1$ si $x$ est le carré, ou le cube, de la vraie coordonnée cartésienne sous-jacente\footnote{NdR : sur le schéma du tableau, $A_2$ est à peu près au milieu de $A_1A_3$ ; la distance double est alors $A_1A_3$, et la relation mise en défaut s'écrirait $x_3-x_1=2(x_2-x_1)$.}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0)--(3.6,0); \draw (0,-.12)--(0,.12);
+  \pic at (1.9,0) {pt}; \pic at (3.6,0) {pt};
+  \node[below] at (0,-.1) {$A_1$}; \node[below] at (0,-.5) {\footnotesize$(x_1,y_1,z_1)$};
+  \node[below] at (1.9,-.1) {$A_2$}; \node[below] at (1.9,-.5) {\footnotesize$(\;)_2$};
+  \node[above] at (3.6,.1) {$A_3$}; \node[below] at (3.6,-.5) {\footnotesize$(\;)_3$};
+\end{tikzpicture}
+\caption{Trois points alignés et leurs coordonnées.}
+\end{figure}
+
+\video{00:28:20}Chaque choix de système de coordonnées, \emph{a priori} parfaitement correct, donne donc des relations différentes, et l'on a intérêt à prendre celui qui traduit directement les propriétés métriques de l'espace. Ce sont les \emph{coordonnées cartésiennes}, rien d'autre : un choix parmi d'autres, tel que si $M_1$ a pour coordonnées $(x_1,0,0)$ et $M_2$ $(x_2,0,0)$, la distance physique entre $M_1$ et $M_2$ est $x_2-x_1$ (ou plutôt, au carré, $(x_2-x_1)^2$, car $x_2$ pourrait être plus petit que $x_1$). Plus généralement, pour
+\[ M_1\begin{vmatrix}x_1\\y_1\\z_1\end{vmatrix}\!\!,\qquad M_2\begin{vmatrix}x_2\\y_2\\z_2\end{vmatrix} \]
+on a
+\[ \boxed{\,d^2(M_1,M_2)=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2\,} \]
+ce qui est le théorème de Pythagore.
+
+\video{00:30:15}Dans certaines situations physiques, d'autres types de coordonnées, polaires, cylindriques ou sphériques, sont plus utiles. Pour un mouvement sur un cercle, plutôt que de suivre les variations de $x$ et de $y$ avec des sinus et des cosinus, il suffit de se repérer par l'angle. Les coordonnées cartésiennes ne sont donc pas toujours les plus pertinentes ; mais elles correspondent à la métrique sous-jacente, et c'est une bonne idée de les utiliser si l'on veut être complètement général.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw (0,0) circle (1);
+  \draw (0,0)--(0,1) (0,0)--(0:1) (0,0)--(33:1);
+  \draw[->] (72:1.0) arc (72:98:1.0);
+\end{tikzpicture}
+\caption{Mouvement sur un cercle, repéré par l'angle.}
+\end{figure}
+
+\subsection{4) Changement de système de coordonnées}
+
+\video{00:31:28}On s'en tient ici aux changements entre systèmes de coordonnées \emph{cartésiennes}. On fera de même plus tard dans l'espace-temps, et il sera important de voir les similitudes et les petites différences.
+
+\video{00:31:57}On choisit une origine $O$, à deux dimensions pour simplifier. Une première possibilité est de garder la même base de vecteurs, $\vec u_x$ et $\vec u_y$, et de changer simplement de point en passant en $O'$ :
+\[ \vec u_{x'}=\vec u_x,\qquad \vec u_{y'}=\vec u_y . \]
+Cela est possible grâce à la structure affine sous-jacente. On a alors
+\[ x'=x-x_{O'},\qquad y'=y-y_{O'}, \]
+où $x_{O'}$ et $y_{O'}$ sont les coordonnées de $O'$ dans le premier système.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \pic at (0,0) {pt}; \node[below left] at (0,0) {$O$};
+  \draw[->] (0,0)--(1.7,0) node[below right] {$x$}; \draw[->] (0,0)--(0,1.7) node[left] {$y$};
+  \node[below] at (.9,-.05) {$\vec u_x$}; \node[left] at (0,.8) {$\vec u_y$};
+  \draw (.85,.75) circle (.42); \draw (0,0)--(.5,.48);
+  \begin{scope}[xshift=5cm,yshift=.8cm]
+    \pic at (0,0) {pt}; \node[below left] at (0,0) {$O'$};
+    \draw[->] (-1.5,0)--(1.8,0); \draw[->] (0,0)--(0,1.5) node[above] {$\vec u_{y'}=\vec u_y$};
+    \node[below] at (1.3,-.05) {$\vec u_{x'}=\vec u_x$};
+    \draw[pattern=north east lines] (.85,.75) circle (.42); \draw[->] (0,0)--(.5,.48);
+  \end{scope}
+\end{tikzpicture}
+\caption{Translation du système d'axes ; un corps massif placé de la même façon par rapport à $O$ et par rapport à $O'$ attire de la même façon un corps posé en ce point.}
+\end{figure}
+
+\video{00:33:14}Dans ce nouveau système, les distances se calculent de la même manière :
+\[ d^2(M_1,M_2)=(x'_2-x'_1)^2+(y'_2-y'_1)^2+(z'_2-z'_1)^2 . \]
+Une simple translation du repère ne modifie pas la nature cartésienne du système de coordonnées. Il est donné avec notre représentation de l'espace que \emph{tous les points se valent} ; cela est absolument fondamental et servira pour démontrer la transformation de Lorentz. Bien sûr, une fois l'espace peuplé d'objets physiques, les points ne se valent plus : selon l'endroit où l'on pose un corps près d'une masse, il est attiré d'un côté ou de l'autre. Dire que les points se valent, c'est dire que si la masse avait été placée ailleurs, il se passerait là exactement ce qui se passe ici : il s'agit d'une translation globale.
+
+\video{00:34:39}L'autre propriété importante est l'invariance par rotation. Soit une simple rotation à deux dimensions, d'angle $\theta$, sans translation, la nouvelle base étant elle aussi orthonormée\footnote{NdR : l'angle manque au tableau ; il faut lire $\vec u_{x'}=\cos\theta\,\vec u_x+\sin\theta\,\vec u_y$, comme énoncé oralement.} :
+\[ \vec u_{x'}=\cos\theta\,\vec u_x+\sin\vec u_y,\qquad \vec u_{y'}=-\sin\theta\,\vec u_x+\cos\theta\,\vec u_y . \]
+En écrivant que
+\[ \vect{OM}=x'\vec u_{x'}+y'\vec u_{y'}=x\,\vec u_x+y\,\vec u_y \]
+et en remplaçant $\vec u_{x'}$ et $\vec u_{y'}$ par leurs expressions, on obtient
+\[ \left\{\begin{aligned} x&=x'\cos\theta-y'\sin\theta\\ y&=x'\sin\theta+y'\cos\theta . \end{aligned}\right. \]
+L'espace étant euclidien, la distance entre $O$ et $M$ est donnée par
+\[ OM^2=x^2+y^2=x'^2+y'^2 , \]
+car, lorsqu'on remplace $x$ et $y$, les deux doubles produits se compensent. La distance s'exprime donc de la même façon dans les deux systèmes.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  % corps hachuré
+  \draw[blue!60!cyan,pattern=north east lines,pattern color=blue!50!cyan!60]
+    (-.35,-.45) .. controls (-.65,-.1) and (-.3,.75) .. (.1,.85)
+    .. controls (.45,.85) and (.45,.45) .. (.9,.5)
+    .. controls (1.5,.55) and (1.8,1.1) .. (2.15,.75)
+    .. controls (2.5,.1) and (1.4,-.5) .. (-.35,-.45);
+  \fill (0,0) circle (1.5pt); \node[below left] at (-.25,-.3) {$O$};
+  \draw[->,thick] (0,0)--(2.3,0) node[below right] {$x$};
+  \draw[->,thick] (0,0)--(0,2.2) node[above] {$y$};
+  \draw[->,red!80!black] (0,0)--(22:2.5) node[right] {$x'$};
+  \draw[->,red!80!black] (0,0)--(112:2.4) node[left] {$y'$};
+  \draw (0:.95) arc (0:22:.95); \node at (11:1.2) {$\theta$};
+  \draw (90:1.3) arc (90:112:1.3); \node at (101:1.55) {$\theta$};
+  \pic at (1.4,1.9) {pt}; \node[above right] at (1.4,1.85) {$M$};
+  \begin{scope}[xshift=7.2cm,yshift=.2cm]
+    \draw[blue!60!cyan,pattern=north east lines,pattern color=blue!50!cyan!60]
+      (0,0) .. controls (-.7,.2) and (-.9,-.6) .. (-1.4,-.55)
+      .. controls (-2,-.4) and (-1.8,.9) .. (-.8,1.45)
+      .. controls (.2,1.95) and (1.1,1.5) .. (1,.7)
+      .. controls (.9,0) and (.4,-.3) .. (0,0);
+    \draw (0,-.9)--(0,2.2); \fill (0,0) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, rotation du système d'axes, avec un système physique (hachuré) ; à droite, \douteux{le même système physique, tourné}.}
+\end{figure}
+
+\video{00:37:54}Le point clé concernant l'isotropie de l'espace est que, pour un système physique repéré dans un système d'axes, il revient au même de tourner le système d'axes ou de tourner le corps du même angle dans l'autre direction. L'isotropie signifie que l'orientation d'un corps dans l'espace, toujours construit au sein d'un référentiel, n'a aucune incidence, à condition de tourner de la même façon tout ce qui influe sur lui. Cela se traduit par le fait qu'un tel changement de coordonnées ne change rien à l'écriture des lois ni à celle des relations qui font intervenir globalement ces coordonnées.
+
+\video{00:39:36}Autrement dit, les lois de la physique doivent pouvoir s'écrire d'une manière qui ne dépend pas du système de coordonnées choisi ; sans quoi les systèmes ne se vaudraient plus. La physique classique sait parfaitement le faire au sein de l'espace.
+
+\section{III --- Temps, Mouvement, Cinématique}
+
+\video{00:40:32}Les lois de la physique décrivent le changement. En physique classique, on peut tout ramener à la mécanique, et changement veut dire mouvement. Lorsqu'on chauffe le gaz d'une pièce, on ne peut pas dire, macroscopiquement, qu'il y a eu un mouvement, mais seulement un changement de température ; à l'échelle des particules élémentaires, c'est cependant un changement de l'état de mouvement des molécules. On s'intéressera donc uniquement au mouvement ; ce que l'on trouvera sur les choses élémentaires rejaillira sur tout ce qui se construit à partir d'elles.
+
+\video{00:41:30}Les lois de la physique doivent être conformes à l'homogénéité de l'espace (invariance par translation) et à son isotropie (invariance par rotation). On peut choisir le système de coordonnées que l'on veut, cartésien tant qu'à faire ; mais les lois doivent pouvoir être écrites d'une manière qui n'y fait aucune référence. C'est bien le cas de la loi de la mécanique, la loi de Newton :
+\[ \frac{d\vec p}{dt}=\boxed{\,m\,\frac{d\vec v}{dt}=\vec f\,} \]
+la forme en $d\vec p/dt$ étant une écriture plus judicieuse sur laquelle on reviendra. C'est une relation entre \emph{vecteurs} : changer de système de coordonnées change les coordonnées des vecteurs, mais le vecteur est ce qu'il est.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+  \node at (-1.9,0) {$\dfrac{d\vec p}{dt}\;=$};
+  \node[draw,circle] (m) at (-.6,0) {$m$};
+  \node[draw,ellipse] (dv) at (.35,.35) {$d\vec v$};
+  \draw (0,0)--(.75,0);
+  \node[draw,ellipse] (dt) at (.35,-.35) {$dt$};
+  \node at (1.15,0) {$=$}; \node (f) at (1.65,0) {$\vec f$};
+  \draw (-1.1,-.85) rectangle (2.1,1);
+  \node (v) at (3.6,.7) {vecteur};
+  \draw (v.west)--(f.north east);
+  \draw[->] (v.west) to[out=170,in=20] (dv.north east);
+  \node (mi) at (-.6,-1.5) {masse inertielle}; \draw[->] (m.south)--(mi.north);
+  \node[red!80!black] at (.35,.82) {\small$\vec a$};
+\end{tikzpicture}
+\caption{Les éléments de la loi de Newton.}
+\end{figure}
+
+\video{00:42:56}L'espace étant homogène et isotrope, il ne peut pas y avoir d'écriture d'une loi physique qui ne s'exprime pas en termes de grandeurs indépendantes du système de coordonnées : soit des scalaires, soit des vecteurs, soit des tenseurs, objets un peu plus riches que de simples vecteurs. Dans la loi ci-dessus, aucun système de coordonnées n'intervient, sauf peut-être par $dt$, ce qui est potentiellement problématique. Examinons donc chacun de ses éléments. La masse $m$ est une caractéristique du corps, un nombre absolu, comme une charge électrique. La force, elle, est au cœur de la loi de Newton et se trouve en quelque sorte définie par cette relation, à partir du principe d'inertie.
+
+\video{00:44:22}La loi d'inertie vaut dans un type particulier de référentiels, qui sont par définition les référentiels galiléens :
+\[ \begin{aligned} \vec v=\vec 0\ &\longrightarrow\ \text{persistance dans le repos}\\ \vec v=\vec v_0\ &\longrightarrow\ \text{persistance dans } \vec v_0 . \end{aligned} \]
+Si l'on ne fait rien sur un corps, son état de mouvement défini par la vitesse, nulle (le repos) ou non, ne change pas. (La notion d'action est elle aussi un peu première, et donc délicate ; mais tout cela se tient.) Si l'on pose une craie sur une table et qu'elle y reste, cela ne surprend personne ; si on la pose sur le siège d'un bus et qu'elle y reste, pas davantage, alors que par rapport à la rue elle s'en va avec le bus : elle avait un état de mouvement et elle le garde. C'est si elle se mettait à bouger sur le siège que l'on se dirait qu'il s'est passé quelque chose.
+
+\video{00:46:33}Si un corps ne garde pas sa vitesse, c'est donc qu'il s'est passé quelque chose, et ce quelque chose s'appelle \emph{force} : c'est la définition de la force. La variation de vitesse causée par la force dépend du corps ; le facteur qui relie la force appliquée à la variation de vitesse par unité de temps, c'est-à-dire à l'accélération, est la \emph{masse inertielle}, que l'on pourrait appeler facteur inertiel.
+
+\video{00:47:21}Il se trouve que cette masse a quelque chose à voir avec le poids des corps, ce qui est assez troublant. Il s'agit de deux choses complètement différentes : l'une est liée à la force de gravitation et dit comment les corps s'attirent ; l'autre dit comment un corps réagit à une force, même électrique. Un électron dans un champ électrique subit une force de Coulomb qui ne dépend pas de sa masse, mais la manière dont il se met à bouger en dépend : plus il est lourd, plus le changement de vitesse est petit pour une même force. Or ces deux masses sont proportionnelles et, moyennant un choix d'unité, égales. Le principe d'équivalence, cœur de la relativité générale, consiste à dire que ce n'est sans doute pas un hasard et que c'est la même chose. En tirant ce fil, Einstein met au point la relativité générale, dont il ne sera pas question ici et qui fait disparaître la force de gravitation : si la masse qui sert à la gravitation est précisément la masse inertielle qui sert à toutes les forces, c'est qu'il n'y a pas de force de gravitation, mais un effet d'espace-temps.
+
+\video{00:50:04}Ce qui importe ici est que la masse est un paramètre du corps : c'est un scalaire, indépendant du système de coordonnées, et même du référentiel. Les vecteurs, eux, dépendent du référentiel mais pas du système de coordonnées. La vitesse $\vec v$ dépend bien sûr du référentiel, puisque rien ne se déplace par rapport à soi-même ; mais $d\vec v$ n'en dépend pas.
+
+\video{00:50:55}Si un corps passe d'une vitesse $\vec v_1$ à une vitesse $\vec v_2$, la variation est
+\[ \Delta\vec v=\vec v_2-\vec v_1 . \]
+Dans un autre référentiel, ces vitesses deviennent $\vec v\,'_1$ et $\vec v\,'_2$. Comment passe-t-on de la vitesse dans un référentiel à la vitesse dans un autre ?
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[->] (0,0)--(1.1,.45); \draw[->] (.05,-.07)--(2,.85);
+  \node[above left] at (.6,.3) {$\vec v_1$}; \node[right] at (2,.75) {$\vec v_2$};
+\end{tikzpicture}
+\caption{Variation de vitesse de $\vec v_1$ à $\vec v_2$.}
+\end{figure}
+
+\video{00:51:34}La réponse découle de la structure de l'espace, par la relation de Chasles. Soit un référentiel $\Rf$ attaché à un corps solide dont le centre est appelé $O$, et un référentiel $\Rf'$ attaché à un corps solide de centre $O'$, en mouvement par rapport au premier avec la vitesse $\vec v_{O'/\Rf}$. Soit enfin un autre corps physique, de centre $M$. À chaque instant,
+\[ \vect{OM}=\vect{OO'}+\vect{O'M}. \]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \fill (0,0) circle (2.2pt) (2.6,-.1) circle (2.2pt);
+  \node[below] at (0,-.1) {$O$}; \node[below] at (2.6,-.2) {$O'$};
+  \draw[->] (0,0)--(0,1.3) node[left] {$\Rf$};
+  \draw[->] (0,0)--(1.1,-.04); \draw (1.1,-.04)--(2.6,-.1);
+  \draw[->] (2.6,-.1)--(2.6,1.2); \node[left] at (2.5,1.45) {$\Rf'$};
+  \draw[->] (2.6,-.1)--(3.9,-.14);
+  \draw[->] (0,0)--(3.4,1.6); \draw[->] (2.6,-.1)--(3.42,1.55);
+  \fill[red!80!black] (3.45,1.65) circle (2.4pt); \node[above,red!80!black] at (3.45,1.7) {$M$};
+  \node at (2.6,-1) {$\vec v_{O'/\Rf}$};
+\end{tikzpicture}
+\caption{Référentiels $\Rf$ et $\Rf'$ et corps $M$.}
+\end{figure}
+
+\video{00:53:22}On dérive cette relation par rapport au temps construit dans le référentiel (comment ce temps est construit n'a pas encore été dit, et ce sera important) :
+\[ \frac{d\vect{OM}}{dt}=\frac{d\vect{OO'}}{dt}+\frac{d\vect{O'M}}{dt}
+\quad\Longrightarrow\quad \boxed{\,\vec v_{M/\Rf}=\vec v_{\Rf'/\Rf}+\vec v_{M/\Rf'}\,} \]
+Le premier terme est, par définition, la vitesse de $M$ par rapport à $\Rf$. Le deuxième est la vitesse de $O'$ par rapport à $\Rf$, qui est celle du référentiel $\Rf'$ tout entier si celui-ci est en translation : s'il tournait, chaque point n'irait pas à la même vitesse par rapport à $O$, et il n'y aurait pas une vitesse unique bien définie.
+
+\video{00:54:43}En appelant $\vec v_0$ la vitesse du nouveau référentiel par rapport à l'ancien, on a donc
+\[ \vec v\,'_1=\vec v_1-\vec v_0,\qquad \vec v\,'_2=\vec v_2-\vec v_0, \]
+d'où
+\[ \Delta\vec v=\vec v_2-\vec v_1=\vec v\,'_2-\vec v\,'_1 . \]
+Ce point est crucial : $\vec v$ dépend du référentiel, mais pas $d\vec v$. Autrement dit, l'accélération ne dépend pas du référentiel, et c'est pour cela que l'on peut dire que les forces n'en dépendent pas non plus. Dans un référentiel non galiléen, on peut faire comme si la loi s'appliquait encore en ajoutant des forces d'inertie ; celles-ci ne sont pas des forces, mais des manifestations du fait que le référentiel n'est pas galiléen. Cela n'invalide pas ce qui précède.
+
+\video{00:55:54}Les lois de la physique s'expriment ainsi d'une manière qui non seulement ne dépend pas du système de coordonnées au sein d'un référentiel, l'égalité ayant lieu entre vecteurs, mais dont la forme est en plus indépendante du choix du référentiel. C'est le cœur du principe de relativité : les lois de la physique s'expriment de la même façon dans tous les référentiels, parce qu'il n'y a pas de référentiel privilégié.
+
+\video{00:56:49}Une précision s'impose. La loi d'inertie, selon laquelle un corps au repos sur lequel on ne fait rien reste au repos, n'est pas vraie dans tous les référentiels : si l'on prend pour référentiel un objet que l'on agite, le corps posé sur la table, auquel on ne fait rien, est en train de bouger. C'est que l'on fait à ce référentiel quelque chose que l'on ne fait pas à celui de la pièce. Pour que deux référentiels soient équivalents pour la description des mouvements, encore faut-il qu'ils soient eux-mêmes semblables du point de vue mécanique : des forces appliquées à l'un doivent être appliquées à l'autre.
+
+\video{00:58:03}Il y a donc des classes de référentiels. Si deux référentiels ont l'un par rapport à l'autre une vitesse constante, dire que $\vec v$ reste constant dans $\Rf'$ équivaut à dire que $\vec v$ reste constant dans $\Rf$, puisque les deux vitesses diffèrent d'une constante. Si la loi d'inertie s'applique dans un référentiel, elle s'applique donc nécessairement dans tous ceux qui sont en translation uniforme par rapport à lui : ce sont les référentiels galiléens.
+
+\video{00:59:09}Le principe de relativité est le même, qu'il s'agisse de la relativité galiléenne ou de la relativité einsteinienne (restreinte) :
+\begin{center}\fbox{\begin{minipage}{.88\linewidth}\textbf{Principe de Relativité.} Les lois de la physique, exprimées au sein d'un référentiel, sont indépendantes du système de coordonnées, et elles sont également indépendantes du référentiel galiléen par rapport auquel on rapporte les phénomènes étudiés.\end{minipage}}\end{center}
+La raison profonde en est que le mouvement ne veut rien dire en soi : seuls les mouvements relatifs ont un sens, puisqu'il n'y a pas non plus de position en soi et que chaque corps est au repos par rapport à lui-même. Il serait très surprenant, et l'on peut même dire impossible, que les lois de la physique dépendent du mouvement du corps par rapport auquel on repère les phénomènes. Si rapporter les phénomènes à un référentiel laissé à lui-même et à un référentiel sur lequel on agit n'est pas équivalent, c'est que l'on a introduit quelque chose de plus dans le système ; si l'on faisait au premier ce que l'on fait au second, il se passerait la même chose.
+
+\video{01:01:18}On dispose donc du principe de relativité, de la loi d'inertie, qui est centrale, et de l'expression $m\,d\vec v/dt=\vec f$, écrite au sein d'un référentiel galiléen. L'ajout de forces d'inertie dans un référentiel non galiléen n'est qu'une particularité commode de la manière dont on passe d'un référentiel à l'autre, étrangère au présent propos. On retrouvera essentiellement la même loi dans l'espace-temps, écrite avec des vecteurs à quatre dimensions. L'idée newtonienne, déjà bien connue de Galilée pour le principe d'inertie, restera absolument inchangée en relativité : si l'on ne fait rien, l'accélération est constante\footnote{NdR : il faut comprendre que l'accélération est nulle, puisque la vitesse reste constante.}, c'est-à-dire que la vitesse reste constante ; si elle ne le reste pas, c'est que l'on a fait quelque chose, et c'est cela que l'on appelle force.
+
+\video{01:02:56}Dans la loi de Newton, $\vec v$ et $\vec f$ sont des vecteurs et $m$ est un nombre ; mais qu'est-ce que $t$ ? C'est bien une coordonnée, la coordonnée temporelle, dont on peut d'ailleurs changer en changeant l'origine des temps. Une translation dans le temps ne change pas $dt$, de même qu'un changement de référentiel ne change pas $d\vec v$. L'origine des temps est aussi libre que celle de l'espace ; dans l'espace, on peut en outre tourner les axes, alors que le temps n'a qu'une direction et que l'on n'y a que le choix de l'origine. Cependant, $dt$ n'est pas n'importe quoi : c'est une grandeur physique, une durée, alors que $t$ n'est finalement qu'un label.
+
+\video{01:04:44}On pourrait, après tout, repérer les instants comme on le veut. Étant donné une suite d'événements concernant un corps, on choisit l'instant $t=0$, puis l'on repère les instants $t_1$, $t_2$, $t_3$ ; puisqu'il y a une succession temporelle, l'échelle doit être croissante. Mais on pourrait alors définir
+\[ t'=t^3,\qquad t'_2=t_2^3,\qquad t'_3=t_3^3 . \]
+On le peut pour repérer les instants ; mais il y a une réalité physique à la durée. Si $t_2$ vaut $2$ et $t_1$ vaut $1$ dans une unité quelconque, l'intervalle de temps jusqu'à $t_2$ est deux fois plus grand que celui jusqu'à $t_1$, alors que $t'_2=2t'_1$ n'a plus cette signification. Une remarque analogue vaut pour $x^2$ : si $x$ est une longueur, $x^2$ est bien une grandeur physique, mais elle mesure des surfaces et non des longueurs. De même $t'$ est une grandeur physique, mais ce n'est pas un bon label pour le temps, parce que les différences de ce label ne sont pas des durées.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[->] (0,-.4)--(0,3.6); \node[left] at (-.15,3.55) {$t$}; \node[right] at (.5,3.55) {$t'$};
+  \fill (0,0) circle (2pt); \node[left] at (-.15,0) {$t=0$};
+  \foreach \y/\l in {.9/{1=t_1},1.8/{2=t_2},2.8/{t_3}} {\draw (-.13,\y)--(.13,\y); \node[left] at (-.15,\y) {$\l$};}
+  \draw[->] (.08,0) to[bend right=35] (.12,.85); \draw[->] (.2,-.1) to[bend right=35] (.16,1.78);
+  \node[right] at (.8,2.8) {$t'_3=t_3^3$}; \node[right] at (.8,1.8) {$t'_2=t_2^3$}; \node[right] at (.8,0) {$t'=t^3$};
+  \draw[|-|] (-2.6,.9)--(-2.6,1.8); \draw[<->] (-2.25,.9)--(-2.25,1.8); \node[left] at (-1.5,1.35) {$\Delta t$};
+  \begin{scope}[xshift=5cm,yshift=1.4cm]
+    \draw (-.5,0)--(3,0); \pic at (.3,0) {pt}; \pic at (1.9,0) {pt};
+    \node[below] at (.25,-.1) {$O$}; \draw[<->] (.3,.35)--(1.9,.35);
+  \end{scope}
+\end{tikzpicture}
+\caption{À gauche, l'axe du temps, avec les labels $t$ et $t'$ ; à droite, un point repéré par sa distance à l'origine dans un espace à une dimension.}
+\end{figure}
+
+\video{01:06:41}On se débrouille donc toujours, même si l'on n'y pense jamais en ces termes, pour prendre une « coordonnée cartésienne » du temps : si deux événements ont lieu aux instants $t_1$ et $t_2$, l'intervalle de temps, qui est une grandeur physique, est
+\[ \boxed{\,\Delta t=t_2-t_1\,} \]
+dans une certaine unité, exactement comme la distance entre $M_1$ et $M_2$ était $x_2-x_1$ à une dimension. Le temps est un autre espace, qui n'a rien à voir avec l'espace proprement dit et dont la métrique n'a même pas les mêmes unités ; mais on y prend aussi des coordonnées cartésiennes, qui s'appuient sur la structure métrique de la direction temporelle, c'est-à-dire sur sa structure chronométrique.
+
+\video{01:11:34}On construit donc le temps exactement comme on construit l'espace. Ce qui est premier pour l'espace, ce sont les distances au sein d'un référentiel, à partir desquelles on désigne les points comme étant à telle distance. De même, le temps n'existe pas \emph{a priori} en lui-même : ce sont les durées qui sont réelles. Cela a un sens de dire qu'il faut deux fois plus de temps, à la même vitesse, pour parcourir un chemin que pour en parcourir la moitié ; la grandeur durée est pertinente pour la physique au même titre que la grandeur longueur. On construit la succession des instants à partir de la notion de durée en prenant une référence, l'instant zéro, et en désignant chaque instant par la durée $\Delta t$ qui l'en sépare ; tant qu'à faire, on utilise cet intervalle comme coordonnée.
+
+\video{01:14:33}Il y a une différence avec l'espace : pour construire celui-ci, on a besoin d'un référentiel, sans quoi un point devient une trajectoire. Qu'en est-il du temps ? Notre intuition, qui est fausse, est qu'il n'y a pas besoin d'un référentiel, que l'on peut désigner les instants par eux-mêmes, de manière universelle. On peut certes tous se mettre d'accord sur une référence, « maintenant, ici », par exemple un claquement de doigts. Quel que soit le référentiel, c'est un événement bien identifié, même s'il a lieu, vu d'un autre référentiel, à un autre endroit et peut-être à un autre instant si les horloges n'ont pas le même zéro. On croit que l'on peut ensuite repérer tous les autres événements par la distance temporelle qui les sépare de celui-là. Or on ne peut le faire qu'au sein d'un référentiel, et non de façon absolue : c'est le problème de la synchronisation des horloges.
+
+\section{IV --- Synchronisation des horloges}
+
+\video{01:16:41}Ce point est capital, car c'est là que se situe la faille dans notre représentation intuitive du temps et de l'espace, faille que l'on va exploiter jusqu'au bout. On peut tous se mettre d'accord sur un événement :
+\[ \text{événement de référence}\ \longrightarrow\ \begin{aligned} t&=0\\ \vec r&=\vec 0 . \end{aligned} \]
+Dans chaque référentiel, cet événement a lieu quelque part, et chaque référentiel peut construire un espace à partir de ce point origine et un temps à partir de cet événement origine. L'espace ainsi construit est évidemment différent pour chacun, puisqu'un point fixe d'un référentiel n'est pas fixe pour un autre en mouvement. Mais on a l'intuition que le temps construit est le même pour tous, et qu'il y a un sens absolu à dire qu'un autre événement bien déterminé (un second claquement de doigts) intervient tant de secondes après le premier. Ce n'est pas vrai ; ne supposons donc pas que ce soit possible.
+
+\video{01:19:34}Le temps se construit à partir de la notion de durée. La question est donc physique : peut-on se mettre d'accord sur une durée, sur ce qu'est une seconde, si l'on n'est pas dans le même référentiel ? Autrement dit, peut-on synchroniser des horloges ? Si l'on est d'accord sur les durées, il n'y a qu'à adopter des coordonnées qui les reflètent ; sinon, parler de « l'instant qui est trois secondes après l'événement choisi en commun » ne dit rien. Einstein s'est beaucoup intéressé à cette question. En pratique, on ne fait jamais les choses parfaitement, même pour les longueurs ; il s'agit de savoir si c'est possible au moins \emph{en principe}.
+
+\subsection{1) Au sein d'un même référentiel}
+
+\video{01:21:32}Même au sein d'un seul référentiel, l'accord avec quelqu'un qui est ailleurs n'est pas évident. Si l'on déclenche un chronomètre en annonçant « zéro », l'autre reçoit ce zéro plus tard ; et si l'on se déplace pour aller lire son chronomètre, le temps ne s'est peut-être pas écoulé pareil. Il faut trouver une procédure, sinon on ne sait même pas de quoi on parle.
+
+\video{01:22:22}Il en existe une, conceptuellement très simple. On se met d'abord d'accord sur l'unité : l'un choisit une unité et envoie un signal à chaque unité de temps. Les signaux mettent un certain temps à parvenir à l'autre, mais l'intervalle entre les signaux reçus est le même que l'intervalle entre les signaux émis, si les deux ne se déplacent pas l'un par rapport à l'autre.
+
+\video{01:23:23}Il reste à pouvoir parler de « maintenant, ailleurs », à quoi l'on n'a jamais accès qu'avec du retard. Si l'on pouvait disposer de signaux de vitesse aussi grande que l'on veut, on pourrait, à la limite, obtenir une notion d'instantanéité ; mais on ne va pas faire dépendre toute la construction de l'espace et du temps d'une hypothèse de ce genre. On prend donc un signal lumineux, le plus rapide que l'on connaisse. Il est envoyé à l'instant $0$ vers l'autre, qui le renvoie avec un miroir. S'il revient à l'instant $6$, on en déduit qu'il est arrivé là-bas à l'instant $3$ ; l'autre se recale de $3$, et l'on est désormais d'accord. On peut donc synchroniser les horloges au sein d'un même référentiel.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \draw[->] (0,0)--(4,0); \draw[->] (4,.28)--(0,.28);
+  \draw (4.05,-.25)--(4.05,.5);
+  \node[below left] at (0,0) {$0$}; \node[above left] at (0,.25) {$6$}; \node[right] at (4.15,.12) {$3$};
+\end{tikzpicture}
+\caption{Aller et retour d'un signal lumineux, réfléchi par un miroir.}
+\end{figure}
+
+\subsection{2) D'un référentiel à l'autre}
+
+\video{01:25:52}Soit maintenant un référentiel en mouvement par rapport au premier. Comment fait-on ? On ne fait pas : il n'y a pas moyen. Si l'autre s'éloigne, il reçoit les signaux avec un $\Delta t$ plus grand que celui de l'émission, parce qu'il y a à chaque fois plus de distance à parcourir ; s'il se rapproche, il les reçoit plus rapprochés. C'est l'effet Doppler. On pourrait penser qu'il y a une autre façon de faire, mais ni Einstein ni personne n'en a trouvé, et l'on sait maintenant qu'il y a une très bonne raison à cela : il n'y a pas de notion universelle de durée.
+
+\video{01:27:07}Intuitivement, dire qu'entre deux événements il s'est passé un certain temps a un sens. Mais pour pouvoir affirmer l'existence d'un temps universel, il faudrait savoir comparer des durées d'un référentiel à l'autre. Faute de procédure, plutôt que de parier que l'on en trouvera une un jour, on cesse de supposer ce que la physique avait toujours supposé avant (pour Newton, il existe un temps universel), et l'on regarde ce que l'on peut dire à partir de ce que l'on sait :
+\begin{itemize}
+\item l'espace, une fois construit sur un référentiel, a la structure euclidienne 3D ;
+\item le temps, une fois construit au sein d'un référentiel, ce que l'on sait faire, a une structure à une dimension que l'on peut appeler newtonienne, où les $\Delta t$ ont un sens.
+\end{itemize}
+Dans chaque référentiel, on choisit des coordonnées spatiales et temporelles qui reflètent la structure sous-jacente, métrique ou chronométrique.
+
+\video{01:29:15}Il est clair pour tout le monde que la distance temporelle\footnote{NdR : lapsus ; il s'agit de la distance \emph{spatiale}, comme le montre l'exemple qui suit.} entre deux événements bien identifiés dépend du référentiel. Entre la montée dans le métro et la sortie, il y a une certaine distance spatiale dans le référentiel de Paris, alors qu'elle est nulle dans celui du métro. On croit en revanche que la durée du trajet est ce qu'elle est, indépendamment du référentiel ; mais on n'en est pas sûr, puisqu'on n'a pas de moyen de le savoir. On cesse donc de le supposer, et c'est tout ce que l'on fait.
+
+\video{01:30:59}De même que l'espace est homogène (invariance par translation) et isotrope (invariance par rotation), la dimension temporelle a une propriété d'uniformité, c'est-à-dire d'homogénéité : on peut prendre le zéro où l'on veut et construire le temps de la même façon à partir de chaque instant, puisqu'on le construit à partir d'une notion de durée qui a une réalité physique. « Deux secondes après » un instant quelconque désigne un seul et même instant. Il y a donc une structure affine pour le temps comme pour l'espace.
+
+\part{CHAP II : Transformation de Lorentz}
+
+\video{01:32:52}La structure affine de l'espace est un ensemble de points, associé à $\R^3$ ; celle du temps est un ensemble de points, c'est-à-dire d'instants, associé à $\R$ :
+\[ (\mathcal E_{\mathrm{esp}},\R^3)\ \longrightarrow\ \text{euclidien},\qquad (\mathcal E_{\mathrm{tps}},\R)\ \longrightarrow\ \text{newtonien}. \]
+Deux instants sont reliés par un vecteur $\vect{t_1t_1}$, qui est en fait un nombre puisqu'il n'y a qu'une dimension\footnote{NdR : ainsi écrit au tableau ; il faut lire $\vect{t_1t_2}$, comme énoncé oralement.}.
+
+\video{01:33:22}Le temps est donc tout $\R$, de moins l'infini à plus l'infini. Dans la conception newtonienne, il n'y a pas de création de l'univers : tout instant est précédé et suivi d'un autre. On sait maintenant, par la relativité générale et la cosmologie, que l'univers a un instant initial si l'on extrapole, et cette idée est en conflit avec le temps newtonien ; la question « qu'y avait-il avant le Big Bang ? » n'a pas de sens au sein de la relativité générale, mais on a du mal à se la retirer de l'esprit. Le temps dont parlent la physique classique et la relativité restreinte est bien le temps newtonien.
+
+\video{01:34:36}En résumé, pour construire l'espace, il faut s'appuyer sur un référentiel : il y a un espace par référentiel, mais tous ces espaces ont la même structure et l'on va pouvoir les relier. Dans l'intuition newtonienne, tous les référentiels sont « entraînés » par un même temps absolu. Comme on n'a pas de procédure pour relier les temps construits au sein de référentiels différents, on cesse simplement de le supposer.
+
+\section{1) Formalisation}
+
+\video{01:36:38}Le point clé est que
+\begin{center}\emph{les événements existent.}\end{center}
+Un événement est un \emph{élément de la réalité physique} : il a eu lieu, et l'on peut le désigner quel que soit le référentiel, comme le claquement de doigts. C'est quelque chose qui a lieu à un \underline{endroit} donné, à un \underline{moment} donné. Mais on ne peut parler d'endroit qu'au sein d'un référentiel. On a toujours supposé un peu facilement qu'il n'en allait pas de même pour le moment ; faute de procédure pour synchroniser les horloges, soyons prudents, et ne le supposons pas. S'il s'avère à la fin que l'on trouve un temps universel, très bien.
+
+\video{01:38:36}On considère deux référentiels galiléens $\Rf$ et $\Rf'$, équivalents du point de vue du mouvement, et l'on note $\vec v_0$ leur vitesse « relative », constante au cours du temps :
+\[ \vec v_0=\vec v_{\Rf'/\Rf}. \]
+Il y a là un petit abus de langage : si $\Rf'$ va à $\vec v_0$ par rapport à $\Rf$, alors $\Rf$ va à $-\vec v_0$ par rapport à $\Rf'$. Dans chacun de ces référentiels, on utilise un système de coordonnées cartésien pour l'espace et cartésien, ou newtonien, pour le temps : les différences de coordonnées sont des longueurs à une dimension, avec le théorème de Pythagore à trois dimensions, et des durées pour le temps.
+
+\video{01:40:40}Tout événement $\mathcal E$ peut être repéré par ses coordonnées dans $\Rf$, et le même événement, parfaitement bien identifié, par d'autres coordonnées dans $\Rf'$ :
+\[ \mathcal E\equiv(x,y,z,t)_{\Rf}=(x',y',z',t')_{\Rf'} . \]
+Peut-être $t'$ et $t$ sont-ils égaux ; on ne le suppose pas, parce qu'on ne le sait pas. La question est : \emph{quel est le lien entre ces coordonnées et celles-là ?}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \node (a) at (0,0) {$(x,y,z,t)_{\Rf}$}; \node (b) at (3.6,0) {$(x',y',z',t')_{\Rf'}$};
+  \draw[->] (a.south) to[bend right=30] (b.south);
+\end{tikzpicture}
+\caption{Le lien cherché entre les coordonnées d'un même événement.}
+\end{figure}
+
+\subsection{Choix du système de coordonnées}
+
+\video{01:42:09}On a déjà pris des coordonnées cartésiennes ; on peut faire encore mieux puisque, au sein de chaque référentiel, on a le choix du repère et de l'origine. Dans $\Rf$, quelqu'un choisit l'instant zéro et l'origine de l'espace ; cela détermine un événement, l'événement $\mathbb{O}$ : « zéro, ici, maintenant ». Pour les objets quadridimensionnels (événements et, souvent, vecteurs), on utilisera une double barre, ce qui est une simple convention pour les distinguer des objets à trois dimensions. On choisit ce même événement comme origine d'espace et de temps dans $\Rf'$ :
+\[ \left.\begin{array}{l} t=0\ \text{dans }\Rf\\ \text{origine }O\text{ dans }\Rf \end{array}\right\}\ \Longrightarrow\ \text{événement }\mathbb{O}\ \longrightarrow\ \left\{\begin{array}{l} \text{origine }O'\\ t'=0\ \text{dans }\Rf' . \end{array}\right. \]
+
+\video{01:45:16}Cela ne contredit pas ce qui précède. On ne peut pas, \emph{a priori}, se mettre d'accord sur ce que veut dire « dans une seconde », mais on peut décider de mettre les deux chronomètres à zéro sur un même événement bien identifié, chacun étant libre de faire démarrer son temps où il veut. Les points ne sont pas définis dans l'absolu, mais les événements le sont, et ils peuvent servir de référence à tout le monde.
+
+\video{01:46:48}Chacun peut ensuite choisir ses axes. On prend pour axe $x$, et pour axe $x'$, la direction de la vitesse relative $\vec v_0\equiv\vec v_{\Rf'/\Rf}$ :
+\[ \Longrightarrow\ \text{choix de l'axe $x$ et $x'$ tels que}\quad \vec v_{\Rf'/\Rf}=v_0\,\vec u_x,\qquad \vec v_{\Rf/\Rf'}=-v_0\,\vec u_{x'} . \]
+Il s'agit d'une translation uniforme, puisque les deux référentiels sont galiléens.
+
+\video{01:49:10}Il reste à choisir $y$, $z$ et $y'$, $z'$ de façon à avoir une base orthonormée directe ; par invariance par rotation, on peut prendre n'importe quel angle autour de l'axe $x$. Parler du même plan dans les deux référentiels est un peu délicat, parce qu'il s'agit de quelque chose d'étendu et que l'un bouge par rapport à l'autre. Mais, le mouvement étant une translation, tout plan contenant l'axe $x$ glisse sur lui-même pour l'autre référentiel. L'un désigne donc un plan $xOy$, qui reste le même tout au long du mouvement, et l'autre prend ce même plan pour définir $y'$ : les systèmes d'axes ainsi définis sont parallèles. On obtient ainsi le système le plus simple possible ; des rotations supplémentaires dans l'espace de départ ou d'arrivée compliqueraient la relation sans rien faire gagner.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \node at (-1.2,1.9) {$\Rf$};
+  \pic at (0,0) {pt}; \node[below left] at (0,0) {$O$};
+  \draw[->] (0,0)--(0,1.7) node[left] {$z$};
+  \draw[->] (0,0)--(.5,.35) node[right] {$y$};
+  \draw[->] (0,0)--(1.7,0); \node[below] at (1.6,-.08) {$x$};
+  \draw (1.7,0)--(3.5,0);
+  \begin{scope}[red!80!black]
+    \fill (3.5,0) circle (1.6pt); \node[below] at (3.5,-.08) {$O'$};
+    \draw[->] (3.5,0)--(3.5,1.8) node[left] {$z'$};
+    \draw[->] (3.5,0)--(4.1,.38) node[right] {$y'$};
+    \draw[->] (3.5,0)--(6.2,0); \node[below] at (6.1,-.08) {$x'$};
+  \end{scope}
+  \pic at (5.5,1.5) {pt}; \draw (5.5,1.5)--(5.5,0);
+  \node[right] at (5.6,1.5) {$\mathbb{E}\equiv\begin{pmatrix}x\\y\\z\\t\end{pmatrix}_{\!\Rf}$};
+\end{tikzpicture}
+\caption{Choix des axes dans $\Rf$ et dans $\Rf'$, et un événement $\mathbb{E}$.}
+\end{figure}
+
+\video{01:51:42}On considère un événement $\mathbb{E}$, noté avec la double barre puisque c'est un objet 4D\footnote{NdR : au tableau, le second indice est $\Rf$ ; il doit être $\Rf'$, les coordonnées $(x',y',z',t')$ étant celles de l'événement dans $\Rf'$.} :
+\[ \mathbb{E}\equiv\begin{pmatrix}x\\y\\z\\t\end{pmatrix}_{\!\Rf}=\begin{pmatrix}x'\\y'\\z'\\t'\end{pmatrix}_{\!\Rf} \]
+Le lien entre ces deux jeux de coordonnées sera établi à la séance suivante.
+
+\video{01:52:19}On peut dès maintenant écrire ce que dit la physique classique, celle de Galilée et de Newton. L'événement est repéré dans $\Rf$ et dans $\Rf'$ par
+\[ (x(t),y,z,t)\qquad\text{et}\qquad(x'(t'),y',z',t') . \]
+Vu le choix des systèmes de coordonnées, $y'=y$ et $z'=z$. De plus, $t'=t$ : c'est le temps absolu, selon lequel le même événement a lieu au même instant, peu importe le référentiel. S'il est intervenu trois secondes après l'instant initial dans le premier référentiel, il est intervenu trois secondes après dans le second.
+
+\video{01:54:09}Quant à $x$, la coordonnée cartésienne reflète la distance. À l'instant $t'$, le même que $t$, l'événement se trouve à la distance $x'$ de $O'$ ; sa distance à $O$ est donc $x'$ plus la distance $v_0t$ parcourue par $O'$ depuis le début :
+\[ x=x'+v_0t . \]
+D'où la transformation de Galilée :
+\[ \boxed{\ \begin{aligned} x'&=x-v_0t\\ y'&=y\\ z'&=z\\ t'&=t \end{aligned}\ } \]
+C'est l'évidence que l'on connaît depuis toujours, si l'on est d'accord que le temps est le même pour tout le monde.
+
+\video{01:55:29}On ne suppose maintenant rien sur la transformation et, en particulier, on ne suppose pas $t'=t$. Les coordonnées dans $\Rf'$ sont simplement certaines fonctions de celles de l'événement dans $\Rf$ :
+\[ \left\{\begin{aligned} x'&=f(x,y,z,t)\\ y'&=g(x,y,z,t)\\ z'&=h(x,y,z,t)\\ t'&=\ell(x,y,z,t) . \end{aligned}\right. \]
+Ces fonctions existent et peuvent être, \emph{a priori}, n'importe quoi. On dira seulement, à la séance suivante, que l'espace est euclidien, homogène et isotrope, et que le temps est uniforme : changer l'origine ne doit rien changer. On en déduira que ces fonctions ne peuvent pas du tout être n'importe quoi, et qu'elles ne peuvent être qu'une seule chose : la transformation de Lorentz.
+
+\end{document}

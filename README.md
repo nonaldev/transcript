@@ -6,6 +6,7 @@ Ce dépôt rassemble des notes rédigées à partir des vidéos des cours du pro
 
 - [Initiation à l'Astrophysique (2026)](Initiation_a_l_Astrophysique_2026/) — 10 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlyyxIHMcNtdZjTJLwZUgYGn))
 - [Relativité Générale (2026)](Relativite_Generale_2026/) — 34 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlygw515oRvc-vLi1ssrqGkj))
+- [Relativité restreinte, 2022](Relativite_restreinte_2022/) — 6 séances ([playlist officielle](https://www.youtube.com/playlist?list=PLXTROeoOYnlwqm-8r8dWX4I-K6V1M5jKy))
 
 ## À lire avant d'utiliser ces notes
 
@@ -23,3 +24,4 @@ README.md
   latex/<séance>.tex source LaTeX
 ```
 
+_Fichier généré par `tools/publish.py` : modifier `_intro.md` plutôt que ce fichier._
