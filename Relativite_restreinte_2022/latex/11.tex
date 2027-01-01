@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/F5lO5YnFa8E?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/F5lO5YnFa8E}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+% Notations du cours : quadrivecteur (double flèche), référentiel, constante
+\newcommand{\quadri}[1]{\overset{\Rightarrow}{#1}}
+\newcommand{\Rf}{\mathcal{R}}
+\newcommand{\cte}{\mathrm{c^{te}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\fcoinc}{f_{\text{coïnc}}}
+
+\title{Relativité restreinte, 2022 : séance 11}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Structure de l'espace-temps}
+
+\video{00:00:23}%
+La séance précédente a introduit les quadrivecteurs, et en particulier le quadrivecteur vitesse. Tout vient de la structure de l'espace-temps. Le vecteur position de l'espace de Minkowski a pour coordonnées
+\[
+\quadri{r}=(\underbrace{ct}_{\substack{\text{composante}\\ \text{temporelle}}},\ \underbrace{\vec r}_{\substack{\text{composante}\\ \text{spatiale}}}).
+\]
+$\quadri{r}$ est un objet de l'espace-temps ; $ct$ et $\vec r$ ne sont que des composantes, qui résultent du choix d'un système de coordonnées. Ce qui était vu avant la relativité comme un changement de référentiel devient, dans l'espace-temps à 4 dimensions, un simple changement de repère.
+
+\video{00:01:45}%
+Rien ne doit dépendre du repère choisi. Les lois de la physique, si elles ont une chance d'être correctes, s'écrivent donc soit avec des scalaires, qui n'ont pas de composantes, soit, dès qu'interviennent des directions (vitesse, force, etc.), en termes de quadrivecteurs, ou de quadritenseurs si l'on monte d'un cran, et non en termes de leurs composantes. Il en va déjà ainsi de l'équation de Newton,
+\[
+\boxed{\vec f=m\vec a}
+\]
+universelle précisément parce qu'elle ne fait appel qu'à des grandeurs qui existent par elles-mêmes. On peut la traduire en équations entre des coordonnées, mais celles-ci dépendent du système de coordonnées.
+
+\video{00:03:17}%
+Par exemple, pour un corps qui glisse sur un plan incliné, soumis à son poids $\vec P$, à la réaction $\vec R$ et aux frottements $\vec f$, la loi du mouvement est $m\,\dfrac{\dd\vec v}{\dd t}=\vec f+\vec R+\vec P$ : c'est la vérité sur le monde. Pour résoudre le problème, on projette ensuite sur les axes que l'on veut, par exemple pour éliminer la réaction, ou au contraire les frottements ; ces axes n'ont même pas besoin d'être orthogonaux. Dès lors que l'équation vectorielle est vraie, on a pour n'importe quelle direction $\vec u$
+\[
+\vec f\cdot\vec u=m\,\vec a\cdot\vec u .
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % plan incliné descendant vers la droite, angle 28 degres
+  \coordinate (S) at (4,0);
+  \draw (-1.5,0) -- (S);
+  \draw (S) -- ++(152:6.3);
+  \draw (S) ++(180:1.3) arc (180:152:1.3);
+  \node at (2.35,0.37) {$\alpha$};
+  \coordinate (O) at ($(S)+(152:3.6)$);
+  \begin{scope}[shift={(O)},rotate=-28]
+    \draw (-0.95,0) rectangle (1.15,0.7);
+    \draw[very thin] (0,-2.1) -- (0,2.8);
+    \draw[->,thick] (0,0) -- (0,1.9) node[right] {$\vec R$};
+    \draw[->,thick] (0,0) -- (-1.75,0) node[above left] {$\vec f$};
+    \draw[->,thick] (0,0.35) -- (2.0,0.35) node[above right] {$\vec v$};
+  \end{scope}
+  \draw[very thin] ($(O)+(0,2.2)$) -- ($(O)+(0,-2.7)$);
+  \draw[->,thick] (O) -- ++(0,-2.3) node[right] {$\vec P$};
+\end{tikzpicture}
+\end{center}
+
+Il ne faut donc pas confondre les équations sur des coordonnées, extrêmement utiles pour obtenir des nombres, et une équation entre des grandeurs fondamentales. En physique newtonienne, ces grandeurs sont les vecteurs ; en physique relativiste, l'espace et le temps étant des constructions propres à un référentiel, on veut des équations en termes de quadrivecteurs.
+
+\video{00:05:03}%
+Le deuxième quadrivecteur rencontré, après la position, est le quadrivecteur vitesse : il désigne le taux de déplacement d'un corps physique non pas dans l'espace, mais dans l'espace-temps. La ligne d'univers du corps, ensemble des événements qui le concernent, est absolue : d'autres axes donnent la même ligne d'univers. La quadrivitesse lui est tangente.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  % axes
+  \draw[->] (0,-0.2) -- (-0.15,4.3) node[left] {$ct$};
+  \draw[->] (-1.4,0) -- (4.3,-0.35) node[below right] {$x$};
+  \draw[->] (0,0) -- (1.0,4.3);
+  \draw[->] (0,0) -- (4.3,0.75);
+  % ligne d'univers rouge
+  \draw[red!75!black,thick] (0.5,-0.9) .. controls (0.55,-0.3) and (0.75,0.05) .. (1.1,0.4)
+     .. controls (1.5,0.8) and (1.0,1.3) .. (1.15,1.85)
+     .. controls (1.25,2.2) and (1.6,2.7) .. (2.05,3.15);
+  \foreach \p in {(0.56,-0.5),(1.1,0.4),(1.15,1.85)} \fill[red!75!black] \p circle (1.6pt);
+  \node[red!75!black] at (2.4,3.05) {$\tau$};
+  % tangente : axe temporel du referentiel coincident
+  \draw[->,violet,thick] (0.384,-0.96) -- (1.736,4.0) node[right] {$ct_{\text{inst}}$};
+  \draw[->,red!75!black,very thick] (1.15,1.85) -- (1.409,2.8);
+  \node[red!75!black] at (1.05,2.75) {$\quadri{v}$};
+  % a un instant suivant
+  \draw[->,violet] (1.42,2.4) -- (2.4,3.7);
+  % deuxieme ligne d'univers
+  \draw[olive,thick] (3.15,-0.9) .. controls (3.1,-0.5) and (2.75,-0.1) .. (2.85,0.4)
+     .. controls (3.0,1.0) and (2.6,1.5) .. (2.45,1.95) .. controls (2.35,2.3) and (2.1,2.5) .. (2.3,2.85);
+  \draw[->,olive,very thick] (2.52,1.75) -- (2.2,2.75);
+  \node[olive] at (2.72,2.5) {$\quadri{v}$};
+  \draw[->,olive,very thick] (2.84,0.3) -- (3.2,1.1);
+\end{tikzpicture}
+\end{center}
+
+\video{00:06:01}%
+Ce taux de déplacement dans l'espace 4D porte à la fois sur la partie temporelle et sur la partie spatiale ; encore faut-il dire par rapport à quoi. Il n'y a pas de temps universel, pas de «~surtemps~» extérieur qui permettrait de voir un écoulement des phénomènes au sein de l'espace-temps. Mais pour chaque trajectoire il existe un temps objectivement défini : le temps écoulé le long de la trajectoire, c'est-à-dire son abscisse curviligne, le temps propre $\tau$. La quadrivitesse est le taux de déplacement dans l'espace-temps par unité de temps propre :
+\[
+\boxed{\quadri{v}=\frac{\dd\quadri{r}}{\dd\tau}}
+=\left(\frac{\dd ct}{\dd\tau},\frac{\dd\vec r}{\dd\tau}\right)
+=(\gamma c,\gamma\vec v)_{\Rf}.
+\]
+La première égalité définit une grandeur absolue ; les composantes, elles, sont relatives aux axes d'un référentiel $\Rf$. On a $\dfrac{\dd t}{\dd\tau}=\gamma$, le facteur de Lorentz, et
+\[
+\frac{\dd\vec r}{\dd\tau}=\underbrace{\frac{\dd\vec r}{\dd t}}_{\vec v_{/\Rf}}\times\frac{\dd t}{\dd\tau}.
+\]
+
+\video{00:08:43}%
+Comme tout quadrivecteur, $\quadri{v}$ a une pseudo-norme, minkowskienne, qui ne dépend pas du référentiel :
+\[
+\boxed{\quadri{v}\cdot\quadri{v}=-c^2}
+\]
+C'est une constante, qui ne dépend pas non plus du corps considéré (ce serait $+c^2$ avec l'autre convention de signe ; il faut juste s'y tenir une fois pour toutes). Tous les corps se déplacent dans l'espace-temps avec la même norme du quadrivecteur vitesse, mais évidemment pas dans la même direction.
+
+\video{00:10:36}%
+Le quadrivecteur vitesse, tangent à la trajectoire, est orienté dans la direction du temps propre, le seul temps qui s'écoule pour la particule ; il est orthogonal à l'espace associé au référentiel galiléen coïncident. Le \emph{référentiel galiléen coïncident} est celui dans lequel le corps est au repos à l'instant considéré. Un corps accéléré n'est pas au repos dans un référentiel galiléen unique : sa ligne d'univers n'est pas une droite. Mais à chaque instant, la tangente à sa trajectoire est la direction du temps, notée $ct_{\text{inst}}$, du référentiel galiléen coïncident avec lui ; à un instant suivant, c'est un autre référentiel galiléen. Cette direction est bien temporelle, car la trajectoire est toujours de genre temps : on ne peut pas aller plus vite que la lumière.
+
+\video{00:14:56}%
+Existe-t-il des référentiels galiléens, et pourquoi n'y en a-t-il qu'un qui soit coïncident ? En relativité, un référentiel devient un repère, constitué de droites orthogonales les unes aux autres. Une ligne droite de genre temps (deux quelconques de ses points sont séparés par un intervalle de genre temps) est l'axe temporel d'un certain référentiel. L'espace correspondant est le sous-espace de l'espace-temps orthogonal à cet axe ; sur la figure, c'est la droite qui fait le même angle avec le cône de lumière : les pentes sont $1/\beta$ et $\beta$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  \draw[->] (-3.3,0) -- (4.6,0);
+  \draw[->] (0,-1) -- (0,4.6);
+  % cone
+  \draw (0,0) -- (-3.3,3.3);
+  \draw (0,0) -- (3.3,3.3);
+  \draw (0,3.3) ellipse (3.3 and 0.75);
+  \draw[very thin] (0,0) -- (-1.9,3.9);
+  \draw[very thin] (0,0) -- (-0.8,3.1);
+  % axes du referentiel
+  \draw[->,violet,very thick] (0,0) -- (1.9,4.75);
+  \draw[->,violet,very thick] (0,0) -- (4.75,1.9);
+  % angles egaux
+  \draw[violet] (0,1.25) arc (90:68.2:1.25);
+  \node[violet] at (0.28,1.6) {$\frac1\beta$};
+  \draw[violet] (1.25,0) arc (0:21.8:1.25);
+  \node[violet] at (1.6,0.3) {$\beta$};
+  \draw[violet] (45:2.6) arc (45:68.2:2.6);
+  \draw[violet] (45:2.6) arc (45:21.8:2.6);
+\end{tikzpicture}
+\end{center}
+
+\video{00:16:55}%
+Ce complémentaire orthogonal est unique. L'espace étant de dimension 3, il reste une infinité de choix de bases en son sein, mais ce n'est qu'un changement de repère à l'intérieur d'un référentiel déjà caractérisé. En chaque événement de la trajectoire, la ligne d'univers a une certaine direction dans l'espace-temps ; prolongée, cette direction définit une droite de genre temps, axe temporel d'un référentiel galiléen et d'un seul. C'est une notion objective, attachée à l'événement : il s'agit de la dérivée de la position par rapport à l'abscisse curviligne, et non par rapport au temps d'un référentiel.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[red!75!black,thick] (0.05,-0.3) .. controls (-0.1,0.5) and (-0.1,1.0) .. (0.1,1.6)
+     .. controls (0.3,2.2) and (0.6,2.5) .. (0.5,3.1) .. controls (0.45,3.4) and (0.5,3.7) .. (0.7,4.1);
+  \draw[violet,thick] ($(0.1,1.6)+(-0.92,-2.75)$) -- ($(0.1,1.6)+(0.85,2.55)$);
+  \fill[red!75!black] (0.1,1.6) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+\video{00:19:33}%
+Pour la partie spatiale d'un référentiel galiléen, on peut prendre tous les systèmes de coordonnées que l'on veut, polaires, sphériques, cylindriques ou plus bizarres : il ne faut surtout pas penser qu'en relativité on ne fait que des coordonnées cartésiennes. La métrique n'a alors plus la forme
+\[
+\eta=\begin{pmatrix}-1&0&0&0\\ &1&0&0\\ &&1&0\\ 0&&&1\end{pmatrix},
+\]
+qui est celle de la métrique de Minkowski dans un système de coordonnées minkowskien, c'est-à-dire cartésien dans l'espace et newtonien dans le temps.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-0.1,1.3) .. controls (0.6,3.0) and (1.1,2.5) .. (1.5,2.0) .. controls (1.8,1.7) and (2.2,2.0) .. (2.6,2.5);
+  \draw (0.6,0.5) .. controls (1.1,1.5) and (1.8,1.8) .. (2.1,1.1) .. controls (2.4,0.6) and (2.7,0.6) .. (3.2,0.9);
+  \draw (0,2.5) .. controls (1.0,1.8) and (1.1,0.8) .. (0.9,-0.2);
+  \draw (1.3,2.6) .. controls (2.1,1.6) and (1.7,0.8) .. (1.6,-0.3);
+  \draw (2.0,2.6) .. controls (2.7,1.7) and (2.8,0.8) .. (2.8,-0.3);
+\end{tikzpicture}
+\end{center}
+
+En raisonnant en termes de grandeurs indépendantes des coordonnées, il n'y a plus de problème de systèmes de coordonnées, ni de référentiels : choisir un référentiel, c'est choisir une direction temporelle dans l'espace-temps, c'est-à-dire n'importe quelle direction à l'intérieur du cône de lumière.
+
+\video{00:21:39}%
+La notion de référentiel coïncident sert maintenant à la dynamique : qu'est-ce qui gouverne la forme de la trajectoire ? On garde l'intuition fondamentale du principe d'inertie. Être au repos ne veut plus rien dire dans l'espace-temps, où l'on se déplace toujours dans le temps ; les deux énoncés «~un corps au repos reste au repos~» et «~un corps en mouvement garde sa vitesse~» s'unifient : si l'on ne fait rien sur un corps, il va tout droit dans l'espace-temps, sa ligne d'univers est une droite. Toutes les droites de genre temps, axes temporels de référentiels galiléens, sont des lignes d'univers possibles pour un corps sur lequel ne s'applique aucune force.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw (-1.3,3.1) -- (0.3,-0.3);
+  \draw (1.5,3.1) -- (-0.4,-0.6);
+  \draw (0.4,3.7) -- (1.0,0);
+  \draw[red!75!black] (1.9,3.0) -- (0.8,0.5);
+\end{tikzpicture}
+\end{center}
+
+\video{00:23:01}%
+Si une force s'applique, il y a une déflexion, un changement de direction dans l'espace-temps, donc une accélération. C'est vraiment l'intuition de Newton : si l'on ne garde pas sa vitesse, c'est qu'il se passe quelque chose, et ce quelque chose s'appelle une force. Elle fait changer la vitesse, mais d'une façon qui dépend de la masse :
+\[
+\vec f\ \longrightarrow\ m\,\frac{\dd\vec v}{\dd t}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[->,thick] (0,0) -- (0.05,1.0) .. controls (0.15,1.9) and (0.6,1.75) .. (0.9,1.85)
+     .. controls (1.15,1.95) and (1.1,2.1) .. (1.0,2.5) -- (0.6,4.0);
+\end{tikzpicture}
+\end{center}
+
+On va cependant être obligé de changer quelque chose dans l'expression de la loi de Newton.
+
+\section*{Physique classique}
+
+\video{00:24:18}%
+En physique classique, au sens pré-relativiste, $\dfrac{\dd\vec v}{\dd t}$ ne dépend pas du référentiel, car :
+\begin{enumerate}
+\item[\textcircled{\small 1}] loi de composition des vitesses :
+\[
+\boxed{\vec v\,'=\vec v-\vec v_0}\qquad \vec v_0=\vec v_{\Rf'/\Rf}.
+\]
+Les référentiels étant galiléens, $\vec v_0=\cte$ et donc $\dd\vec v\,'=\dd\vec v$ ;
+\item[\textcircled{\small 2}] temps universel : $\dd t'=\dd t$.
+\end{enumerate}
+Par conséquent,
+\[
+\Rightarrow\quad \frac{\dd\vec v}{\dd t}=\frac{\dd\vec v\,'}{\dd t'} .
+\]
+La même accélération correspond à la même force : la loi physique est la même dans tous les référentiels, comme l'exige le principe de relativité.
+
+\video{00:26:09}%
+En relativité, ni \textcircled{\small 1} ni \textcircled{\small 2} n'est plus vrai. Les deux effets pourraient se compenser, mais ce n'est pas le cas : l'accélération dépend du référentiel, et la loi n'a aucune chance d'être la même partout si l'on ne redéfinit pas proprement les choses.
+
+\section*{Transformation des accélérations}
+
+\video{00:27:30}%
+On se place suivant un seul axe, celui du mouvement du corps, pour faire ressortir les bonnes grandeurs physiques ; ce n'est pas une restriction, toutes les directions se valant\footnote{NdR : le facteur $1/\gamma^3$ obtenu plus bas n'est valable que pour une accélération parallèle à la vitesse ; pour une accélération orthogonale à la vitesse, le même calcul donne $1/\gamma^2$.}. Par définition,
+\begin{align*}
+\text{dans }\Rf &: & a&=\frac{\dd v}{\dd t},\\
+\text{dans }\Rf' &: & a'&=\frac{\dd v'}{\dd t'}.
+\end{align*}
+Ces deux quantités, trivialement égales en physique newtonienne, n'ont aucune raison de l'être ici, puisque ni le numérateur ni le dénominateur n'est le même\footnote{NdR : plus tard, le tableau porte aussi «~$a'=\frac{\dd v'}{\dd t}$~» ; il manque le prime de $\dd t'$.}.
+
+\video{00:29:41}%
+La loi de composition des vitesses n'est plus $v'=v-v_0$, mais $v'=\dfrac{v-v_0}{1-\frac{vv_0}{c^2}}$ ; c'est ce qui fait qu'on ne peut pas aller plus vite que la lumière. Dans l'autre sens, c'est la même formule avec $v_0$ changé en $-v_0$ :
+\[
+v=\frac{v'+v_0}{1+\frac{v'v_0}{c^2}} .
+\]
+Ici $v'$ est la vitesse du corps dans $\Rf'$, et $v$ sa vitesse dans $\Rf$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,-0.2) -- (0,1.7) node[right] {$\Rf$};
+  \draw[->] (-0.2,0) -- (1.5,0) node[below] {$x$};
+  \begin{scope}[shift={(3.6,-0.25)}]
+    \draw[->] (0,-0.2) -- (0,1.95) node[right] {$\Rf'$};
+    \draw[->] (-0.3,0) -- (1.8,0) node[below] {$x'$};
+    \fill (0.85,1.0) circle (1.6pt);
+    \draw[->] (0.85,1.0) -- (1.75,1.0) node[above] {$v'$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{00:31:50}%
+Lorsque la vitesse du corps varie de $\dd v'$ dans $\Rf'$, que vaut $\dd v$ ? En physique newtonienne, c'est la même variation ; ici, non. On différencie la fraction, avec $\left(\dfrac fg\right)'=\dfrac{f'}{g}-\dfrac{g'f}{g^2}$ :
+\[
+\dd v=\left(\frac{1}{1+\frac{v'v_0}{c^2}}-\frac{(v'+v_0)}{\left(1+\frac{v'v_0}{c^2}\right)^2}\,\frac{v_0}{c^2}\right)\dd v' .
+\]
+C'est une fonction de $\dd v'$ \emph{qui dépend de $v'$}, et la clé est là : une même petite variation de vitesse, à partir de deux valeurs différentes de $v'$, ne donne pas la même augmentation de vitesse dans l'autre référentiel. Le facteur n'est pas identiquement égal à 1, ni même à une constante.
+
+\video{00:34:34}%
+On prend le cas particulier où $v'=0$, c'est-à-dire que $\Rf'$ est le référentiel galiléen coïncident avec le corps à l'événement considéré. Par rapport à ce référentiel, le corps a, en ce point de sa trajectoire, une vitesse nulle dans l'espace. S'il est accéléré, il ne va pas suivre l'axe temporel $ct'$, mais s'en écarter, et subir pendant $\dd t'$ un petit $\dd v'$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[->] (0,-0.6) -- (0,3.6);
+  \draw[->] (-0.7,-0.05) -- (2.9,-0.05);
+  \draw[olive,thick] (0.45,0.3) .. controls (0.45,0.8) and (0.55,1.0) .. (0.8,1.3)
+    .. controls (0.9,1.5) and (0.87,1.7) .. (0.95,2.0) .. controls (1.05,2.3) and (1.2,2.5) .. (1.4,2.75);
+  \draw[->,violet,thick] (0.95,2.0) -- (1.5,3.6) node[right] {$ct'$};
+  \draw[->,violet,thick] (0.95,2.0) -- (2.55,2.55) node[right] {$x'$};
+  \draw[dashed] (0.95,2.0) -- (2.15,3.2);
+  \fill[olive] (0.95,2.0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\video{00:37:08}%
+Il suffit de remplacer $v'$ par $0$ :
+\[
+\dd v=\left(1-\frac{v_0^2}{c^2}\right)\dd v'=\left(1-\frac{v^2}{c^2}\right)\dd v'=\frac{\dd v'}{\gamma^2}.
+\]
+La deuxième égalité vient de ce que, si $v'=0$, en fait $v=v_0$ : le corps étant au repos dans $\Rf'$, sa vitesse par rapport à $\Rf$ est celle de $\Rf'$ par rapport à $\Rf$.
+
+\video{00:39:48}%
+On en déduit la transformation des accélérations :
+\[
+a=\frac{\dd v}{\dd t}=\frac{\dd v}{\dd t'}\times\frac{\dd t'}{\dd t},
+\]
+\[
+a=\frac1{\gamma^2}\frac{\dd v'}{\dd t}=\frac1{\gamma^2}\frac{\dd v'}{\dd t'}\times\frac{\dd t'}{\dd t}
+=\frac{1}{\gamma^3}\frac{\dd v'}{\dd t'}=\frac{a'}{\gamma^3}.
+\]
+En effet $\dd t'$ est le temps propre de la particule, puisque $\Rf'$ est son référentiel coïncident ; le temps propre étant le plus court, $\dfrac{\dd t'}{\dd t}=\dfrac1\gamma$.
+
+\video{00:42:04}%
+Attention, cette relation n'est pas vraie dans l'absolu : $a'$ est l'accélération que le corps subit dans le référentiel galiléen coïncident avec son mouvement à l'instant considéré. Dans un autre référentiel, par rapport auquel le corps a la vitesse $v$, l'accélération est alors $a'/\gamma^3$, où $\gamma$ est calculé avec cette vitesse ; seul son carré intervient, peu importe donc que l'on considère la vitesse du corps par rapport au référentiel ou l'inverse.
+
+\video{00:43:18}%
+On voit tout de suite que $\vec f=m\vec a$ ne peut pas convenir : la force se transforme certes elle aussi, mais il apparaît ici un facteur «~au cube de $1-\frac{v^2}{c^2}$~»\footnote{NdR : $\frac1{\gamma^3}=\left(1-\frac{v^2}{c^2}\right)^{3/2}$ ; l'exposant est $\frac32$, et non $3$.}, qui dépend de la vitesse. En fait, la loi de Newton n'est pas vraiment $\vec f=m\vec a$, mais
+\[
+\vec f=\frac{\dd\vec p}{\dd t}.
+\]
+Avec $\boxed{\vec p=m\vec v}$, et pour un système dont la masse ne varie pas, les deux écritures sont équivalentes. Mais la seconde est plus profonde : quand la masse varie (une fusée qui éjecte de la masse, par exemple), il faut raisonner en termes de quantité de mouvement, car c'est elle qui se conserve pour un système isolé, dans n'importe quel référentiel.
+
+\video{00:45:07}%
+En relativité, $\dd v$ n'étant pas égal à $\dd v'$, il n'y a aucune chance qu'une même force donne lieu à la même accélération. Il est en revanche tout à fait possible qu'une même force donne lieu à la même variation de quantité de mouvement ; simplement, celle-ci n'est plus $m\vec v$. Quelle doit être son expression pour garder l'intuition newtonienne ? On conserve l'idée suivante : quand une force s'applique, dans un référentiel galiléen, la vitesse varie \emph{via la variation d'une fonction}
+\[
+p=p(v)\qquad\text{(quantité de mouvement)}.
+\]
+On va chercher cette fonction, et l'on n'a pas le choix.
+
+\pagebreak % garde la note de bas de page sur la page de son appel
+
+\video{00:48:11}%
+Par définition de la force, $\dfrac{\dd p(v)}{\dd t}=f$. Les lois de la physique étant les mêmes dans tout référentiel (sinon il y aurait un référentiel spécifique dans lequel la loi serait justement celle-là), on a aussi
+\[
+\frac{\dd p(v')}{\dd t'}=f' ,
+\]
+et, dans le référentiel coïncident, $f'=ma'$, soit
+\[
+a=\frac{\dd v}{\dd t},\qquad a'=\frac{\dd v'}{\dd t'}=\frac{f'}{m}.
+\]
+
+\video{00:52:22}%
+Il n'est pas garanti que $f$ et $f'$ soient égales : elles le sont quand la force est orientée dans la direction de la vitesse, mais pas autrement, et on ne veut pas le supposer. Il suffit de dire que si la force est constante dans un référentiel, elle est constante aussi dans l'autre, sans avoir forcément la même valeur :
+\[
+\frac{\dd p(v)}{\dd t}=\frac{\dd p(v')}{\dd t'}\times K .
+\]
+Or
+\[
+\frac{\dd p(v)}{\dd t}=\frac{\dd p(v)}{\dd v}\,\underbrace{\frac{\dd v}{\dd t}}_{a=\frac{a'}{\gamma^3}},
+\qquad
+\frac{\dd p(v')}{\dd t'}=\frac{\dd p(v')}{\dd v'}\times\frac{\dd v'}{\dd t'}=\frac{\dd p(v')}{\dd v'}\,\gamma^3\,\frac{\dd v}{\dd t},
+\]
+d'où, en simplifiant par $a'$,
+\[
+\frac{\dd p(v)}{\dd v}\times\frac1{\gamma^3}\,a'=\underbrace{\frac{\dd p}{\dd v'}\,a'\,\douteux{K}}_{K}.
+\]
+
+\video{01:02:20}%
+Cet argument, qui cherchait à éviter de recourir à la loi classique à vitesse nulle, n'est pas entièrement rigoureux. Il conduirait à dire que si le corps subit toujours la même accélération dans son référentiel coïncident, son accélération est aussi constante dans n'importe quel autre référentiel\footnote{NdR : cette affirmation, que le professeur met aussitôt en doute, est fausse : $a=a'/\gamma^3$ et $\gamma$ varie avec la vitesse, donc $a$ n'est pas constante si $a'$ l'est.}. Il est abandonné au profit du raisonnement suivant.
+
+\video{01:05:49}%
+On reprend, en utilisant le fait que, dans le référentiel coïncident, l'accélération est la force divisée par la masse. On ne peut pas y couper, et ce n'est pas étonnant : la physique newtonienne et la transformation de Galilée sont la limite des vitesses petites devant celle de la lumière, et l'on doit donc les retrouver à vitesse nulle :
+\[
+\boxed{a'=\frac{f'}{m}}\quad\text{si } v'\ll c .
+\]
+Dans le référentiel coïncident, $v'$ part justement de zéro. En notant $\fcoinc$ la force $f'$ appliquée au corps dans son référentiel coïncident, on a donc
+\[
+\frac{\dd v}{\dd t}=\frac1{\gamma^3}\frac{\dd v'}{\dd t'}=\frac1{\gamma^3}\,\frac{\fcoinc}{m}.
+\]
+
+\video{01:10:16}%
+L'intuition profonde, le cœur de tout, est que la force fait changer non pas directement la vitesse, mais une fonction de la vitesse, qui fait aussi intervenir un paramètre d'inertie, la masse :
+\[
+\boxed{\frac{\dd p}{\dd t}=f}\qquad p\ \text{fonction de } v,\ m .
+\]
+À une force donnée correspond un taux de variation de la quantité de mouvement : si $f=\cte$, alors $\dfrac{\dd p}{\dd t}=\cte$. Or
+\[
+\frac{\dd p}{\dd t}=\frac{\dd p}{\dd v}\,\frac{\dd v}{\dd t}=\boxed{\frac1{\gamma^3}\,\frac{\fcoinc}{m}\,\frac{\dd p}{\dd v}}
+\]
+Si $\fcoinc=\cte$, alors $\dfrac{\dd p}{\dd t}=\cte$, et donc $\dfrac1{\gamma^3}\dfrac{\dd p}{\dd v}\dfrac{\fcoinc}{m}=\cte$, et donc $\dfrac{\dd p}{\gamma^3\,\dd v}=\cte$. Finalement,
+\[
+\boxed{\frac{1}{\gamma^3}\,\frac{\dd p}{\dd v}=\cte=K}
+\]
+
+\video{01:17:18}%
+Il reste à intégrer cette équation différentielle du premier ordre\footnote{NdR : avec la définition encadrée de $K$, on aurait $\frac{K\,\dd v}{(1-v^2/c^2)^{3/2}}=\dd p$. Dans tout ce qui suit, $K$ désigne en fait l'inverse de la constante encadrée, d'où $K=\frac1m$ à la fin.} :
+\[
+\frac{\dd v}{\left(1-\frac{v^2}{c^2}\right)^{3/2}}=K\,\dd p
+\qquad\Longrightarrow\qquad
+\int_0^v\frac{\dd v}{\left(1-\frac{v^2}{c^2}\right)^{3/2}}=K\,[p(v)-p(0)] .
+\]
+On fait le changement de variable $\dfrac vc=\sin\theta$, $\dd v=c\cos\theta\,\dd\theta$ :
+\[
+\int_0^{\operatorname{Arcsin}\frac vc}\frac{c\,\cos\theta\,\dd\theta}{\cos^3\theta}=K\,[p(v)-p(0)] .
+\]
+Comme $\left(\dfrac{\dd\tan\theta}{\dd\theta}=\dfrac1{\cos^2\theta}\right)$, le membre de gauche vaut $\Bigl[c\tan\theta\Bigr]_0^{\operatorname{Arcsin}\frac vc}$.
+
+\video{01:21:58}%
+La tangente est le sinus sur le cosinus ; celle de l'arc dont le sinus est $\frac vc$ donne
+\[
+\frac{c\times\frac vc}{\sqrt{1-\frac{v^2}{c^2}}}=K\,[p(v)-p(0)],
+\qquad\text{soit}\qquad
+p(v)=p(0)+\frac{v}{K\sqrt{1-\frac{v^2}{c^2}}} .
+\]
+À ce stade, $p(0)$ et $K$ sont quelconques, puisqu'on a seulement exigé que $\frac{\dd p}{\dd t}$ soit constant quand la force est constante.
+
+\video{01:23:19}%
+On identifie les constantes en retrouvant la physique newtonienne à petite vitesse. Si $v\ll c$,
+\[
+p(v)=p(0)+\frac1K\,v .
+\]
+On veut $p(v)=mv\ \Rightarrow\ p(0)=0$ et $K=\dfrac1m$. Finalement :
+\[
+p(v)=\frac{mv}{\sqrt{1-\frac{v^2}{c^2}}}\qquad\Rightarrow\qquad\boxed{p(v)=\gamma mv}
+\]
+
+\video{01:25:22}%
+Le raisonnement se récapitule ainsi. S'il n'y a pas de force, $v=\cte$ :
+\[
+\text{force}\ \longleftrightarrow\ \frac{\dd v}{\dd t}\neq0 .
+\]
+Mais la force n'est pas $\frac{\dd v}{\dd t}$ ; c'est la variation par rapport au temps d'une fonction de la vitesse :
+\[
+\boxed{f=\frac{\dd p(v)}{\dd t}}
+\]
+\[
+f=\cte\ \Rightarrow\ \frac{\dd p}{\dd t}=\cte\ \Rightarrow\ \frac1{\gamma^3}\frac{\dd p}{\dd v}=\cte .
+\]
+Il n'y a plus qu'à intégrer.
+
+\pagebreak % garde la note de bas de page sur la page de son appel
+
+\video{01:28:55}%
+Cette loi est parfaitement possible, mais on n'a pas le choix : si la force fait varier une certaine fonction de la vitesse, cette fonction ne peut être que de cette forme, à des constantes près. La constante additive est naturelle, puisque seule compte la variation $\dd p$ ; on la prend nulle, $p$ caractérisant l'accroissement de vitesse. Quant au coefficient $m$, il sert à retrouver la forme de départ : définir $p$ comme un multiple quelconque de cette expression reviendrait à multiplier toutes les forces par le même nombre, et ce serait la même loi. Il est simplement proportionnel à l'inertie, à la masse du corps.
+
+\subsection*{À 3D}
+
+\video{01:30:17}%
+Le calcul a été fait à une dimension, mais toutes les directions se valent : ce qui est vrai dans la direction $x$ le reste dans la direction $y$ ou $z$. À 3D, on a donc simplement
+\[
+\boxed{\vec p=\gamma m\vec v}
+\]
+
+\section*{3) Loi de la dynamique}
+
+\video{01:31:07}%
+La loi
+\[
+\boxed{\frac{\dd\vec p}{\dd t}=\vec f}
+\]
+est une loi possible : c'est ainsi que l'on définit la force au sein d'un référentiel, moyennant une redéfinition de la quantité de mouvement, $\gamma m\vec v$ et non plus $m\vec v$. Mais elle relie des vecteurs à 3 dimensions, qui ne sont que des composantes d'un objet à 4 dimensions ; elle ne peut pas être une loi universelle par elle-même.
+
+\video{01:32:08}%
+Si l'on change de référentiel, la quantité de mouvement change, la force aussi, et $\dd t$ devient $\dd t'$. Cette loi ne peut donc pas être naïvement invariante par changement de référentiel : elle en dépend explicitement. On cherche une loi vraie dans l'espace-temps, sans avoir à spécifier de référentiel, et qui se traduise dans chacun d'eux par la relation ci-dessus, «~avec des primes partout~» s'il le faut. Il faut donc une loi avec des quadrivecteurs.
+
+\section*{Quadri-impulsion}
+
+\video{01:34:09}%
+Le vecteur spatial $\vec p$ ne peut être que la composante spatiale d'un quadrivecteur de l'espace-temps, dont il faut trouver la partie temporelle. On cherche $\quadri{p}$ tel que
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[anchor=west] (A) at (0,0) {$\quadri{p}=(\,?\,,\ \vec p\,)=(\,?\,,\ \gamma m\vec v\,)$};
+  \node[anchor=west] (B) at (-0.9,-1.5) {Or\quad $\quadri{v}=(\gamma c,\gamma\vec v)_{\Rf}=(\gamma'c,\gamma'\vec v\,')_{\Rf'}$};
+  \coordinate (Ga) at ($(A.south east)+(-0.75,0.05)$);
+  \coordinate (Gb) at ($(B.north west)+(2.75,-0.02)$);
+  \draw ($(Ga)+(-0.42,0)$) -- ($(Ga)+(0.42,0)$);
+  \draw[<->] ($(Ga)+(0,-0.06)$) -- node[below right=-1pt] {$\times m$} (Gb);
+\end{tikzpicture}
+\end{center}
+
+\video{01:35:20}%
+La quantité $\gamma\vec v$ est la partie spatiale du quadrivecteur vitesse, c'est-à-dire sa projection orthogonale sur la direction de l'espace du référentiel $\Rf$, et $\gamma c$ est la projection du même quadrivecteur sur la direction du temps. Comme $m$ est un simple nombre, $\gamma m\vec v$ est la partie spatiale de $m\quadri{v}$ ; la partie temporelle est donc $m$ fois $\gamma c$. Ce ne peut pas être autre chose, sinon on n'aurait pas un quadrivecteur de l'espace-temps. Donc
+\[
+\quadri{p}=m\quadri{v}=(\gamma mc,\gamma m\vec v).
+\]
+
+\video{01:37:20}%
+On est ainsi parti du quadrivecteur position, puis on a défini successivement :
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[anchor=west] (r) at (0,0)    {$\quadri{r}=(ct,\vec r\,)$};
+  \node[anchor=west] (v) at (0,-1.25) {$\quadri{v}=\dfrac{\dd\quadri{r}}{\dd\tau}=(\gamma c,\gamma\vec v)$};
+  \node[anchor=west] (p) at (0,-2.5) {$\quadri{p}=m\quadri{v}=(\gamma mc,\gamma m\vec v)$};
+  \draw[->] (r.west) to[bend right=50] ($(v.west)+(0,0.1)$);
+  \draw[->] ($(v.west)+(0,-0.1)$) to[bend right=50] (p.west);
+\end{tikzpicture}
+\end{center}
+
+On garde donc exactement la relation de Newton, «~$p=mv$~», à condition de l'écrire dans l'espace à 4 dimensions. La quantité de mouvement à 3D n'est pas une grandeur physique, ce sont les composantes d'une grandeur vectorielle de l'espace-temps, et l'on ne définit pas un vecteur par une composante.
+
+\subsection*{Interprétation physique ?}
+
+\video{01:39:28}%
+Il reste à interpréter la première composante, $\gamma mc$. On peut déjà en avoir l'intuition. La partie spatiale $\vec p$ est la grandeur conservée du fait de l'invariance par translation dans l'espace (théorème de Noether) ou, en physique quantique, l'opérateur générateur des translations dans l'espace. Il ne serait pas surprenant que la composante temporelle soit la quantité conservée par invariance par translation dans le temps : c'est l'énergie, à laquelle correspond en physique quantique l'opérateur hamiltonien, générateur de l'évolution temporelle.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (p) at (0,0) {$\quadri{p}=m\quadri{v}=(\gamma mc\,,\ \gamma m\vec v\,)$};
+  \coordinate (t) at ($(p.south)+(0.35,0.05)$);
+  \coordinate (s) at ($(p.south)+(1.45,0.05)$);
+  \draw ($(t)+(-0.35,0)$) -- ($(t)+(0.35,0)$);
+  \draw ($(s)+(-0.38,0)$) -- ($(s)+(0.38,0)$);
+  \node (E) at (3.6,1.45) {$\dfrac{\text{énergie}}{c}$};
+  \node (q) at (3.9,0.35) {$\vec p$};
+  \draw[->] ($(p.north)+(0.35,-0.1)$) -- (E.west);
+  \draw[->] ($(p.north east)+(-0.3,-0.15)$) -- (q.west);
+  \node (i) at ($(t)+(0,-0.75)$) {interprétation physique ?};
+  \draw[->] ($(t)+(0,-0.05)$) -- (i.north);
+  \node (e) at ($(i.south)+(0,-0.9)$) {$\dfrac1c\left(E_c+mc^2\right)$};
+  \draw[->] (i.south) -- (e.north);
+\end{tikzpicture}
+\end{center}
+
+\video{01:40:19}%
+$\quadri{p}$ est alors la grandeur conservée par invariance par translation dans l'espace-temps. «~Invariance par translation dans le temps~» n'a plus de sens tel quel : dans quel temps ? L'espace-temps, lui, est un objet géométrique homogène, et les lois physiques y sont invariantes par translation. Si le vecteur est conservé, ses composantes sur n'importe quel axe le sont aussi : en particulier sa composante sur le temps de n'importe quel référentiel galiléen et, une fois ce référentiel choisi, sa partie spatiale.
+
+\video{01:42:17}%
+On vérifie qu'il s'agit bien de l'énergie au sens de la physique newtonienne, où on l'obtient par le travail. Pour une force conservative,
+\[
+\delta W=\vec f\cdot\dd\vec r=-\dd E_p
+\]
+(sinon l'énergie n'est pas perdue, elle se retrouve dans d'autres degrés de liberté). D'après le théorème de l'énergie cinétique, la variation d'énergie cinétique est égale à la somme des travaux des forces :
+\[
+\dd E_c=\vec f\cdot\dd\vec r,\qquad\boxed{\frac{\dd E_c}{\dd t}=\vec f\cdot\vec v}
+\]
+où $\vec f\cdot\vec v$ est la puissance de la force.
+
+\video{01:43:42}%
+Au sein d'un référentiel, on prend un corps au repos, donc d'énergie cinétique nulle, et on lui applique une force constante, toujours dans la même direction, jusqu'à l'instant où il atteint la vitesse $v$. On connaît exactement la puissance fournie depuis le début :
+\begin{align*}
+E_c&=\int_0^{t(\vec v)}\vec f\cdot\vec v\,\dd t
+=\int_0^t\frac{\dd\vec p}{\dd t}\cdot\vec v\,\dd t=\int_0^t\dd\vec p\cdot\vec v\\
+&=\int_0^t(\dd\,\gamma mv)\,v,\qquad \gamma=\left(1-\frac{v^2}{c^2}\right)^{-1/2}.
+\end{align*}
+On peut ruser et intégrer par parties, ce qui évite de dériver $\gamma$ : $(\dd\,\gamma mv)\,v=\dd(\gamma mv^2)-\gamma mv\,\dd v$. Le calcul, qui prend deux ou trois lignes, donne
+\[
+E_c=\dots=(\gamma-1)mc^2 .
+\]
+
+\video{01:48:07}%
+La composante temporelle de la quadri-impulsion s'écrit donc $\gamma mc=\dfrac1c\left(E_c+mc^2\right)$ : c'est l'énergie, à une constante près qui dépend de la masse, et divisée par $c$ pour des raisons d'unités. Ainsi
+\[
+\boxed{\quadri{p}=\left(\frac Ec,\vec p\right)}\qquad\text{avec } E=\gamma mc^2=E_c+mc^2 .
+\]
+L'énergie comprend une partie cinétique et une partie qui ne dépend pas de la vitesse. $E=mc^2$ est l'énergie de la particule dans son propre référentiel, quand sa vitesse, donc son énergie cinétique, est nulle.
+
+\video{01:50:10}%
+On retrouve bien l'expression newtonienne de l'énergie cinétique à petite vitesse, par un développement limité pour $v\ll c$ :
+\[
+(\gamma-1)mc^2=\left(\left(1-\frac{v^2}{c^2}\right)^{-1/2}-1\right)mc^2
+=\left(1+\frac12\frac{v^2}{c^2}-1\right)mc^2=\frac12mv^2 .
+\]
+
+\video{01:51:02}%
+L'énergie cinétique n'est donc pas $\frac12mv^2$, mais $(\gamma-1)mc^2$ ; la quantité de mouvement n'est pas $m\vec v$, mais $\gamma m\vec v$ ; les expressions habituelles ne valent que si $v$ est petite devant $c$. De même, l'énergie d'un corps n'est pas $mc^2$, mais $\gamma mc^2$ ; elle se réduit à $mc^2$ dans son référentiel propre, et c'est ce qu'on appelle l'\emph{énergie de masse}.
+
+\video{01:52:21}%
+Le quadrivecteur $\quadri{p}$ a une pseudo-norme invariante, indépendante du référentiel :
+\begin{align*}
+\quadri{p}\cdot\quadri{p}&=-\gamma^2m^2c^2+\gamma^2m^2v^2\\
+&=-\gamma^2m^2c^2\left(1-\frac{v^2}{c^2}\right)\\
+&=-m^2c^2\\
+&=m^2\,\quadri{v}\cdot\quadri{v}.
+\end{align*}
+Ce n'est pas étonnant, puisque $\quadri{p}=m\quadri{v}$.
+
+\video{01:54:08}%
+Par ailleurs, au sein d'un référentiel, les composantes de $\quadri{p}$ sont $\frac Ec$ et $\vec p$, donc
+\[
+\quadri{p}\cdot\quadri{p}=-\frac{E^2}{c^2}+\underbrace{\vec p\cdot\vec p}_{p^2}.
+\]
+En égalant les deux expressions de la même pseudo-norme, on obtient
+\[
+\boxed{E^2=p^2c^2+m^2c^4}
+\]
+
+\video{01:55:31}%
+Cette relation est vraie dans tous les cas, quel que soit le système. Elle montre qu'il est parfaitement possible d'avoir une masse nulle et d'avoir quand même de l'énergie et de la quantité de mouvement. C'est une nouveauté incroyable. En physique newtonienne, avec $\vec f=m\vec a$, un corps de masse nulle n'a aucune réalité physique : il ne subit aucune force, n'en fait subir aucune (action et réaction), et $\frac12mv^2=0$. La relativité ouvre ici la porte : cela ne garantit pas qu'il y ait des photons, mais il est possible que des éléments de la réalité soient de masse nulle et néanmoins interagissent, aient de l'énergie et puissent en échanger.
+
+\end{document}

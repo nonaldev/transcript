@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/aA97VNIJPJQ?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/aA97VNIJPJQ}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  axe/.style={->,semithick},
+  cone/.style={dashed,gray},
+  lv/.style={green!50!black},
+  lo/.style={orange!90!black},
+  lr/.style={red!80!black},
+  lb/.style={cyan!70!blue},
+  pt/.style={circle,fill,inner sep=1.3pt},
+  every node/.append style={font=\small}
+}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\cte}{\mathrm{c^{te}}}
+
+\title{Relativité restreinte, 2022 : séance 7}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:48} La direction du temps et les directions d'espace sont arbitraires dans l'espace-temps, du moins dans une certaine limite : l'axe des temps doit forcément relier deux points séparés par un intervalle de genre temps. N'importe quel axe de l'espace-temps ne peut donc pas constituer la direction du temps, mais beaucoup le peuvent. Il faut garder en tête qu'un diagramme d'espace-temps représente un espace non euclidien sur un espace euclidien, ce qui pose quelques petits problèmes de lecture.
+
+\video{00:01:28} La transformation de Lorentz s'écrit
+\[
+\left\{
+\begin{aligned}
+x' &= \gamma\,(x-\beta ct)\\
+ct' &= \gamma\,(ct-\beta x)
+\end{aligned}
+\right.
+\qquad\qquad
+\beta=\frac{v}{c},\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}},
+\]
+où $\beta$ n'est qu'une écriture plus simple de $v/c$. L'espace est orthogonal au temps, et cela est vrai dans tous les référentiels ; tous les référentiels galiléens se valent.
+
+\video{00:02:42} Dans le référentiel $\R$, les lignes de simultanéité sont toutes les droites parallèles à l'axe des $x$. Les \emph{lignes de simultanéité dans $\R'$} sont les lignes $t'=\cte$, c'est-à-dire $\gamma(ct-\beta x)=\cte$, soit
+\[
+t'=\cte \;:\qquad \boxed{\,ct=\beta x+K\,}\qquad\text{avec } -1<\beta<1 .
+\]
+Ce sont des droites inclinées, de pente $\beta$.
+
+\video{00:03:46} Fixer $\beta$, c'est choisir un référentiel : la pente est alors fixée, et toutes les droites parallèles correspondant aux différentes constantes sont des lignes d'égal $t'$. Changer $\beta$, c'est changer de référentiel, donc d'orientation, et prendre un autre jeu de lignes de simultanéité (en rouge sur la figure~\ref{fig:simult}). On obtient ainsi un découpage de l'espace-temps. Le choix de la direction du temps et celui de la direction d'espace se font en même temps, la seconde étant ce qui est orthogonal à la première.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \clip (-3.3,-2.75) rectangle (4.2,3.2);
+  \foreach \k in {-2.3,-1.55,-0.8,0,0.75,1.5,2.25}
+    \draw[lv] (-2.3,{-2.3*0.27+\k}) -- (3.7,{3.7*0.27+\k});
+  \foreach \k in {-2.0,-1.45,-0.75,-0.3,0.45,1.2}
+    \draw[lr] (-2.3,{2.3*0.04+\k}) -- (3.6,{-3.6*0.04+\k});
+  \draw[orange,very thick] (-2.6,2.6)--(2.6,-2.6) (-2.1,-2.1)--(2.9,2.9);
+  \draw[axe] (-2.4,0)--(3.3,0) node[above right]{$x$};
+  \draw[axe] (0,-1.2)--(0,2.8) node[left]{$ct$};
+\end{tikzpicture}
+\caption{Lignes de simultanéité dans deux référentiels différents (vert et rouge) ; en orange, le cône de lumière.}
+\label{fig:simult}
+\end{figure}
+
+\video{00:04:50} Le choix est libre à condition que $\beta$ reste compris entre $-1$ et $1$, puisque $\beta=v/c$ et qu'un corps physique, comme un référentiel galiléen, ne peut pas se déplacer plus vite que la lumière. La limite est le cône de lumière, représenté par des droites de pente~1 si l'on met les mêmes unités pour le temps et pour l'espace. Toute direction comprise entre les deux branches du cône, autour de l'axe des $x$, constitue une ligne de simultanéité. L'origine elle-même n'a rien de particulier, et la construction peut se faire à partir de n'importe quel point : un événement donné et n'importe quel événement de cette région sont simultanés dans un certain référentiel, celui dont l'axe d'espace les relie.
+
+\video{00:05:53} De la même façon, les \emph{lignes d'égale position dans $\R'$} correspondent à $x'=\cte$, c'est-à-dire $x-\beta ct=\cte$ :
+\[
+x'=\cte \;:\qquad \boxed{\,ct=\frac{x}{\beta}+K\,}
+\]
+Ce qui ne se déplace pas dans l'espace ne se déplace que dans le temps : ces lignes sont donc les axes temporels du référentiel $\R'$. Ce sont des droites de pente $1/\beta$, toutes plus raides que le cône de lumière puisque $\beta$ est plus petit que~1.
+
+\video{00:07:46} Un corps physique dont la ligne d'univers est l'une de ces droites ne se déplace pas dans un certain référentiel, le sien propre, et ce référentiel a pour axe du temps cette ligne même. Quand un corps ne bouge pas dans l'espace, il bouge quand même dans le temps, et sa ligne d'univers dans l'espace-temps est justement son temps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \clip (-4.6,-3.1) rectangle (6.6,3.9);
+  \foreach \a in {-3.6,-2.35,-1.2,-0.35,1.2}
+    \draw[lv] ({\a-0.5*1.1},-1.1) -- ({\a+0.5*3.2},3.2);
+  \draw[lv,->] ({2.7-0.5*1.7},-1.7) -- ({2.7+0.5*3.3},3.3) node[right]{$ct'$};
+  \draw[lv,->] ({4.1-0.5*2.2},-2.2) -- ({4.1+0.5*3.3},3.3);
+  \foreach \a in {2.65,3.3,3.65,4.05}
+    \draw[lr] ({\a-0.15*0.5},-0.5) -- ({\a+0.15*2.9},2.9);
+  \foreach \a in {2.7,3.35,4.9}
+    \draw[lb] ({\a+0.66*0.8},-0.8) -- ({\a-0.66*3.4},3.4);
+  \draw[orange,very thick] (-2.3,2.3)--(0,0)--(1.5,1.5);
+  \draw[orange] (-2.9,2.9)--(2.6,-2.6) (-1.6,-1.6)--(2.9,2.9);
+  \draw[axe] (-2.5,0)--(3.9,0) node[below right]{$x$};
+  \draw[axe] (0,-1)--(0,3.3) node[right]{$t$};
+  \draw[lv,thick] (2.72,0.35)--(6.2,1.1);
+  \node[pt,lv] at (3.6,0.54){}; \node[pt,lv] at (5.5,0.95){};
+  \node[pt] at (2.7,0){};
+\end{tikzpicture}
+\caption{Lignes d'égale position ($x'=\cte$) pour différents choix de $\R'$ : verts, rouges, bleus. Chaque jeu de parallèles est une direction possible du temps, toujours plus raide que le cône de lumière (orange). Deux événements reliés par une ligne de simultanéité sont figurés à droite.}
+\label{fig:position}
+\end{figure}
+
+\video{00:08:21} L'espace-temps est l'ensemble de tous les événements. Il est objectif : chaque événement est ce qu'il est, en relation avec les autres, à une certaine distance d'espace-temps. Cet espace-temps peut se lire comme une succession de tranches spatiales au cours du temps. Dans $\R$, les tranches sont l'espace à l'instant $t$, puis aux instants ultérieurs $t'$, $t''$, etc. Une autre lecture des mêmes événements consiste à le découper suivant les lignes inclinées d'égal $t'$, auquel cas le temps avance suivant une autre direction.
+
+\video{00:09:14} Choisir un référentiel, c'est donc simplement choisir un repère particulier dans l'espace-temps. Deux droites symétriques par rapport au cône de lumière (de pente~1 dans le diagramme) sont en fait orthogonales : choisir deux telles droites, c'est choisir un repère orthogonal. De même, dans le plan euclidien, on peut choisir n'importe quel repère ; ce choix est complètement arbitraire et la physique n'en dépend évidemment pas. Avant de connaître la relativité, on disait «~se placer dans le référentiel $\R'$~». Il n'y a pourtant qu'un seul espace-temps, dans lequel on choisit un repère, avec une direction que l'on appelle temps. Changer de référentiel, c'est changer de repère dans l'espace-temps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % repere incline
+  \begin{scope}
+    \draw[axe] (0,0)--(1.0,2.2);
+    \draw[axe] (0,0)--(2.2,1.0);
+    \draw[cone] (0,0)--(2.1,2.1);
+    \node at (1.1,-0.8){(a)};
+  \end{scope}
+  % plan euclidien
+  \begin{scope}[shift={(4,0)}]
+    \draw (0,-0.2) rectangle (3.2,2.6);
+    \foreach \x/\y/\r in {0.8/1.6/40,2.3/1.75/-25,0.75/0.7/225,2.2/0.9/-90}{
+      \begin{scope}[shift={(\x,\y)},rotate=\r]
+        \draw[->] (0,0)--(0.65,0); \draw[->] (0,0)--(0,0.65);
+      \end{scope}}
+    \node at (1.6,-0.8){(b)};
+  \end{scope}
+  % axes du temps
+  \begin{scope}[shift={(9.2,0)}]
+    \draw (0.2,0.2)--(0.05,2.2); \node[pt] at (0.2,0.2){};
+    \node[pt] at (1.5,0.2){};
+    \draw[axe] (1.5,0.2)--(1.5,2.3);
+    \draw (1.5,0.2)--(0.85,1.9);
+    \draw[lv] (1.5,0.2)--(2.05,2.0); \draw[lv,->] (1.5,0.2)--(2.5,2.1);
+  \end{scope}
+  \begin{scope}[shift={(12.4,0)}]
+    \draw[axe] (-0.3,0.1)--(2.7,0.1) node[below]{$x$};
+    \draw[axe] (0.2,-0.2)--(0.2,2.3) node[above]{$t$};
+    \foreach \x in {0.95,1.7,2.45} \draw (\x,-0.2)--(\x,2.2);
+    \node at (-0.7,-0.8){(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Deux axes symétriques par rapport au cône de lumière : un repère orthogonal de l'espace-temps. (b) Divers repères du plan euclidien. (c) À partir d'un événement, plusieurs directions possibles du temps ; dans $\R$, toutes les verticales sont des axes du temps.}
+\label{fig:reperes}
+\end{figure}
+
+\video{00:10:52} La seule différence est une restriction. Dans l'espace, n'importe quel axe peut servir à faire $x$ et $y$. Dans l'espace-temps, on peut choisir comme direction du temps les lignes vertes, rouges ou bleues de la figure~\ref{fig:position}, mais pas une direction située hors des limites du cône de lumière, parce qu'elle ne serait plus un axe de genre temps. Toutes les droites d'un même jeu de parallèles appartiennent au même référentiel : chacune est un axe du temps, et le temps s'y écoule à partir de l'endroit où l'on se trouve.
+
+\video{00:12:04} On voit ainsi pourquoi ce que l'on appelle le temps est arbitraire, et pourquoi la notion d'instant ne veut rien dire. Affirmer que deux événements ont lieu au même instant dépend du référentiel : ils sont simultanés si l'on définit l'instant par la droite qui les relie, mais pour une autre direction l'un arrive après l'autre, et pour une autre encore il arrive avant. C'est complètement arbitraire dès lors qu'ils sont séparés par un intervalle de genre espace.
+
+\video{00:12:38} Soient deux événements séparés par un intervalle de genre espace : le second est dans l'«~ailleurs~» du premier et ne peut lui être relié causalement, ni dans son futur ni dans son passé. Dire qu'ils ont lieu au même instant n'a pas de sens en soi, mais il existe un référentiel dans lequel c'est le cas. Dire cela, c'est dire seulement que ces deux points sont alignés, qu'on peut faire passer une ligne par eux ; or deux points sont toujours alignés. Il faut seulement que leur intervalle soit de genre espace. Si leur intervalle est de genre temps, ils sont tout autant alignés dans l'espace-temps, mais cela signifie alors qu'ils peuvent avoir lieu au même point d'un même référentiel galiléen.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[axe] (-2.2,0)--(2.8,0);
+  \draw[axe] (0,-1.3)--(0,2.2);
+  \draw[cone] (-1.5,-1.5)--(2,2) (-1.6,1.6)--(1.4,-1.4);
+  \draw[axe] (0,0)--(1.1,2.2);
+  \draw[semithick] (0,0)--(2.6,0.5);
+  \node[pt] at (0,0){}; \node[pt] at (0.8,1.6){}; \node[pt] at (1.75,0.337){};
+\end{tikzpicture}
+\caption{Un événement séparé de l'origine par un intervalle de genre temps (au-dessus du cône) et un autre séparé d'elle par un intervalle de genre espace (au-dessous).}
+\label{fig:genres}
+\end{figure}
+
+\video{00:15:03} Avec la convention choisie,
+\[
+ds^2=-c^2dt^2+dx^2
+\]
+(plus $dy^2+dz^2$ avec toutes les dimensions d'espace). S'il y a plus de longueur dans l'espace que dans le temps, $ds^2$ est positif : c'est comme de l'espace. S'il y en a plus dans le temps, le terme temporel l'emporte et $ds^2$ est négatif : c'est comme s'il n'y avait que du temps. Les signes seraient opposés avec la convention inverse, et c'est pourquoi on raisonne en termes de genre : un intervalle du même signe que du temps pur peut être du temps pur, un intervalle du même signe que de l'espace pur peut être du pur espace, pourvu qu'on ajuste convenablement le référentiel.
+
+\section*{III\quad Géométrie}
+
+\subsection*{2) «~Dilatation des temps~»}
+
+\video{00:16:21} Le terme est consacré, mais rien ne se dilate. On devrait d'ailleurs parler de durées plutôt que de temps : c'est l'intervalle de temps entre deux événements donnés qui diffère d'un référentiel à l'autre.
+
+\video{00:16:42} Soient deux événements $O$ et $E$ séparés par un intervalle de genre temps. Il existe donc un référentiel galiléen dans lequel ils ont lieu au même point : celui dont l'axe $ct'$ passe par $O$ et $E$. Dans le diagramme, cet axe a pour pente $1/\beta$, et l'axe $x'$ a pour pente $\beta$. Connaissant les coordonnées $x$ et $ct$ des deux événements, le calcul de $ds^2$ indique tout de suite si l'intervalle est de genre temps ou de genre espace ; pour trouver le référentiel où ils ont lieu au même point, il suffit de tracer la droite qui les joint, dont l'inverse de la pente est la vitesse divisée par $c$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.55]
+  \draw[cone] (-2.2,2.2)--(0.9,-0.9) (0,0)--(2.9,2.9);
+  \draw[axe] (-2.2,0)--(3.1,0) node[below]{$x$};
+  \draw[axe] (0,-0.9)--(0,3) node[left]{$ct$};
+  \draw[lv,thick,->] (0,0)--(1.45,3.1) node[right,black]{$ct'$};
+  \draw[lv,thick,->] (0,0)--(3.2,1.497) node[right,black]{$x'$};
+  \draw[lb,thick] (0,0)--(2.2,3.1);
+  \draw[lo,thick] (0,0)--(2.75,3.1);
+  \draw[very thick] (0,0)--(0,1.6);
+  \draw (0,1.6)--(1.42,1.6);
+  \node[pt] at (0,1.6){}; \node[left] at (0,1.6){$ct$};
+  \draw[dashed] (0.748,1.6)--(0.748,0) node[below]{$x$};
+  \node[pt] at (0,0){}; \node[below left] at (0,0){$O$};
+  \node[pt,lo] at (0.748,1.6){};
+  \node[above left,inner sep=1.5pt] at (0.748,1.65){$E$};
+  \node[lv] at (0.45,1.3){$\frac1\gamma$};
+  \node[pt,lb] at (1.135,1.6){}; \node[pt,lo] at (1.42,1.6){};
+  \node[lb] at (1.1,1.87){$\frac1\gamma$};
+  \node[lo] at (1.75,1.5){$\frac1\gamma$};
+\end{tikzpicture}
+\caption{Les événements $O$ et $E$. L'axe $ct'$ est celui du référentiel où ils ont lieu au même point. En bleu et en orange, les axes du temps de référentiels de plus en plus rapides ; le facteur $\gamma$ est différent pour chacun.}
+\label{fig:OE}
+\end{figure}
+
+\video{00:18:20} L'intervalle de temps entre $O$ et $E$ dépend du référentiel, mais il y a clairement un référentiel privilégié pour ces deux événements : celui dans lequel ils ont lieu au même point. L'intervalle de temps mesuré, ou défini, dans ce référentiel s'appelle l'\emph{intervalle de temps propre}. Si un corps suit la ligne d'univers de $O$ à $E$, il ne s'est écoulé pour lui que du temps : cet intervalle est son temps propre, la durée mesurée par le corps en question.
+
+\video{00:19:22} Pour le calculer, on prend le premier événement comme origine, de coordonnées $(0,0)$ ; l'autre a pour coordonnées $(x,ct)$, avec $x$ plus petit que $ct$, sinon il faudrait aller plus vite que la lumière. Comme $x=vt=\beta ct$,
+\[
+ct'=\gamma\,(ct-\beta x)=\gamma\,ct\,(1-\beta^2)=\frac{ct}{\gamma},
+\qquad\text{puisque } \gamma=\frac{1}{\sqrt{1-\beta^2}} .
+\]
+
+\video{00:21:05} Ce résultat donne la longueur du segment $OE$, ou plutôt sa valeur absolue, à cause du signe moins. L'intervalle ne dépend pas du référentiel :
+\[
+\begin{aligned}
+ds^2&=-d(ct)^2+dx^2\\
+&=-d(ct')^2+dx'^2 ,
+\end{aligned}
+\]
+et $dx'$ est nul, de sorte que l'intervalle est directement le temps écoulé dans $\R'$. Ce temps écoulé dans le référentiel propre du corps est toujours plus petit que dans un autre référentiel quelconque :
+\[
+\boxed{\text{L'intervalle de temps propre est toujours le plus petit.}}
+\]
+
+\video{00:23:10} Il faut faire attention à la lecture du dessin. Dans $\R'$, le vecteur $OE$ n'a qu'une composante temporelle ; dans $\R$, il a une composante temporelle et une composante spatiale, et l'intervalle de temps dans $\R$ est la seule composante temporelle. Sur le dessin, le segment incliné a l'air plus grand que le segment vertical, alors qu'il est plus petit : son carré n'est pas la somme des carrés des composantes, mais leur différence. C'est ce signe qui distingue l'espace du temps.
+
+\video{00:24:15} La même question se pose pour les graduations. Dans l'espace euclidien, avec les graduations $1,2,3,\dots$ sur les axes, le point situé sur l'axe en biais à la verticale de~1 est à la distance $\sqrt2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[axe] (-0.3,0)--(3.5,0) node[right]{$x$};
+  \draw[axe] (0,-0.3)--(0,3.4) node[left]{$y$};
+  \foreach \i in {1,2,3}{\draw (\i,0.08)--(\i,-0.08) node[below]{$\i$}; \draw (0.08,\i)--(-0.08,\i) node[left]{$\i$};}
+  \draw (0,0)--(3,3);
+  \draw (0,1)--(1,1)--(1,0);
+  \node[right] at (1.02,0.95){$\sqrt2$};
+\end{tikzpicture}
+\caption{Graduations dans le plan euclidien.}
+\label{fig:euclide}
+\end{figure}
+
+\video{00:24:42} Dans l'espace-temps, l'unité de longueur n'a pas la même taille sur le tableau suivant la direction. Si l'on choisit que l'intervalle sur l'axe $ct$ vaut~1, le segment $OE$ de la figure~\ref{fig:OE} vaut moins que~1, exactement $1/\gamma$. Plus le référentiel va vite vers la droite, plus l'axe s'incline : à la même coordonnée $t$, on lit encore $1/\gamma$, mais avec un $\gamma$ plus grand, donc une valeur plus petite. En se rapprochant de l'axe du cône de lumière, $\beta$ tend vers~1 et $\gamma$ peut valoir 1000, 2000, 100\,000.
+
+\video{00:26:46} Telle est la géométrie de l'espace-temps, avec une espèce de singularité sur le cône : à la limite, la distance d'espace-temps entre $O$ et n'importe quel point du cône de lumière est nulle, ce qui est la définition du cône. Il ne s'agit pas d'une vraie norme, mais d'une pseudo-norme : un intervalle d'espace-temps nul entre deux points ne signifie pas que c'est le même point.
+
+\video{00:27:40} On quantifie maintenant les axes, par exemple avec 1~seconde et 1~seconde-lumière. Si l'on a~1 sur l'axe $ct$, alors au point de l'axe $ct'$ de même coordonnée $t$ on a $1/\gamma$. Cet événement, du point de vue de $\R$, est simultané avec le point~1 de l'axe $ct$. Du point de vue de $\R'$, le point de l'axe $ct$ qui lui est simultané s'obtient en traçant la ligne d'égal $t'$, parallèle à l'axe $x'$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \def\b{0.55}
+  \draw[cone] (-1.1,-1.1)--(1.9,1.9) (-1.4,1.4)--(1.2,-1.2);
+  \foreach \k/\m in {0.6975/2.0,1/2.0,1.9/2.1}
+    \draw[lo] (-1.0,{-1.0*\b+\k})--(\m,{\m*\b+\k});
+  \draw[axe] (-1.5,0)--(2.4,0);
+  \draw[axe] (0,-0.5)--(0,2.9) node[left]{$ct$};
+  \draw[lo,thick,->] (0,0)--({2.7*\b},2.7) node[right,black]{$ct'$};
+  \draw[lo,thick,->] (0,0)--(2.4,{2.4*\b}) node[right,black]{$x'$};
+  \draw (1,0.05)--(1,-0.05) node[below]{$1$};
+  \node[pt] at (0,1){}; \node[left] at (-0.03,1.08){$1$};
+  \node[pt,lo] at (\b,1){}; \node[right] at ({\b+0.03},0.93){$\frac1\gamma$};
+  \draw[dashed] (0,1)--(\b,1);
+  \node[pt] at (0,0.6975){}; \node[right] at (0.0,0.58){$\frac1{\gamma^2}$};
+  \node at (0.6,3.15){$(x,ct)$};
+\end{tikzpicture}
+\caption{Unités sur les axes du temps de $\R$ et de $\R'$ ; en orange, les lignes d'égal $t'$.}
+\label{fig:unites}
+\end{figure}
+
+\video{00:30:40} Au point ainsi obtenu sur l'axe $ct$, la coordonnée est plus petite encore : c'est $1/\gamma^2$. Il s'agit en effet de la transformation inverse : 1 dans $\R$ fait $1/\gamma$ dans $\R'$, mais 1 dans $\R'$ fait aussi $1/\gamma$ dans $\R$. Là est la subtilité, car cela paraît contradictoire. On retient que l'intervalle de temps propre est toujours le plus petit, et que tous les autres valent $\gamma$ fois plus.
+
+\video{00:31:48} L'intervalle de temps propre se note $\Delta\tau$. C'est l'intervalle de la coordonnée temps dans le référentiel du corps considéré. Dans son propre référentiel, un corps ne se déplace jamais dans l'espace, même s'il est accéléré : il n'est pas nécessaire que ce référentiel soit galiléen. La seule coordonnée qui varie au cours de son évolution, le long de sa ligne d'univers, est son temps propre $\tau$. On a donc
+\[
+\boxed{\,\Delta t=\gamma\,\Delta\tau\,}
+\]
+
+\video{00:32:55} La situation, qui peut sembler paradoxale, se résume par la phrase suivante :
+\begin{quote}
+Pendant qu'il s'écoule une durée $\Delta t$ dans $\R$, il s'écoule une durée $\Delta t'=\dfrac{\Delta t}{\gamma}$ dans $\R'$.
+\end{quote}
+Or, si $\R'$ va à la vitesse $v$ par rapport à $\R$, $\R$ va à la vitesse $-v$ par rapport à $\R'$, et le facteur $\gamma$, qui ne contient que $v^2/c^2$, est le même. Si la première phrase est vraie, celle-ci l'est donc aussi :
+\begin{quote}
+Pendant qu'il s'écoule une durée $\Delta t'$ dans $\R'$, il s'écoule une durée $\Delta t=\dfrac{\Delta t'}{\gamma}$ dans $\R$.
+\end{quote}
+
+\video{00:35:33} On a seulement échangé $\R$ et $\R'$, puisque le mouvement est relatif. Comment les deux phrases peuvent-elles être vraies, alors que $\Delta t'$ vaudrait $\Delta t/\gamma$ selon l'une et $\gamma\,\Delta t$ selon l'autre ? En relativité galiléenne, $\gamma$ vaut~1 et il n'y a pas de problème. Le paradoxe des jumeaux est essentiellement cela.
+
+\video{00:36:53} Les deux référentiels sont parfaitement galiléens, aucun n'est accéléré. Les lignes d'univers des points de l'un sont représentées verticalement, celles des points de l'autre sont inclinées. Les lignes vertes s'éloignent vers la droite par rapport aux blanches (en noir sur la figure), et les blanches vers la gauche par rapport aux vertes. Tout est symétrique : loin de remettre en cause la relativité, on s'appuie sur elle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \draw[axe] (-1,0)--(5,0) node[below]{$x$};
+    \foreach \x in {1,2,3,4} \draw (\x,-0.3)--(\x,2.9);
+    \draw[axe] (0,-0.4)--(0,3) node[left]{$ct$};
+    \foreach \x in {1,2,3,4} \draw[lv,->] (\x,0)--({\x+0.42*3},3);
+    \draw[lv,very thick,->] (0,0)--(1.26,3) node[above,black]{$ct'$};
+    \draw (-1,1.3)--(3.9,1.3);
+    \node[pt,lv] at (0,1.3){}; \node[above left] at (0,1.28){$ct$};
+    \node[pt,lv] at (0.546,1.3){}; \node[above left,inner sep=1pt] at (0.52,1.36){$E$};
+    \node[below right,inner sep=1pt] at (0.5,1.26){$ct'$};
+    \node[pt,lv] at (0,0){}; \node[below left] at (0,0){$O$};
+    \node at (2,-0.9){(a)};
+  \end{scope}
+  \begin{scope}[shift={(8,0)}]
+    \draw[axe] (-1,0)--(3.2,0) node[below]{$x$};
+    \draw[axe] (0,-0.5)--(0,3) node[left]{$ct$};
+    \draw[cone] (0,0)--(2.3,2.3);
+    \draw[axe] (0,0)--(1.26,3) node[right]{$ct'$};
+    \draw[axe] (0,0)--(2.9,1.218);
+    \draw[dashed] (-0.15,1.3)--(0.546,1.3);
+    \node[pt,lv] at (0.546,1.3){}; \node[above left,inner sep=1pt] at (0.56,1.4){$E$};
+    \node[right] at (0.55,1.22){$ct'$};
+    \node[pt] at (0,0){}; \node[below left] at (0,0){$O$};
+    \node at (1.2,-0.9){(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Lignes d'univers des points de $\R$ (verticales) et de $\R'$ (vertes). (b) Les deux mêmes événements $O$ et $E$.}
+\label{fig:lignesunivers}
+\end{figure}
+
+\video{00:37:53} Entre $O$ et $E$, on a montré que
+\[
+ct'=\frac{ct}{\gamma},\qquad \gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}} .
+\]
+Entre ces deux événements, il s'est donc écoulé $\Delta t$ dans $\R$ et $\Delta t'=\Delta t/\gamma$ dans $\R'$. On peut reprendre les mêmes événements avec la transformation de Lorentz dans l'autre sens, où $v$ est changé en $-v$ :
+\[
+\begin{aligned}
+x&=\gamma\,(x'+\beta ct')\\
+ct&=\gamma\,(ct'+\beta x')
+\end{aligned}
+\]
+
+\video{00:42:10} Entre deux événements $A$ et $B$ donnés et pour un référentiel donné, l'intervalle de temps vaut ce qu'il vaut : c'est la projection, orthogonale au sens de l'espace-temps, du vecteur $AB$ sur la direction du temps. Un même $\Delta t'$ ne peut pas être à la fois plus petit et plus grand. Le piège est que le $\Delta t'$ de la première phrase et celui de la seconde ne sont pas le même intervalle de temps. Dans la première, les deux événements ont lieu au même endroit de $\R'$ : $\Delta t'$ \emph{est le temps propre}. Dans la seconde, c'est dans $\R$ que l'intervalle est un temps propre.
+
+\video{00:44:37} La première phrase, démontrée et pourtant vraie, n'a en fait aucun sens telle quelle, parce que «~pendant que~» ne veut rien dire tant que l'on n'a pas précisé de quel temps on parle. Il faut remplacer cette expression par «~entre deux événements~», c'est-à-dire :
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \emph{entre 2 instants de $\R$}, il s'écoule une durée $\Delta t$ dans $\R$ et une durée $\Delta t'=\dfrac{\Delta t}{\gamma}$ dans $\R'$ ;
+\item \emph{entre deux instants de $\R'$}, il s'écoule une durée $\Delta t'$ dans $\R'$ et une durée $\Delta t=\dfrac{\Delta t'}{\gamma}$ dans $\R$.
+\end{itemize}
+Ce n'est pas le même «~pendant que~» : il n'y a plus de contradiction, et les deux phrases sont vraies.
+
+\video{00:46:53} Les unités sur les différents axes donnent la clé (figure~\ref{fig:cle}). Chercher, sur la ligne d'univers de $\R$, le point «~simultané~» avec un événement donné de l'axe $ct'$ n'a pas de sens tant que l'on ne dit pas dans quel référentiel : simultané dans le temps de $\R'$, c'est un certain point ; dans le temps de $\R$, c'en est un autre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \begin{scope}[scale=1.25]
+    \draw[axe] (-0.9,0)--(2.6,0);
+    \draw[axe] (0,-0.6)--(0,3) node[left]{$\R,\ ct$};
+    \draw[cone] (0,0)--(2.3,2.3);
+    \draw[axe] (0,0)--(1.3,2.9) node[right]{$\R',\ \douteux{ct'}$};
+    \draw[axe] (0,0)--(2.5,1.12);
+    \draw[dashed] (0,1.4)--(0.6276,1.4);
+    \node[pt,lv] at (0.6276,1.4){}; \node[pt,lv] at (0,1.4){};
+    \node[pt,lv] at (0,1.119){}; \draw[cone] (0,1.119)--(0.6276,1.4);
+    \node at (0.8,-0.9){(a)};
+  \end{scope}
+  \begin{scope}[shift={(7.2,0)},scale=2.4]
+    \def\b{0.55}
+    \draw[cone] (0,0)--(1.55,1.55);
+    \draw[axe] (-0.5,0)--(1.9,0);
+    \draw[axe] (0,-0.35)--(0,1.95) node[left]{$ct$};
+    \draw[lv,thick,->] (0,0)--({1.85*\b},1.85) node[right,black]{$ct'$};
+    \draw[lv] (-0.5,{-0.5*\b})--(0.6,{0.6*\b});
+    \draw[lv,dashed,->] (0.6,{0.6*\b})--(1.7,{1.7*\b});
+    \draw[lv] (-0.9,{0.6975-0.9*\b})--(0.9,{0.6975+0.9*\b});
+    \draw (0,1)--({\b*1.4337},1.4337)--(0,1.4337);
+    \draw[dashed] (0,1)--(\b,1);
+    \draw (0,0.6975)--({\b*0.6975},0.6975)--(0,0.4865);
+    \node[pt] at (0,1){}; \node[pt] at ({\b*1.4337},1.4337){};
+    \node[pt] at (0,0.6975){}; \node[pt,lv] at (\b,1){};
+    \node[left] at (0,1.4337){$\gamma^2$}; \node[left] at (0,1.03){$1$};
+    \node[left] at (0,0.76){$\frac1{\gamma^2}$};
+    \node[left] at (0,0.42){\douteux{$\frac1{\gamma^4}$}};
+    \node[right] at ({\b*1.4337+0.02},1.42){$\gamma$};
+    \node[right,font=\footnotesize] at (0.63,0.9){$\Delta t'\ \ \frac1\gamma$};
+    \node[right,font=\footnotesize] at (0.38,0.63){$\frac1{\gamma^3}$};
+    \node at (0.6,-0.56){(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Un événement de $\R'$ et les deux événements de $\R$ qui lui sont simultanés, l'un dans $\R$, l'autre dans $\R'$. (b) Les unités sur les axes $ct$ et $ct'$.}
+\label{fig:cle}
+\end{figure}
+
+\video{00:48:18} Si l'on a~1 sur l'axe $ct$, le point de l'axe $ct'$ qui lui est simultané dans $\R$ porte $1/\gamma$. Le point de l'axe $ct$ simultané avec ce dernier dans $\R'$ porte $1/\gamma$ de $1/\gamma$, soit $1/\gamma^2$ ; puis viennent $1/\gamma^3$ et $1/\gamma^4$. Dans l'autre sens, le point de l'axe $ct'$ simultané dans $\R'$ avec le point~1 porte $\gamma$, et celui qui est simultané avec lui dans $\R$ porte $\gamma^2$.
+
+\video{00:50:07} L'ambiguïté du «~pendant que~» passe inaperçue parce que l'expression est une habitude. Pendant qu'une personne attend 5~minutes, il peut s'écouler une heure dans un autre référentiel. Mais pendant qu'il s'écoule une heure dans cet autre référentiel, il ne s'écoule pas 5~minutes pour elle : une heure, c'est 12~fois 5~minutes, et il s'écoule donc 12~heures pour elle. Le «~pendant que~» n'est pas symétrique, il dépend du référentiel dont on parle.
+
+\video{00:51:57} De même, la simultanéité n'est pas transitive. Un premier événement est simultané avec un deuxième dans $\R$, celui-ci est simultané avec un troisième dans $\R'$, et pourtant le premier et le troisième, situés tous deux sur l'axe $ct$, ne sont pas simultanés. «~Être simultané avec~» ne veut rien dire tant que l'on ne précise pas dans quel temps ; ici, on a changé de référentiel en cours de route, et il n'y a aucune raison que la relation soit transitive.
+
+\video{00:54:04} Si l'on admet que deux événements simultanés, quel que soit le référentiel, existent de la même façon, alors, de proche en proche, un événement du passé existe de la même façon que l'événement présent, et le passé n'a pas disparu. Sinon, il faut renoncer à dire qu'il existe «~maintenant~» quelque chose ailleurs. La physique objective une réalité qui n'est pas compatible avec un réel stratifié, existant dans l'instant, parce qu'il n'y a pas d'instant. L'idée que seul est ce qui est maintenant, que le futur n'existe pas encore et que le passé n'existe plus, est incompatible avec la relativité.
+
+\video{00:55:29} Il n'y a là rien à résoudre : tous les événements sont là. Reste la question de savoir pourquoi on a conscience de «~maintenant~», c'est-à-dire le problème de la conscience, que la physique ne résout pas. Il est frappant qu'elle permette de décrire les relations entre les choses et l'évolution des systèmes sans y faire appel, du moins jusqu'à un certain point, comme le montre la physique quantique.
+
+\video{00:58:13} On reformule tout cela sur un cas pratique, premier pas vers le paradoxe des jumeaux. Dans le référentiel d'Alice, Alice ($A$) est au repos et Bob ($B$) s'éloigne d'elle à la vitesse $v$. Alice a sa propre montre, sur laquelle elle lit $t=0$, $t=1$~s, $t=2$~s. Elle se demande où est Bob : s'ils sont partis ensemble,
+\[
+x_B(t)=vt .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[circle,draw,inner sep=2pt,fill=gray!30] (A) at (0,0){}; \node[above=3pt] at (A){$A$};
+  \node[circle,draw,inner sep=2pt,fill=gray!30] (B) at (3,0){}; \node[above=3pt] at (B){$B$};
+  \draw[axe] (B)--(6.5,0) node[midway,below]{$v$};
+  \node[draw,rounded corners] (m) at (0,-1.2){$t=0,\ t=1\,\mathrm{s},\ t=2\,\mathrm{s}$};
+  \draw[->] (A)--(m);
+\end{tikzpicture}
+\caption{Alice, au repos, et Bob, à la vitesse $v$.}
+\label{fig:alicebob}
+\end{figure}
+
+\video{00:59:56} Combien de temps s'est-il écoulé pour Bob quand la montre d'Alice marque une seconde ? Il faut préciser les deux événements, c'est-à-dire un instant et une position pour chacun :
+\begin{itemize}
+\item événement \textcircled{\scriptsize 1} : $A$ et $B$ ensemble en $x_A=x_B=0$, à $t_A=t'_B=0$ ; on déclenche le chronomètre ;
+\item événement \textcircled{\scriptsize 2} : $t_A=1$~s, $x_B=vt_A$ (tandis que $x_A=0$).
+\end{itemize}
+À l'horloge de Bob, il est alors
+\[
+t'_B=\gamma\left(1-\frac{v^2}{c^2}\right)t_A=\frac{t_A}{\gamma} .
+\]
+Entre ces deux événements, Bob a vraiment moins vécu qu'Alice.
+
+\video{01:03:30} Dans le diagramme d'espace-temps d'Alice, celle-ci va droit dans le temps, dans son propre temps, comme tout le monde ; Bob va vers la droite, avec une pente $1/\beta$. Il s'est écoulé une seconde pour Alice et $1/\gamma$ pour Bob. La situation est symétrique et peut se représenter aussi bien dans le référentiel de Bob : Alice y va vers la gauche, à la vitesse opposée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \foreach \y in {1.4,2.0,2.7} \draw[gray] (-1.3,\y)--(2.1,\y);
+    \draw[cone] (0,0)--(2.9,2.9);
+    \draw[axe] (-1.3,0)--(3.2,0) node[below]{$x$};
+    \draw[axe] (0,-0.5)--(0,3.3) node[left]{$ct$};
+    \draw[dashed,->] (0,0)--(1.5,3.2) node[right]{$ct'$};
+    \draw[lv,very thick] (0,0)--(0.656,1.4)--(0,1.4);
+    \node[pt,lv] at (0,0){}; \node[below left] at (0,0){\textcircled{\scriptsize 1}};
+    \node[pt,lv] at (0.656,1.4){}; \node[above right,inner sep=2pt] at (0.75,1.42){\textcircled{\scriptsize 2}};
+    \node[pt,lv] at (0,1.092){};
+    \node[above left] at (0,1.37){$1$};
+    \node[left] at (0,0.95){$\frac1{\gamma^2}$};
+    \node[right] at (0.5,0.95){$\frac1\gamma$};
+    \node at (0.8,-1.5){(a)};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[cone] (-2,2)--(1.4,-1.4) (0,0)--(2,2);
+    \draw[axe] (-1.6,0)--(2.8,0) node[below]{$x'$};
+    \draw[axe] (0,-0.5)--(0,3) node[left]{$ct'$};
+    \draw[lv,thick,->] (0,0)--(-1.3,2.77) node[left,black]{$ct$};
+    \draw[gray,->] (-1.6,0.75)--(2.1,-0.985) node[below,black]{$x$};
+    \draw[dashed] (-0.9,1.4)--(0.9,1.4);
+    \node[above right] at (0,1.37){$1$};
+    \node[pt,lv] at (-0.657,1.4){};
+    \node[fill=white,inner sep=1pt] at (-0.85,1.05){$\frac1\gamma$};
+    \node[pt] at (0,0){}; \node[below left] at (0.02,-0.02){$O$};
+    \node at (0.5,-1.5){(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) La situation avec les coordonnées d'Alice. (b) La même avec les coordonnées de Bob.}
+\label{fig:alicebobdiag}
+\end{figure}
+
+\video{01:05:47} Dire «~quand Bob a vécu une seconde, où est Alice ?~», c'est encore n'avoir rien dit, parce que «~maintenant, ailleurs~» ne veut rien dire. Il faut dire : dans le temps de Bob, quand il a vécu une seconde, où se trouve Alice ? Elle est à l'événement de sa ligne d'univers simultané, dans le temps de Bob, avec la seconde de Bob, et à cet événement elle a vécu $1/\gamma$. Le schéma est symétrique, vers la gauche ou vers la droite, c'est pareil, et l'on retrouve les deux phrases d'apparence paradoxale.
+
+\video{01:07:39} La différence est que l'événement~2 n'est pas le même. Dans un cas, c'est l'endroit où est Bob quand, dans le temps d'Alice, Alice a vécu une seconde ; dans l'autre, c'est l'endroit où est Alice quand, dans le temps de Bob, Bob a vécu une seconde. Pendant qu'Alice a vécu une seconde, Bob, là où il est, a vécu $1/\gamma$ ; pendant que Bob a vécu une seconde, Alice, là où elle est, a vécu $1/\gamma$ seconde. Ce n'est pas contradictoire, parce que ce ne sont pas les mêmes événements.
+
+\video{01:10:03} Bob a réellement vécu $1/\gamma$ : s'il emportait avec lui des particules de demi-vie $1/\gamma$, il en resterait la moitié. Alice peut toujours définir son propre temps, c'est-à-dire tracer dans l'espace-temps les lignes de sa simultanéité à elle, et se demander où est Bob «~maintenant~». Comme il va à la vitesse $v$, elle sait exactement où il est, et qu'à cet événement il a vécu $1/\gamma$ depuis le début.
+
+\video{01:11:36} Bob a vécu moins parce que, entre l'événement de départ et celui où il se trouve, la durée est pour lui un temps propre, donc la plus courte de toutes. Pour Alice, ce n'en est pas un : c'est une durée entre un événement et un autre, simultané avec sa seconde à elle mais situé ailleurs. Réciproquement, si Bob, ayant vécu $1/\gamma$, se demande combien Alice a vécu, la réponse est $1/\gamma$ de ce qu'il a vécu lui-même, car c'est alors à Alice que les deux événements arrivent.
+
+\video{01:13:09} Il vaut mieux éviter la phrase «~le temps s'écoule moins vite dans l'autre référentiel~», qui ne veut rien dire, ou ne la prononcer que si l'on a compris ce qu'elle recouvre. Le temps s'écoule pour tout le monde au même rythme, celui d'une seconde par seconde : Alice comme Bob mesurent à leur chronomètre une seconde toutes les secondes. Ce que l'on veut dire est qu'entre deux événements séparés de $\Delta t$ pour un observateur, l'intervalle $\Delta t'$ est plus court pour l'autre si c'est son temps propre. Il n'y a donc pas de contradiction à ce que chacun des deux, en mouvement par rapport à l'autre, puisse dire la même chose : ils ne parlent pas de la même chose.
+
+\subsection*{3/ «~Contraction des longueurs~»}
+
+\video{01:15:14} On procède de même avec l'espace, où l'intuition est peut-être moins farouchement ancrée qu'avec le temps. Là encore il faut des guillemets : rien ne se contracte.
+
+\video{01:15:50} La taille d'une table est la distance entre ses deux extrémités. Si la table se déplace par rapport à l'observateur, il ne faut pas prendre une extrémité maintenant et l'autre plus tard : la table a bougé entre-temps et l'on trouverait n'importe quoi, d'autant plus grand que l'on attend longtemps. La longueur d'un corps est la différence d'abscisse entre ses extrémités \emph{au même moment}. Or «~au même moment~» ne veut rien dire : tout le monde n'est pas d'accord sur ce point. La distance dépend donc du référentiel, puisqu'on la mesure entre des événements qui ne sont pas les mêmes.
+
+\video{01:17:20} Dans un référentiel $\R$, un corps occupe à l'instant $t$ l'intervalle entre $x_1$ et $x_2$ et se déplace vers la droite à vitesse constante. Comme c'est un corps solide en translation, tous ses points vont à la même vitesse, et les lignes d'univers de ses constituants sont parallèles ; pour eux, le temps s'écoule dans cette direction.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \def\b{0.45}
+  \foreach \s in {0.2,0.4,0.6,0.8} \draw[lv,thin] ({1.3+\s*1.25},0)--({1.3+\s*1.25+\b*3.1},3.1);
+  \foreach \k in {0.05,0.9,1.4}
+    \draw[lb] ({1.3+\b*\k},\k)--({1.3+\b*\k+1.25/(1-\b*0.27)},{\k+0.27*1.25/(1-\b*0.27)});
+  \draw[axe] (-1.3,0)--(4.6,0) node[below]{$x$};
+  \draw[axe] (0,-0.4)--(0,3.4) node[left]{$ct$};
+  \draw[lb,thick,->] (0,0)--({0.27*1.7},1.7);
+  \draw[lb,thick,->] (0,0)--(1.05,{0.27*1.05});
+  \draw[lv,very thick,->] (1.3,0)--({1.3+\b*3.3},3.3);
+  \draw[lv,very thick,->] (2.55,0)--({2.55+\b*3.3},3.3);
+  \draw[lo,thick,->] (1.3,0)--({1.3+3},{3*\b}) node[right,black]{$x'$};
+  \draw[lo,ultra thick] (1.3,0)--({1.3+1.25/(1-\b*\b)},{\b*1.25/(1-\b*\b)});
+  \node[lo,fill=white,inner sep=1pt] at (1.97,0.6){$\ell_p$};
+  \draw[lr,ultra thick] (1.3,0)--(2.55,0);
+  \node[lr,below] at (1.925,-0.05){$\ell_{\R}$};
+  \node[below] at (1.3,-0.03){$x_1$}; \node[below] at (2.6,-0.03){$x_2$};
+\end{tikzpicture}
+\caption{Un corps en mouvement dans $\R$ : lignes d'univers de ses constituants (vert), longueur $\ell_{\R}$ dans $\R$ (rouge), longueur propre $\ell_p$ suivant l'axe $x'$ de son référentiel (orange), et longueurs dans un autre référentiel (bleu).}
+\label{fig:tube}
+\end{figure}
+
+\video{01:18:34} La longueur $\ell_{\R}$ du corps dans $\R$ est la distance entre ses deux extrémités à un instant donné de $\R$. Cela est vrai pour tout référentiel : dans le référentiel «~bleu~», il faut prendre une extrémité, puis l'autre au même instant de ce référentiel, et l'on trouve une longueur différente. La distance est mesurée suivant une direction d'espace propre à chaque référentiel et, de plus, entre deux événements qui ne sont pas la même paire d'événements.
+
+\video{01:21:02} Comme pour le temps propre, il existe pour un corps un référentiel privilégié, le sien.
+\begin{quote}
+On appelle \emph{longueur propre d'un solide} la distance entre ses extrémités, dans son référentiel propre.
+\end{quote}
+On dit «~solide~» pour être sûr que le corps ne se déforme pas.
+
+\video{01:23:00} La particularité de ce référentiel est que peu importe l'instant auquel on considère chaque extrémité : le corps ne s'y déplace que dans le temps, et $x_2-x_1$ est constant. Sur la figure~\ref{fig:tube}, l'axe $x'$ de ce référentiel est le symétrique de son axe temporel par rapport au cône de lumière, et la longueur propre est la section du tube d'univers du corps par cette direction, qui est celle de son espace.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}
+    \foreach \x in {0.9,1.13,1.36,1.59,1.82,2.05,2.28} \draw[lv] (\x,-0.08)--(\x,2.6);
+    \foreach \y in {0.1,0.35,0.75,1.15,1.6} \draw[lv] (0.9,\y)--(2.28,\y);
+    \draw[axe] (-1,0)--(3.3,0) node[below]{$x$};
+    \draw[axe] (0,-0.6)--(0,3);
+    \node[below] at (0.9,-0.05){$x_1$}; \node[below] at (2.33,-0.05){$x_2$};
+    \node[below,lv] at (1.6,-0.3){$\ell_{\text{propre}}$};
+    \node at (1.1,-1.3){(a)};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \foreach \i in {0,1,2,3,4} \draw[lv,->] ({0.9+0.4*\i-0.45*0.9},-0.9)--({0.9+0.4*\i+0.45*2.7},2.7);
+    \draw[axe] (-1.2,0)--(3.6,0);
+    \draw[axe] (0,-0.9)--(0,3);
+    \draw[lo,ultra thick] (0.9,0)--(2.5,0);
+    \draw[lb,thick,->] (0.9,0)--({0.9+1.6/(1-0.45*0.22)},{0.22*1.6/(1-0.45*0.22)});
+    \draw[lr,thick,->] (0.9,0)--({0.9+1.6/(1+0.45*0.45)},{-0.45*1.6/(1+0.45*0.45)});
+    \node at (1.2,-1.3){(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Le corps dans son référentiel propre : $x_2-x_1$ est le même à tout instant. (b) Le même tube d'univers coupé suivant les directions d'espace de trois référentiels : trois longueurs différentes.}
+\label{fig:coupes}
+\end{figure}
+
+\video{01:24:49} Ce qui est objectif, ce sont les lignes d'univers des constituants du corps, c'est-à-dire le tube d'univers. Chaque référentiel le coupe à sa façon et y lit une longueur différente ; il n'y a aucune raison de trouver la même, puisqu'il ne s'agit pas de la distance entre les mêmes points. Si l'on tient malgré tout à attribuer une longueur d'espace à un objet qui est en fait spatio-temporel, la longueur dans son propre référentiel est au moins définie de façon non ambiguë. Alors que le temps propre est le plus court de tous, la longueur propre est la plus grande de toutes, ce qu'il reste à calculer par la transformation de Lorentz.
+
+\video{01:26:47} Première tentative. Soit un corps allant à la vitesse $v$, de taille $a$ vue de $\R$, c'est-à-dire entre ses deux extrémités prises au même instant de $\R$ : $\Delta x=a$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[axe] (-0.7,0)--(3.2,0) node[below]{$x$};
+  \draw[axe] (0,0)--(0,2.7) node[left]{$ct$};
+  \draw[axe] (0,0)--(1.17,2.6) node[right]{$v$};
+  \draw[semithick] (0.83,-0.6)--(2.27,2.6);
+  \draw[very thick] (0,0)--(1.1,0);
+  \node[below] at (-0.05,-0.03){$0$}; \node[below right] at (1.05,0){$a$};
+\end{tikzpicture}
+\caption{Lignes d'univers des deux extrémités du corps dans $\R$.}
+\label{fig:extremites}
+\end{figure}
+
+\noindent Les lignes d'univers des deux extrémités sont
+\[
+\left\{\begin{aligned} x_1&=vt\\ x_2&=vt+a\end{aligned}\right.
+\qquad\text{et, à } t=0,\quad x_1=0,\ x_2=a .
+\]
+On se demande où sont les extrémités à $t'=0$. Comme $t'=\gamma\left(t-\dfrac{v}{c^2}x\right)$,
+\[
+t'=0 :\qquad t_1=\frac{v}{c^2}\,x_1,\qquad t_2=\frac{v}{c^2}\,x_2 .
+\]
+Avec $x'=\gamma(x-vt)$,
+\[
+\boxed{\begin{aligned} x'_1&=\gamma\,(x_1-vt_1)\\ x'_2&=\gamma\,(x_2-vt_2)\end{aligned}}
+\]
+d'où
+\[
+\begin{aligned}
+\Delta x'=x'_2-x'_1&=\gamma\left[(x_2-vt_2)-(x_1-vt_1)\right]
+=\gamma\,\Delta x-\gamma v\,\Delta t,\qquad \Delta t=\frac{v}{c^2}\,\Delta x,\\
+\Delta x'&=\gamma\left(1-\frac{v^2}{c^2}\right)\Delta x=\frac{\Delta x}{\gamma} .
+\end{aligned}
+\]
+
+\video{01:32:23} Ce résultat donne $\Delta x'$ plus petit que $\Delta x$, alors que la longueur propre doit être la plus grande.\footnote{NdR : la relation $\Delta x'=\Delta x/\gamma$ est exacte pour deux événements simultanés dans $\R'$ ($\Delta t'=0$), mais $\Delta x$ n'y est plus la longueur $a$ du corps dans $\R$, puisque les deux événements ne sont pas simultanés dans $\R$. L'identification de $\Delta x$ avec $a$ est donc fausse ; le professeur reprend le calcul ensuite.} Repris directement sur les différences, à partir de
+\[
+\Delta x'=\gamma\,(\Delta x-v\,\Delta t),\qquad
+\Delta t'=\gamma\left(\Delta t-\frac{v}{c^2}\Delta x\right),
+\]
+le calcul redonne la même chose quand $\Delta t'=0$.
+
+\video{01:35:30} L'erreur vient de ce que le corps bouge dans $\R$ tandis que, dans $\R'$, ses extrémités ne bougent pas :
+\[
+x'_1=\cte=0,\qquad x'_2=\cte=\,?\qquad\text{alors que}\qquad x_1=vt,\quad x_2=a+vt .
+\]
+L'extrémité gauche est notée~1, l'extrémité droite~2. C'est $x$ qui change, et $x'_2$ est justement la longueur propre cherchée. Il vaut donc mieux partir de la longueur propre.
+
+\video{01:38:07} On considère un corps de longueur propre $\ell_p$. Dans son référentiel $\R'$,
+\[
+x'_1=0\quad \forall t',\qquad\qquad x'_2=\ell_p\quad\forall t',
+\]
+de sorte que les événements qui concernent ses deux extrémités sont respectivement
+\[
+\begin{pmatrix}0\\ ct'\end{pmatrix}\qquad\text{et}\qquad\begin{pmatrix}\ell_p\\ ct'\end{pmatrix}.
+\]
+On cherche les événements correspondants dans $\R$, au même instant de $\R$. La transformation est d'abord écrite sous la forme
+\[
+ct=\gamma\,(ct'+vx'),\qquad x=\gamma\,(x'-vt'),
+\]
+ce qui conduit, pour un même $t$, à la condition $ct'_2+v\ell_p=ct'_1$.\footnote{NdR : ces formules sont fausses. La première n'est pas homogène et, dans la seconde, le signe est celui de la transformation directe. Le professeur les corrige ensuite au tableau en $t=\gamma\left(t'+\frac{v}{c^2}x'\right)$ et $x=\gamma(x'+vt')$ ; la condition devient $t'_2+\frac{v}{c^2}\ell_p=t'_1$, après une écriture intermédiaire avec $\frac{v}{c}$ au lieu de $\frac{v}{c^2}$.}
+
+\video{01:42:43} Le point essentiel est que deux événements simultanés dans $\R$ ne sont pas simultanés dans $\R'$. Il faut donc considérer, sur les lignes d'univers des extrémités~1 et~2, des instants $t'$ différents, choisis pour donner le même $t$.
+
+\video{01:43:42} Un étudiant propose de prendre plutôt la longueur propre dans $\R$ :
+\[
+\begin{gathered}
+x_1=0,\qquad x_2=a,\\
+x'_1=\gamma\,(x_1-vt)=-\gamma vt,\qquad x'_2=\gamma\,(a-vt),\\
+\Delta x'=\gamma a=\gamma\,\Delta x .
+\end{gathered}
+\]
+Le choix serait plus simple, mais la difficulté est la même : on a fait la différence entre les deux extrémités dans $\R'$ au même instant de $\R$, alors qu'on les veut au même instant de $\R'$.
+
+\video{01:50:46} On récapitule, avec la longueur propre dans $\R'$ et la transformation de Lorentz inverse
+\[
+\boxed{\begin{aligned} t&=\gamma\left(t'+\frac{v}{c^2}x'\right)\\ x&=\gamma\,(x'+vt')\end{aligned}}
+\qquad\qquad x'_1=0,\quad x'_2=\ell_p .
+\]
+On veut les deux extrémités au même instant $t$ :
+\[
+t_2=t_1\;\Rightarrow\; t'_2+\frac{v}{c^2}\,\ell_p=t'_1 .
+\]
+Or
+\[
+\begin{aligned}
+x_1&=\gamma\,(x'_1+vt'_1)=\gamma vt'_1,\\
+x_2&=\gamma\,(\ell_p+vt'_2),
+\end{aligned}
+\]
+d'où
+\[
+\begin{aligned}
+x_2-x_1&=\gamma\left[\ell_p+v\,(t'_2-t'_1)\right]\\
+&=\gamma\left[\ell_p-\frac{v^2}{c^2}\,\ell_p\right],
+\end{aligned}
+\]
+et cette différence est, par définition, la longueur dans $\R$ :
+\[
+\boxed{\,\ell_{\R}=x_2-x_1=\frac{\ell_p}{\gamma}\,}\qquad\text{CQFD.}
+\]
+
+\video{01:54:27} Dans $\R'$, le corps est embarqué avec sa longueur propre, et $x'_1=0$, $x'_2=\ell_p$ ne changent pas. On regarde les lignes d'univers des deux extrémités au même instant $t$ ; n'ayant pas le même $x'$, elles sont alors à des instants $t'$ différents. En écrivant directement les différences,
+\[
+\Delta t=\gamma\left(\Delta t'+\frac{v}{c^2}\,\Delta x'\right)=0
+\qquad\text{donne}\qquad
+\Delta t'=-\frac{v}{c^2}\,\Delta x',
+\]
+soit $t'_2-t'_1=-\frac{v}{c^2}\,\ell_p$, qu'il n'y a plus qu'à injecter dans $x_2-x_1$. L'erreur de la première tentative était d'imposer $\Delta t'=0$ au lieu de $\Delta t=0$. De façon équivalente, la transformation directe $\Delta t'=\gamma\bigl(\Delta t-\frac{v}{c^2}\Delta x\bigr)$ donne
+\[
+\Delta t=0\;\Rightarrow\;\boxed{\,\Delta t'=-\gamma\,\frac{v}{c^2}\,\Delta x\,}
+\]
+
+\video{01:57:12} Le calcul peut aussi se faire à partir de l'intervalle :
+\[
+\begin{aligned}
+\Delta s^2&=-c^2\underbrace{\Delta t^2}_{=0}+\Delta x^2\\
+&=-c^2\Delta t'^2+\underbrace{\Delta x'^2}_{\ell_p^2},
+\end{aligned}
+\qquad\text{d'où}\qquad
+\boxed{\,\Delta x^2=\Delta x'^2-c^2\Delta t'^2\,}
+\]
+Il faut alors savoir quel $\Delta t'$ correspond à $\Delta t=0$ : c'est celui qui vient d'être obtenu. Le terme à retrancher vaut \douteux{$\gamma^2\beta^2\,\Delta x^2$}, et l'on retrouve le même résultat. Le paradoxe des jumeaux est remis à la séance suivante.
+
+\end{document}

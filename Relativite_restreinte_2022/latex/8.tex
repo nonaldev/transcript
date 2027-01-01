@@ -1,0 +1,839 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/1x-9XBlNc-8?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/1x-9XBlNc-8}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric}
+\newcommand{\R}{\mathcal{R}}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\sh}{sh}
+\DeclareMathOperator{\tgh}{th}
+\DeclareMathOperator{\Argth}{Argth}
+\newcommand{\gal}{\mathrm{gal}}
+\newcommand{\Terre}{\mathrm{Terre}}
+
+\title{Relativité restreinte\\[2pt] \large Séance 8 (2022)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:01:00} On considère un corps en mouvement uniforme à la vitesse $v$. Chaque élément de ce corps suit une trajectoire, et l'on représente les lignes d'univers de chacun de ses points, de son extrémité gauche à son extrémité droite (en vert). La longueur du corps dans le référentiel $\R$ est la différence entre les positions des extrémités à un instant donné de $\R$ : c'est la longueur mesurée le long de l'axe $x$. Ce n'est pas la longueur propre. La longueur propre est la longueur du corps dans son propre référentiel, c'est-à-dire la différence entre les coordonnées des points extrêmes à droite et à gauche au même instant de ce référentiel.
+
+Dans le référentiel $\R'$ du corps, l'axe des temps est parallèle aux lignes d'univers, puisque chaque point se déplace seulement dans le temps. L'axe d'espace (en bleu) est l'ensemble des points simultanés avec le point zéro, et ses parallèles sont les lignes de simultanéité de $\R'$. La longueur propre est donc celle du segment bleu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.35]
+  \foreach \s in {0.85,1.65,2.45}
+    \draw[gray!70] ({0.4*\s},\s) -- ++(2.5,1.0);
+  \draw[->] (-0.5,0) -- (4.1,0) node[below] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.4) node[left] {$ct$};
+  \draw[->,cyan!70!blue,thick] (0,0) -- (1.36,3.4);
+  \draw[->,cyan!70!blue] (0,0) -- (3.6,1.44);
+  \draw[green!60!black,thick] (0.07,0) -- (1.35,3.2);
+  \draw[->,green!60!black,thick] (1.2,0) -- (2.48,3.2);
+  \draw[green!60!black,very thick] (0,0) -- (1.2,0);
+  \draw[<->,green!60!black] (0,-0.13) -- (1.2,-0.13);
+  \draw[cyan!70!blue,line width=1.6pt] (0,0) -- (1.429,0.571);
+  \fill[cyan!70!blue] (1.429,0.571) circle (1.3pt);
+  \draw (1.92,1.8) circle (1.6pt);
+\end{tikzpicture}
+\caption*{Lignes d'univers des extrémités du corps (vert), axes de $\R'$ (bleu) et lignes de simultanéité de $\R'$ (gris).}
+\end{figure}
+
+\video{00:02:25} Le lien entre la longueur propre et la longueur mesurée dans $\R$ tient en une ligne. On a
+\[
+x' = \gamma\,(x - vt),
+\qquad\text{donc}\qquad
+\underset{\substack{\downarrow\\ \ell_p}}{\underline{\underline{\Delta x'}}} = \gamma\,(\Delta x - v\,\mathrlap{\mkern5mu\big/}\Delta t).
+\]
+Les instants $t'$ se transforment aussi, mais ils sont inutiles ici. Dans $\R'$, le corps ne bouge pas par rapport à lui-même et la position de ses points reste la même : $\Delta x'$ vaut $\ell_p$ quels que soient les instants $t'$ sous-jacents. La longueur dans $\R$ est, elle, la valeur de $\Delta x$ prise au même instant de $\R$, donc pour $\Delta t = 0$ :
+\[
+\boxed{\Delta x = \frac{\ell_p}{\gamma}}
+\]
+La longueur propre d'un corps est toujours la plus grande : c'est la contraction des longueurs. Le temps propre, au contraire, est le plus court : c'est la dilatation du temps.
+
+\video{00:05:49} Le problème sous-jacent est que la distance d'espace et la distance de temps, prises séparément, n'ont pas grand intérêt. C'est la distance d'espace-temps qui ne comporte aucune ambiguïté.
+
+\video{00:06:11} La dilatation des temps avait été obtenue simplement en calculant des distances dans le diagramme. Partant de l'événement situé à $1$ sur l'axe $ct$, l'événement de l'axe $ct'$ situé au même instant $t$ est à $\dfrac1\gamma$ le long de cet axe. Le segment paraît plus long sur le dessin, mais il est plus court, car la distance est la racine d'une différence de carrés. En se propageant ensuite à $t'$ constant, on retrouve l'axe $ct$ en $\dfrac1{\gamma^2}$, puis à $t$ constant l'axe $ct'$ en $\dfrac1{\gamma^3}$, etc. Dans l'autre sens, on obtient $\gamma$, puis $\gamma^2$, etc.
+
+\video{00:07:22} La même construction vaut pour l'axe des $x$. Partant de $1$ sur l'axe $x$ et allant parallèlement à l'axe $ct'$, on projette orthogonalement sur $x'$ et l'on trouve $\gamma$ : c'est la relation $\ell_p = \gamma\times 1$. En remontant au contraire tout droit, on trouve $\dfrac1\gamma$ sur l'axe $x'$. En continuant, on obtient $\dfrac1{\gamma^2}$, $\dfrac1{\gamma^3}$ d'un côté, $\gamma^2$, $\gamma^3$, $\gamma^4$ de l'autre.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=3]
+  \draw[->] (-0.3,0) -- (2.35,0) node[below] {$x$};
+  \draw[->] (0,-0.15) -- (0,2.05) node[left] {$ct$};
+  \draw[->] (0,0) -- (1.02,2.04) node[right] {$ct'$};
+  \draw[->] (0,0) -- (2.3,1.15) node[right] {$x'$};
+  % axe des temps
+  \draw (0,1.333) -- (0.667,1.333) -- (0,1);
+  \draw[dashed] (0,1) -- (0.5,1) -- (0,0.75) -- (0.375,0.75) -- (0,0.5625);
+  \node[left] at (0,1.333) {$\gamma^2$};
+  \node[left] at (0,1.02) {$1$};
+  \node[left] at (0,0.72) {$\frac{1}{\gamma^2}$};
+  \node[right] at (0.67,1.333) {$\gamma$};
+  \node[right] at (0.5,1.0) {$\frac1\gamma$};
+  \node[right] at (0.39,0.76) {$\frac{1}{\gamma^3}$};
+  % axe d'espace
+  \draw[dashed] (0.75,0) -- (0.75,0.375);
+  \draw[dashed] (0.75,0) -- (1,0.5);
+  \draw[dashed] (1,0) -- (1,0.5);
+  \draw[dashed] (1,0) -- (1.333,0.667);
+  \draw[dashed] (1.333,0) -- (1.333,0.667);
+  \draw[dashed] (1.333,0) -- (1.778,0.889);
+  \draw[dashed] (1.778,0) -- (1.778,0.889);
+  \node[below] at (0.75,0) {$\frac{1}{\gamma^2}$};
+  \node[below] at (1,-0.02) {$1$};
+  \node[below] at (1.333,0) {$\gamma^2$};
+  \node[below] at (1.778,0) {$\gamma^4$};
+  \node[above] at (0.72,0.37) {$\frac{1}{\gamma^3}$};
+  \node[above] at (0.99,0.5) {$\frac1\gamma$};
+  \node[above] at (1.32,0.67) {$\gamma$};
+  \node[above] at (1.76,0.89) {$\gamma^3$};
+\end{tikzpicture}
+\end{figure}
+
+En prenant le même $1$ sur les deux axes, on voit que la figure est symétrique par rapport au cône de lumière : si l'on part de $1$ sur $ct$ ou de $1$ sur $x$, on arrive dans les deux cas à $\dfrac1\gamma$ sur l'axe incliné.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.7]
+  \draw[->] (-0.5,0) -- (2,0);
+  \draw (0,-0.3) -- (0,1.8);
+  \draw[->,green!60!black,thick] (0,0) -- (0.72,1.8);
+  \draw[->,green!60!black,thick] (0,0) -- (1.8,0.72);
+  \draw[green!60!black,very thick] (0,1) -- (0.4,1);
+  \draw[green!60!black] (1,0) -- (1,0.4);
+  \node[left,green!50!black] at (0,1) {$1$};
+  \node[below,green!50!black] at (1,0) {$1$};
+  \node[right] at (0.42,0.93) {$\frac1\gamma$};
+  \node[above] at (0.95,0.4) {$\frac1\gamma$};
+  \draw[dashed] (0.1,0.1) -- (1.5,1.5);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:09:06} La contraction des longueurs a une conséquence sur la densité des matériaux. L'élément de volume
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55,baseline=3mm]
+  \draw (0,0) rectangle (1,1.1);
+  \draw (1,0) -- (1.45,0.3) -- (1.45,1.4) -- (1,1.1);
+  \draw (0,1.1) -- (0.45,1.4) -- (1.45,1.4);
+\end{tikzpicture}
+\qquad $d\tau = dx\,dy\,dz$
+\end{center}
+est modifié d'un facteur $\gamma$ par changement de référentiel, selon celui qui est le référentiel propre. La masse contenue dans une enceinte donnée, elle, est ce qu'elle est. La densité de matière
+\[
+\rho = \frac{dm}{d\tau}
+\]
+dépend donc du référentiel. On verra sans doute plus tard que la densité de matière intervient comme la composante temporelle d'un quadrivecteur.
+
+\video{00:10:38} Il s'agit ici de la densité spatiale, par unité de volume d'espace. Le volume d'espace-temps, lui, ne dépend de rien, et surtout pas du référentiel dans lequel on le regarde.
+
+\section*{CHAP. 4\quad Cinématique relativiste}
+
+\subsection*{I\quad Vitesse et rapidité}
+
+\subsubsection*{1) Transformation de Lorentz et « rotation hyperbolique »}
+
+\video{00:12:56} On revoit la transformation de Lorentz d'un point de vue algébrique et géométrique. Changer de référentiel, c'est changer d'orientation dans l'espace-temps, c'est-à-dire choisir un autre axe temporel. La liberté n'est pas totale : il faut que cet axe soit de genre temps. Mais, dans tout le cône de lumière, n'importe quelle direction convient.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.1]
+  \draw[->] (0,0) -- (2,0);
+  \draw[->] (0,0) -- (0,2);
+  \draw[->,cyan!70!blue,thick] (0,0) -- (0.6,1.85);
+  \draw[->,cyan!70!blue,thick] (0,0) -- (1.85,0.6);
+  \draw[dashed] (0.3,0.3) -- (1.75,1.75);
+\end{tikzpicture}
+\end{figure}
+
+\video{00:13:48} Passer d'un repère à l'autre, c'est en quelque sorte faire une rotation, un peu particulière à cause de la géométrie non euclidienne. Dans un plan euclidien comme le tableau, passer des coordonnées $x, y$ aux coordonnées $x', y'$ en tournant d'un angle $\theta$ se traduit par une loi de transformation bien connue.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.4\textwidth}\centering
+\begin{tikzpicture}[>=stealth,scale=1.35]
+  \draw[->] (0,0) -- (1.9,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.9) node[left] {$y$};
+  \draw[->,cyan!70!blue] (0,0) -- (30:1.9) node[right] {$x'$};
+  \draw[->,cyan!70!blue] (0,0) -- (120:1.9) node[left] {$y'$};
+  \draw[->,thick] (0,0) -- (1,0) node[below] {$\vec\imath$};
+  \draw[->,thick] (0,0) -- (0,1) node[right] {$\vec\jmath$};
+  \draw[->,thick,cyan!70!blue] (0,0) -- (30:1) node[above] {$\vec\imath\,'$};
+  \draw[->,thick,cyan!70!blue] (0,0) -- (120:1) node[left] {$\vec\jmath\,'$};
+  \draw (0.55,0) arc (0:30:0.55);
+  \node at (15:0.75) {$\theta$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.45\textwidth}
+\begin{align*}
+\vec\imath\,' &= \cos\theta\,\vec\imath + \sin\theta\,\vec\jmath\\
+\vec\jmath\,' &= -\sin\theta\,\vec\imath + \cos\theta\,\vec\jmath
+\end{align*}
+\end{minipage}
+\end{figure}
+
+Le changement de coordonnées s'écrit
+\[
+\begin{cases}
+x' = \cos\theta\, x + \sin\theta\, y\\
+y' = -\sin\theta\, x + \cos\theta\, y
+\end{cases}
+\qquad\text{soit}\qquad
+\boxed{\begin{pmatrix} x'\\ y'\end{pmatrix}_{\!\R'}
+= \begin{bmatrix} \cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{bmatrix}
+\begin{pmatrix} x\\ y\end{pmatrix}_{\!\R}}
+\]
+
+\video{00:16:05} Cette matrice est une matrice orthogonale : sa transposée
+\[
+\begin{pmatrix} \cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}
+\]
+est son inverse. Le produit des deux donne en effet l'identité $\begin{bmatrix} 1&0\\0&1\end{bmatrix}$. On le voit aussi en changeant $\theta$ en $-\theta$ : le cosinus ne change pas, le sinus change de signe, et la transposée est la rotation d'angle $-\theta$. Ces matrices conservent le produit scalaire et les normes.
+
+\video{00:17:00} La même chose peut se faire dans l'espace-temps. Avec $\beta = \dfrac vc$, la transformation de Lorentz s'écrit
+\[
+\begin{cases}
+ct' = \gamma\,(ct - \beta x)\\
+x' = \gamma\,(-\beta ct + x)
+\end{cases}
+\qquad
+\begin{pmatrix} ct'\\ x'\end{pmatrix}
+= \begin{bmatrix} \gamma & -\beta\gamma\\ -\beta\gamma & \gamma\end{bmatrix}
+\begin{pmatrix} ct\\ x\end{pmatrix}.
+\]
+C'est encore une transformation linéaire : une matrice multiplie le vecteur des coordonnées $ct, x$.
+
+\video{00:18:29} Cette matrice préserve elle aussi le produit scalaire, non pas euclidien, mais minkowskien. C'est précisément la matrice qui assure la conservation de $ds^2$ :
+\[
+-(ct')^2 + x'^2 + y'^2 + z'^2 = -(ct)^2 + x^2 + y^2 + z^2 .
+\]
+Sur les quatre dimensions, la transformation complète est
+\[
+\begin{pmatrix} ct'\\ x'\\ y'\\ z'\end{pmatrix}
+= \begin{pmatrix} \gamma & -\beta\gamma & 0 & 0\\ -\beta\gamma & \gamma & 0 & 0\\ 0&0&1&0\\ 0&0&0&1\end{pmatrix}
+\begin{pmatrix} ct\\ x\\ y\\ z\end{pmatrix},
+\]
+où la partie $y, z$ est simplement l'identité. Cette matrice préserve le produit scalaire, donc en particulier l'orthogonalité. Et, si l'on préserve l'orthogonalité, on préserve tous les produits scalaires par les identités de polarisation\footnote{NdR : les identités de polarisation expriment le produit scalaire à l'aide des normes. C'est donc la conservation des normes qui entraîne celle de tous les produits scalaires ; la seule conservation de l'orthogonalité ne suffit pas (une homothétie la conserve aussi).}. C'est l'équivalent d'une matrice orthogonale dans cet espace à la géométrie particulière qu'est l'espace-temps.
+
+\video{00:20:17} On pourrait introduire la relativité tout autrement. La géométrie de l'espace-temps a été découverte ici en suivant les intuitions sur l'espace et le temps (homogénéité, isotropie, etc.), ce qui permet de l'établir à partir de propriétés fondamentales. On pourrait aussi poser d'emblée que la géométrie de l'espace-temps est donnée par ce produit scalaire, c'est-à-dire qu'il existe des coordonnées dans lesquelles il prend cette forme, puis chercher les transformations les plus générales qui préservent cette structure. Les deux approches sont valides et équivalentes : on parle de la même réalité physique.
+
+\video{00:21:01} Parmi les transformations qui préservent ce produit scalaire, il y a la précédente, appelée \emph{boost de Lorentz} : il n'y a pas de terme français, et le mot s'emploie même si la vitesse est faible. Il y a aussi les rotations dans l'espace pur. L'ensemble forme le groupe de Lorentz. Si l'on autorise en plus les translations, on obtient le groupe de Poincaré. On peut aussi autoriser le renversement d'un axe, comme dans un miroir : changer $x$ en $-x$ transforme un trièdre direct en un trièdre qui ne l'est plus, mais $ds^2$ reste le même puisqu'il ne contient que $dx^2$.
+
+\video{00:23:05} Les deux transformations se ressemblent : l'une mélange des $x$ et des $y$, l'autre des $x$ et des $t$. Mais la rotation dans l'espace-temps n'est pas tout à fait du même type. Le déterminant de la matrice de rotation vaut $\cos^2\theta + \sin^2\theta$, soit
+\[
+\det R(\theta) = 1,
+\]
+et celui de la matrice du boost vaut $\gamma^2 - \beta^2\gamma^2$, soit
+\[
+\gamma^2(1-\beta^2) = 1
+\qquad\text{car}\qquad \gamma = \frac{1}{\sqrt{1-\frac{v^2}{c^2}}},\quad \beta = \frac vc .
+\]
+
+\video{00:24:01} De la même façon, la transformation inverse, qui ramène au référentiel de départ, s'obtient en changeant $v$ en $-v$. Cela ne change pas $\gamma$ et change le signe de $\beta$ :
+\[
+\begin{pmatrix} ct\\ x\end{pmatrix}
+= \begin{pmatrix} \gamma & \beta\gamma\\ \beta\gamma & \gamma\end{pmatrix}
+\begin{pmatrix} ct'\\ x'\end{pmatrix}.
+\]
+
+\video{00:25:09} Pour comprendre le nom de rotation hyperbolique, on prend d'abord le problème à l'envers dans le plan euclidien. On cherche une transformation
+\[
+\begin{pmatrix} x'\\ y'\end{pmatrix} = \begin{pmatrix} a & b\\ c & d\end{pmatrix}\begin{pmatrix} x\\ y\end{pmatrix}
+\]
+qui préserve le produit scalaire et les normes. Il faut que $x'^2 + y'^2 = x^2 + y^2$, or
+\[
+x'^2 + y'^2 = (ax+by)^2 + (cx+dy)^2
+= \underbrace{(a^2+c^2)}_{=1}x^2 + 2\underbrace{(ab+cd)}_{=0}xy + \underbrace{(b^2+d^2)}_{=1}y^2 .
+\]
+Deux nombres dont la somme des carrés vaut $1$ sont nécessairement le cosinus et le sinus d'un même angle :
+\[
+\exists\,\theta,\quad a = \cos\theta\douteux{'},\quad c = \sin\theta\douteux{'} .
+\]
+Le signe moins de la matrice de rotation correspond simplement au choix de $-\theta$ au lieu de $\theta$.
+
+\video{00:27:34} On pourrait refaire ce raisonnement dans l'espace-temps, en préservant la forme avec le signe moins. Mais la transformation est déjà connue, et l'on y lit directement
+\[
+\boxed{\gamma^2 - \beta^2\gamma^2 = 1}
+\]
+Un carré moins un carré égal à $1$ rappelle la trigonométrie hyperbolique :
+\[
+\forall\varphi,\quad \boxed{\ch^2\varphi - \sh^2\varphi = 1}
+\qquad\text{avec}\qquad
+\ch x = \frac{e^x + e^{-x}}{2},\quad \sh x = \frac{e^x - e^{-x}}{2}.
+\]
+Le cosinus hyperbolique est toujours plus grand que $1$, comme $\gamma$. On peut donc affirmer :
+\[
+\exists\,\varphi,\quad \gamma = \ch\varphi,\quad \beta\gamma = \sh\varphi .
+\]
+
+\video{00:30:18} La transformation de Lorentz est caractérisée par un seul paramètre, la vitesse $v$, dont se déduisent $\beta$ et $\gamma$. On peut changer de paramètre et prendre $\varphi$ au lieu de $v$ :
+\[
+\boxed{\begin{pmatrix} ct'\\ x'\end{pmatrix}
+= \underbrace{\begin{bmatrix} \ch\varphi & -\sh\varphi\\ -\sh\varphi & \ch\varphi\end{bmatrix}}_{\textstyle\Lambda(\varphi)}
+\begin{pmatrix} ct\\ x\end{pmatrix}}
+\]
+
+\video{00:31:09} Cette formule est à comparer à la rotation dans l'espace euclidien. La transformation de Lorentz est, elle, une rotation dans l'espace-temps minkowskien, dite hyperbolique. On pourrait dire que les angles y sont complexes : comme $\cos\theta = \dfrac{e^{i\theta}+e^{-i\theta}}{2}$, prendre $\theta = ix$ donne $\cos(ix) = \ch x$. Il ne faut évidemment pas le voir ainsi, mais formellement le principe est exactement le même. Ce n'est simplement pas la même norme qui est conservée : $x^2 - (ct)^2$ au lieu de $x^2 + y^2$, et c'est une différence de carrés, non une somme, qui vaut $1$. Le déterminant vaut toujours $\ch^2\varphi - \sh^2\varphi = 1$. Mélanger deux composantes d'espace est très familier ; en relativité, on mélange de l'espace et du temps.
+
+\subsubsection*{2) Notion de rapidité}
+
+\video{00:34:27} On rappelle les règles de la trigonométrie hyperbolique
+\[
+\begin{cases}
+\ch(-\varphi) = \ch\varphi\\
+\sh(-\varphi) = -\sh\varphi
+\end{cases}
+\]
+La transformation inverse est donc la transformation avec $-\varphi$, comme elle était, en termes de vitesse, la transformation avec $-v$.
+
+\video{00:35:07} La matrice de Lorentz est notée $\Lambda$, comme Lorentz. On cherche la relation entre le paramètre $\varphi$ et la vitesse $v$ :
+\[
+\begin{cases}
+\ch\varphi = \gamma\\
+\sh\varphi = \beta\gamma
+\end{cases}
+\;\Longrightarrow\;
+\beta = \frac{\sh\varphi}{\ch\varphi} = \tgh\varphi .
+\]
+On a donc
+\[
+v = c\,\tgh\varphi
+\quad\Longleftrightarrow\quad
+\boxed{\varphi = \Argth\frac vc}
+\]
+Par définition, $\varphi$ est la \textbf{rapidité} du référentiel $\R'$ par rapport à $\R$. À chaque vitesse correspond une rapidité.
+
+\video{00:38:54} On représente les fonctions
+\[
+\ch\varphi = \frac{e^{\varphi}+e^{-\varphi}}{2},\qquad
+\sh\varphi = \frac{e^{\varphi}-e^{-\varphi}}{2},\qquad
+\tgh\varphi = \frac{e^{\varphi}-e^{-\varphi}}{e^{\varphi}+e^{-\varphi}} .
+\]
+Dès que $\varphi$ est un peu grand et positif, l'exponentielle décroissante devient négligeable et $\ch\varphi$ se comporte comme l'exponentielle croissante. C'est l'inverse pour $\varphi$ négatif. La fonction $\ch$ est symétrique par changement de $\varphi$ en $-\varphi$, donc de pente nulle en $0$. La fonction $\sh$ est impaire, nulle en $0$ avec une pente $1$, et tend très rapidement vers la même exponentielle que $\ch$ pour $\varphi$ positif, vers moins l'exponentielle pour $\varphi$ négatif. Enfin, $\tgh\varphi$ tend vers $1$ d'un côté et vers $-1$ de l'autre, sans jamais dépasser ces valeurs.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.05]
+  \draw[->] (-4,0) -- (5,0) node[below] {$\varphi$};
+  \draw[->] (0,-2.6) -- (0,4.2);
+  \draw[dashed,gray] (-4,1) -- (5,1);
+  \draw[dashed,gray] (-4,-1) -- (5,-1);
+  \draw (-0.08,1) -- (0.08,1);
+  \draw (-0.08,-1) -- (0.08,-1) node[below right] {$-1$};
+  \draw[red!70!pink,thick,domain=-2:2,samples=60,smooth] plot (\x,{cosh(\x)});
+  \draw[green!60!black,thick,domain=-1.6:2.05,samples=60,smooth] plot (\x,{sinh(\x)});
+  \draw[cyan!70!blue,thick,domain=-4:4.7,samples=80,smooth] plot (\x,{tanh(\x)});
+  \node[left,red!70!pink] at (-1.75,2.8) {$\ch\varphi = \gamma$};
+  \node[right,green!50!black] at (0.45,-0.45) {$\sh\varphi = \frac vc\gamma$};
+  \node[above,cyan!60!blue] at (4,1) {$\tgh\varphi$};
+\end{tikzpicture}
+\end{figure}
+
+\video{00:41:49} Comme $\tgh\varphi$ n'est autre que $\beta = \dfrac vc$, on retrouve que la vitesse est toujours plus petite que celle de la lumière. Dès que $\varphi$ est un peu grand, la vitesse est pratiquement la vitesse de la lumière. La vitesse $v$, du référentiel ou de n'importe quel corps, plafonne à $c$, mais la rapidité n'est pas limitée : quand $v$ s'approche de $c$, $\varphi$ tend vers l'infini (ou moins l'infini, par valeurs négatives).
+
+\video{00:42:35} La rapidité en fonction de la vitesse est la courbe réciproque, avec les asymptotes $\dfrac vc = 1$ et $\dfrac vc = -1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.25]
+  \draw[->] (-2,0) -- (2.8,0) node[below] {$\dfrac vc$};
+  \draw[->] (0,-2.5) -- (0,2.6) node[above] {$\varphi = \Argth\dfrac vc \textcolor{red!70!pink}{{}\equiv\text{rapidité}}$};
+  \draw[dashed,gray] (1,-0.1) -- (1,2.5);
+  \draw[dashed,gray] (-1,0.1) -- (-1,-2.5);
+  \draw (1,0.08) -- (1,-0.08) node[below] {$1$};
+  \draw (-1,0.08) -- (-1,-0.08) node[below left] {$-1$};
+  \node[below right] at (0,0) {$0$};
+  \draw[red!70!pink,thick,domain=-2.4:2.4,samples=80,smooth] plot ({tanh(\x)},\x);
+  \node[red!70!pink] at (2.6,-0.75) {vitesse};
+\end{tikzpicture}
+\end{figure}
+
+Quand on dit qu'on ne peut pas aller plus vite que la lumière, c'est bien la vitesse qui est limitée. Mais une notion sous-jacente, qui représente l'intensité de la translation d'un référentiel par rapport à un autre, peut très bien aller jusqu'à l'infini.
+
+\video{00:44:24} Tant que $\dfrac vc$ est petit devant $1$, la courbe est de pente $1$. On a $\gamma \simeq 1$, $\sh\varphi = \beta\gamma \simeq \beta$, et la rapidité se confond avec la vitesse : $\varphi \simeq \beta$. Dès que la vitesse devient comparable à celle de la lumière, les effets relativistes se manifestent. Le facteur de Lorentz
+\[
+\boxed{\gamma = \frac{1}{\sqrt{1-\dfrac{v^2}{c^2}}}}
+\]
+mesure en quelque sorte leur intensité : de combien le temps est dilaté et les longueurs contractées, avec tous les guillemets nécessaires, c'est-à-dire à quel point la relativité modifie la situation classique.
+
+\video{00:46:07} Pour $v \ll c$, on a $\gamma = \left(1-\dfrac{v^2}{c^2}\right)^{-1/2}$, d'où
+\[
+\gamma \sim 1 + \frac12\frac{v^2}{c^2} .
+\]
+Au dixième de la vitesse de la lumière, soit la vitesse colossale de $30\,000$~km par seconde (presque le tour de la Terre à l'équateur en une seconde), on trouve seulement $\gamma = 1{,}005$ : à cinq millièmes près, c'est $1$.
+
+\video{00:47:40} Tracé en fonction de $v$, le facteur $\gamma$ vaut $1$ en $0$ et diverge à l'approche du mur que constitue la vitesse de la lumière.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.1]
+  \draw[->] (-0.5,0) -- (3.2,0) node[below] {$v$};
+  \draw[->] (0,-0.4) -- (0,3.2);
+  \draw (1.5,-0.5) -- (1.5,3.2);
+  \node[below right] at (1.5,0) {$\frac vc$};
+  \draw[thick,domain=0:0.975,samples=100] plot ({1.5*\x},{0.65/sqrt(1-\x*\x)});
+  \draw[thick] (-0.3,0.65) -- (0,0.65);
+\end{tikzpicture}
+\caption*{Facteur de Lorentz $\gamma$ en fonction de $v$\protect\footnotemark.}
+\end{figure}
+\footnotetext{NdR : l'asymptote est étiquetée $\frac vc$ au tableau. L'axe étant gradué en $v$, il faut lire $v=c$ (soit $\frac vc = 1$).}
+
+À la moitié de la vitesse de la lumière, $\gamma = \dfrac{1}{\sqrt{3/4}} = \dfrac{2}{\sqrt3}$, soit un peu plus de $1{,}2$\footnote{NdR : $2/\sqrt3 \simeq 1{,}155$, donc un peu moins de $1{,}2$.} : l'effet commence à jouer sans être monstrueux. À $99\,\%$ de la vitesse de la lumière, $\gamma$ est de l'ordre de $7$, et il peut ensuite monter beaucoup plus haut.
+
+\video{00:48:30} Les particules les plus énergétiques connues dans l'univers, les rayons cosmiques d'ultra-haute énergie, ont un facteur de Lorentz
+\[
+\gamma \sim 10^{11},
+\]
+en tout cas supérieur à $10^{10}$. Entre deux événements séparés, dans le référentiel de la particule, par une seconde de son temps propre, il s'écoule dans le nôtre $100$ milliards de secondes, soit $3500$ ans\footnote{NdR : $10^{11}$ s représentent environ $3200$ ans.}. Il vaut mieux éviter de dire « pendant que ». Inversement, une seconde de notre temps propre correspond à $3500$ ans dans le référentiel de la particule.
+
+\video{00:50:01} De telles particules peuvent être des neutrons, dont la durée de vie est de $10$ minutes dans leur référentiel propre. Avec un tel facteur de Lorentz, cela suffit largement pour venir du centre de la galaxie, à $25\,000$ années-lumière, sans aller plus vite que la lumière. Dans le référentiel de la particule, il n'y a pas du tout $25\,000$ années-lumière entre le centre galactique et nous, mais cette distance divisée par $\gamma$, de l'ordre de $2$ secondes-lumière\footnote{NdR : $25\,000$ années-lumière divisées par $10^{11}$ donnent environ $8$ secondes-lumière.}. Dans notre référentiel, le trajet prend bien $25\,000$ ans. La contraction des longueurs et la dilatation des temps sont des façons de parler, puisqu'on compare des intervalles entre des points qui ne sont pas au même endroit, mais un effet réel se trouve derrière.
+
+\video{00:52:30} Si cette théorie était fausse, cela se serait vu : on sait conserver très longtemps des particules dont la durée de vie est très faible. Il y a aussi le fameux problème des muons, dont la durée de vie est de $2$ microsecondes et qui sont produits dans la haute atmosphère. Même à la vitesse de la lumière, ils ne devraient parcourir que $600$ mètres environ ; or on les observe $15$~km plus bas.
+
+\subsection*{II\quad Composition des vitesses}
+
+\subsubsection*{1) Le long d'1 axe}
+
+\video{00:53:59} On considère des vitesses toutes dirigées le long de l'axe $x$. Un référentiel $\R'$ va à la vitesse $v_1$ par rapport à $\R$, dans la direction $x$, qui est aussi la direction $x'$. Un référentiel $\R''$ va à la vitesse $v_2$ par rapport à $\R'$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->] (-0.2,0) -- (1.6,0) node[below] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.5);
+  \node at (-0.7,0.1) {$\R$};
+  \begin{scope}[xshift=3.6cm]
+    \draw[->] (-0.2,0) -- (1.6,0) node[below] {$x$};
+    \draw[->] (0,-0.2) -- (0,1.5);
+    \node at (0.7,-0.45) {$\R'$};
+    \node at (0.7,-1.2) {$v_1 = v_{\R'/\R}$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \draw[->] (-0.2,0) -- (1.9,0) node[below] {$x''$};
+    \draw[->] (0,-0.2) -- (0,1.5) node[right] {$y''$};
+    \node at (0.7,-0.45) {$\R''$};
+    \node at (0.7,-1.25) {$v_2 = \dfrac{\R''}{\R'}$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Les trois référentiels\protect\footnotemark.}
+\end{figure}
+\footnotetext{NdR : la notation abrégée $v_2 = \frac{\R''}{\R'}$ du tableau signifie $v_2 = v_{\R''/\R'}$. L'axe du deuxième repère, noté $x$ au tableau, est l'axe $x'$.}
+
+\video{00:55:11} À quelle vitesse $\R''$ se déplace-t-il par rapport à $\R$ ? En établissant la transformation de Lorentz, on avait trouvé que ce n'est pas $v_1 + v_2$, comme on s'y attend classiquement, mais
+\[
+\boxed{v_3 \equiv \underset{\substack{\downarrow\\ v_1\text{ composé à }v_2}}{v_1 \oplus v_2} = \frac{v_1+v_2}{1+\dfrac{v_1v_2\mathstrut}{c^2}}}
+\]
+La formule est algébrique : si $v_2$ est dirigée dans l'autre sens, il suffit de changer $v_2$ en $-v_2$. Composer $c$ avec n'importe quelle vitesse redonne $c$ : il y a bien une vitesse invariante.
+
+\video{00:56:32} Cette loi se retrouve à partir de la transformation elle-même. Pour passer de $\R$ à $\R'$, puis de $\R'$ à $\R''$, on écrit\footnote{NdR : dans tout ce paragraphe, les composantes notées $x, y$ au tableau sont en réalité $ct, x$ (et de même avec les primes), comme au I.}
+\[
+\begin{pmatrix} x'\\ y'\end{pmatrix}
+= \underbrace{\begin{pmatrix} \gamma_1 & -\beta_1\gamma_1\\ -\beta_1\gamma_1 & \gamma_1\end{pmatrix}}_{\Lambda_1}
+\begin{pmatrix} x\\ y\end{pmatrix},
+\qquad
+\begin{pmatrix} x''\\ y''\end{pmatrix}
+= \underbrace{\begin{pmatrix} \gamma_2 & -\beta_2\gamma_2\\ -\beta_2\gamma_2 & \gamma_2\end{pmatrix}}_{\Lambda_2}
+\begin{pmatrix} x'\\ y'\end{pmatrix}.
+\]
+La transformation complète s'obtient par le produit des matrices, pris dans le bon ordre :
+\[
+\begin{pmatrix} x''\\ y''\end{pmatrix} = \Lambda_2\Lambda_1\begin{pmatrix} x\\ y\end{pmatrix}
+= \begin{bmatrix}
+\gamma_1\gamma_2(1+\beta_1\beta_2) & -\gamma_1\gamma_2(\beta_1+\beta_2)\\
+-\gamma_1\gamma_2(\beta_1+\beta_2) & \gamma_1\gamma_2(1+\beta_1\beta_2)
+\end{bmatrix}
+\begin{pmatrix} x\\ y\end{pmatrix}.
+\]
+
+\video{01:00:07} Le résultat donne l'impression que l'on additionne les $\beta$ et que l'on multiplie les facteurs de Lorentz, mais ce n'est vraiment ni l'un ni l'autre. Il doit avoir la forme d'une transformation de Lorentz :
+\[
+\begin{pmatrix} \gamma_3 & -\beta_3\gamma_3\\ -\beta_3\gamma_3 & \gamma_3\end{pmatrix},
+\qquad
+\gamma_3 = \frac{1}{\sqrt{1-\dfrac{v_3^2}{c^2}}} .
+\]
+Par identification, $\beta_3 = (\beta_1+\beta_2)\,\dfrac{\gamma_1\gamma_2}{\gamma_3}$, ce qui redonne la loi de composition des vitesses, et
+\[
+\gamma_3 = \gamma_1\gamma_2(1+\beta_1\beta_2) .
+\]
+Le facteur de Lorentz de la vitesse composée est le produit des facteurs de Lorentz, multiplié par $1+\beta_1\beta_2$. On peut vérifier, et cela vaut la peine de le faire une fois, qu'on retrouve cette expression en développant $\dfrac{1}{\sqrt{1-v_3^2/c^2}}$. C'est plus difficile à montrer algébriquement de cette façon, mais le produit des matrices garantit le résultat.
+
+\video{01:02:52} On reprend maintenant exactement le même calcul en travaillant en rapidité au lieu de travailler en vitesse. C'est la même transformation de Lorentz, avec un changement de variable\footnote{NdR : dans la troisième formule ci-dessous, le vecteur de droite doit être $\begin{pmatrix} x\\ y\end{pmatrix}$, sans primes, comme dans le calcul précédent.} :
+\[
+\begin{pmatrix} x'\\ y'\end{pmatrix}
+= \begin{bmatrix} \ch\varphi_1 & -\sh\varphi_1\\ -\sh\varphi_1 & \ch\varphi_1\end{bmatrix}
+\begin{pmatrix} x\\ y\end{pmatrix},
+\qquad
+\begin{pmatrix} x''\\ y''\end{pmatrix}
+= \begin{bmatrix} \ch\varphi_2 & -\sh\varphi_2\\ -\sh\varphi_2 & \ch\varphi_2\end{bmatrix}
+\begin{pmatrix} x'\\ y'\end{pmatrix},
+\]
+\[
+\begin{pmatrix} x''\\ y''\end{pmatrix} = \Lambda_2\Lambda_1\begin{pmatrix} x'\\ y'\end{pmatrix}
+\]
+avec
+\[
+\Lambda_2\Lambda_1 = \begin{bmatrix}
+\ch\varphi_1\ch\varphi_2 + \sh\varphi_1\sh\varphi_2 & -(\ch\varphi_2\sh\varphi_1 + \ch\varphi_1\sh\varphi_2)\\
+-(\sh\varphi_1\ch\varphi_2 + \ch\varphi_1\sh\varphi_2) & \sh\varphi_1\sh\varphi_2 + \ch\varphi_1\ch\varphi_2
+\end{bmatrix}.
+\]
+
+\video{01:06:18} La trigonométrie hyperbolique permet de conclure. De même qu'en trigonométrie ordinaire
+\[
+\cos(a+b) = \cos a\cos b - \sin a\sin b,
+\]
+on a
+\[
+\ch(a+b) = \ch a\ch b + \sh a\sh b .
+\]
+On reconnaît donc
+\[
+\Lambda_2\Lambda_1 = \begin{bmatrix}
+\ch(\varphi_1+\varphi_2) & -\sh(\varphi_1+\varphi_2)\\
+-\sh(\varphi_1+\varphi_2) & \ch(\varphi_1+\varphi_2)
+\end{bmatrix}.
+\]
+
+\video{01:07:30} C'est exactement ce qui se passe quand on multiplie des matrices de rotation :
+\[
+\begin{bmatrix} \cos\theta_2 & \sin\theta_2\\ -\sin\theta_2 & \cos\theta_2\end{bmatrix}
+\begin{bmatrix} \cos\theta_1 & \sin\theta_1\\ -\sin\theta_1 & \cos\theta_1\end{bmatrix}
+= \begin{bmatrix} \cos(\overbrace{\theta_1+\theta_2}^{\theta_3}) & \sin(\overbrace{\theta_1+\theta_2}^{\theta_3})\\ -\sin(\theta_1+\theta_2) & \cos(\theta_1+\theta_2)\end{bmatrix}.
+\]
+Le calcul confirme ce que l'on sait déjà : une rotation d'angle $\theta_1$ suivie d'une rotation d'angle $\theta_2$, autour du même axe, est une rotation d'angle $\theta_1+\theta_2$.
+
+\video{01:09:18} De même, un boost de Lorentz de rapidité $\varphi_1$ suivi, dans la même direction, d'un boost de rapidité $\varphi_2$ est un nouveau boost de Lorentz, dont la rapidité est la somme des deux. La composition des vitesses n'est pas additive, mais celle des rapidités, le long du même axe, l'est :
+\[
+\boxed{\varphi_1 \oplus \varphi_2 = \varphi_1 + \varphi_2}
+\]
+
+\video{01:10:20} On a presque envie de dire, même s'il faut s'en méfier, que la bonne caractérisation du passage d'un référentiel à un autre n'est pas la vitesse, mais la rapidité. Celle-ci est additive, et elle n'est pas limitée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.25]
+  \draw[->] (-1.9,0) -- (2.4,0) node[below] {$v$};
+  \draw[->] (0,-1) -- (0,2.5) node[left] {$\varphi$};
+  \draw (1.4,-0.1) -- (1.4,2.5);
+  \draw (-1.4,0.25) -- (-1.4,-2.4);
+  \node[below] at (1.4,-0.1) {$c$};
+  \node[below left] at (-1.4,0) {$c$};
+  \draw[thick,domain=-2.35:2.35,samples=80,smooth] plot ({1.4*tanh(\x)},\x);
+  \node at (-0.5,-1.7) {$\gamma$};
+\end{tikzpicture}
+\caption*{Rapidité $\varphi$ en fonction de $v$\protect\footnotemark.}
+\end{figure}
+\footnotetext{NdR : au tableau, l'asymptote de gauche est étiquetée $c$ ; il faut lire $-c$.}
+
+Quand $v$ tend vers $c$, $\varphi$ tend vers l'infini. À la question « pourquoi ne peut-on pas aller plus vite que la lumière ? », on peut répondre : comment avoir une rapidité plus grande que l'infini ? La vitesse de la lumière est une rapidité infinie. Le facteur de Lorentz $\gamma$ le montre aussi, puisqu'il tend également vers l'infini quand $v$ tend vers $c$.
+
+\video{01:12:03} Il ne faut pas pour autant cesser de parler de vitesse : c'est une bonne notion dans le cadre où elle est employée, au sein d'un référentiel. Mais, d'un référentiel à un autre, la rapidité capture sans doute quelque chose de plus intéressant. Changer de référentiel, c'est faire une rotation hyperbolique dans l'espace-temps, avec un angle hyperbolique : l'axe temporel tourne et l'axe d'espace suit, en se rapprochant de lui sur le dessin au lieu de tourner avec lui, ce qui vient seulement de la représentation sur un plan. Et combiner des changements de référentiel, c'est combiner des rotations : selon un même axe, les angles hyperboliques s'ajoutent.
+
+\section*{Ex. 2\quad Tir en mouvement}
+
+\video{01:15:14} Un vaisseau spatial s'élance à travers la galaxie en suivant une trajectoire rectiligne qu'il parcourt à la vitesse constante $v_1$, mesurée dans le référentiel galactique considéré comme galiléen. Il est poursuivi par un autre vaisseau empruntant la même trajectoire, mais à une vitesse maximale $v_2$, dans ce même référentiel, inférieure à $v_1$. Le vaisseau poursuivant doit pourtant stopper coûte que coûte la progression du premier. La commandante décide alors d'envoyer en direction du premier vaisseau une salve de projectiles. Quelle doit être la vitesse minimale de ces projectiles, par rapport au vaisseau qui les tire, pour que le premier vaisseau soit atteint ?
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,rotate=32]
+  \draw[|-|] (0,1) -- (3.9,1) node[midway,above left] {$D_{\gal}$};
+  % vaisseau 2
+  \draw[very thick] (0,0.45) -- (0,-0.95);
+  \fill (0,0) circle (2pt);
+  \draw (-0.2,-0.6) circle (2.5pt);
+  \draw (0,-1.05) circle (2.5pt);
+  \draw[->,thick] (0,0) -- (1.2,0) node[midway,above left] {$\vec v_2$};
+  \draw[->,thick,red!70!pink] (0,-0.28) -- (0.95,-0.28) node[below right] {$\vec v_P$};
+  % vaisseau 1
+  \fill (3.9,0) circle (2pt);
+  \draw[->,thick] (3.9,0) -- (6.1,0) node[midway,above left] {$\vec v_1$};
+\end{tikzpicture}
+\end{figure}
+
+La vitesse des projectiles, notée $v_P$, est donnée par rapport au vaisseau qui tire : c'est par rapport à lui-même qu'il a une certaine capacité de tir.
+
+\video{01:17:17} Dans le cas classique, il suffirait que $v_2 + v_P$ soit plus grand que $v_1$, donc de tirer à une vitesse au moins égale à la différence $v_1 - v_2$. Ici, le problème est relativiste et il faut composer les vitesses. Il y a plusieurs façons de faire, qui donnent évidemment le même résultat.
+
+\video{01:17:55} \textbf{1\textsuperscript{ère} méthode, dans $\R_{\gal}$.} La vitesse des projectiles par rapport à la galaxie doit être plus grande que celle du vaisseau 1 :
+\[
+\underset{\substack{\downarrow\\ P/\R_2}}{v_P} \oplus \underset{\substack{\downarrow\\ \R_2/\gal}}{v_2}
+\;>\; \underset{\substack{\downarrow\\ /\gal}}{v_1}
+\]
+c'est-à-dire
+\[
+\frac{v_P+v_2}{1+\dfrac{v_Pv_2\mathstrut}{c^2}} > v_1,
+\qquad
+v_P + v_2 > v_1 + \frac{v_1v_2v_P}{c^2},
+\qquad
+v_P\left(1-\frac{v_1v_2}{c^2}\right) > v_1 - v_2 .
+\]
+
+\video{01:18:53} \textbf{2\textsuperscript{e} méthode, dans $\R_2$.} On se demande à quelle vitesse va le vaisseau 1 par rapport au vaisseau 2 : c'est au moins à cette vitesse qu'il faut tirer. Cette vitesse est celle de 1 par rapport à la galaxie, composée avec celle de la galaxie par rapport à 2, qui vaut $-v_2$ :
+\[
+v_P > v_{1/2} = v_{1/\gal} \oplus v_{\gal/2},
+\qquad\text{soit}\qquad
+\boxed{v_P > \frac{v_1-v_2}{1-\dfrac{v_1v_2\mathstrut}{c^2}}}
+\]
+C'est bien le même résultat que par la première méthode, obtenu plus directement. On pourrait aussi se placer dans $\R_1$ : ce serait plus compliqué, mais cela marcherait aussi.
+
+\video{01:23:31} De façon générale, pour $\R''$ en mouvement par rapport à $\R'$, lui-même en mouvement par rapport à $\R$, le long du même axe ($\R''\,/\,\R'\,/\,\R$),
+\[
+\boxed{v_{\R''/\R} = v_{\R''/\R'} \oplus v_{\R'/\R}}
+= \frac{v_{\R''/\R'} + v_{\R'/\R}}{1 + \douteux{v_{\R''/\R'}}\,v_{\R'/\R}/c^2}
+\]
+On peut y penser comme à une multiplication de fractions. Il n'y a pas de restriction sur les référentiels, pourvu qu'ils soient galiléens, en translation rectiligne uniforme suivant le même axe. Mais il faut passer par un même intermédiaire : composer la vitesse de $\R''$ par rapport à $\R'$ avec celle d'un troisième référentiel par rapport à un autre que $\R'$ ne représente rien. Le plus important est de bien poser le problème et de ne pas changer de référentiel en cours de route.
+
+\video{01:26:09} On peut enrichir l'exercice : au bout de combien de temps les projectiles atteignent-ils le premier vaisseau ? Il faut préciser dans quel référentiel on mesure ce temps, et dans quel référentiel est donnée la distance. On suppose qu'au moment du tir, la distance entre les deux vaisseaux, mesurée dans le référentiel galactique, est $D_{\gal}$.
+
+\video{01:28:16} On pourrait être tenté de se placer dans $\R_2$, où l'on connaît la vitesse des projectiles, et d'écrire que le temps cherché est la distance entre les deux vaisseaux dans $\R_2$ divisée par cette vitesse :
+\[
+\boxed{\Delta t_2 = \frac{D_{\R_2}}{v_{P/\R_2}}}
+\]
+Mais ce temps est celui que mettent les projectiles pour arriver là où se trouvait le vaisseau 1 au moment du tir, et celui-ci aura bougé entre-temps\footnote{NdR : cette formule ne répond donc pas à la question, comme le professeur le relève lui-même (\vlien{01:31:24}).}. On sait d'ailleurs d'avance que la limite trouvée pour $v_P$ doit se manifester d'une façon ou d'une autre dans la réponse : si $v_P$ est trop petite, les projectiles ne rattrapent jamais le vaisseau.
+
+\video{01:28:53} Ce qui reste vrai en relativité est que, dans un référentiel donné, un corps se déplaçant à la vitesse $v$ parcourt une distance
+\[
+\Delta x_{/\R} = v\,\Delta t_{/\R}
+\]
+pendant $\Delta t_{/\R}$. C'est la définition de la vitesse : la distance d'un référentiel parcourue par unité de temps du même référentiel. En ce sens, la vitesse reste une notion pertinente.
+
+\video{01:31:57} Le plus simple est de se placer dans $\R_{\gal}$. Il est préférable de faire entièrement le raisonnement avant de se lancer dans les calculs, car il est très facile de se perdre dans les référentiels. L'événement de référence est le lancement : toutes les positions sont prises, dans le référentiel galactique, par rapport à l'endroit où se trouve le vaisseau 2 au moment du tir.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node (R) at (0,0) {\underline{dans $\R_{\gal}$}};
+  \node[draw,ellipse] (v1) at (3,1.1) {$v_{1/\gal}$};
+  \node[draw,ellipse] (vp) at (3,-1.1) {$v_{P/\gal}$};
+  \node[align=center] (p1) at (6.6,1.1) {position atteinte\\ par \textcircled{\small 1} au bout\\ de $\Delta t_{\gal}$};
+  \node[align=center] (pp) at (6.6,-1.1) {distance parcourue\\ par les proj. dans\\ $\R_{\gal}$ pendant $\Delta t_{\gal}$};
+  \node[draw,rounded corners] (b) at (6.6,2.9) {$D_{\gal} + v_{1/\gal}\,\Delta t_{\gal}$};
+  \node[right] at (8.4,2.9) {$= v_{P/\gal}\,\Delta t_{\gal}$};
+  \node[right] at (8.4,-1.1) {$= v_{P/\gal}\,\Delta t_{\gal}$};
+  \draw[->] (R) -- (v1);
+  \draw[->] (R) -- (vp);
+  \draw[->] (v1) -- (p1);
+  \draw[->] (vp) -- (pp);
+  \draw[->] (p1) -- (b);
+\end{tikzpicture}
+\end{figure}
+
+\video{01:34:55} Au moment du lancement, le vaisseau 1 est déjà à la distance $D_{\gal}$ de la référence. Pendant $\Delta t_{\gal}$, il avance de $v_{1/\gal}\,\Delta t_{\gal}$. Les projectiles parcourent quant à eux $v_{P/\gal}\,\Delta t_{\gal}$. La rencontre a lieu quand ces deux positions sont égales, ce qui fournit une équation dont la seule inconnue est $\Delta t_{\gal}$.
+
+\video{01:37:42} La vitesse des projectiles par rapport à la galaxie est donnée par la composition
+\[
+v_{P/\gal} = v_{P/\R_2} \oplus v_{\R_2/\gal} = \frac{v_P+v_2}{1+\dfrac{v_Pv_2\mathstrut}{c^2}} .
+\]
+Il faut garder ici $v_P$ quelconque : avec la vitesse minimale, le temps tendrait vers l'infini. On obtient
+\[
+\boxed{\Delta t_{\gal} = \frac{D_{\gal}}{v_{P/\gal} - v_{1/\gal}}}
+\]
+
+\video{01:40:17} On aurait pu écrire ce résultat directement, puisque le dénominateur est simplement, dans le référentiel galactique, l'écart des deux vitesses. Mais il faut se méfier de l'intuition, et il est plus prudent de vérifier. Toute la difficulté est cachée dans $v_{P/\gal}$. On peut reporter l'expression de cette vitesse dans $\Delta t_{\gal}$ et voir si l'on retrouve la contrainte sur $v_P$ ; tout est posé pour le faire.
+
+\section*{Ex. 3\quad Les muons atmosphériques}
+
+\video{01:42:21} L'interaction des rayons cosmiques avec l'atmosphère terrestre conduit à la production de particules instables nommées muons, dont la durée de vie moyenne vaut environ
+\[
+\tau_0 \simeq 2{,}2~\mu\text{s}.
+\]
+On fait l'approximation suivante, grossière mais représentative : les muons sont tous produits à la même altitude $H = 50$~km, ont une trajectoire verticale vers le bas et ont tous la même vitesse, mesurée dans le référentiel terrestre,
+\[
+v_{\Terre} = 0{,}99998 \times c .
+\]
+Quelle fraction d'entre eux atteint le sol ? Quel résultat obtiendrait-on si les lois classiques, non relativistes, s'appliquaient ?
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw (-0.6,3) -- (3.2,3);
+  \draw (-0.6,0) -- (3.6,0);
+  \foreach \x in {-0.2,0.35,...,3.4} \draw (\x,-0.08) -- ++(-0.2,-0.22);
+  \draw[<->] (-1,0) -- (-1,3) node[midway,left] {$H = 50$ km};
+  \draw[->] (0.6,3) -- (0.6,1.5);
+  \draw (0.6,1.6) -- (0.6,0);
+  \fill[red!60!pink] (0.6,3) circle (2.2pt);
+  \fill[red!60!pink] (0.6,0) circle (2.2pt);
+  \node[right] at (1,1.5) {$v_{\Terre} = 0{,}99998\times c$};
+  \draw[->] (-1.4,4.1) -- (-1.1,3.4);
+  \draw[->] (-0.3,4.3) -- (0,3.5);
+  \draw[->] (1.9,4.3) -- (1.4,3.5);
+  \node at (-1.8,4.1) {RC};
+\end{tikzpicture}
+\caption*{Les rayons cosmiques (RC) interagissent avec les atomes de l'air et produisent des muons.}
+\end{figure}
+
+En réalité, des muons arrivent en biais et les rayons cosmiques ont toutes sortes d'énergies. On pourrait faire le calcul proprement avec tous les angles, sans difficulté ; il s'agit seulement ici de voir l'effet de la relativité.
+
+\video{01:44:57} La durée de vie n'est pas la durée de demi-vie, ce qui épargne un $\log 2$. Par définition,
+\[
+N(t) = N_0\, e^{-\frac t\tau} .
+\]
+C'est une décroissance exponentielle, exactement comme la décroissance radioactive, et la tangente à l'origine coupe l'axe des temps en $\tau$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.1]
+  \draw[->] (-0.4,0) -- (3.6,0) node[below] {$t$};
+  \draw[->] (0,-0.4) -- (0,2.7);
+  \draw[thick,domain=0:3.3,samples=60,smooth] plot (\x,{2*exp(-\x/1.1)});
+  \draw (0,2) -- (1.1,0) node[below] {$\tau$};
+\end{tikzpicture}
+\end{figure}
+
+\video{01:45:57} Il reste à savoir au bout de combien de temps les muons atteignent le sol, et dans quel référentiel ce temps est mesuré. C'est leur temps propre qui détermine s'ils se désintègrent : ce qui compte n'est pas le temps que quelqu'un d'autre a vécu, mais celui qu'ils ont vécu.
+
+\video{01:46:47} On peut raisonner dans le référentiel terrestre. La durée $\tau_0$ est le temps de vie des muons dans leur référentiel. Par dilatation du temps, leur temps de vie dans le référentiel terrestre est
+\[
+\tau_{/\Terre} = \gamma\,\tau_0 .
+\]
+Entre leur création et leur arrivée au sol, il s'écoule dans ce même référentiel, où distance et vitesse sont toutes deux mesurées,
+\[
+\boxed{\Delta t_{\Terre} = \frac{H_{\Terre}}{v_{/\Terre}}}
+\]
+d'où
+\[
+N(t)_{\text{relat}} = N_0\, e^{-\frac{\Delta t_{/\Terre}}{\gamma\tau_0}} = N_0\, e^{-\frac{H}{\gamma v_T\tau_0}},
+\]
+où $v_T$ est la vitesse par rapport à la Terre.
+
+\video{01:50:04} Si les lois classiques s'appliquaient, on aurait la même expression sans le facteur $\gamma$ :
+\[
+N_{\text{class}} = N_0\, e^{-\frac{H}{v_T\tau_0}} .
+\]
+La différence est colossale : dans le cas relativiste, l'exponentielle décroît pendant un temps $\gamma$ fois moins long.
+
+\video{01:51:28} On peut aussi raisonner dans le référentiel du muon. La création et l'arrivée au sol s'y produisent au même point, là où est le muon, alors que ce sont deux points différents dans le référentiel de la Terre. L'intervalle de temps entre ces deux événements est donc un temps propre, toujours le plus court :
+\[
+\Delta t_{\text{muon}} = \frac{H_{\Terre}}{\gamma\, v_{\Terre}} .
+\]
+En le reportant dans la loi de décroissance avec la durée de vie $\tau_0$, on retrouve la même expression. Les deux façons de procéder se valent, à condition de se tenir au référentiel choisi.
+
+\video{01:53:22} \emph{Application numérique.} On calcule d'abord $\gamma$ :
+\begin{align*}
+\frac vc &= 1 - 2\cdot10^{-5}, &
+\left(\frac vc\right)^2 &= 1 - 4\cdot10^{-5}, &
+1-\frac{v^2}{c^2} &= 4\cdot10^{-5},
+\end{align*}
+\[
+\gamma = \frac{1}{\sqrt{4\cdot10^{-5}}} = \frac12\sqrt{10^5} = \frac{\sqrt{10}}{2}\times100 \simeq 150 .
+\]
+L'argument de l'exponentielle est alors, au signe près,
+\[
+\frac{5\cdot10^4}{\underbrace{150\times3\cdot10^8}_{4{,}5\cdot10^{10}}\times\,2{,}2\cdot10^{-6}}
+\simeq \frac{5\cdot10^4}{10^5} \simeq \frac12 .
+\]
+La fraction des muons qui atteignent le sol est donc $e^{-1/2} = \dfrac{1}{\sqrt e}$, de l'ordre de $\dfrac{1}{1{,}6}$ ; à la calculatrice, on trouve $0{,}62$. Cela décroît un peu, mais pas beaucoup.
+
+\video{01:57:13} Dans le cas classique, il faut multiplier l'argument par $150$. On obtient $e^{-75}$, soit environ $2\cdot10^{-33}$ : il ne devrait arriver pratiquement aucun muon au sol, et il y en a plein.
+
+\video{01:59:04} La question d'une arrivée des muons sous un certain angle conduit à un effet intéressant, l'aberration, qui sera étudié plus tard. Les angles spatiaux sont modifiés par changement de référentiel, d'une façon relativiste qui diffère de la façon ordinaire. Soit une source qui émet de la lumière de manière isotrope. Si elle se déplace à une vitesse relativiste, l'essentiel de la lumière est émis vers l'avant, dans un cône d'angle d'ouverture de l'ordre de $\dfrac1\gamma$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth,green!60!black,thick]
+  \draw (0,-1.9) -- (0,1.9);
+  \draw (0,0) -- (2.3,0);
+  \foreach \a in {55,135,205,270,310,0} \draw[->] (0,0) -- (\a:1.3);
+  \fill (0,0) circle (3pt);
+  \draw[->,black] (0.3,1.2) -- (1.7,1.2);
+  \begin{scope}[xshift=4.2cm]
+    \draw (0,0) -- (0,1.9);
+    \draw (0,0) -- (3.6,0);
+    \foreach \a in {-9,-4,4,9} \draw[->] (0,0) -- (\a:2.8);
+    \node[draw,circle,black,thin,inner sep=2pt] at (4.2,0) {$\frac1\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption*{À gauche, source isotrope dans son référentiel ; à droite, la même source en mouvement relativiste.}
+\end{figure}
+
+\video{02:00:26} Si $\gamma$ vaut $100$, cet angle est tout petit ; si $\gamma$ vaut $10\,000$, toute la lumière part vers l'avant et rien ailleurs. Environ la moitié de la lumière se retrouve dans le cône d'ouverture $\dfrac1\gamma$. Une source astrophysique qui vient vers l'observateur paraît ainsi énormément amplifiée. Certains corps astrophysiques émettent deux jets de plasma opposés. Vus par la tranche, ils envoient autant de lumière l'un que l'autre. Mais, si l'ensemble est incliné vers l'observateur et que le plasma est relativiste, le jet qui s'approche est ultra-brillant, tandis que celui qui s'éloigne est quasiment éteint, parfois même invisible.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) ellipse (0.6 and 0.13);
+  \foreach \x in {-0.28,-0.13,0.13,0.28} {
+    \draw (0,0) -- (\x,1.7);
+    \draw (0,0) -- (\x,-1.7);
+  }
+\end{tikzpicture}
+\caption*{Corps astrophysique émettant deux jets opposés.}
+\end{figure}
+
+\video{02:01:44} Ce qui est isotrope dans un référentiel ne l'est donc plus dans un autre. C'est déjà le cas en classique, mais l'effet est ici redoutable. Ce n'est pas seulement un changement de fréquence, comme dans l'effet Doppler, qui s'y ajoute : c'est aussi un changement d'intensité.
+
+\end{document}

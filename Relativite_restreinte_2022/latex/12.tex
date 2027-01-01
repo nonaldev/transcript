@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/RZ4Eli_xSWc?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/RZ4Eli_xSWc}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric,arrows.meta,decorations.pathmorphing,calc}
+% Quadrivecteurs (flèche double au tableau) et référentiels
+\newcommand{\qv}[1]{\mathord{\overset{\scriptscriptstyle\Rightarrow}{#1}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathcal{R}}
+
+\title{Relativité restreinte, 2022 : séance 12}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Dynamique relativiste}
+
+\subsection*{L'espace-temps, entité géométrique}
+
+\video{00:00:55}L'espace et le temps sont mêlés en un espace-temps, qui est une \emph{entité géométrique}. On l'a traité en relativité restreinte pure, c'est-à-dire comme un espace affine associé à un espace vectoriel réel de dimension 4 :
+\[
+\text{esp.-tps}\;\longrightarrow\;\text{entité géométrique}\;\longrightarrow\;\text{esp. affine 4D},\quad \mathbb{R}^4,\ \underline{\text{Minkowski}}.
+\]
+Cet espace vectoriel est muni d'une structure minkowskienne, avec une métrique de Lorentz. À chaque point on associe un vecteur position, qui a une composante temporelle et des composantes spatiales :
+\[
+\qv{r}=(ct,\vec r),\qquad
+\qv{r}\cdot\qv{r}=-(ct)^2+\underbrace{\vec r\cdot\vec r}_{\text{eucl.}}
+\]
+Ce produit scalaire donne lieu à une pseudo-norme : elle peut être négative, nulle ou positive. Il y a donc des quadrivecteurs de genre temps, de genre espace et de genre lumière.
+
+\video{00:03:02}L'idée d'un espace affine dans lequel on peut définir des vecteurs position disparaît en relativité générale : lorsqu'il y a de la gravitation, l'espace-temps est courbe, et il faut le cadre des variétés différentielles. Il reste la structure d'espace vectoriel en chaque point, avec la métrique lorentzienne. S'il n'y a pas de gravitation, ou si l'on peut négliger la courbure de l'espace-temps, on se ramène à la relativité restreinte.
+
+\video{00:05:32}La structure d'espace vectoriel a servi à définir des vecteurs en un point, d'abord le quadrivecteur vitesse. On représente l'espace-temps avec des coordonnées $x$ et $ct$, et des coupes instantanées pour le référentiel qui a ces coordonnées. Ce n'est qu'une lecture du monde : un autre système de coordonnées $(x',ct')$ fournit un autre découpage du même espace-temps, avec ses propres coupes instantanées, dans le temps $t'$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>={Stealth[length=2.4mm]}]
+  \node at (2.3,3.95) {esp.-tps};
+  \foreach \y in {1.25,2.5}{
+    \draw[black!55] (3.9,{\y+.85})--(-.8,{\y+.85})--(-1.5,\y)--(2.6,\y)--cycle;}
+  \draw[->] (-1.5,0)--(3.8,0) node[below] {$x$};
+  \draw[->] (0,-.9)--(0,3.3) node[left] {$ct$};
+  \draw[dashed] (0,0)--(3.5,3.5);
+  \begin{scope}[red!75!black]
+    \foreach \b in {.55,1.35,2.15,2.95}{\draw[thin] (-1.2,{\b-1.2*.33})--(4.3,{\b+4.3*.33});}
+    \draw[->,thick] (0,0)--(2.7,.89) node[right,fill=white,inner sep=1pt,xshift=2pt] {$x'$};
+    \draw[->,thick] (0,0)--(1.02,3.09) node[right,fill=white,inner sep=1pt,xshift=2pt] {$ct'$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{00:06:58}Les composantes des quadrivecteurs ne sont que des projections sur des axes choisis arbitrairement, et le choix d'un référentiel est le choix d'un système d'axes. Un corps a sa quadrivitesse dans l'espace-temps, indépendamment de tout référentiel. Dans un référentiel où il a la vitesse $\vec v$, les coordonnées de sa quadrivitesse sont
+\[
+\qv{v}=(\gamma c,\gamma\vec v)\qquad\text{où}\quad \gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}.
+\]
+
+\subsection*{La quantité de mouvement}
+
+\video{00:07:42}Après la cinématique, on a gardé l'idée que, au sein d'un référentiel galiléen particulier, une certaine fonction de la vitesse (et de la masse) réagit à l'application d'une force. C'est la définition de la force newtonienne au sein d'un référentiel :
+\[
+\boxed{\frac{\dd\vec p}{\dd t}=\vec f}\qquad\text{avec}\quad \vec p=\vec p\,(\vec v,m).
+\]
+La fonction qui permet de sauver la loi newtonienne au sein de chaque référentiel est
+\[
+\boxed{\vec p=\gamma m\vec v}
+\]
+
+\video{00:08:52}Pour l'établir, on s'était placé dans le référentiel coïncident. Un corps suit une ligne d'univers, et il a à chaque instant une certaine quadrivitesse. L'axe qui la prolonge est l'axe temporel $ct'$ du référentiel galiléen coïncident, dans lequel le corps a une vitesse nulle à l'instant considéré. La direction $x'$ est symétrique de $ct'$ par rapport au cône de lumière. Il y a un cône de lumière en chaque point, et pas seulement à l'origine : il sépare le futur, le passé et l'ailleurs de ce point.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.4mm]}]
+  \draw[->] (-1.8,0)--(3.6,0) node[below] {$x$};
+  \draw[->] (0,-.7)--(0,3.7) node[left] {$ct$};
+  \draw[dashed,red!70!black] (0,0)--(2.9,2.9);
+  \draw (0,0) .. controls (.25,.35) and (.5,.6) .. (.45,1) .. controls (.4,1.4) and (.3,1.5) .. (.6,2.3)
+        .. controls (.85,3) and (1.25,3.5) .. (1.3,4.1);
+  \coordinate (M) at (.6,2.3);
+  \draw[dashed] ($(M)+(-1.15,-1.15)$)--($(M)+(1.4,1.4)$);
+  \draw[dashed] ($(M)+(-1.3,1.3)$)--($(M)+(.9,-.9)$);
+  \begin{scope}[blue!70!black]
+    \draw[dashed,->] (M)--++(.8,2.4) node[right] {$ct'$};
+    \draw[dashed,->] (M)--++(2.55,.85) node[right] {$x'$};
+    \draw[->,very thick] (M)--++(.27,.81) node[left,xshift=-1pt] {$\qv{v}$};
+  \end{scope}
+  \fill (M) circle (1.4pt);
+\end{tikzpicture}
+\end{center}
+
+Dans ce référentiel, $v=0$ et $\gamma$ vaut 1 :
+\[
+\text{Ds }\R' :\quad \qv{v}=(c,\vec 0)_{\R'}.
+\]
+C'est ce qui avait fait dire, un peu légèrement, que tous les corps se déplacent à la vitesse $c$ dans la direction de leur temps ; il faut faire attention à cette formulation.
+
+\video{00:11:26}On part de la loi de transformation des vitesses, que l'on dérive :
+\[
+v=\frac{v'+v_0}{1+\frac{v'v_0}{c^2}},\qquad \dd v=\frac{\dd v'}{\gamma^2}\quad\text{si } v'=0.
+\]
+On en déduit
+\[
+\frac{\dd v}{\dd t}=\frac{\dd v}{\dd t'}\times\frac{\dd t'}{\dd t}=\frac{1}{\gamma^3}\underbrace{\frac{\dd v'}{\dd t'}}_{\textstyle\to\,\frac{f_0}{m}}
+\]
+Dans le référentiel coïncident, en effet, la loi de Newton s'applique sans problème relativiste, puisque la vitesse y est nulle : si la particule y est soumise à une force $f_0$, alors $\dd v'/\dd t'$ vaut $f_0/m$. D'où
+\[
+\frac{\dd v}{\dd p}\,\underbrace{\frac{\dd p}{\dd t}}=\frac{1}{\gamma^3}\,\frac{f_0}{m}.
+\]
+
+\video{00:14:27}On suppose maintenant que le corps se fait accélérer par une force constante par rapport à lui-même : la force $f_0$ qu'il ressent est constante. Elle doit être constante aussi dans un autre référentiel. On ne suppose pas que c'est la même force, seulement que, constante dans un référentiel, elle est constante dans l'autre. La force $\dd p/\dd t$ dans $\R$ est donc une constante, et
+\[
+\int\gamma^3\,\dd v=\int K\,\dd p .
+\]
+On intègre, ce qui donne $\gamma m v$ plus une constante ; comme $p$ doit redonner $mv$ quand $v$ tend vers 0, on obtient
+\[
+\boxed{p=\gamma m v}
+\]
+Le calcul est fait à une dimension. L'espace étant isotrope, toutes les directions se valent, et on peut ensuite rajouter les vecteurs.
+
+\video{00:16:33}On a travaillé implicitement dans le cas où la force s'exerce dans la même direction que la vitesse.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]}]
+  \draw[->,thick] (0,0)--(1.5,0) node[midway,below] {$\vec v$} node[right] {$\vec f$};
+  \fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+Dans ce cas très particulier, la composante de la force dans la direction de la vitesse est la même dans tous les référentiels. Pour le voir, on dérive $p$ :
+\begin{align*}
+f=\frac{\dd p}{\dd t}=\frac{\dd}{\dd t}(\gamma m v)
+&=mv\,\frac{\dd\gamma}{\dd t}+m\gamma\,\frac{\dd v}{\dd t}
+\qquad\text{avec}\quad \gamma=\Bigl(1-\frac{v^2}{c^2}\Bigr)^{-1/2}\\
+&=\frac{mv^2}{c^2}\,\frac{\dd v}{\dd t}\Bigl(1-\frac{v^2}{c^2}\Bigr)^{-3/2}+m\gamma\,\frac{\dd v}{\dd t}\\
+&=m\gamma\,\frac{\dd v}{\dd t}\,\underbrace{\Bigl(1+\gamma^2\frac{v^2}{c^2}\Bigr)}_{\mathclap{\textstyle \underbrace{1+\frac{v^2/c^2}{1-v^2/c^2}}_{\textstyle\gamma^2}}}\\
+&=m\gamma^3\,\frac{\dd v}{\dd t}=m\,\frac{\dd v'}{\dd t'}=\underline{f_0}.
+\end{align*}
+
+\video{00:20:35}La force subie dans $\R$ est donc la force subie dans le référentiel coïncident, alors qu'on avait seulement supposé que l'une était constante si l'autre l'était. En physique newtonienne, la force est la même dans tous les référentiels, pour toutes ses composantes. Ici ce n'est vrai que pour la composante dans la direction de la vitesse, et ce n'est pas général.
+
+\subsection*{Le quadrivecteur énergie-impulsion}
+
+\video{00:21:46}La quantité de mouvement $\vec p$ est un vecteur 3D, qui dépend du référentiel : ce n'est pas quelque chose d'absolu. On cherche la grandeur physique sous-jacente, indépendante du référentiel, dont elle est la partie spatiale. Or $\gamma m\vec v$ est la partie spatiale d'un quadrivecteur déjà rencontré, à la masse près : il suffit de prendre $\gamma mc$ comme partie temporelle. On a ainsi un objet de l'espace-temps, dont les composantes se transforment par les transformations de Lorentz lors d'un changement de référentiel, c'est-à-dire d'un changement du système de coordonnées dans l'espace-temps :
+\[
+\boxed{\qv{p}=(\underbrace{\gamma mc}_{\mathclap{\textstyle \frac{E}{c}=\frac{\gamma mc^2}{c}}},\ \gamma m\vec v)}
+\qquad\qquad
+\boxed{\qv{p}=m\qv{v}}
+\]
+On retrouve, au niveau quadrivectoriel, la forme $mv$.
+
+\video{00:23:06}La partie temporelle est l'énergie de la particule, à un facteur $c$ près, pour des raisons d'homogénéité entre la partie temporelle et la partie spatiale. On l'avait vu en calculant le travail de la force appliquée sur le corps :
+\[
+\int\vec f\cdot\underbrace{\vec v\,\dd t}_{\dd\vec r}=(\gamma-1)\,mc^2 .
+\]
+C'est la partie cinétique de l'énergie. L'énergie qui correspond à la partie temporelle est $\gamma mc^2$ ; il y a un $mc^2$ d'écart, qui est constant et invariant. Chaque corps a en effet une masse donnée, indépendante du référentiel. La masse ne peut varier que si le système varie, par exemple si un corps se désintègre en deux corps.
+
+\video{00:25:04}On obtient ainsi la fameuse équation
+\[
+E=mc^2\;\longrightarrow\;
+\begin{tabular}[c]{l}partie temporelle du quadrivecteur $\qv{p}\times c$\\ dans le réf. propre du corps\end{tabular}
+\]
+ou dans le référentiel coïncident, si le corps est accéléré.
+
+\video{00:26:48}Cette partie temporelle dépend du référentiel. Ds 1 réf. qcq, en notant avec un $P$ majuscule le quadrivecteur multiplié par $c$ :
+\begin{align*}
+\qv{P}&=(\underline{E},\ \underline{\vec p\,c}),\\
+\qv{P}&=(\gamma mc^2,\ \gamma m\vec v\,c)\;\longrightarrow\;\text{quadrivecteur énergie-impulsion}.
+\end{align*}
+On appelle en général $\qv{p}$ la quadri-impulsion, ou quadrivecteur impulsion, et $\qv{P}$ le quadrivecteur énergie-impulsion ; l'un est dans les unités de l'impulsion, l'autre dans celles de l'énergie, et il n'y a qu'un facteur constant $c$ d'écart. La formule à retenir est donc
+\[
+\boxed{E=\gamma mc^2}
+\]
+La formule $E=mc^2$ n'est pas fausse, mais elle ne donne que l'énergie indépendante de la vitesse du corps, quand l'énergie cinétique est nulle.
+
+\video{00:29:29}Ce quadrivecteur peut varier quand il y a une force. S'il n'y en a pas, il est constant. La conservation de l'énergie et celle de la quantité de mouvement prennent ainsi la forme de la conservation d'une seule entité :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node[draw,ellipse,inner sep=2pt] at (-.65,.06) {$\qv{P}$};
+  \node at (.1,0) {$=\bigl($};
+  \node (E) at (.65,0) {$E$,};
+  \node (p) at (1.35,0) {$\vec p\,c\bigr)$};
+  \node[right] (t) at (2.9,.75) {inv. transl. ds le tps};
+  \node[right] (s) at (2.9,0) {inv. transl. ds l'esp.};
+  \draw[->] (E.north) -- (t.west);
+  \draw[->] (p.east) -- (s.west);
+\end{tikzpicture}
+\end{center}
+L'énergie se conserve par invariance par translation dans le temps, l'impulsion par invariance par translation dans l'espace, et le quadrivecteur par invariance par translation dans \douteux{l'espace-temps}.
+
+\video{00:30:31}L'énergie d'une part et l'impulsion d'autre part sont des objets physiquement mal définis, sans pertinence très profonde. En galiléen déjà, $\vec p=m\vec v$ et $\frac12 mv^2$ dépendent du référentiel, puisque la vitesse en dépend. Une grandeur qui dépend du référentiel ne peut pas être vraiment fondamentale, à moins que la notion de référentiel n'ait elle-même un sens fondamental. La relativité transforme ces deux choses, qui ont une pertinence au sein d'un référentiel, en une seule qui ne dépend pas du référentiel.
+
+\video{00:31:48}Le quadrivecteur énergie-impulsion est la grandeur physique objective sous-jacente. Un corps a une certaine trajectoire dans l'espace-temps, et à chaque instant il a un certain quadrivecteur $\qv{P}$, qui est ce qu'il est.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.4mm]}]
+  \draw[->] (-1.4,0)--(3.2,0) node[below] {$x$};
+  \draw[->] (0,-.5)--(0,3.2) node[left] {$ct$};
+  \draw[dashed,red!70!black] (0,0)--(2.5,2.5);
+  \draw (0,0) .. controls (.25,.35) and (.55,.6) .. (.45,1.05) .. controls (.36,1.45) and (.3,1.6) .. (.6,2.3)
+        .. controls (.8,2.75) and (1.1,3) .. (1.15,3.4);
+  \draw[->,very thick,blue!70!black] (.45,1.05)--(.17,2.15);
+  \node[blue!70!black,left] at (-.05,1.9) {$\qv{P}$};
+  \fill (.45,1.05) circle (1.4pt);
+\end{tikzpicture}
+\end{center}
+
+Ce qui dépend du référentiel, ce sont ses composantes : dans chaque système d'axes, il y a une énergie et une quantité de mouvement spatiale différentes.
+
+\video{00:33:39}En ce sens, on a aboli la notion de référentiel. La physique newtonienne était contrainte de se placer dans un référentiel ; le référentiel n'est plus maintenant que le choix d'un système de coordonnées. Le temps y était un absolu, et l'espace était relatif, c'est-à-dire dépendant du référentiel. Le temps s'avère dépendre lui aussi du référentiel, mais ce n'est pas que le temps est devenu relatif : c'est que l'espace-temps est devenu absolu, et les autres n'en sont que des composantes.
+
+\video{00:35:01}Ce n'est pas pour autant le dernier mot. En relativité générale, on garde la notion d'un espace-temps qui est ce qu'il est, lieu des événements physiques ; on peut le découper en feuillets temporels, et voir varier la géométrie spatiale associée. On peut aussi imaginer, dans l'esprit de la physique quantique et de façon un peu naïve, des superpositions d'espaces-temps.
+
+\subsection*{Norme du quadrivecteur et corps de masse nulle}
+
+\video{00:36:50}Le quadrivecteur $\qv{P}$ est un absolu, ses composantes sont relatives, et sa norme est ce qu'elle est. Avec l'indice M pour la pseudo-norme minkowskienne, on a d'une part
+\[
+\bigl\|\qv{P}\bigr\|^2_{\mathrm M}=\qv{P}\cdot\qv{P}=-E^2+p^2c^2,\qquad p^2=\|\vec p\|^2=\vec p\cdot\vec p,
+\]
+où $\|\vec p\|$ est la norme euclidienne. D'autre part, $\qv{p}=m\qv{v}$, et la norme au carré de $\qv{v}$ est $-c^2$ :
+\[
+\text{Et}\quad \bigl\|\qv{P}\bigr\|^2_{\mathrm M}=-m^2c^4 .
+\]
+Cette norme au carré est négative : la ligne d'univers d'un tel corps est de genre temps en chaque point, puisqu'il ne peut pas aller plus vite que la lumière. On en tire la relation universelle
+\[
+\boxed{E^2=p^2c^2+m^2c^4}
+\]
+
+\video{00:40:04}Il n'y a pas besoin que $m$ soit strictement positif. Chaque terme est positif ou nul. Le terme $p^2c^2$ est nul dans le référentiel propre de la particule, où $E=mc^2$ ; mais l'autre terme pourrait l'être aussi :
+\[
+\text{si } m=0,\qquad \boxed{E^2=p^2c^2}\;\longrightarrow\;\boxed{E=pc}\qquad\text{où } p=\|\vec p\|.
+\]
+
+\video{00:41:03}Une objection vient aussitôt : par ailleurs
+\[
+\underline{p=\gamma mv},\qquad \gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}},
+\]
+donc si $m=0$, $p=0$ quand même. Sauf si $\gamma$ est infini : de façon informelle, on peut avoir $p$ non nul avec $m$ nul si $v=c$. Un corps de masse nulle se déplace nécessairement à la vitesse de la lumière.
+
+\video{00:42:05}En physique newtonienne, un corps de masse nulle n'a aucune réalité physique. Si $m=0$, la loi $m\,\dd v/\dd t=f$ ne donne jamais rien, et $E=\frac12mv^2$ est nulle : un tel corps n'a pas d'énergie, n'exerce aucune force et n'interagit avec rien. Il en va de même, en relativité, d'un corps de masse nulle qui n'irait pas à la vitesse de la lumière : $\gamma$ serait fini, donc $p=0$ et $E=0$, et il ne pourrait pas échanger de quantité de mouvement.
+
+\video{00:43:25}Si le corps va à la vitesse de la lumière, la formule $p=\gamma mv$ ne veut plus rien dire, et on ne peut plus l'écrire. Dire que « l'infini fois 0 peut faire ce qu'on veut » n'est pas faux, mais ce n'est pas très rigoureux. L'écriture $(\gamma mc,\gamma m\vec v)$ suppose qu'on s'est placé dans un référentiel particulier, où ce sont les composantes du vecteur. Or ce qui existe, c'est le quadrivecteur, et rien n'empêche qu'il soit dirigé le long du cône de lumière.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>={Stealth[length=2.4mm]}]
+  \draw[->] (-1,0)--(4.4,0) node[below] {$x$};
+  \draw[->] (0,-.7)--(0,3.3) node[left] {$ct$};
+  \draw (.85,-.4) .. controls (1.15,.3) and (.65,.7) .. (.85,1.3);
+  \draw[->,thick,blue!70!black] (.85,1.3)--(1.1,2.1) node[midway,left] {$\qv{p}$};
+  \coordinate (A) at (2.5,1.2);
+  \draw[dashed,red!70!black] ($(A)+(-.5,-.5)$)--($(A)+(1.9,1.9)$);
+  \draw[dashed] ($(A)+(1.3,-1.3)$)--($(A)+(-1.1,1.1)$);
+  \begin{scope}[blue!70!black]
+    \draw[->,thick] (A)--++(-.35,.9) node[above] {$\qv{p}$};
+    \draw[->,thick] (A)--++(0,.95) node[above] {$\qv{p}$};
+    \draw[->,thick] (A)--++(.4,.9) node[above] {$\qv{p}$};
+  \end{scope}
+  \draw[->,very thick,red!75!black] (A)--++(.75,.75) node[right,xshift=2pt,yshift=-2pt] {$\qv{p}$};
+  \draw[dotted,thick] ($(A)+(.75,.75)$)--($(A)+(.75,0)$)--(A);
+\end{tikzpicture}
+\end{center}
+
+\video{00:46:08}Il n'y a pas de référentiel propre du photon. On a en effet
+\[
+v\oplus c=c :
+\]
+un corps qui a la vitesse $c$ l'a dans tous les référentiels. Cela n'empêche pas ce quadrivecteur d'avoir des composantes dans le système de coordonnées que l'on veut : ce sont $E$ et $pc$. Ce corps n'est pas nécessairement un photon ; n'importe quoi qui a une masse nulle va à la vitesse de la lumière.
+
+\video{00:47:14}Ce quadrivecteur a une norme nulle,
+\[
+\bigl\|\qv{P}\bigr\|^2=-E^2+p^2c^2=0,
+\]
+mais, en minkowskien, un vecteur de norme nulle n'est pas le vecteur nul : sa composante spatiale et sa composante temporelle sont simplement identiques, ce qui redonne $E=pc$.
+
+\video{00:48:10}On est parti d'un corps qui a une masse, qui peut subir des forces et être accéléré. Ce chemin heuristique a permis de trouver la structure de l'espace-temps, avec la métrique de Lorentz, puis un objet plus profond que ses composantes particulières. Une fois adopté le point de vue de l'espace-temps, où ce n'est qu'un vecteur, on voit que cet objet permet une généralisation à des corps sans masse. Un tel corps ne peut pas être accéléré, puisque $v=c$ quoi qu'il arrive, et il ne peut donc pas non plus subir de force : on n'aurait pas pu y arriver par le chemin suivi. Ce n'est pas une preuve que de tels corps existent, mais la possibilité est ouverte.
+
+\subsection*{Énergie et quantité de mouvement du photon}
+
+\video{00:51:29}Les ondes électromagnétiques sont porteuses d'énergie (le Soleil chauffe) et de quantité de mouvement : une plaque exposée à des photons recule, il y a une pression. La physique quantique n'est pas une conséquence de la relativité. Mais à peu près à la même époque, Einstein reconnaît la réalité des photons, en s'appuyant sur la formule de Planck, introduite pour expliquer le rayonnement du corps noir : on associe à un photon une énergie proportionnelle à sa fréquence, le facteur de proportionnalité étant la constante de Planck. Comme $E=pc$ pour une masse nulle,
+\[
+E=\underbrace{h}_{\mathclap{\text{cte de Planck}}}\nu\;\longrightarrow\; p=\frac{h\nu}{c}=\frac{h}{\lambda}
+\]
+ou encore, avec les grandeurs de l'espace de Fourier, qu'on préfère en général :
+\[
+\boxed{E=\hbar\omega}\qquad\boxed{p=\hbar k},\quad k=\frac{2\pi}{\lambda},
+\]
+et $\omega=2\pi\nu$.
+
+\video{00:53:34}Le lien entre l'énergie et la fréquence se traduit donc par un lien entre la quantité de mouvement et la longueur d'onde. De Broglie se demande alors pourquoi cela ne vaudrait que pour la lumière, et si tous les corps physiques ne pourraient pas être associés eux aussi à une onde. C'est l'idée de sa thèse, qui lui a valu le prix Nobel.
+
+\video{00:55:48}La diffusion Compton montre qu'on peut attribuer aux photons une énergie et une quantité de mouvement, et les traiter comme des objets individuels. Le traitement propre relève de la théorie quantique des champs, mais on peut traiter l'interaction du champ électromagnétique avec la matière par une entité individuelle, le photon, porteuse d'une énergie $h\nu$ et d'une quantité de mouvement $\hbar k$. Un photon ($\gamma$) rencontre un électron, le fait reculer et est diffusé.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},onde/.style={decorate,decoration={snake,amplitude=.7mm,segment length=2.6mm}}]
+  \draw[onde] (-1.5,.9) node[above right] {$\gamma$}--(-.15,.1);
+  \draw[onde] (.45,.25)--(2.1,1.1) node[above] {$\gamma$};
+  \fill (0,0) circle (2pt) node[below right,yshift=2pt,xshift=2pt] {$e^-$};
+  \draw[->] (.05,-.15)--(.6,-1.3) node[right] {$e^-$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{\underline{Compton 1923}}
+
+\video{00:58:06}L'hypothèse du photon remonte à Planck en 1900, mais surtout à Einstein en 1905, avec l'effet photoélectrique. En 1923, Compton étudie la diffusion suivante. Avant, un photon d'énergie $E$, donc de quantité de mouvement $E/c$, arrive sur un électron au repos : on se place dans le référentiel de l'électron. Après, le photon part avec une énergie $E'$ sous un angle $\theta$, et l'électron recule avec un angle $\varphi$ et une vitesse $v'$.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},onde/.style={decorate,decoration={snake,amplitude=.7mm,segment length=2.6mm}}]
+  \begin{scope}[blue!60!black]
+  \draw[onde] (-1.4,0)--(.2,0); \node at (-.8,.6) {photon, $E$};
+  \fill (1.5,0) circle (2pt) node[right] {$e^-$};
+  \draw[->] (1.9,-.3)--(2.3,-.85) node[below right,inner sep=1pt] {$v=0$};
+  \node at (.3,-1) {Avant};
+  \draw (4,1.9)--(4,-1.8);
+  \coordinate (O) at (5.6,0);
+  \draw[onde] (O)--++(50:1.7); \node at (6.9,1.65) {photon \underline{$E'$}};
+  \draw[dashed] (O)--++(2.1,0);
+  \draw[->,very thick] (O)--++(-30:1.5) node[below] {$e^-,\,v'$};
+  \fill (O) circle (1.6pt);
+  \draw[->] ($(O)+(.95,0)$) arc (0:46:.95) node[midway,right] {$\theta$};
+  \draw[->] ($(O)+(1.55,0)$) arc (0:-27:1.55) node[midway,right] {$\varphi$};
+  \node at (6.2,-1.55) {Après};
+  \draw[->] (9,.9)--(9.9,.9) node[right] {$x$};
+  \draw[->] (9,.9)--(9,1.8) node[left] {$y$};
+  \end{scope}
+  \begin{scope}[shift={(7.95,1.95)},rotate=45,red!75!black]
+    \draw[thick] (0,-.13)--(0,.13)--(.28,0)--cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Le petit triangle représente un détecteur, placé dans une direction $\theta$ choisie.
+
+\video{01:00:07}Le système est isolé : le quadrivecteur énergie-impulsion total se conserve. On choisit l'axe $x$ dans la direction du photon incident, et on note les composantes dans l'ordre $t,x,y,z$ :
+\[
+\qv{P}_{\text{Avant}}=\underbrace{(\overset{\downarrow}{E},\ \overset{\substack{p_xc\\ \downarrow}}{E},\ \overset{\substack{p_yc\\ \downarrow}}{0},\ \overset{\substack{p_zc\\ \downarrow}}{0})}_{t\quad x\quad y\quad z}+(m_ec^2,0,0,0).
+\]
+Le quadrivecteur du photon a la même composante sur le temps et sur l'espace, puisque $E=pc$ : c'est un vecteur isotrope, c'est-à-dire de norme nulle, et c'est en cela que la ligne d'univers du photon suit le cône de lumière. Pour l'électron, le quadrivecteur est $(\gamma m_ec^2,\gamma m_e\vec v\,c)$ avec $v=0$. L'égalité $\qv{P}_{\text{Avant}}=\qv{P}_{\text{après}}$ est vraie indépendamment du référentiel ; on se met dans celui de l'électron par commodité.
+
+\video{01:00:55}L'énergie d'un photon peut varier : son quadrivecteur est toujours dirigé le long du cône de lumière, mais il peut être plus ou moins grand. On peut aussi projeter le même quadrivecteur sur un autre système d'axes ; on obtient une autre énergie, une autre quantité de mouvement, et donc une autre fréquence. La fréquence dépend du référentiel.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.4mm]}]
+  \draw[->,black!60] (0,0)--(1.1,3.1);
+  \draw[->,black!60] (0,0)--(3.1,1.1);
+  \draw[dashed,black!60] (0,0)--(2.9,2.9);
+  \coordinate (B) at (2.1,2.1);
+  \pgfmathsetmacro{\k}{2.1/4.2}
+  \draw[black!60] (B)--({1.1*\k},{3.1*\k});
+  \draw[black!60] (B)--({3.1*\k},{1.1*\k});
+  \draw[->,thick,red!75!black] (0,0)--(B) node[right,yshift=-3pt,xshift=2pt] {$\qv{P}_2=(E_2,E_2,0,0)$};
+  \draw[->,line width=1.8pt,red!75!black] (0,0)--(.85,.85);
+  \node[red!75!black,right] at (.75,-.05) {$\qv{P}_1=(E_1,E_1,0,0)$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:04:07}Après, le photon part dans la direction $\theta$. Il y a invariance par rotation autour de l'axe d'arrivée du photon, et on se met donc dans le plan $(x,y)$ du photon diffusé :
+\[
+\qv{P}_{\text{après}}=(E',\,E'\cos\theta,\,E'\sin\theta,\,0)+(\gamma'm_ec^2,\ \gamma'm_ev'_xc,\ \gamma'm_ev'_yc,\ \gamma'm_ev'_zc),
+\]
+où $\gamma'$ est le $\gamma$ de $v'$.
+
+\video{01:06:26}L'égalité des deux quadrivecteurs donne quatre équations, une par composante dans le même référentiel. Avec $E=h\nu$ :
+\begin{align*}
+h\nu+m_ec^2&=h\nu'+\gamma'm_ec^2\\
+h\nu-h\nu'\cos\theta&=\gamma'm_ec\,v'\cos\varphi\\
+-h\nu'\sin\theta&=\gamma'm_ec\,v'\sin\varphi\\
+(\,0&=\gamma'm_ev'_zc\;\longrightarrow\;v'_z=0\,)
+\end{align*}
+Dans la troisième équation, $\sin\varphi$ est négatif, et $v'_y$ aussi. La quatrième est réglée tout de suite.
+
+\video{01:09:31}Il reste :
+
+\begin{itemize}
+\item \underline{4 inconnues} : $\nu'$, $\underset{\text{fixé}}{\underline{\theta}}$, $\underset{\text{ou }\gamma'}{v'}$, $\varphi$ ;
+\item \underline{3 équations}.
+\end{itemize}
+
+\video{01:10:42}On ne peut donc pas résoudre brutalement : il y a un degré de liberté, et le résultat de la collision peut être beaucoup de choses. En revanche, si l'on fixe $\theta$, en plaçant un détecteur dans une certaine direction, tout le reste est déterminé. Il en va de même avec des boules de billard, qui peuvent repartir de plusieurs façons ; là, on peut tout résoudre en 2D si l'on fixe en plus le paramètre d'impact, mais cette notion n'existe pas pour des corps ponctuels.
+
+\video{01:11:59}S'il y avait autant d'équations que d'inconnues, le photon serait forcément diffusé sous un angle déterminé, sur un cône à cause de la symétrie de rotation. L'expérience montre que ce n'est pas le cas. Compton a utilisé une couche métallique avec des électrons libres\footnote{NdR : la cible de l'expérience de Compton (1923) n'était pas métallique, mais en graphite ; ses électrons, faiblement liés devant l'énergie des rayons X, s'y comportent comme des électrons libres.}, suffisamment fine pour que le photon puisse ressortir et diffuser dans différentes directions. Il voit des photons diffusés dans toutes les directions, mais avec, pour chaque $\theta$, une énergie particulière.
+
+\video{01:13:47}Il reste à résoudre le système en fonction de $\theta$. En gros, on élimine $\varphi$ en ajoutant les carrés de la deuxième et de la troisième équation, où $\cos^2+\sin^2$ fait disparaître les angles, et on utilise la première. Le calcul est potentiellement fastidieux mais se fait, et c'est un bon exercice d'application. On trouve
+\[
+\nu-\nu'=\frac{h\nu\nu'}{m_ec^2}\,(1-\cos\theta).\postdisplaypenalty=-10000
+\]
+En divisant à droite et à gauche par $\nu\nu'$ et en multipliant par $c$,
+\[
+\frac{c}{\nu'}-\frac{c}{\nu}=\frac{h}{m_ec}\,(1-\cos\theta),
+\]
+c'est-à-dire directement la différence des longueurs d'onde :
+\[
+\underline{\lambda'-\lambda}=\frac{2h}{m_ec}\,\sin^2\frac\theta2=2\lambda_c\,\sin^2\frac\theta2 .
+\]
+
+\video{01:17:40}On a introduit
+\[
+\boxed{\lambda_c=\frac{h}{m_ec}}\qquad\text{lg d'onde de Compton.}
+\]
+On peut la réécrire
+\[
+m_ec^2=\frac{hc}{\lambda_c}=h\nu_c :
+\]
+c'est la longueur d'onde d'un photon qui aurait pour énergie l'énergie de masse de l'électron.
+
+\video{01:18:50}La différence de longueur d'onde, c'est-à-dire, à un facteur $h$ près, l'énergie perdue par le photon\footnote{NdR : c'est la différence de longueur d'onde qui ne dépend que de $\theta$ et de $\lambda_c$. L'énergie perdue, $h\nu-h\nu'=\frac{h^2\nu\nu'}{m_ec^2}(1-\cos\theta)$, ne lui est pas proportionnelle : elle dépend aussi de la fréquence du photon incident.}, dépend uniquement de l'angle et de cette longueur de Compton, où n'interviennent que des constantes fondamentales.
+
+\video{01:19:23}Quand on fait l'expérience, on trouve exactement la longueur d'onde prédite en fonction de l'angle. Cela donne du crédit à l'hypothèse du photon : on peut effectivement traiter la lumière en termes de grains de masse nulle, porteurs d'une énergie $h\nu$, et la masse nulle intervient à chaque étape du calcul.
+
+\subsection*{Signe de la norme, produit scalaire}
+
+\video{01:21:00}Mettre le signe moins sur le temps est un choix arbitraire, sans importance. Il faut seulement qu'une partie soit positive et l'autre négative, et s'y tenir. Soit un quadrivecteur $\qv{U}=(a,b,c,d)$, où $a$ est la partie temporelle et $(b,c,d)$ la partie spatiale. Sa norme au carré est
+\begin{align*}
+\bigl\|\qv{U}\bigr\|^2=&-a^2+b^2+c^2+d^2\\
+\text{ou, avec l'autre choix,}\quad & \phantom{-}a^2-b^2-c^2-d^2 .
+\end{align*}
+Il est de genre temps si sa norme au carré a le même signe que s'il n'y avait rien sur la partie spatiale : négative avec le premier choix, positive avec le second. Il est de genre espace si elle a le même signe que s'il n'y avait rien sur la partie temporelle. Il est de genre lumière si elle vaut zéro : il y a autant sur la partie spatiale que sur la partie temporelle.
+
+\video{01:22:59}La norme au carré est un invariant : quand on change de référentiel, les composantes ne sont plus les mêmes, mais c'est le même vecteur, et il a la même norme. De même, quels que soient $\qv{U}$ et $\qv{V}$, le produit scalaire
+\[
+\qv{U}\cdot\qv{V}
+\]
+ne dépend pas des coordonnées. Si $\qv{V}$ varie au cours du temps, ce produit dépend du temps, mais il reste invariant par changement de référentiel. C'est l'intérêt des quadrivecteurs.
+
+\subsection*{Le quadrivecteur force}
+
+\video{01:26:23}À partir du vecteur position, on a construit successivement des quadrivecteurs qui ne dépendent pas du référentiel :
+\begin{align*}
+\qv{r}&=(ct,\vec r)\\
+\hookrightarrow\ \qv{v}&=\frac{\dd\qv{r}}{\dd\tau}=\Bigl(c\,\frac{\dd t}{\dd\tau},\ \frac{\dd\vec r}{\dd t}\frac{\dd t}{\dd\tau}\Bigr)=(\gamma c,\gamma\vec v)\\
+\hookrightarrow\ \qv{p}&=m\qv{v}=\Bigl(\frac Ec,\vec p\Bigr)\\
+\qv{P}&=mc\,\qv{v}=(E,\vec p\,c)
+\end{align*}
+Le quadrivecteur $\qv{v}$ est la variation de $\qv{r}$ par rapport au temps propre le long de la trajectoire. Prendre $\qv{p}$ ou $\qv{P}$ dépend seulement des unités que l'on préfère. On peut maintenant écrire la loi de Newton, qui définit le quadrivecteur force :
+\[
+\hookrightarrow\quad\boxed{\frac{\dd\qv{p}}{\dd\tau}=\qv{f}}
+\]
+
+\video{01:28:02}On était parti, au niveau de l'espace, de
+\[
+\underline{\frac{\dd\vec p}{\dd t}=\vec f},
+\]
+qui dépend du référentiel, d'abord parce qu'elle ne concerne qu'un trivecteur, ensuite parce que $\dd t$ n'est pas le même pour tout le monde. L'intuition qu'au sein d'un référentiel la force fait varier la quantité de mouvement a donné l'expression de celle-ci, puis le quadrivecteur. Rien n'empêche alors de promouvoir cette loi en la précédente, puisque la dérivée par rapport au temps propre est indépendante du système de coordonnées.
+
+\video{01:29:14}On relie les composantes de cette quadriforce aux forces newtoniennes au sein de chaque référentiel en dérivant $\qv{p}=(E/c,\vec p)$ composante par composante :
+\begin{align*}
+\frac{\dd\qv{p}}{\dd\tau}&=\Bigl(\frac1c\frac{\dd E}{\dd\tau},\ \frac{\dd\vec p}{\dd\tau}\Bigr)\\
+&=\Bigl(\frac1c\frac{\dd E}{\dd t}\frac{\dd t}{\dd\tau},\ \frac{\dd\vec p}{\dd t}\frac{\dd t}{\dd\tau}\Bigr)\\
+&=\Bigl(\gamma\,\underbrace{\frac{\dd E}{\dd t}}_{\vec f\cdot\vec v}\,\frac1c,\ \gamma\vec f\Bigr).
+\end{align*}
+La force newtonienne est en effet $\dd\vec p/\dd t$, et non $\dd\vec p/\dd\tau$, et $\dd t/\dd\tau=\gamma$ : $\dd t$ est toujours plus grand que le temps propre. Les composantes spatiales de la quadriforce ne sont donc pas la force, mais $\gamma$ fois la force. Quant à $\dd E/\dd t=\vec f\cdot\vec v$, c'est la puissance de la force, et la partie temporelle est $\gamma$ fois cette puissance, divisée par $c$.
+
+\video{01:33:13}Par conséquent, les composantes de la force se transforment, quand on passe d'un référentiel à un autre, d'une façon qui dépend de la composante :
+\begin{align*}
+\qv{f}=\Bigl(\gamma\,\frac{\vec f\cdot\vec v}{c},\ \gamma\vec f\Bigr)
+&=\Bigl(\gamma\,\frac{\vec f\cdot\vec v}{c},\ \gamma f_x,\ \gamma f_y,\ \gamma f_z\Bigr)_{\R}\\
+&=\Bigl(\gamma'\,\frac{\vec f'\cdot\vec v'}{c},\ \gamma'f'_x,\ \gamma'f'_y,\ \gamma'f'_z\Bigr)_{\R'} .
+\end{align*}
+La force peut très bien s'exercer dans une direction qui n'a rien à voir avec la direction de translation entre les deux référentiels.
+
+\video{01:35:13}Pour passer d'un référentiel à l'autre, on applique la transformation de Lorentz, comme pour tous les quadrivecteurs. Si $\R'$ est en translation à la vitesse $v_0$ dans la direction $x$,
+\[
+\begin{pmatrix}\gamma'\frac{\vec f'\cdot\vec v'}{c}\\[2pt] \gamma'f'_x\\[2pt] \gamma'f'_y\\[2pt] \gamma'f'_z\end{pmatrix}
+=\begin{pmatrix}\gamma_0&-\gamma_0\beta_0&0&0\\[2pt] -\gamma_0\beta_0&\gamma_0&0&0\\[2pt] 0&0&1&0\\[2pt] 0&0&0&1\end{pmatrix}
+\begin{pmatrix}\gamma\frac{\vec f\cdot\vec v}{c}\\[2pt] \gamma f_x\\[2pt] \gamma f_y\\[2pt] \gamma f_z\end{pmatrix}.
+\]
+
+\video{01:37:41}La composante $x$, par exemple, s'écrit
+\[
+\gamma'f'_x=-\gamma_0\beta_0\,\gamma\,\frac{\vec f\cdot\vec v}{c}+\gamma_0\gamma f_x .
+\]
+Elle ne se transforme pas comme les composantes $y$ et $z$, ce qui est normal pour une translation dans la direction $x$. En tout cas, on n'a plus du tout
+\[
+\vec f'=\vec f .
+\]
+Si les vitesses sont petites devant celle de la lumière, $\gamma_0$ tend vers 1, la matrice redevient l'identité, $\gamma$ et $\gamma'$ valent 1, et on retrouve cette égalité newtonienne. Dans des cas particuliers, ces transformations permettent de simplifier des calculs.
+
+\subsection*{Transformation des angles}
+
+\video{01:39:28}Comme pour la composition des vitesses, qui est triviale suivant le même axe, il faut faire attention quand on compose sur des axes différents : il y a en quelque sorte une contraction des longueurs dans une direction, mais pas dans les autres. La direction de la vitesse dépend donc du référentiel. C'était déjà le cas en newtonien, mais cela l'est maintenant de façon relativiste.
+
+\video{01:40:16}Plusieurs choses sont associées à cet effet angulaire : l'aberration, par exemple l'aberration des étoiles, et le \emph{beaming} relativiste. Si un corps émet de la lumière isotropiquement dans son référentiel, mais qu'il est en mouvement par rapport à l'observateur, beaucoup de rayons se retrouvent vers l'avant et peu vers l'arrière : il y a une espèce de focalisation de la lumière. C'est simplement de la composition des vitesses, l'une d'elles étant celle de la lumière, à différents angles.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]},blue!60!black]
+  \foreach \a in {0,45,90,135,172,212,255,292}{\draw[->] (0,0)--(\a:1);}
+  \draw[->] (1.3,0)--(3,0);
+  \begin{scope}[shift={(6,0)}]
+    \foreach \a in {90,142,180,212,275}{\draw[->] (0,0)--(\a:1);}
+    \foreach \a in {24,13,0,-13}{\draw[->] (0,0)--(\a:1.35);}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{01:41:43}On oublie d'abord la lumière. Un corps se déplace à la vitesse $\vec v'$ avec un angle $\theta'$ dans un référentiel $\R'$, qui a par rapport à $\R$ la vitesse $v_0$ dans la direction $x$ :
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},blue!60!black]
+  \draw[->] (0,0)--(3,0) node[below] {$x'$};
+  \draw[->] (0,0)--(0,2.1) node[left] {$y'$};
+  \draw[->,very thick] (0,0)--(37:2.1) node[above] {$\vec v'$};
+  \fill (0,0) circle (1.8pt);
+  \draw[->] (1,0) arc (0:35:1) node[midway,right] {$\theta'$};
+  \node[right] at (4,1.1) {$\R'\;\longrightarrow\;\vec v_{\R'/\R}=v_0\,\vec u_x$};
+\end{tikzpicture}
+\end{center}
+Quel est l'angle $\theta$ de cette vitesse avec la direction $x$ dans le référentiel $\R$ ?
+
+\subsubsection*{\underline{Cas classique} :}
+
+\video{01:43:07}En newtonien, on compose simplement les vitesses, $\vec v=\vec v'+\vec v_0$ :
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},blue!60!black,scale=1.2]
+  \draw[->] (-.5,0)--(3.6,0) node[below] {$x$};
+  \draw[->] (0,0)--(0,1.9) node[left] {$y$};
+  \coordinate (A) at (48:1.5);
+  \draw[->,very thick] (0,0)--(A) node[above] {$\vec v'$};
+  \draw[->,very thick] (A)--++(1.5,0) node[midway,above] {$\vec v_0$};
+  \draw[->,thick] (0,0)--($(A)+(1.5,0)$) node[right] {$\vec v$};
+  \draw (.55,0) arc (0:48:.55); \node at (36:.77) {$\theta'$};
+  \draw (1.25,0) arc (0:23.9:1.25) node[midway,right] {$\theta$};
+\end{tikzpicture}
+\end{center}
+On projette sur $x$, puis sur $y$ :
+\[
+\begin{array}{c|c}
+\cdot\,\vec u_x & \cdot\,\vec u_y\\[3pt]
+v\cos\theta=v'\cos\theta'+v_0\quad & \quad v\sin\theta=v'\sin\theta'
+\end{array}
+\]
+d'où la loi de transformation des angles non relativiste
+\[
+\boxed{\tan\theta=\frac{v'\sin\theta'}{v_0+v'\cos\theta'}}
+\]
+
+\subsubsection*{\underline{Cas relat.} :}
+
+\video{01:46:19}C'est pareil, mais avec la transformation relativiste de la composante parallèle et de la composante orthogonale de la vitesse, déjà établie en exercice\footnote{NdR : dans les deux formules qui suivent et dans celle de $\tan\theta$, le $\gamma$ du tableau est le facteur de Lorentz du changement de référentiel, noté $\gamma_0$ ailleurs, et non celui de la vitesse $v$ du corps.} :
+\begin{align*}
+v\cos\theta&=\frac{v'\cos\theta'+v_0}{1+\frac{v_0v'\cos\theta'}{c^2}}\\
+v\sin\theta&=\frac{v'\sin\theta'}{\gamma\,\Bigl(1+\frac{v_0v'\cos\theta'}{c^2}\Bigr)}
+\end{align*}
+La composante orthogonale n'est pas simplement $v'\sin\theta'$, parce que $\vec v=\dd\vec r/\dd t$ et $\vec v'=\dd\vec r'/\dd t'$ : il y a un $\dd t'$ dans l'affaire. On a donc
+\[
+\tan\theta=\frac{v'\sin\theta'}{\gamma\,(v_0+v'\cos\theta')} .
+\]
+
+\video{01:49:36}Si $\gamma$ est grand, $\tan\theta$ est tout petit, donc $\theta$ aussi : tout part vers l'avant. Déjà en classique, ajouter une vitesse vers l'avant diminue l'angle. Ici le résultat est le même que dans le cas classique, mais divisé par $\gamma$, qui peut valoir 10, 100 ou 1000 : l'angle est vraiment écrasé.
+
+\video{01:50:43}Cela valait pour un corps de vitesse $v'$ ; on peut faire de même avec la lumière, en utilisant les quadrivecteurs. Soit un photon émis dans $\R'$ dans la direction faisant un angle $\theta'$ :
+\[
+\qv{P}=(E',\,E'\cos\theta',\,E'\sin\theta',\,0)_{\R'} .
+\]
+Ses composantes dans $\R$ s'obtiennent par la transformation de Lorentz, avec $-v_0$ changé en $v_0$ puisqu'on exprime les composantes sans prime en fonction des primes :
+\[
+\begin{pmatrix}E\\ E\cos\theta\\ E\sin\theta\\ 0\end{pmatrix}
+=\begin{pmatrix}\gamma_0&\gamma_0\beta_0&0&0\\ \gamma_0\beta_0&\gamma_0&0&0\\ 0&0&1&0\\ 0&0&0&1\end{pmatrix}
+\begin{pmatrix}E'\\ E'\cos\theta'\\ E'\sin\theta'\\ 0\end{pmatrix}.
+\]
+
+\video{01:52:58}On obtient
+\begin{align}
+E&=\gamma_0E'(1+\beta_0\cos\theta')\tag{1}\\
+E\cos\theta&=\gamma_0E'(\beta_0+\cos\theta')\tag{2}\\
+E\sin\theta&=E'\sin\theta'\tag{3}
+\end{align}
+et $0=0$ pour la dernière composante.
+
+\video{01:54:24}L'équation (1) est l'effet Doppler : $E'=h\nu'$ dans le référentiel où le photon est émis, et $E=h\nu$ dans l'autre référentiel, où on le reçoit par exemple.
+
+\video{01:54:52}Pour les angles, on divise (2) par (1). Les énergies s'en vont :
+\[
+\frac{(2)}{(1)}\;\longrightarrow\;\boxed{\cos\theta=\frac{\beta_0+\cos\theta'}{1+\beta_0\cos\theta'}}
+\]
+C'est la transformation des angles : un photon émis avec un angle $\theta'$ dans le référentiel de la source se retrouve avec un angle $\theta$ dans le référentiel $\R$, où la source se déplace à la vitesse $v_0$, ici vers la droite ($\beta_0$ positif). La formule marche aussi pour $\beta_0$ négatif.
+
+\pagebreak
+\video{01:56:07}Si $\beta_0$ tend vers 1, $\cos\theta$ tend vers 1 quel que soit $\theta'$, puisqu'on obtient $\frac{1+\cos\theta'}{1+\cos\theta'}$. La seule exception est $\cos\theta'=-1$, pour lequel
+\[
+\frac{\beta_0-1}{1-\beta_0}=-1 :
+\]
+le rayon émis exactement vers l'arrière ne se retourne pas. Dès qu'on s'en écarte un tout petit peu, tout est ramené devant.
+
+\video{01:57:34}On peut se demander où se retrouve la lumière émise dans le demi-plan de droite. Il suffit de regarder sa limite :
+\[
+\text{si }\theta'=\pm\frac\pi2\;\Longrightarrow\;\cos\theta=\beta_0 .
+\]
+Quand $v$ est petit devant $c$, $\beta_0$ tend vers 0 et $\theta$ reste à peu près $\pi/2$ : cela ne change rien.
+
+\video{01:58:34}Si $v\to c$, alors $\beta_0\to1$ et $\theta\to0$. Un développement limité du cosinus donne
+\[
+1-\frac{\theta^2}{2}\simeq\beta_0,
+\]
+et, comme $\beta_0$ tend vers 1, on peut remplacer 2 par $1+\beta_0$ pour faire apparaître $1-\beta_0^2$ :
+\begin{align*}
+\theta^2&=2\,(1-\beta_0)\\
+&\simeq(1+\beta_0)(1-\beta_0)\\
+&\simeq1-\beta_0^2\simeq\frac{1}{\gamma_0^2},
+\end{align*}
+\[
+\boxed{\theta\sim\frac1\gamma}
+\]
+
+\video{02:01:41}Toute la lumière émise d'un côté se retrouve donc concentrée dans un cône de demi-angle $1/\gamma$ :
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \begin{scope}[blue!60!black]
+    \foreach \a in {0,45,90,135,172,212,255,292}{\draw[->] (0,0)--(\a:1);}
+    \draw[->] (1.1,0)--(2.9,0);
+  \end{scope}
+  \draw[very thick,red!75!black] (0,-1.9)--(0,1.9);
+  \draw[red!75!black] (.55,0) arc (0:45:.55); \node[red!75!black] at (22:.85) {$\theta'$};
+  \begin{scope}[shift={(6.3,0)}]
+    \begin{scope}[blue!60!black]
+      \foreach \a in {90,142,212,275}{\draw[->] (0,0)--(\a:1);}
+      \foreach \a in {24,7,-7}{\draw[->] (0,0)--(\a:1.35);}
+    \end{scope}
+    \begin{scope}[red!75!black]
+      \draw[->,very thick] (0,0)--(178:1.7);
+      \draw[very thick] (0,0)--(15:2.1);
+      \draw[very thick] (0,0)--(-15:2.1);
+      \draw (17:2.35) arc (17:-17:2.35);
+      \draw (1.6,0)--(2.75,0) node[right] {$\dfrac{1}{\gamma_0}$};
+      \fill (1.6,0) circle (1.4pt);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{02:02:04}Pour quelqu'un qui traverse une scène à une vitesse très proche de celle de la lumière, les photons émis par un mur situé devant lui sont très fortement décalés vers le bleu (\emph{blue-shiftés}) : leur énergie est grosso modo multipliée par $\gamma_0$, à un facteur géométrique près qui peut faire un facteur 2. Avec un facteur de Lorentz de 100, le photon a une énergie environ 100 fois plus grande. L'effet Doppler peut donc être assez violent.
+
+\video{02:02:58}L'effet angulaire est encore plus intéressant : en gardant les yeux fixés devant soi, on peut voir des objets qui sont derrière. Le photon émis de biais, depuis l'arrière, va à la vitesse de la lumière dans sa propre direction, mais il va moins vite dans la direction du mouvement. On peut donc le rattraper, et on le reçoit par devant. On voit ainsi le monde entier devant soi, sauf ce qui est vraiment juste derrière.
+
+\video{02:04:14}Ce qu'il faut retenir, c'est que les lois de la physique doivent s'écrire d'une façon qui ne dépend pas du référentiel, c'est-à-dire en termes de quadrivecteurs. Dès lors qu'on a des relations entre quadrivecteurs, on sait que la loi ne dépend pas du référentiel.
+
+\end{document}

@@ -34,5 +34,41 @@
   "video_url": "https://www.youtube.com/watch?v=jbgXYUkCj6s",
   "index": 6,
   "upload_date": "20220318"
+ },
+ "7": {
+  "title": "Relativité restreinte, 2022 : séance 7",
+  "video_url": "https://www.youtube.com/watch?v=aA97VNIJPJQ",
+  "index": 7,
+  "upload_date": "20220324"
+ },
+ "8": {
+  "title": "Relativité restreinte, 2022 : séance 8",
+  "video_url": "https://www.youtube.com/watch?v=1x-9XBlNc-8",
+  "index": 8,
+  "upload_date": "20220331"
+ },
+ "9": {
+  "title": "Relativité restreinte, 2022 : séance 9",
+  "video_url": "https://www.youtube.com/watch?v=StTBSPZvbdk",
+  "index": 9,
+  "upload_date": "20220409"
+ },
+ "10": {
+  "title": "Relativité restreinte, 2022 : séance 10",
+  "video_url": "https://www.youtube.com/watch?v=knDBfeS7EcY",
+  "index": 10,
+  "upload_date": "20220414"
+ },
+ "11": {
+  "title": "Relativité restreinte, 2022 : séance 11",
+  "video_url": "https://www.youtube.com/watch?v=F5lO5YnFa8E",
+  "index": 11,
+  "upload_date": "20220423"
+ },
+ "12": {
+  "title": "Relativité restreinte, 2022 : séance 12",
+  "video_url": "https://www.youtube.com/watch?v=RZ4Eli_xSWc",
+  "index": 12,
+  "upload_date": "20220502"
  }
 }

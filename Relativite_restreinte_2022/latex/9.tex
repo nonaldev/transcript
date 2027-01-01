@@ -1,0 +1,667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/StTBSPZvbdk?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/StTBSPZvbdk}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+% --- Ajouts pour les schémas
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\definecolor{cvert}{RGB}{60,140,30}
+\definecolor{cbleu}{RGB}{20,120,175}
+\definecolor{crouge}{RGB}{200,40,80}
+\tikzset{
+  axe/.style={-{Stealth[length=2.2mm]},thick},
+  cone/.style={dashed,gray},
+  lum/.style={crouge,thick},
+  fin/.style={thin},
+  every node/.style={font=\small}
+}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\para}{/\!/}
+
+\title{Relativité restreinte --- Séance 9\\[1mm]\large Composition des vitesses, paradoxe des jumeaux}
+\author{}
+\date{2022}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\video{00:00:17}La séance est consacrée à des exercices, qui complètent le chapitre de cinématique avant l'introduction du quadrivecteur vitesse et de la dynamique relativiste. L'espace-temps de Minkowski est un espace vectoriel de dimension~4 muni d'une pseudo-métrique ; cette structure se transpose aux espaces vectoriels associés à la mécanique (vitesses, forces, quantité de mouvement).
+
+\section*{Ex. 1 : composition des vitesses}
+
+\subsection*{1) Vitesses colinéaires}
+
+\video{00:01:43}Jusqu'ici, seule la composition de vitesses colinéaires, suivant le même axe, a été traitée. Si $\R_1$ se déplace à la vitesse $v$ par rapport à $\R_0$, et $\R_2$ à la vitesse $u$ par rapport à $\R_1$, dans la même direction, la vitesse de $\R_2$ par rapport à $\R_0$ n'est pas la somme des vitesses, mais cette somme divisée par $1+vu/c^2$ (la notation $\oplus$ n'est pas une notation normalisée) :
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\n in {0/0,3.6/1,7.2/2}{
+    \draw[axe] (\x,0)--(\x,1.5) node[right=2pt] {$\R_{\n}$};
+    \draw[axe] (\x,0)--(\x+1.6,0) node[below right] {$x_{\n}$};
+  }
+  \node[below left] at (0,0) {$O$};
+  \node[below left] at (3.6,0) {$O_1$};
+  \draw[axe] (1.0,-.75) to[bend right=18] node[below] {$v$} (3.3,-.75);
+  \draw[axe] (4.6,-.75) to[bend right=18] node[below] {$u$} (6.9,-.75);
+\end{tikzpicture}
+\end{center}
+\[
+  v\oplus u=\frac{v+u}{1+\dfrac{v\,u}{c^2}} .
+\]
+
+\subsection*{2) Vitesse de direction quelconque}
+
+\video{00:03:00}On considère maintenant un corps qui se déplace dans une direction quelconque par rapport à un référentiel lui-même en translation le long de l'axe $x$. Le point de départ est la transformation spéciale de Lorentz, c'est-à-dire le cas où les axes sont bien choisis : la translation entre les deux référentiels se fait suivant $x$ (ou $x'$), et les deux origines coïncident à l'instant~$0$ de chacun des référentiels. En représentation matricielle,
+\[
+  \begin{pmatrix} ct'\\ x'\end{pmatrix}
+  =\begin{pmatrix}\gamma & -\beta\gamma\\ -\beta\gamma & \gamma\end{pmatrix}
+  \begin{pmatrix} ct\\ x\end{pmatrix},
+  \qquad y'=y,\quad z'=z .
+\]
+
+\video{00:05:45}Un corps se déplace à la vitesse
+\[
+  \vec v\,'=\left|\begin{array}{l} v'_x\\ v'_y\\ v'_z\end{array}\right.\quad\text{dans }\R',
+\]
+et $\R'$ est en translation uniforme par rapport à $\R$, à $\vec v=v_0\,\vec u_x$.\footnote{NdR : $\vec v$ désigne ici, au tableau, la vitesse de $\R'$ par rapport à $\R$, notée $\vec v_0$ dans la suite ; partout ailleurs, $\vec v$ est la vitesse du corps par rapport à $\R$.}
+\begin{center}
+\begin{tikzpicture}
+  \draw[axe] (0,0)--(0,1.5) node[right=2pt] {$\R$};
+  \draw[axe] (0,0)--(1.5,0);
+  \begin{scope}[xshift=3.6cm]
+    \draw[axe] (0,0)--(0,1.5) node[right=2pt] {$\R'$};
+    \draw[axe] (0,0)--(2.6,0);
+    \fill (0,0) circle (1.3pt);
+    \draw[axe] (1.3,.55)--(2.2,1.45) node[right] {$\vec v\,'$};
+    \draw[axe] (1.3,.55)--(1.3,1.45) node[above] {$\vec v\,'_y$};
+    \draw[axe] (1.3,.55)--(2.2,.55) node[right] {$\vec v\,'_x$};
+    \fill (0,-.55) circle (1.3pt);
+    \draw[axe] (0,-.55)--(1.2,-.55) node[right] {$v_0\,\vec u_x$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\video{00:06:39}Quelle est la vitesse du corps par rapport à $\R$ ? On cherche $\vec v=d\vec r/dt$, soit
+\[
+  \vec v=\left|\begin{array}{l}\dfrac{dx}{dt}\\[3mm]\dfrac{dy}{dt}\\[3mm]\dfrac{dz}{dt}\end{array}\right. .
+\]
+
+\video{00:07:39}Comme ce sont les vitesses dans $\R'$ qui sont données, on utilise la transformation inverse, obtenue en changeant $v_0$ en $-v_0$ : $\gamma_0$ ne change pas, et $\beta_0$ change de signe.
+\[
+  \left\{\begin{array}{l}
+    ct=\gamma_0\,(ct'+\beta_0x')\\
+    x=\gamma_0\,(x'+\beta_0ct')\\
+    y=y'\\
+    z=z'
+  \end{array}\right.
+  \qquad \beta_0=\frac{v_0}{c} .
+\]
+
+\video{00:08:31}La translation étant uniforme, $\gamma_0$ et $\beta_0$ sont des constantes, et il suffit de différencier :
+\[
+  \left\{\begin{array}{l}
+    c\,dt=\gamma_0\,c\,dt'+\gamma_0\beta_0\,dx'\\
+    dx=\gamma_0\,dx'+\gamma_0\beta_0\,c\,dt'\\
+    dy=dy'\\
+    dz=dz'
+  \end{array}\right.
+\]
+Les composantes de $\vec v$ s'obtiennent en faisant les rapports.
+
+\paragraph{Composante suivant $x$.}
+\video{00:09:20}Dans le rapport $dx/dt$, le facteur $\gamma_0$ est commun au numérateur et au dénominateur, et disparaît. La variable naturelle étant $ct$, il faut multiplier par $c$ pour obtenir une vitesse :
+\[
+  v_x\equiv\frac{dx}{dt}=c\,\frac{dx'+\beta_0\,c\,dt'}{\beta_0\,dx'+c\,dt'} .
+\]
+Or, par définition, $v'_x=\dfrac{dx'}{dt'}$, c'est-à-dire $dx'=v'_x\,dt'$. Avec $\beta_0c=v_0$, $dt'$ se met en facteur et se simplifie :
+\[
+  v_x=c\,\frac{(v'_x+v_0)\,dt'}{\left(\dfrac{v_0}{c}\,v'_x+c\right)dt'} ,
+  \qquad\text{d'où}\qquad
+  \boxed{\,v_x=\frac{v'_x+v_0}{1+\dfrac{v'_xv_0}{c^2}}\,}
+\]
+On retrouve, sans surprise, la loi de composition des vitesses suivant le même axe : même si $\vec v\,'$ n'est pas dans l'axe de la translation, sa composante suivant cet axe se compose comme une vitesse colinéaire.
+
+\paragraph{Composantes orthogonales.}
+\video{00:16:27}On procède de la même façon pour $y$, en divisant $dy$ par $dt$ :
+\[
+  v_y=\frac{dy}{dt}=\frac{dy'}{\gamma_0\,dt'+\gamma_0\dfrac{\beta_0}{c}\,dx'}
+  =\frac{dy'}{\gamma_0\left(1+\dfrac{v_0v'_x}{c^2}\right)dt'}
+  \quad\Longrightarrow\quad
+  \boxed{\,v_y=\frac{v'_y}{\gamma_0\left(1+\dfrac{v'_xv_0}{c^2}\right)}\,}
+\]
+puisque $\beta_0/c=v_0/c^2$, $dx'=v'_x\,dt'$ et $v'_y=dy'/dt'$.
+
+\video{00:18:40}La troisième composante s'écrit à vue. Il y a invariance par rotation autour de l'axe $x$ : les axes $y$ et $z$ peuvent être n'importe quelles directions orthogonales à $x$, et jouent le même rôle.
+\[
+  \boxed{\,v_z=\frac{v'_z}{\gamma_0\left(1+\dfrac{v'_xv_0}{c^2}\right)}\,}
+\]
+
+\subsection*{Comparaison avec Galilée}
+
+\video{00:20:13}Pour voir ce qu'apporte la relativité, on compare les deux lois :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c}
+\underline{Galilée} : & \\[1mm]
+$\begin{array}{l}
+ v_x=v'_x+v_0\\[3mm] v_y=v'_y\\[3mm] v_z=v'_z\\[4mm]
+ \boxed{\vec v=\vec v\,'+\vec v_0}
+\end{array}$
+\quad & \quad
+$\begin{array}{l}
+ v_x=\dfrac{v'_x+v_0}{1+\frac{v'_xv_0}{c^2}}\\[6mm]
+ v_y=\dfrac{v'_y}{\gamma_0\left(1+\frac{v'_xv_0}{c^2}\right)}\\[6mm]
+ v_z=\dfrac{v'_z}{\gamma_0\left(1+\frac{v'_xv_0}{c^2}\right)}
+\end{array}$
+\end{tabular}
+\end{center}
+Chez Galilée, le temps est universel et les vitesses s'ajoutent simplement. Avec la géométrie de l'espace de Minkowski, toutes les composantes sont divisées par un même terme, et un facteur $\gamma_0$ supplémentaire apparaît dans les composantes orthogonales.
+
+\video{00:21:53}Le terme $1+v'_xv_0/c^2$ est celui qui empêche de dépasser la vitesse de la lumière : si l'on compose avec $c$, on obtient encore $c$. Au lieu d'ajouter indéfiniment des vitesses, on divise un peu à chaque fois que l'on ajoute.
+
+\video{00:22:21}Le facteur $\gamma_0$, lui, vient de la dilatation des temps. On a
+\[
+  v_y=\frac{dy}{dt},\qquad v'_y=\frac{dy'}{dt'} ;
+\]
+certes $dy=dy'$, car il n'y a pas de contraction perpendiculairement à la direction de translation, mais le temps n'est pas le même dans les deux référentiels, et le rapport fait intervenir $\gamma_0$. Ce facteur n'apparaît pas dans la composante longitudinale, parce que la dilatation des temps et la contraction des longueurs s'y compensent : le $\gamma_0$ de $dx$ et celui de $dt$ se simplifient. Il ne s'agit pas d'apprendre ces formules par cœur, mais de savoir en reconnaître la forme.
+
+\subsection*{Écriture vectorielle}
+
+\video{00:23:55}Les relations précédentes portent sur des composantes dans une base choisie. Ce qui importe est la vitesse elle-même, et non ses composantes sur trois axes particuliers. On décompose
+\[
+  \vec v=\vec v_{\para}+\vec v_{\perp},
+\]
+où $\para$ signifie : parallèle à $\vec v_{\R'/\R}$, la direction de translation entre les deux référentiels. Les lois de transformation deviennent :
+\[
+  \boxed{\,\vec v_{\para}=\frac{\vec v\,'_{\para}+\vec v_0}{1+\dfrac{\vec v\,'\cdot\vec v_0}{c^2}}\,}
+  \qquad\qquad
+  \boxed{\,\vec v_{\perp}=\frac{\vec v\,'_{\perp}}{\gamma_0\left(1+\dfrac{\vec v\,'\cdot\vec v_0}{c^2}\right)}\,}
+\]
+Au dénominateur, on peut aussi bien écrire $\vec v\,'_{\para}\cdot\vec v_0$ : le produit scalaire avec $\vec v_0$ sélectionne la composante parallèle.
+
+\video{00:30:02}Ces expressions ne font que réécrire les relations sur les composantes. En effet
+\[
+  v_x=\vec v\cdot\vec u_x,\qquad v'_x=\vec v\,'\cdot\vec u_x,\qquad \vec v_0=v_0\,\vec u_x .
+\]
+La notation $\vec u_x$ donne l'impression que le résultat dépend du choix des coordonnées, mais cette direction n'est pas arbitraire : c'est celle de la translation, $\vec u=\vec v_0/\|\vec v_0\|$. On peut faire tourner le repère, elle reste la direction de translation.
+\begin{center}
+\begin{tikzpicture}
+  \draw[axe] (0,0)--(0,1.6) node[left] {$y$} node[right=3pt] {$\R$};
+  \draw[axe] (0,0)--(1.7,0) node[below] {$x$};
+  \begin{scope}[xshift=3.4cm]
+    \draw[axe] (0,0)--(0,1.6) node[left] {$y'$} node[right=3pt] {$\R'$};
+    \draw[axe] (0,0)--(2.2,0) node[below] {$x'$};
+    \fill (.8,.55) circle (2pt);
+    \draw[axe] (.8,.55)--(1.5,1.2) node[right] {$\vec v\,'_{/\R'}$};
+    \draw[axe] (.8,.4)--(.8,-.45) node[below] {$\vec v$};
+  \end{scope}
+  \node at (7.9,.6) {$\vec v\,'\longleftrightarrow\vec v$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:30:46}La vitesse du même corps est $\vec v\,'$ vue de $\R'$ et $\vec v$ vue de $\R$ ; ces vecteurs sont ce qu'ils sont, indépendamment du système de coordonnées. Les trois relations sur les composantes sont des relations entre des nombres liés à une base, alors que toutes les bases se valent ; les deux relations vectorielles constituent la loi de composition des vitesses, sans aucune référence à un système de coordonnées. Si l'on veut la composante suivant une direction $\vec u$, il suffit d'écrire
+\[
+  \vec v\cdot\vec u=\vec v_{\para}\cdot\vec u+\vec v_{\perp}\cdot\vec u .
+\]
+
+\section*{Ex. 5 : le paradoxe des jumeaux}
+
+\video{00:34:12}Alice et Bob, nés le même jour de la même année, se disent au revoir le jour de leur 37\textsuperscript{e} anniversaire. Alice reste sur Terre ; Bob effectue un aller-retour selon une trajectoire rectiligne, dans le référentiel de Copernic supposé galiléen, à la vitesse $v=0{,}8\,c$. On suppose aussi que la Terre constitue un référentiel galiléen.
+\begin{center}
+\begin{tikzpicture}
+  \fill (0,0) circle (1.5pt) node[above] {$A$};
+  \fill (.8,0) circle (1.5pt) node[above] {$B$};
+  \draw (.8,0)--(8,0);
+  \draw[axe] (.8,0)--(2.2,0) node[above right] {$v=0{,}8\,c$};
+  \fill (8,0) circle (1.5pt);
+  \draw[axe] (8,0)--(6.8,0);
+\end{tikzpicture}
+\end{center}
+
+\video{00:35:19}Après une phase d'accélération de durée négligeable, Bob ne touche plus aux commandes de son vaisseau pendant exactement dix ans :
+\[
+  \Delta t_B=10\text{ ans}\qquad\text{(temps propre)}.
+\]
+Comme Bob ne tourne plus autour de la Terre, il faut s'entendre sur ce que sont dix ans : l'unité est la seconde, et Bob compte sur sa propre horloge le nombre de secondes correspondant, soit, par année, $365$ fois $24$ heures de $3600$ secondes.
+
+\video{00:36:30}Après ces dix années, Bob ralentit, puis accélère dans la direction opposée pour revenir sur ses pas, la durée du demi-tour étant elle aussi négligeable. La vitesse du vaisseau par rapport au référentiel d'Alice est la même au retour qu'à l'aller. La distance à parcourir étant également la même, et la dilatation du temps étant indépendante de la direction, le retour dure lui aussi dix ans pour Bob. Il a donc vécu vingt ans, et retrouve Alice le jour de son 57\textsuperscript{e} anniversaire à lui.
+
+\video{00:38:39}En se quittant, Alice et Bob se promettent de s'envoyer une photo tous les ans, le jour de leur anniversaire.
+
+\subsection*{1) Temps écoulé pour Alice lorsque Bob envoie sa première photo}
+
+\video{00:39:03}Combien de temps s'est-il écoulé dans le référentiel d'Alice lorsque Bob envoie sa première photo ? Le mot \og lorsque\fg{} demande de l'attention : on parle d'un événement bien particulier, \og Bob envoie sa photo au bout d'un an\fg, et l'on cherche l'instant du temps d'Alice correspondant à cet événement. Il ne s'agit pas du moment où la photo parvient à Alice. Pour Bob, la durée écoulée est un temps propre. C'est la dilatation du temps :
+\[
+  \Delta t_B=1\text{ an (temps propre)},\qquad \Delta t_A=\gamma\text{ ans}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.9]
+  \draw[axe] (-.9,0)--(2.2,0) node[below right] {$x_A$};
+  \draw[axe] (0,-.2)--(0,2.1) node[left] {$ct_A$};
+  \draw[axe] (0,0)--(1.14,1.9) node[right] {$ct_B$};
+  \fill (.75,1.25) circle (1.1pt);
+  \draw[fin] (0,1.25)--(.75,1.25);
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (-.1,0)--node[left] {$\gamma$ ans}(-.1,1.25);
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (.11,0)--node[right=1pt] {$1$ an}(.84,1.21);
+\end{tikzpicture}
+\end{center}
+L'événement \og Bob envoie sa photo\fg{} se produit donc, pour Alice, à l'instant $t=\gamma$ ans après le départ. Le temps propre est le plus court.
+
+\video{00:42:28}Sur le tableau, pourtant, le segment qui représente $\gamma$ ans a l'air plus petit que celui qui représente un an. C'est que le théorème de Pythagore comporte un signe moins dans l'espace-temps\footnotemark{} :
+\begin{center}
+\begin{tikzpicture}[scale=1.3,baseline=(current bounding box.center)]
+  \draw[thick] (0,0)--node[left] {$a^2$}(0,2)--node[above] {$b^2$}(1.3,2)--node[right=4pt] {$c^2$}cycle;
+  \draw (0,1.82)--(.18,1.82)--(.18,2);
+  \fill (0,0) circle (1.3pt);
+  \draw (.1,0)--(1.38,1.95);
+\end{tikzpicture}
+\qquad$c^2=a^2-b^2$\qquad
+$\boxed{\,ds^2=-d(ct)^2+d\vec r\,^2\,}$
+\end{center}
+\footnotetext{NdR : $a^2$, $b^2$ et $c^2$, portés sur le schéma le long des côtés, sont les carrés de leurs longueurs ; $c$ désigne ici l'hypoténuse et non la vitesse de la lumière.}
+Le tableau est euclidien et l'espace-temps ne l'est pas : l'hypoténuse, qui paraît plus longue, est en fait plus courte que le côté vertical.
+
+\video{00:45:49}Par définition, le temps propre entre deux événements est le temps écoulé dans le référentiel galiléen qui relie ces deux événements, c'est-à-dire celui pour lequel ils ont lieu au même point. Ici, les deux événements ont lieu au même point pour Bob, là où il est : il déclenche son chronomètre, l'arrête au bout d'un an et envoie sa photo. Il ne s'est déplacé que dans le temps.
+
+\subsection*{2) Temps écoulé pour Bob lorsque Alice envoie sa première photo}
+
+\video{00:46:43}La situation est complètement symétrique : Bob va à la vitesse $v$ par rapport à Alice dans un sens, Alice va à la vitesse $v$ par rapport à Bob dans l'autre. Donc
+\[
+  \boxed{\;\Delta t_A=1\text{ an (temps propre)},\qquad \Delta t_B=\gamma\text{ ans}\;}
+\]
+
+\video{00:47:26}Écrit ainsi, ce résultat semble contredire le précédent, mais il ne s'agit pas des mêmes événements. À la question~1), les deux événements ont lieu au même point pour Bob ; à la question~2), ce sont la séparation et l'instant où Alice a vécu un an, qui ont lieu au même point pour Alice. À chaque fois, c'est l'intervalle d'un an qui est le temps propre, et l'autre est $\gamma$ fois plus grand.
+
+\video{00:48:38}Dans les coordonnées d'Alice, on cherche à quel instant du temps de Bob correspond l'événement \og Alice a vécu un an\fg. Il faut pour cela suivre les lignes de simultanéité de Bob, qui sont parallèles à son espace, c'est-à-dire à l'axe $x_B$. Cet événement et celui que l'on trouve sur l'axe $ct_B$ ont lieu au même $t_B$.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+  \draw[axe] (-.6,0)--(2.6,0) node[below right] {$x_A$};
+  \draw[axe] (0,0)--(0,2.5) node[left] {$ct_A$};
+  \node[below left] at (0,0) {$0$};
+  \draw[cone,cbleu] (0,0)--(2.35,2.35);
+  \draw[axe,cvert,very thick] (0,0)--(1.5,2.5) node[above] {$ct_B$};
+  \draw[axe,cvert,very thick] (0,0)--(2.5,1.5) node[right] {$x_B$};
+  \draw[crouge,very thick] (0,0)--node[left] {$1$ an}(0,1);
+  \fill[crouge] (0,1) circle (1.1pt);
+  \draw (0,1)--(.9375,1.5625);
+  \fill (.9375,1.5625) circle (1pt) node[right=3pt] {$\Delta t_B$};
+  \draw (0,1)--(.6,1);
+  \node[right] at (.6,.98) {$\frac1\gamma$};
+  \draw[-{Stealth[length=1.6mm]}] (1.32,2.15)--(2.9,2.3) node[right] {pente $\dfrac1{\beta_0}$};
+  \draw[-{Stealth[length=1.6mm]}] (2.05,1.15)--(2.9,.95) node[right] {pente $\beta_0$};
+\end{tikzpicture}
+\end{center}
+
+\video{00:51:41}La droite $ct_B$ est la ligne d'univers de Bob, donc son axe des temps ; son axe d'espace est le symétrique de cet axe par rapport au cône de lumière. C'est en ce sens que $x_B$ et $ct_B$ sont \og orthogonaux\fg, tels qu'on les représente sur le plan euclidien du tableau. La justification tient en quelques lignes, à partir de
+\[
+  x'=\gamma_0\,(x-\beta_0\,ct),\qquad ct'=\gamma_0\,(ct-\beta_0\,x).
+\]
+\begin{itemize}
+  \item Le temps de Bob est la droite $x'=0$, car Bob est en $x'=0$ par définition :
+  \[ x'=0\iff x=\beta_0\,ct,\qquad\text{soit}\qquad ct=\frac{x}{\beta_0},\]
+  droite de pente $1/\beta_0$.
+  \item L'espace de Bob est l'ensemble des événements qui ont lieu au même instant pour lui, par exemple $t'=0$ :
+  \[ t'=0\iff ct=\beta_0\,x,\]
+  droite de pente $\beta_0$.
+\end{itemize}
+Ces deux droites sont bien symétriques par rapport au cône de lumière : on passe de l'une à l'autre en échangeant les rôles des axes,
+\[ \frac{\Delta x}{\Delta ct}\longrightarrow\frac{\Delta ct}{\Delta x},\]
+de sorte que, si l'une a une pente $2$, l'autre a une pente \douteux{$1/2$}.
+
+\video{00:54:27}On peut tout aussi bien choisir de représenter les coordonnées de Bob orthogonales sur le plan du tableau. Le cône de lumière reste le même : c'est l'absolu de l'espace-temps, l'ensemble des vecteurs de pseudo-norme nulle issus de l'origine. Alice s'éloigne cette fois vers les $x_B$ négatifs ; sa ligne d'univers penche vers la gauche, et son espace est le symétrique de celle-ci par rapport au cône de lumière. Son axe $x_A$ reste orienté dans le même sens que celui de Bob, vers la droite.
+\begin{center}
+\begin{tikzpicture}[scale=1.9]
+  \draw[axe] (-1.8,0)--(2.2,0) node[below right] {$x_B$};
+  \draw[axe] (0,-.3)--(0,2.3) node[right] {$ct_B$};
+  \draw[cone] (0,0)--(-1.9,1.9);
+  \draw[cone] (0,0)--(1.9,1.9);
+  \draw[axe,cvert] (0,0)--(-1.32,2.2) node[above] {$ct_A$};
+  \draw[axe,cvert] (-1.9,1.14)--(1.9,-1.14) node[right] {$x_A$};
+  \draw[cvert,very thick] (0,0)--node[sloped,above,pos=.66,font=\footnotesize] {$\Delta t_A=1$ an}(-.75,1.25);
+  \draw (-.75,1.25)--(0,1.25);
+  \fill (-.75,1.25) circle (1.1pt) (0,1.25) circle (1.1pt);
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (.13,0)--node[right,fill=white,inner sep=1pt,xshift=2pt] {$\Delta t_B=\gamma$ ans}(.13,1.25);
+\end{tikzpicture}
+\end{center}
+L'événement \og Alice a vécu un an\fg{} se projette sur le temps de Bob, parallèlement à l'espace de Bob : on retrouve $\Delta t_B=\gamma$ ans.
+
+\video{00:58:20}Dans ce même diagramme, on peut aussi répondre à la question~1). Bob envoie sa photo au bout d'un an, sur l'axe $ct_B$. Pour trouver l'instant correspondant d'Alice, il faut projeter cet événement sur le temps d'Alice parallèlement à l'espace d'Alice, et non horizontalement. On obtient $\gamma$ ans ; la projection horizontale donnerait $1/\gamma$.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+  \draw[axe] (-1.3,0)--(2.2,0) node[below right] {$x_B$};
+  \draw[axe] (0,-.2)--(0,2.5) node[right] {$ct_B$};
+  \draw[cone] (0,0)--(-2.1,2.1);
+  \draw[cone] (0,0)--(1.5,1.5);
+  \draw[axe,cvert] (0,0)--(-1.5,2.5) node[above] {$ct_A$};
+  \draw[axe,cvert] (-1.9,1.14)--(1.7,-1.02) node[right] {$x_A$};
+  \draw[cvert,thick] (0,1)--(-.9375,1.5625);
+  \fill (0,1) circle (1.2pt) node[right=2pt] {$1$ an};
+  \fill[cvert] (-.9375,1.5625) circle (1.2pt);
+  \node[left,fill=white,inner sep=1pt] at (-1.02,1.5) {$\gamma$ ans};
+  \draw[dashed] (0,1)--(-.6,1);
+  \node at (-.3,.78) {$\frac1\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:00:20}Un vecteur n'est pas nécessairement plus petit parce qu'il a l'air plus petit sur le schéma, même s'il peut l'être : il ne faut pas se fier à la représentation, mais se rappeler le signe moins du théorème de Pythagore.
+
+\video{01:01:15}C'est là une partie du paradoxe des jumeaux. Les deux résultats s'écrivent simultanément sans contradiction, à condition de préciser quel intervalle est un temps propre, $(p)$, et lequel est non propre, $(\tilde p)$ :
+\[
+  \text{1)}\;\boxed{\begin{array}{l}\Delta t_B^{(p)}=1\text{ an}\quad(\to\text{propre})\\[1mm] \Delta t_A^{(\tilde p)}=\gamma\text{ ans}\end{array}}
+  \qquad\qquad
+  \text{2)}\;\boxed{\begin{array}{l}\Delta t_A^{(p)}=1\text{ an}\quad(\text{temps propre})\\[1mm] \Delta t_B^{(\tilde p)}=\gamma\text{ ans}\end{array}}
+\]
+
+\subsection*{3) Réception par Alice de la première photo de Bob}
+
+\video{01:05:17}Au bout de combien de temps Alice reçoit-elle la première photo de Bob ? Au bout d'un an de son temps propre, Bob envoie sa photo sous la forme d'une onde électromagnétique, qui voyage à la vitesse de la lumière. Sur le diagramme, la photo suit le cône de lumière issu de l'événement d'émission.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+  \draw[axe] (-.8,0)--(3.2,0) node[below right] {$x_A$};
+  \draw[axe] (0,-.25)--(0,3.5) node[left] {$ct_A$};
+  \draw[cone] (0,0)--(3,3);
+  \draw[axe,cvert] (0,0)--(2.1,3.5) node[above] {$ct_B$};
+  \draw[axe,cvert] (0,0)--(3.1,1.86) node[right] {$x_B$};
+  % émission et cône de lumière
+  \draw[lum] (.75,1.25)--(-.65,2.65);
+  \draw[lum] (.75,1.25)--(2.6,3.1);
+  \fill[cvert] (.75,1.25) circle (1.3pt) node[below right=1pt] {$1$};
+  \fill (0,2) circle (1.3pt);
+  % simultanéités
+  \draw[dashed] (0,1.25)--(.75,1.25);
+  \draw[dashed] (0,1)--(.9375,1.5625);
+  \fill (0,1) circle (1pt);
+  \fill[cvert] (.9375,1.5625) circle (1pt) node[above left=1pt,fill=white,inner sep=1pt] {$\gamma$};
+  \draw[fin] (0,2)--(1.875,3.125);
+  \fill[crouge] (1.875,3.125) circle (1.2pt);
+  \draw (-.05,1.25)--(.05,1.25);
+  % intervalles
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (-.14,0)--node[left,pos=.45] {$\Delta t_A^{(1)}$}(-.14,1.25);
+  \node[left] at (-.14,1.25) {$\gamma$};
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (-.14,1.27)--node[left,pos=.55] {$\Delta t_1$}(-.14,1.98);
+  \draw[axe] (-.25,2.0)--(-1.25,2.0) node[left] {$\Delta t_A^{(1)}+\Delta t_1$};
+  \draw (.75,-.06)--(.75,.06);
+  \node[below] at (.95,-.05) {$x_1=v\,\Delta t_A^{(1)}$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:06:12}L'événement \og Bob envoie sa photo\fg{} est bien caractérisé : il a lieu au bout d'un an pour Bob, donc au bout de $\Delta t_A^{(1)}=\gamma$ ans pour Alice. À cet instant, Bob, qui s'éloigne à la vitesse $v$ par rapport à Alice, se trouve à la distance
+\[
+  x_1=v\,\underbrace{\Delta t_A^{(1)}}_{\gamma\text{ ans}} .
+\]
+La photo part de là et va à la vitesse de la lumière ; elle met pour atteindre Alice le temps
+\[
+  \Delta t_1=\frac{x_1}{c} .
+\]
+
+\video{01:09:42}Alice la reçoit donc à l'instant
+\[
+  \Delta t_A^{(1)}+\Delta t_1=\gamma\text{ ans}+\frac{x_1}{c}
+  =\boxed{\,\gamma\left(1+\frac vc\right)\text{ans}\,}=1{,}8\times\gamma\text{ ans}.
+\]
+Or
+\[
+  \gamma=\frac{1}{\sqrt{1-0{,}64}}=\frac{1}{\sqrt{0{,}36}}=\frac53 ,
+\]
+et $1{,}8=9/5$, d'où
+\[
+  \gamma\left(1+\frac vc\right)\text{ans}=3\text{ ans}.
+\]
+La valeur de $\gamma$ précise aussi les réponses aux deux premières questions : Bob envoie sa première photo à la date $5/3$ d'année dans le temps d'Alice, et réciproquement.
+
+\video{01:14:27}On peut aussi se demander à quel instant de Bob correspond la réception de cette photo par Alice. Les trois ans étant un temps propre pour Alice, c'est $\gamma$ fois plus pour Bob, soit $5$~ans. Mais cet événement ne concerne qu'Alice : l'intervalle ainsi calculé, entre le point de départ et un point où Bob n'est pas, n'est pas un temps propre, et cette date a quelque chose d'arbitraire.
+
+\subsection*{Symétrie entre Alice et Bob}
+
+\video{01:20:14}Sur le schéma précédent figurent quatre événements : sur l'axe de Bob, $1$ et $\gamma$ ; sur l'axe d'Alice, $1$ et $\gamma$. Le $1$ de Bob correspond au $\gamma$ d'Alice, et le $1$ d'Alice correspond au $\gamma$ de Bob. Il n'y a aucune contradiction, car ce sont quatre grandeurs différentes.
+
+\video{01:21:50}Il ne faut pas confondre les lignes de simultanéité avec les trajets de la lumière. Pour savoir à quel instant de Bob correspond un événement, on projette cet événement parallèlement à l'espace de Bob. Les photons, eux, suivent un trajet physique le long du cône de lumière ; ce n'est pas une ligne de simultanéité.
+
+\video{01:23:40}La symétrie devient manifeste dans un référentiel intermédiaire, de coordonnées $x_I$ et $ct_I$, dans lequel Bob et Alice s'éloignent à la même vitesse, l'un vers la droite, l'autre vers la gauche. C'est un référentiel comme un autre, et il est galiléen puisque les vitesses sont constantes. Sa vitesse par rapport à Alice n'est pas la moitié de celle de Bob, puisque les vitesses ne s'additionnent pas.
+\begin{center}
+\begin{tikzpicture}[scale=1.75]
+  \draw[axe] (-2.3,0)--(3,0) node[below right] {$x_I$};
+  \draw[axe] (0,0)--(0,2.6) node[right] {$ct_I$};
+  \draw[cone] (0,0)--(-2.2,2.2);
+  \draw[cone] (0,0)--(2.2,2.2);
+  % Bob
+  \draw[axe,cvert] (0,0)--(1.55,3.1) node[right] {$ct_B$};
+  \draw[axe,cvert] (-2.4,-1.2)--(2.7,1.35) node[right] {$x_B$};
+  % Alice
+  \draw[axe,cbleu] (0,0)--(-1.55,3.1) node[left] {$ct_A$};
+  \draw[axe,cbleu] (-2.4,1.2)--(2.7,-1.35) node[right] {$x_A$};
+  % un an
+  \draw[fin] (-.8,1.6)--(.8,1.6);
+  \draw[cvert,thick] (.8,1.6)--(-1.3333,2.6667);
+  \draw[cbleu,thick] (-.8,1.6)--(1.3333,2.6667);
+  \fill[cvert] (.8,1.6) circle (1.4pt) (-1.3333,2.6667) circle (1.4pt);
+  \fill[cbleu] (-.8,1.6) circle (1.4pt) (1.3333,2.6667) circle (1.4pt);
+\end{tikzpicture}
+\end{center}
+
+\video{01:25:35}Les deux axes des temps étant inclinés de la même façon, l'unité de longueur y est la même sur le plan euclidien du tableau. Au bout d'un an de son temps, Bob envoie sa photo ; en projetant cet événement parallèlement à l'espace d'Alice, on trouve $\gamma$ sur l'axe d'Alice. Au bout d'un an d'Alice, la projection parallèle à l'espace de Bob donne $\gamma$ sur l'axe de Bob. La figure est entièrement symétrique. Dans le temps intermédiaire, ces deux événements d'un an correspondent à un même instant, qui vaut $\gamma$ fois un an avec, cette fois, le $\gamma$ associé au référentiel intermédiaire.
+
+\subsection*{Le demi-tour de Bob}
+
+\video{01:28:44}\emph{Combien de temps s'est-il écoulé dans le référentiel d'Alice, depuis leur séparation, lorsque Bob fait demi-tour ?} C'est la même question que la première : l'événement \og Bob fait demi-tour\fg{} a lieu, dans le temps d'Alice, à la date
+\[
+  t_A^{(1/2\text{ tour})}=\gamma\times10\text{ ans}=\frac{50}{3}\text{ ans}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.2]
+  \draw[axe] (-5,0)--(25,0) node[below right] {$x_A$};
+  \draw[axe] (0,-2)--(0,36) node[left] {$ct_A$};
+  \draw[cone] (0,0)--(24,24);
+  \draw[cvert,very thick] (0,0)--(13.333,16.667);
+  \draw[axe,cvert] (13.333,16.667)--(22.4,28) node[right] {$ct_B$};
+  \draw[cvert,very thick] (13.333,16.667)--(0,33.333);
+  \draw[dashed] (0,16.667)--(13.333,16.667);
+  \draw[lum,thin] (13.333,16.667)--(0,30);
+  \fill[cvert] (13.333,16.667) circle (10pt);
+  \node[right=3pt,fill=white,inner sep=1pt] at (13.9,16.4) {$10$ ans de Bob ($t_B=10$ ans)};
+  \draw (-.5,16.667)--(.5,16.667);
+  \node[left,fill=white,inner sep=1pt] at (-5.6,16.667) {$\frac{50}{3}\text{ ans}=\gamma\times10\text{ ans}=t_A^{(1/2\text{ tour})}$};
+  \draw[dashed] (-5.4,16.667)--(-.5,16.667);
+  \fill[crouge] (0,30) circle (9pt);
+  \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (-4.3,0)--(-4.3,30);
+  \draw (-4.6,30)--(0,30);
+  \draw[-{Stealth[length=1.8mm]}] (-4.5,26)--(-7,26) node[left,draw,inner sep=4pt] {$10\,\gamma\left(1+\dfrac vc\right)$};
+\end{tikzpicture}
+\end{center}
+
+\video{01:30:37}\emph{Quel âge Alice a-t-elle lorsqu'elle reçoit la photo du moment où Bob fait demi-tour ?} Le raisonnement est le même que pour la première photo : il faut ajouter au temps écoulé jusqu'au demi-tour le temps que met la lumière pour parcourir la distance qui sépare alors Bob d'Alice. L'intervalle complet vaut
+\[
+  \boxed{\,10\,\gamma\left(1+\frac vc\right)\,}\qquad \Delta t=30\text{ ans}\;\longrightarrow\;67\text{ ans}.
+\]
+
+\video{01:32:08}Alice, qui a alors $67$ ans, reçoit donc la photo de Bob à $47$ ans. Or Bob n'est pas encore arrivé : il va moins vite que la lumière, et court derrière sa photo. Même revenu à la vitesse de la lumière, il arriverait tout juste en même temps qu'elle. Le retour prend encore dix ans pour lui, et il aura $57$ ans à son arrivée, alors qu'Alice en a déjà plus de $67$.
+
+\video{01:34:27}Le raisonnement ne se transpose pas tel quel aux photos d'Alice. Une photo envoyée par Alice au bout de dix ans de son temps atteindrait Bob au bout de trente ans s'il poursuivait sa route ; mais Bob fait demi-tour, vient au-devant de la photo, et la reçoit beaucoup plus tôt.
+
+\subsection*{Le pseudo-paradoxe}
+
+\video{01:35:21}Alice et Bob partent du même point d'espace-temps, c'est-à-dire du même endroit au même instant, et se retrouvent au même point d'espace-temps, mais ils n'ont pas le même âge. Le pseudo-paradoxe est le suivant : la vitesse étant relative, quelle différence y a-t-il entre dire que Bob est parti et revenu, et dire que c'est Alice ? On peut en effet dire aussi bien que Bob part à droite, qu'Alice part à gauche, ou que chacun part à la même vitesse de part et d'autre d'un certain référentiel.
+
+\video{01:36:12}Mais, à un moment, Bob change de direction, et donc de référentiel galiléen. Sa ligne d'univers est formée de deux segments. Chacun est la ligne d'univers d'un référentiel galiléen, et ce qui a été établi est vrai sur l'un comme sur l'autre ; mais ce n'est pas le même référentiel. Toute la chose est là.
+
+\subsection*{Photos d'Alice reçues par Bob}
+
+\video{01:37:19}\emph{Combien de photos d'Alice Bob reçoit-il pendant son voyage aller ?} On note $ct_B$ (aller) et $ct_B$ (retour) les axes des temps des deux référentiels successifs de Bob. Les photos d'Alice, envoyées tous les ans, se propagent à la vitesse de la lumière, parallèlement au cône.
+\begin{center}
+\begin{tikzpicture}[scale=.24]
+  \draw[thick] (-7,0)--(17,0);
+  \draw[axe] (0,-1.5)--(0,36.2) node[left] {$ct_A$};
+  \draw[cone] (0,0)--(21,21);
+  % photos d'Alice
+  \foreach \n in {1,2,3} \draw[lum,thin] (0,\n)--(4*\n,5*\n);
+  \foreach \n in {4,...,33}
+    \draw[lum,thin] (0,\n)--({(\n+26.6667)/1.8-\n},{(\n+26.6667)/1.8});
+  % lignes d'univers
+  \draw[cvert,very thick] (0,0)--(13.333,16.667)--(0,33.333);
+  \draw[axe,cvert,dashed] (13.333,16.667)--(21.6,27) node[right] {$ct_B$ (aller)};
+  \node[cvert,right] at (1.6,33.3) {$ct_B$ (retour)};
+  % graduations de Bob
+  \foreach \k in {1,...,10} {
+    \draw (1.3333*\k-.1,1.6667*\k)--(1.3333*\k+.7,1.6667*\k);
+    \node[right,font=\scriptsize] at (1.3333*\k+.5,1.6667*\k-.15) {\k};
+  }
+  \foreach \k in {1,...,9} \draw (13.3333-1.3333*\k-.1,16.6667+1.6667*\k)--(13.3333-1.3333*\k+.7,16.6667+1.6667*\k);
+  % graduations d'Alice
+  \foreach \k in {1,...,16} \draw (-.5,\k)--(0,\k);
+  \node[left,font=\tiny] at (-.4,1) {1};
+  \node[left,font=\tiny] at (-.4,2) {2};
+  \node[left,font=\tiny] at (-.4,3) {3};
+  \node[left,font=\scriptsize] at (-.4,14.8) {15};
+  \node[left,font=\scriptsize] at (-.4,16.2) {16};
+\end{tikzpicture}
+\end{center}
+L'aller dure dix ans pour Bob. La photo partie au bout d'un an d'Alice lui parvient au bout de trois ans, celle de deux ans au bout de six ans, celle de trois ans au bout de neuf ans : Bob reçoit trois photos pendant l'aller.
+
+\video{01:40:31}La proportionnalité vient de ce qu'il s'agit à chaque fois du même triangle, avec les mêmes angles et les mêmes unités de longueur sur les mêmes axes. La relation établie est en fait générale :
+\[
+  \boxed{\;\Delta t_{\text{réc}}=\underbrace{\gamma_0\left(1+\frac{v_0}{c}\right)}_{3}\,\Delta t_{\text{ém}}\;}
+\]
+et vaut pour n'importe quelle durée. Elle a été établie dans l'autre cas, celui des photos de Bob reçues par Alice, mais la situation est symétrique. Elle prend déjà en compte le fait que Bob se déplace : les durées sont comptées depuis le départ, et, lorsque Bob reçoit la première photo, la deuxième est déjà en chemin.
+
+\video{01:45:30}Ce n'est rien d'autre que l'effet Doppler. Alice émet à une certaine fréquence, une photo par an ; Bob s'éloigne, la lumière a de plus en plus de chemin à parcourir, et il reçoit les photos à une fréquence trois fois plus faible. Le facteur Doppler est l'inverse du facteur ci-dessus.
+
+\video{01:46:21}Au retour, l'intervalle entre deux réceptions est beaucoup plus court, car Bob se précipite à la rencontre des photos : après un décalage vers le rouge (\emph{redshift}), un décalage vers le bleu (\emph{blueshift}). À l'aller, Bob a l'impression qu'Alice ne vieillit pas beaucoup : quand il a $46$ ans, il reçoit une photo d'Alice à $40$ ans. Puis, d'un seul coup, les années défilent.
+
+\video{01:47:31}À vitesse constante, la fréquence reçue est constante ; elle ne dépend que de la différence de vitesse. Le son d'une voiture qui passe varie progressivement parce que c'est la vitesse radiale qui compte. Ici, il n'y a que deux fréquences, l'une à l'aller et l'autre au retour.
+
+\video{01:48:42}\emph{Quel est l'intervalle de temps entre deux réceptions de photos, à l'aller puis au retour ?} À l'aller, $\Delta t=3$ ans. Au retour, il suffit de changer $v_0$ en $-v_0$, et le facteur obtenu est l'inverse du précédent :
+\[
+  \gamma_0\left(1-\frac{v_0}{c}\right)=\frac{1}{\gamma_0\left(1+\dfrac{v_0}{c}\right)} ,
+\]
+ce qui se voit immédiatement, puisque $\gamma_0^2=\dfrac{1}{1-v_0^2/c^2}$. Donc :
+\begin{center}
+\begin{tabular}{ll}
+aller : & $\Delta t=3$ ans\\[1mm]
+retour : & un tiers d'an.
+\end{tabular}
+\end{center}
+
+\subsection*{Photos de Bob reçues par Alice, et bilan}
+
+\video{01:55:14}On refait le dessin pour les photos que Bob envoie à Alice.
+\begin{center}
+\begin{tikzpicture}[scale=.24]
+  \draw[axe] (-7,0)--(25,0);
+  \draw[axe] (0,-1.5)--(0,36.2);
+  \draw[cone] (0,0)--(22,22);
+  \draw[cone] (0,30)--(-5,35);
+  % photos de Bob
+  \foreach \k in {1,...,10} \draw[lum,thin] (1.33333*\k,1.66667*\k)--(0,3*\k);
+  \foreach \k in {1,...,9} \draw[lum,thin] (13.33333-1.33333*\k,16.66667+1.66667*\k)--(0,30+\k/3);
+  % ligne d'univers de Bob
+  \draw[cvert,very thick] (0,0)--(13.333,16.667)--(0,33.333);
+  % espaces de Bob
+  \draw[cbleu,thick] (0,0)--(17,13.6);
+  \draw[cbleu,thick] (13.333,16.667)--(0,6);
+  \draw[cbleu,thick] (25,7.333)--(0,27.333);
+  \fill[cbleu] (0,6) circle (11pt) (0,27.333) circle (11pt);
+  \fill[cvert] (13.333,16.667) circle (11pt);
+  \node[left,crouge] at (-.2,3) {$3$ ans};
+  \node[right,cvert] at (1.7,1.2) {$1$ an};
+\end{tikzpicture}
+\end{center}
+Au début, tout est pareil : Bob envoie une photo par an, et elles parviennent à Alice tous les trois ans. Au retour, Bob s'approche, la lumière a de moins en moins de chemin à parcourir, et les photos se resserrent. À la limite, si Bob revenait presque à la vitesse de la lumière, toutes les photos arriveraient en même temps que lui.
+
+\video{01:56:45}Pourquoi n'ont-ils pas vécu le même temps, alors que la situation a l'air symétrique ? À l'aller, chacun a l'impression de vieillir plus que l'autre : trois ans s'écoulent pour lui entre deux photos qui montrent l'autre vieilli d'un an seulement. Mais la durée de cette période n'est pas la même pour les deux.
+\begin{itemize}
+  \item Pour Bob, Alice a l'air de ne presque pas vieillir pendant dix ans, puis de vieillir très vite pendant dix ans aussi.
+  \item Pour Alice, Bob a l'air de ne presque pas vieillir pendant très longtemps, jusqu'à ce que lui parvienne la lumière émise au demi-tour ; puis il vieillit vite, mais pendant peu de temps.
+\end{itemize}
+
+\video{01:58:01}C'est ce qui fait que les sommes diffèrent. Pour Bob, le temps écoulé est de $10+10=20$ ans ; pour Alice, il est de $16{,}7+16{,}7$, soit environ $33$ ans. Alice a vécu presque le double de lui. La situation n'est pas symétrique : Bob a fait demi-tour, il a changé de référentiel.
+
+\subsection*{\og Maintenant ailleurs\fg{} n'a pas de sens}
+
+\video{01:58:46}Après dix ans de voyage, juste avant le demi-tour, Bob peut se demander quel âge a Alice \og maintenant\fg, pour lui. Il faut pour cela tracer, par l'événement du demi-tour, la parallèle à son espace (en bleu sur le schéma précédent). Alice se trouve alors beaucoup plus jeune : environ \douteux{trois} ans de plus qu'au départ.\footnote{NdR : la projection sur l'axe d'Alice donne $10/\gamma=6$ ans après le départ, et non trois. Trois est le nombre de photos reçues par Bob à l'aller. Le schéma ci-dessus est à l'échelle.} Puis Bob fait demi-tour ; dans son nouveau référentiel, son axe d'espace est l'autre droite bleue, et l'événement d'Alice simultané au demi-tour est situé bien plus haut.
+
+\video{02:00:45}Il ne s'est écoulé que quelques secondes pour Bob, et pourtant Alice semble avoir vieilli de trente ans.\footnote{NdR : avec les valeurs de l'exercice, l'écart entre les deux événements est de $33{,}3-2\times6\simeq21{,}3$ ans. Le raisonnement n'en est pas affecté.} C'est que parler de \og maintenant\fg{} ailleurs ne veut rien dire : un instant ailleurs dépend du référentiel, et les \og maintenant\fg{} d'avant et d'après le demi-tour sont séparés de nombreuses années. Ce n'est pas un problème, car il ne s'agit pas d'un temps propre : on ne fait qu'attribuer des dates à des événements.
+
+\video{02:01:49}Le fait que le demi-tour soit une phase accélérée n'y change rien, qu'il prenne deux secondes ou deux mois. À chaque instant, Bob coïncide avec un référentiel galiléen, et peut se demander quel âge a Alice dans ce référentiel. La réponse augmente très vite pendant le demi-tour, mais cela n'a pas de signification particulière, puisque cela se passe ailleurs.
+
+\video{02:03:06}Il faut se défaire de l'idée qu'on ne peut pas accélérer en relativité restreinte. Une ligne d'univers quelconque est parfaitement admissible :
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \draw[cbleu,very thick] (0,0) .. controls (.15,1) and (.75,1.5) .. (.75,2.4)
+     .. controls (.75,3.1) and (1.25,3.4) .. (1.25,4.2)
+     .. controls (1.25,5) and (2,5.4) .. (2,6.2)
+     .. controls (2,6.6) and (1.85,6.8) .. (1.85,7.1);
+  \draw[cbleu,thick] (-.15,0)--(.15,0);
+\end{tikzpicture}
+\end{center}
+La longueur de cette ligne est le temps propre mesuré par celui qui la parcourt, et elle est la même vue de tout référentiel. La seule chose que dit la relativité restreinte est que l'espace-temps est plat, que c'est l'espace-temps de Minkowski ; rien n'empêche d'y accélérer. La transformation de Lorentz, elle, ne vaut qu'entre deux référentiels galiléens, mais, à chaque instant, il existe un référentiel galiléen coïncident.
+
+\video{02:04:51}Si Bob poursuivait sa route pendant vingt ans de son temps, sans faire demi-tour, et se demandait quel âge a Alice maintenant, pour lui, il trouverait qu'elle a vécu trois fois moins de temps que lui. Alice pourrait en dire autant : au bout de trente ans, elle attribuerait dix ans à Bob.\footnote{NdR : le facteur $3$ est celui de l'effet Doppler, qui relie les émissions aux réceptions de photos. Pour la simultanéité, le facteur est $\gamma=5/3$ : Bob trouverait $20/\gamma=12$ ans pour Alice, et Alice $30/\gamma=18$ ans pour Bob.} La situation est alors symétrique ; ce qui brise la symétrie, dans le voyage aller-retour, c'est que Bob change de référentiel.
+
+\end{document}

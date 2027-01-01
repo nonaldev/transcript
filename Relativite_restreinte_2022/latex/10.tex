@@ -1,0 +1,668 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\IfFileExists{tikz-cd.sty}{\usepackage{tikz-cd}}{}
+\usepackage[hidelinks]{hyperref}
+% Lectures douteuses ou illisibles, à vérifier
+\newcommand{\illisible}[1]{\textcolor{red}{#1}}
+\newcommand{\douteux}[1]{\textcolor{orange}{#1}}
+% Caractères Unicode que les modèles écrivent parfois au lieu des commandes
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{n}}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+% --- Liens vers la vidéo (t2t export)
+\setlength{\marginparwidth}{1.9cm}
+\def\tsec#1:#2:#3\relax{\the\numexpr #1*3600+#2*60+#3\relax}
+\DeclareRobustCommand{\vlien}[1]{\href{https://youtu.be/knDBfeS7EcY?t=\expandafter\tsec\detokenize{#1}\relax}{\detokenize{#1}}}
+\newcommand{\videotitre}{\begin{center}\small Vidéo : \url{https://youtu.be/knDBfeS7EcY}\end{center}}
+\DeclareRobustCommand{\video}[1]{\leavevmode\marginpar{\footnotesize\color{gray}$\triangleright$\,\vlien{#1}}\ignorespaces}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Rcal}{\mathcal{R}}
+% Quadrivecteurs : double flèche, comme au tableau
+\newcommand{\qv}[1]{\mathord{\overset{\scriptscriptstyle\Rightarrow}{#1}}}
+\newcommand{\qvl}[1]{\overset{\Longrightarrow}{#1}}
+% Schémas : coordonnées en pixels des photos (axe y vers le bas)
+\colorlet{alice}{green!55!black}
+\colorlet{bob}{blue!65!black}
+\colorlet{lum}{red!80!black}
+\tikzset{
+  tab/.style={x=0.0125cm,y=-0.0125cm,>={Stealth[length=2mm]},font=\small},
+  axe/.style={->,black!75},
+  cone/.style={lum,dashed,thick},
+  ligA/.style={alice,very thick},
+  ligB/.style={bob,very thick}}
+
+\title{Relativité restreinte, 2022 : séance 10}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\videotitre
+
+\section*{Retour sur le paradoxe des jumeaux}
+
+\video{00:01:57}Avant d'aborder un nouveau chapitre, il faut souligner un point important du paradoxe des jumeaux. Alice et Bob se séparent, puis se retrouvent. Alice reste sur Terre, qui constitue en première approximation un référentiel galiléen. Bob s'éloigne à une vitesse proche de celle de la lumière, de façon à avoir un facteur de Lorentz conséquent, puis fait demi-tour et revient. Lorsqu'ils se retrouvent, Bob a vécu moins longtemps qu'Alice.
+
+\video{00:03:07}Le paradoxe vient de ce que la situation paraît symétrique. Dans la phase où Bob s'éloigne d'Alice, on peut aussi bien dire qu'Alice s'éloigne de Bob : c'est une exigence du principe de relativité, puisque seules les vitesses relatives comptent. Tout ce qui est vrai de l'un pour l'autre dans cette phase (les rapports de temps, les photos envoyées et reçues en retard) est vrai réciproquement. Il en va de même au retour, où chacun se rapproche de l'autre à la même vitesse. Si tout est symétrique à l'aller et symétrique au retour, comment se fait-il qu'ils n'aient pas le même âge à l'arrivée ?
+
+\video{00:04:53}C'est qu'un événement distingue les deux référentiels de manière objective, c'est-à-dire indépendante de tout choix de référentiel. Alice constitue, du début à la fin, un référentiel galiléen. Bob constitue un référentiel galiléen à l'aller et un référentiel galiléen au retour, mais ce n'est pas le même. Dans n'importe quel système de coordonnées, Alice va en ligne droite dans l'espace-temps, et Bob non.
+
+\video{00:05:43}La figure~\ref{fig:alice} représente la situation dans les coordonnées d'Alice, avec le cône de lumière. Bob s'éloigne vers la droite, fait demi-tour et revient avec la même vitesse. On note $S$ la séparation et $R$ les retrouvailles.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.15]
+  \foreach \x in {120,175,232,325,370,420,472,528} \draw[alice!45] (\x,35)--(\x,395);
+  \foreach \y in {117,172,222,280,327} \draw[alice!45] (80,\y)--(530,\y);
+  \draw[black!45] (285,365)--(140,65);
+  \draw[black!45] (285,365)--(200,55);
+  \draw[black!45] (285,365)--(445,70);
+  \draw[alice] plot[smooth] coordinates {(360,355) (358,290) (385,235) (415,180) (415,130) (400,100)};
+  \draw[alice] plot[smooth] coordinates {(422,365) (448,300) (445,220) (460,180) (515,145)};
+  \draw[cone] (285,365)--(85,165);
+  \draw[cone] (285,365)--(500,150);
+  \draw[axe] (255,365)--(530,365) node[right]{$x_A$};
+  \draw[axe] (285,385)--(285,-15) node[left,pos=.93]{$ct_A$};
+  \draw[ligA] (285,365)--(285,15);
+  \draw[ligB] (285,365)--(367,185);
+  \draw[ligB,->] (367,185)--(286,15);
+  \draw[bob,dashed,->] (367,185)--(433,40) node[right]{$ct_B$ (aller)};
+  \node[lum,anchor=south west] at (290,15) {\underline{retrouvailles}};
+  \node[lum,below left] at (283,367) {$S$};
+\end{tikzpicture}
+\caption{Diagramme d'espace-temps dans les coordonnées d'Alice (Alice en vert, Bob en bleu, cône de lumière en tirets rouges), avec le quadrillage de l'espace-temps par les coordonnées d'Alice.}
+\label{fig:alice}
+\end{figure}
+
+\video{00:07:07}Que signifie aller tout droit dans l'espace-temps ? Une droite de l'espace-temps est représentée par une droite sur le diagramme, bien que celui-ci soit tracé sur un plan euclidien ; c'est un des aspects pratiques de ces diagrammes. En revanche, des droites orthogonales sur le plan ne le sont pas forcément dans l'espace-temps, et inversement : l'orthogonalité y est la symétrie par rapport au cône de lumière. La trajectoire d'Alice est donc bien une droite, et celle de Bob n'en est pas une.
+
+\video{00:08:24}On comprend du même coup pourquoi il est impossible de ne pas distinguer les référentiels galiléens des autres. Un référentiel galiléen est un choix de repère orthonormé de l'espace-temps : on quadrille l'espace-temps avec des droites. Dans le quadrillage d'Alice, les unes sont les lignes d'univers des points immobiles pour elle, les autres sont les sections d'espace, c'est-à-dire la réalité à un instant fixé pour elle.
+
+\video{00:09:25}Un corps qui se déplace en ligne droite dans l'espace-temps est un corps qui n'est pas accéléré. Comme en physique newtonienne, être accéléré ou ne pas l'être sont deux choses très différentes ; c'est la loi d'inertie. La vitesse dépend du référentiel, mais, quelle qu'elle soit, si aucune force ne s'applique, elle ne change pas : sa dérivée est nulle et il n'y a pas d'accélération. N'importe quel corps se déplaçant en ligne droite dans l'espace-temps constitue ainsi un référentiel galiléen. L'invariance par changement de référentiel galiléen consiste à dire que toutes les droites se valent, du moins celles qui sont à l'intérieur du cône de lumière, de genre temps, et peuvent être effectivement parcourues par un objet physique.
+
+\video{00:10:52}On peut refaire le même dessin en privilégiant les coordonnées de Bob, mais il faut préciser lesquelles : à l'aller ou au retour ? On ne peut pas faire les deux à la fois. Dans les coordonnées de Bob à l'aller (figure~\ref{fig:boballer}), c'est Alice qui s'éloigne vers la gauche. Au bout d'un moment, Bob bifurque par rapport au système de coordonnées qui était le sien, et vient rattraper Alice en $R$%
+\footnote{NdR : sur ce schéma, comme sur celui des coordonnées intermédiaires (figure~\ref{fig:inter}), le trajet retour de Bob est dessiné au tableau avec une inclinaison supérieure à $45^\circ$, ce qui correspondrait à une vitesse supérieure à $c$. Il devrait rester à l'intérieur du cône de lumière issu du point de demi-tour. Il en est de même, sur les figures~\ref{fig:regle} et~\ref{fig:pythagore}, pour le retour de la trajectoire la plus proche du cône de lumière.}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \draw[cone] (865,440)--(655,230);
+  \draw[cone] (865,440)--(1030,275);
+  \draw[cone] (865,440)--(745,560);
+  \draw[cone] (865,440)--(1000,575);
+  \draw[axe,bob] (680,440)--(1060,440) node[right]{$x_B$};
+  \draw[bob,dashed,->] (865,280)--(865,80) node[right]{$ct_B$ (aller)};
+  \draw[ligA,->] (865,440)--(706,165) node[above left]{$ct_A$};
+  \draw[ligB] (865,440)--(865,280);
+  \draw[ligB,->] (865,280)--(711,170);
+  \node[lum,right] at (715,155) {$R$};
+  \node[lum,below] at (865,455) {$S$};
+\end{tikzpicture}
+\caption{Diagramme d'espace-temps dans les coordonnées de Bob à l'aller.}
+\label{fig:boballer}
+\end{figure}
+
+\video{00:12:20}Au point de demi-tour se produit une accélération, puisque la trajectoire n'est plus droite. Le problème a été idéalisé en supposant le demi-tour instantané, ce qui n'est pas physique ; mais on peut arrondir la courbe sans rien changer à l'essentiel. Le retard de Bob sur Alice vient du $\Delta t/\gamma$ qui apparaît sur les trajets : si l'aller et le retour sont suffisamment longs, ce qui se passe au demi-tour n'apporte qu'une petite correction. Le point important est que, suivant la trajectoire suivie dans l'espace-temps entre les deux points $S$ et $R$, il ne s'écoule pas le même temps.
+
+\video{00:14:16}Un troisième diagramme utilise des coordonnées intermédiaires $x_I$, $ct_I$, qui font apparaître la symétrie complète du problème dans chaque phase (figure~\ref{fig:inter}). Bob s'éloigne vers la droite à une certaine vitesse, Alice s'éloigne vers la gauche à la même vitesse. Aux deux points marqués sur leurs lignes d'univers, Alice et Bob ont vécu le même temps depuis $S$. Ensuite, Alice continue tout droit et Bob la rattrape : là encore, qu'on le veuille ou non, Alice va tout droit et Bob ne va pas tout droit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \draw[cone] (448,685)--(253,490);
+  \draw[cone] (448,685)--(650,483);
+  \draw[cone] (448,685)--(425,708);
+  \draw[cone] (448,685)--(471,708);
+  \draw[axe] (385,685)--(620,685) node[right]{$x_I$};
+  \draw[axe] (448,710)--(448,440) node[above]{$ct_I$};
+  \draw[ligA] (448,685)--(225,320);
+  \fill[alice] (362,544) circle[radius=2.5pt];
+  \draw[ligB,->] (448,685)--(515,532);
+  \draw[ligB] (515,532)--(225,320);
+  \fill[lum] (448,685) circle[radius=2.5pt] node[below=5pt]{$S$};
+  \fill[lum] (225,320) circle[radius=2.5pt] node[below left]{$R$};
+\end{tikzpicture}
+\caption{Diagramme d'espace-temps dans des coordonnées intermédiaires.}
+\label{fig:inter}
+\end{figure}
+
+\video{00:15:50}Peu importe donc le dessin : on peut choisir les coordonnées que l'on veut pour décrire le problème, puisque ce choix est complètement arbitraire et que rien de la physique ne peut en dépendre. Les coordonnées prises ici sont minkowskiennes, ou lorentziennes (cartésiennes pour l'espace, newtoniennes pour le temps), mais on pourrait aussi prendre des coordonnées courbes ; la description serait plus compliquée, et la réalité sous-jacente serait la même. Il y a deux événements, séparation et retrouvailles, et la distance parcourue entre ces deux événements est différente le long de différentes trajectoires.
+
+\video{00:17:12}Cela n'a rien d'étonnant : on en a complètement l'habitude dans l'espace. La distance entre deux points $A$ et $B$ est la longueur de la ligne qui va tout droit de $A$ à $B$. Mais si l'on demande quelle distance a été parcourue pour aller de $A$ à $B$, on ne peut pas répondre sans savoir quel chemin a été suivi (figure~\ref{fig:chemins}). La longueur parcourue n'est la distance de $A$ à $B$ que pour un chemin particulier, la ligne droite, qui relie $A$ et $B$ au plus court : il y a identité entre aller tout droit et aller au plus court.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=.95]
+  \draw[alice,thick] (238,322)--(367,145);
+  \draw[black!60,thick] plot[smooth] coordinates {(240,318) (250,275) (290,243) (325,225) (345,180) (367,145)};
+  \draw[bob,thick] (238,322)--(175,372)--(165,348);
+  \draw[bob,thick] plot[smooth] coordinates {(165,348) (205,305) (240,240) (290,185) (325,125) (390,85)};
+  \draw[bob,thick] (390,85)--(425,40);
+  \draw[bob,thick] plot[smooth] coordinates {(390,85) (375,115) (367,145)};
+  \draw[lum,thick] plot[smooth] coordinates {(238,322) (330,325) (368,350) (358,410) (400,448) (440,398) (490,430) (490,490) (540,508) (568,440) (530,380) (480,374) (420,320) (395,230) (367,145)};
+  \node[alice] at (238,322) {$\boldsymbol\times$}; \node[alice,below=4pt] at (238,325) {$A$};
+  \node[alice] at (367,145) {$\boldsymbol\times$}; \node[alice,right=4pt] at (375,145) {$B$};
+\end{tikzpicture}
+\caption{Différents chemins de $A$ à $B$ dans l'espace.}
+\label{fig:chemins}
+\end{figure}
+
+\video{00:19:11}Il reste à tracer le diagramme dans les coordonnées de Bob au retour, $x_B$ (retour) et $ct_B$ (retour) (figure~\ref{fig:bobretour}). En général, on choisit un système de coordonnées et on n'en change pas, mais il est important de savoir passer de l'un à l'autre. Par rapport à Alice, le référentiel de Bob au retour va vers la gauche ; dans ce référentiel, Alice va donc vers la droite, toujours en ligne droite. Bob à l'aller va lui aussi vers la droite, encore plus vite (sa vitesse s'obtient en composant les vitesses : on ne peut pas simplement les additionner, puisqu'on est en relativité).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \draw[cone] (332,385)--(190,243);
+  \draw[cone] (332,385)--(530,187);
+  \draw[cone] (332,385)--(275,442);
+  \draw[cone] (332,385)--(435,488);
+  \draw[axe,bob] (185,385)--(510,385) node[right]{$x_B$ (retour)};
+  \draw[axe,bob] (332,385)--(332,60) node[left]{$ct_B$ (retour)};
+  \draw[ligA,->] (332,385)--(415,50) node[above]{$ct_A$};
+  \draw[bob,dashed,->] (407,247)--(492,90) node[right]{$ct_B$ (aller)};
+  \draw[ligB] (332,385)--(407,247)--(407,82);
+  \fill[lum] (407,82) circle[radius=2pt] node[right=3pt]{$R$};
+  \node[lum,below=3pt] at (332,387) {$S$};
+\end{tikzpicture}
+\caption{Diagramme d'espace-temps dans les coordonnées de Bob au retour.}
+\label{fig:bobretour}
+\end{figure}
+
+\video{00:22:13}Le trajet retour est vertical sur ce diagramme : par définition, un corps immobile dans ce référentiel a une coordonnée $x_B$ (retour) qui ne change pas, et ne se déplace que dans le temps. Or, au retour, Bob est précisément immobile par rapport à lui-même. On voit là aussi qu'Alice va tout droit, et que la ligne de Bob est brisée.
+
+\video{00:24:07}On peut en tirer une règle générale pour les longueurs dans l'espace-temps. Reprenons le schéma avec les coordonnées d'Alice, peut-être les plus naturelles puisqu'elle constitue elle-même un référentiel galiléen (figure~\ref{fig:regle}). La longueur d'espace-temps entre les deux événements séparation et retrouvailles dépend du chemin suivi, exactement comme dans l'espace.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.15]
+  \begin{scope}[xshift=-.3cm]
+  \draw[black!65,thick] (140,190)--(183,105);
+  \draw[black!65,thick] plot[smooth] coordinates {(140,190) (185,185) (178,150) (183,105)};
+  \draw[black!65,thick] plot[smooth cycle,tension=.6] coordinates {(140,190) (127,178) (140,163) (157,170)};
+  \draw[black!65,thick] plot[smooth] coordinates {(157,170) (147,140) (150,110) (100,100) (62,85) (80,45) (112,50) (110,85) (125,95) (135,55) (155,45) (160,80) (183,105)};
+  \node at (183,105) {$\times$}; \node[right] at (186,100) {$B$};
+  \end{scope}
+  \draw[cone] (525,315)--(330,120);
+  \draw[cone] (525,315)--(745,95);
+  \draw[axe,alice] (435,315)--(765,315) node[right]{$x_A$};
+  \draw[axe,alice] (525,325)--(525,35) node[above]{$ct_A$};
+  \draw[black!55] (525,315)--(645,180)--(525,85);
+  \draw[black!65] plot[smooth] coordinates {(525,315) (510,260) (485,195) (490,140) (502,110) (525,85)};
+  \draw[black!65] plot[smooth] coordinates {(525,315) (540,240) (520,200) (535,140) (525,85)};
+  \draw[ligA] (525,315)--(525,85);
+  \draw[ligB] (525,315)--(598,200)--(525,85);
+  \node[lum,below] at (530,320) {$S$};
+  \node[lum,left] at (515,70) {$R$};
+\end{tikzpicture}
+\caption{À gauche, rappel des chemins de $A$ à $B$ dans l'espace ; à droite, différentes lignes d'univers entre $S$ et $R$.}
+\label{fig:regle}
+\end{figure}
+
+\video{00:25:25}Le point intéressant, au cœur du problème, est que le chemin suivi dans l'espace-temps est la ligne d'univers de celui qui le suit. Or, le long de sa ligne d'univers, n'importe quel système physique ne voit que le temps évoluer : par rapport à lui-même, il ne s'est jamais déplacé dans l'espace, il est toujours là où il est, à l'aller comme au retour. C'est pourquoi on parle de \emph{temps propre}, le temps vécu par le corps qui parcourt la ligne d'univers. Ce temps, qui a un sens physique très clair, est justement la longueur de la ligne d'univers.
+
+\video{00:26:50}En effet, pour un petit intervalle d'espace-temps $(c\,\dd t,\dd x,\dd y,\dd z)$ entre deux points, on a, quel que soit le référentiel,
+\begin{align*}
+\dd s^2 &= -c^2\dd t^2+\dd x^2+\dd y^2+\dd z^2\\
+&= -c^2\dd t^2+\dd\vec r^{\,2}\\
+&= -c^2\dd t'^2+\underbrace{\dd\vec r^{\,\prime 2}}_{=\,0\ \text{dans le réf. propre}}\\
+&= \underline{\underline{-c^2\dd\tau^2}}+0 .
+\end{align*}
+Les composantes changent d'un référentiel à l'autre, mais la quantité $\dd s^2$ reste la même : c'est un fait objectif. Le référentiel propre est celui pour lequel les deux extrémités du petit intervalle ont lieu au même point ; par définition, il n'y a pas de déplacement spatial, puisqu'un corps ne se déplace pas par rapport à lui-même. Le $\dd s^2$ se réduit alors au temps, noté $\tau$ : c'est le temps propre.
+
+\video{00:28:59}Ce qui vaut pour les segments de droite de Bob vaut pour n'importe quelle ligne d'univers, celle d'un corps accéléré d'un côté ou de l'autre, pourvu qu'elle ne soit jamais inclinée de plus de $45^\circ$, aucun corps physique ne pouvant aller plus vite que la lumière. Sur chaque petit élément (figure~\ref{fig:ligne}), $\dd s^2=-c^2\dd\tau^2$, où $\dd\tau$ est le temps propre écoulé pour le corps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \draw[ligB] plot[smooth] coordinates {(857,398) (885,325) (925,270) (915,210) (915,165) (935,135) (950,80) (960,20)};
+  \node[alice] at (925,148) {$\times$}; \node[alice,right] at (935,150) {$\dd s^2$};
+  \node[alice] at (924,270) {$\times$}; \node[alice,right] at (934,272) {$\dd s^2=-c^2\dd\tau^2$};
+  \node[alice,right] at (934,370) {$\dd s=-c\,\dd\tau$};
+\end{tikzpicture}
+\caption{Petits éléments le long d'une ligne d'univers quelconque.}
+\label{fig:ligne}
+\end{figure}
+
+\video{00:31:03}Parler de longueur est un peu délicat. Il s'agit d'une pseudo-norme, qui peut être négative et qui, avec la convention choisie ici, l'est toujours le long d'une ligne d'univers. Certains préfèrent pour cette raison l'autre convention. Le signe n'a pas de signification en soi, pas plus que celui de la charge de l'électron ; ce qui a une signification, c'est d'être de genre temps ou de genre espace. En sommant les $\dd s$ le long de la trajectoire, on obtient la longueur, ou pseudo-longueur, de la ligne d'univers%
+\footnote{NdR : de $\dd s^2=-c^2\dd\tau^2<0$ on ne peut pas déduire $\dd s=-c\,\dd\tau$, dont le carré est $+c^2\dd\tau^2$ ; la racine de $\dd s^2$ est imaginaire. L'écriture $\dd s=-c\,\dd\tau$ est à prendre comme une définition de la pseudo-longueur, de valeur absolue $\sqrt{-\dd s^2}=c\,\dd\tau$.} :
+\[
+\dd s=-c\,\dd\tau,\qquad
+\int \dd s=\int -c\,\dd\tau=-c\int\dd\tau=-c\,\Delta\tau .
+\]
+
+\video{00:32:34}Au facteur $c$ près, présent pour des raisons d'unité, la longueur de la trajectoire est le temps écoulé. Dire que la distance parcourue dans l'espace-temps entre deux événements dépend du chemin suivi, ce qui est une évidence, c'est donc dire que le temps écoulé entre ces deux événements dépend de la trajectoire suivie. Alice et Bob rejoignent les deux mêmes points d'espace-temps par des trajectoires qui n'ont pas la même longueur ; ils n'ont donc pas vécu le même temps. C'est la seule raison, profonde, du paradoxe.
+
+\video{00:34:25}Dans l'espace, la plus courte des trajectoires reliant $A$ et $B$ est la ligne droite. Dans l'espace-temps, la ligne droite est au contraire la plus longue, comptée en temps. Entre deux points donnés, on peut faire ce qu'a fait Bob, osciller autour de la droite, ou aller presque à la vitesse de la lumière avant de revenir ; on ne peut ni être trop incliné, ni faire demi-tour dans le temps. Un «~super Bob~» allant presque à la vitesse de la lumière pourrait avoir vécu dix minutes pendant les trente ans d'Alice ; la seule limitation est qu'il faut de l'énergie pour accélérer à de grandes vitesses.
+
+\video{00:37:02}La subtilité est que la longueur vue sur le tableau, qui est un plan euclidien, n'est pas la longueur d'espace-temps. La trajectoire de Bob paraît plus grande que celle d'Alice, mais elle est plus petite, parce que le théorème de Pythagore fonctionne ici avec un signe moins (figure~\ref{fig:pythagore}) : on n'a pas $c^2=a^2+b^2$, mais
+\[ c^2=a^2-b^2 . \]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.3]
+  \draw[cone] (525,315)--(780,60);
+  \draw[axe,alice] (470,315)--(770,315) node[right]{$x_A$};
+  \draw[axe,alice] (525,325)--(525,35) node[above]{$ct_A$};
+  \draw[->,black!60] (525,315)--(598,128) node[above]{$ct_1$};
+  \draw[->,black!60] (525,315)--(658,138) node[above]{$ct_2$};
+  \draw[black!55] (525,315)--(645,185)--(525,85);
+  \draw[lum!70] (525,85)--(612,180);
+  \draw[ligA] (525,315)--(525,85);
+  \draw[ligB] (525,315)--(595,195)--(525,85);
+  \node[black!65,font=\scriptsize,fill=white,inner sep=1pt] at (550,212) {$\frac1{\gamma_1}$};
+  \node[black!65,font=\scriptsize,fill=white,inner sep=1pt] at (620,238) {$\frac1{\gamma_2}$};
+  \node[lum] at (640,200) {$\times$};
+  \node[lum,below] at (530,320) {$S$}; \node[lum,left] at (515,75) {$R$};
+  \begin{scope}[xshift=1.2cm]
+  \draw[alice,thick] (755,157)--node[left,black]{$a$}(755,255);
+  \draw[bob,thick] (755,157)--node[above,black]{$b$}(817,157);
+  \draw[black!70,thick] (817,157)--node[right,black]{$c$}(755,255);
+  \node at (785,295) {$c^2=a^2-b^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Raccourcis dans l'espace-temps au voisinage du cône de lumière, et théorème de Pythagore avec un signe moins.}
+\label{fig:pythagore}
+\end{figure}
+
+\video{00:39:11}Plus on se rapproche du cône de lumière, plus on prend un raccourci : la longueur d'espace-temps est réduite d'un facteur $1/\gamma_1$ dans la direction de $ct_1$, $1/\gamma_2$ dans celle de $ct_2$, et $\gamma$ tend vers l'infini au voisinage du cône. Entre deux points situés sur le cône de lumière, la distance d'espace-temps est nulle. Cela ne veut pas dire que les deux points sont confondus : il s'agit d'une pseudo-norme, et la norme peut être nulle sans que le vecteur le soit. En s'éloignant puis en revenant, Bob prend exactement ce genre de raccourci.
+
+\video{00:40:52}Montrons enfin que l'intervalle de temps propre est toujours plus petit lorsqu'on ne suit pas la ligne droite. Le long d'une ligne d'univers quelconque,%
+\footnote{NdR : ce sont les $\dd\tau$ qui s'ajoutent, et non leurs carrés : $\Delta\tau=\int_S^R\dd\tau$, mais $\Delta\tau^2\neq\int_S^R\dd\tau^2$. De même plus bas, la relation à retenir est $\Delta\tau=\int_S^R\dd t/\gamma$.}
+\[ -c^2\Delta\tau^2=\int_S^R -c^2\dd\tau^2 . \]
+L'intervalle $\dd s^2$ ne dépend pas du référentiel. On l'exprime d'une part dans le référentiel propre, où il n'y a pas de déplacement spatial, d'autre part dans un référentiel quelconque, où il y a un certain $\dd t$ et un certain déplacement $\dd\vec r$, à la vitesse $\vec v=\dd\vec r/\dd t$ :
+\begin{align*}
+\dd s^2=-c^2\dd\tau^2 &= -c^2\dd t^2+\dd\vec r^{\,2}\\
+&=-c^2\dd t^2+v^2\dd t^2\\
+&=-c^2\dd t^2\left(1-\frac{v^2}{c^2}\right)=-c^2\,\frac{\dd t^2}{\gamma^2}.
+\end{align*}
+On retrouve donc
+\[ \dd\tau^2=\frac{\dd t^2}{\gamma^2},\qquad \boxed{\dd\tau=\frac{\dd t}{\gamma}} . \]
+
+\video{00:43:51}L'intervalle de temps propre est toujours le plus petit, d'un facteur $1/\gamma$, et cela pour chaque petit élément de la trajectoire. En remplaçant dans la somme,
+\[ -c^2\Delta\tau^2=\int_S^R -c^2\,\frac{\dd t^2}{\gamma^2},\qquad\text{soit}\qquad \int\dd\tau^2=\int\frac{\dd t^2}{\gamma^2}. \]
+
+\video{00:46:03}On en reste là pour les jumeaux et pour la géométrie le long des trajectoires. Il faut retenir que la longueur parcourue le long d'une ligne d'univers, c'est-à-dire de la trajectoire d'un corps dans l'espace-temps, est le temps vécu le long de cette trajectoire, appelé temps propre du corps.
+
+\section*{CHAP. 5 : Dynamique relativiste}
+
+\video{00:46:49}Les chapitres précédents ont décrit la géométrie de l'espace-temps, muni d'une métrique particulière, celle de Minkowski ou de Lorentz, avec l'intervalle d'espace-temps, la pseudo-norme et le cône de lumière. Cette géométrie a fait apparaître des coordonnées spatio-temporelles, regroupées dans un vecteur de l'espace-temps, le \emph{quadrivecteur}
+\[ \qv r\ \begin{pmatrix} ct\\ x\\ y\\ z\end{pmatrix}, \]
+dont la double flèche rappelle qu'il est à quatre dimensions, avec une composante temporelle. Puis est venue la cinématique, le mouvement des corps : on a vu la vitesse dans l'espace, et comment elle se transforme lorsqu'on passe d'un référentiel à un autre, mais pas encore la vitesse dans l'espace-temps.
+
+\video{00:48:55}Pour faire de la physique, il faut maintenant comprendre ce qui conditionne l'évolution des systèmes. Un système isolé, qui ne subit pas de force, garde sa vitesse. Que se passe-t-il s'il subit une force ? Il faut relier l'accélération aux forces : c'est la question de la dynamique. Elle demande d'abord un dernier aspect de cinématique, le quadrivecteur vitesse.
+
+\subsection*{I- Quadrivecteurs}
+
+\video{00:50:13}Jusqu'à présent, on s'est intéressé à la structure de l'espace-temps et à ses conséquences cinématiques. On cherche maintenant les lois de la physique, et celles-ci sont soumises à un impératif.
+
+\begin{center}\itshape Les lois de la physique doivent satisfaire le principe de Relativité.\end{center}
+
+\video{00:51:11}Ce principe dit que les lois de la physique ne dépendent pas du référentiel galiléen. Plus généralement, elles ne doivent pas dépendre du système de coordonnées choisi. Les coordonnées naturelles sont simplement celles qui reflètent la structure de l'espace-temps, pour lesquelles la métrique est la métrique de Lorentz standard, avec $-1,1,1,1$ selon la convention adoptée, et des zéros partout ailleurs.
+
+\video{00:51:59}La meilleure façon de s'assurer que les lois de la physique ne dépendent pas du référentiel est de les écrire en termes de grandeurs qui n'en dépendent pas. C'est ce qu'a fait Newton en énonçant sa loi de la dynamique :
+\[ \boxed{\frac{\dd\vec p}{\dd t}=\vec f}\ . \]
+Cette loi n'est pas écrite d'une façon manifestement invariante par changement de référentiel, mais elle l'est d'une façon manifestement invariante par changement de coordonnées au sein d'un référentiel, tout simplement parce que les coordonnées n'y apparaissent pas.
+
+\video{00:52:52}Prenons un corps lancé avec une vitesse initiale $\vec v_0$ dans un champ de pesanteur $\vec g$ (figure~\ref{fig:parabole}). On écrit
+\[ m\,\frac{\dd\vec v}{\dd t}=m\vec g , \]
+puis on projette sur les axes :
+\[ \boxed{\begin{aligned}\ddot x&=0\\ \ddot z&=-g\end{aligned}}
+\qquad\qquad
+\begin{aligned} x&=v_0\cos\alpha\; t\\ z&=h+v_0\sin\alpha\; t-\tfrac12\,g\,t^{\douteux{2}} .\end{aligned} \]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \draw[axe,bob] (825,672)--(1005,672) node[right]{$x$};
+  \draw[axe,bob] (918,705)--(918,445) node[right]{$z$};
+  \draw[alice,thick] plot[smooth] coordinates {(770,555) (815,530) (865,518) (918,517) (970,535) (1020,580) (1075,658)};
+  \draw[lum,very thick,->] (770,555)--(815,529) node[above left=2pt]{$\vec v_0$};
+  \draw[bob] (770,555)--(825,561);
+  \draw[bob] (793,543) arc[start angle=35,end angle=-6,radius=.32cm];
+  \node[bob] at (813,550) {$\alpha$};
+  \fill[lum] (770,555) circle[radius=2pt];
+  \draw[lum,very thick,->] (1003,545)--(1003,625);
+  \node[lum,right] at (1030,565) {$\vec g$};
+\end{tikzpicture}
+\caption{Corps lancé dans le champ de pesanteur.}
+\label{fig:parabole}
+\end{figure}
+
+\video{00:54:16}Ces dernières équations ne sont pas les lois de la physique : elles dépendent à l'évidence des coordonnées choisies. La loi de la physique est l'équation vectorielle. Les composantes d'un vecteur dépendent du système de coordonnées, mais le vecteur est ce qu'il est, une entité objective. Dès lors que Newton écrit sa loi en termes de vecteurs, il assure que rien n'y dépend du système de coordonnées.
+
+\video{00:55:24}En physique newtonienne, le repère et le référentiel sont deux notions complètement différentes. Dans l'espace-temps, un référentiel est un système de coordonnées : passer du référentiel d'Alice à celui de Bob, c'est prendre $ct_B$ et $x_B$ à la place de $ct_A$ et $x_A$ (figure~\ref{fig:axesAB}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.1]
+  \draw[->,thick,bob] (615,295)--(800,295) node[right]{$x_A$};
+  \draw[->,thick,bob] (662,305)--(662,140) node[left]{$ct_A$};
+  \draw[->,thick,bob] (662,295)--(728,138) node[right]{$ct_B$};
+  \draw[->,thick,bob] (662,295)--(819,229) node[right]{$x_B$};
+  \draw[dashed,black!60] (662,295)--(810,147);
+\end{tikzpicture}
+\caption{Changer de référentiel, c'est changer de système de coordonnées dans l'espace-temps.}
+\label{fig:axesAB}
+\end{figure}
+
+\video{00:56:09}Le problème est donc exactement le même que pour Newton : pour avoir des lois indépendantes du référentiel, il faut les écrire en termes de grandeurs intrinsèques à l'espace-temps, qui ne font pas intervenir de coordonnées particulières. Ces lois relieront non plus des vecteurs, mais des quadrivecteurs. La notion, déjà introduite pour la position, doit être généralisée à toutes les grandeurs physiques utiles.
+
+\video{00:57:27}Il faut pour cela prendre conscience de la façon, un peu cavalière, dont on manipule d'habitude les vecteurs. Sur un dessin comme celui de la figure~\ref{fig:vecteurs}, on représente une masse $m$, une vitesse $\vec v_0$, un champ de pesanteur $\vec g$, puis, à un instant donné, la quantité de mouvement $\vec p=m\vec v$ et la force $\vec f=m\vec g$ ; on repère la position du point $M$ par son rayon vecteur $\vec r$ à partir d'une origine $O$, et l'on écrit
+\[ \vec v=\frac{\dd\vec r}{\dd t},\qquad \vec a=\frac{\dd\vec v}{\dd t},\qquad \vec f=m\vec a . \]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.2]
+  \draw[bob,very thick,->] (775,222)--(843,183) node[above left=3pt]{$\vec v_0$};
+  \node[bob,left] at (775,222) {$m$};
+  \node at (757,358) {$\times$}; \node[below left] at (757,358) {$O$};
+  \draw[black!70,thick,->] (757,358)--node[right=2pt]{$\vec r$}(877,177);
+  \node[above] at (877,172) {$M$};
+  \draw[alice,thick,->] (877,177)--(938,165) node[above right]{$\vec p=m\vec v$};
+  \draw[lum,very thick,->] (877,177)--(877,252) node[right=3pt,pos=.8]{$\vec f=m\vec g$};
+  \fill[alice] (985,185) circle[radius=2pt]; \draw[alice,->] (985,185)--(985,212);
+  \draw[bob,thick,->] (1060,225)--node[right]{$\vec g$}(1055,328);
+  \node at (620,290) {$\times$}; \node at (530,325) {$\times$};
+  \draw[black!70,thick] (530,325)--(620,290);
+\end{tikzpicture}
+\caption{Des vecteurs de natures différentes. À gauche, un vecteur reliant deux points ; à droite, $\vec v_0$, $\vec p$ et $\vec f$ sont des vecteurs en un point.}
+\label{fig:vecteurs}
+\end{figure}
+
+\video{00:58:55}Tous ces vecteurs sont de natures extrêmement différentes. D'abord, ils n'ont pas la même dimension : $\vec v$ est en mètres par seconde, $\vec r$ en mètres, $\vec f$ en newtons, $\vec g$ en mètres par seconde au carré. On peut comparer les longueurs de flèches de même dimension, par exemple deux forces, mais leur représentation sur le tableau relève déjà d'une convention : une vitesse deux fois plus grande en mètres par seconde est représentée par une flèche deux fois plus longue en mètres.
+
+\video{01:00:39}Ensuite, ils n'appartiennent pas au même espace vectoriel. Dans un espace vectoriel, on peut faire des combinaisons linéaires : $3\vec v_0+5\vec v_1$ a un sens. En revanche,
+\[ 2\vec v_0+3\vec f \]
+n'en a absolument aucun. Dire que ce n'est pas homogène, c'est dire que ces vecteurs n'appartiennent pas au même espace vectoriel.
+
+\video{01:01:52}Enfin, le vecteur géométrique $\vec r$ relie deux points de l'espace : c'est un vecteur au sens où on l'apprend au collège. La force ou la vitesse ne relient pas deux points ; elles concernent quelque chose qui se passe en un point. Un vecteur en un point et un vecteur entre deux points sont des objets très différents, qui ne se définissent pas de la même façon.
+
+\video{01:02:40}Quel sens y a-t-il alors à représenter la vitesse dans une certaine direction de l'espace, à laquelle elle n'appartient pas ? C'est la relation $\vec v=\dd\vec r/\dd t$ qui le donne : dire que la vitesse est dans telle direction, c'est dire qu'elle correspond à un déplacement dans cette direction, ce qui a un sens dans l'espace géométrique. Via $\vec a=\dd\vec v/\dd t$, l'accélération reçoit à son tour une direction, puis la force via $\vec f=m\vec a$. Ces espaces vectoriels différents héritent ainsi leur structure de l'espace sous-jacent, l'espace physique géométrique tridimensionnel.
+
+\video{01:04:35}Cette démarche, implicite et évidente dans l'espace, doit maintenant être suivie dans l'espace-temps. Pour un corps qui suit une certaine ligne d'univers, on a déjà parlé de la vitesse par rapport à un référentiel, mais elle dépend du référentiel. La loi de Newton
+\[ m\,\frac{\dd\vec v}{\dd t}=\vec f \]
+en dépend donc aussi : dès lors qu'on écrit un vecteur à trois dimensions, qui hérite sa structure de l'espace, on a choisi un espace. Or, en relativité, l'espace n'existe pas ; il y a l'espace-temps, dans lequel on peut choisir une multitude d'espaces, tous différents suivant le référentiel.
+
+\video{01:06:07}Les lois de Newton étaient malgré tout invariantes par changement de référentiel galiléen, parce que le temps était universel et que les vitesses s'additionnaient :
+\[ \vec v=\vec v^{\,\prime}+\vec v_0,\qquad \dd\vec v=\dd\vec v^{\,\prime}, \]
+puisque $\vec v_0$ est constante. Si la force est la même dans tous les référentiels, on peut alors réécrire la loi sous la même forme :
+\[ m\,\frac{\dd\vec v^{\,\prime}}{\dd t}=\vec f^{\,\prime}. \]
+
+\video{01:07:02}Encore faut-il qu'il s'agisse bien de l'accélération dans $\Rcal'$, qui n'est pas $\dd\vec v^{\,\prime}/\dd t$ mais $\dd\vec v^{\,\prime}/\dd t'$. Pour Newton, $\dd t=\dd t'$ et tout va bien. En relativité, cela ne marche plus : $\dd t$ n'est pas $\dd t'$, et $\dd\vec v$ n'est pas $\dd\vec v^{\,\prime}$, puisque la loi de composition des vitesses n'est plus additive. Avec des vecteurs de l'espace, on a perdu d'avance, parce que l'espace est arbitraire.
+
+\video{01:08:01}On travaillera donc avec des quadrivecteurs, c'est-à-dire des vecteurs de l'espace-temps. On en connaît déjà un, le vecteur géométrique qui relie deux événements $E_1$ et $E_2$ (figure~\ref{fig:E1E2}). Dans un certain référentiel $\Rcal$,
+\[ \qvl{E_1E_2}=\begin{pmatrix} c(t_2-t_1)\\ x_2-x_1\\ y_2-y_1\\ z_2-z_1\end{pmatrix}. \]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab]
+  \node at (613,627) {$\times$}; \node[below] at (613,637) {$E_1$};
+  \node at (672,560) {$\times$}; \node[right] at (680,565) {$E_2$};
+\end{tikzpicture}
+\caption{Deux événements $E_1$ et $E_2$.}
+\label{fig:E1E2}
+\end{figure}
+
+\video{01:08:42}Dans un référentiel $\Rcal'$, les coordonnées sont d'autres $t'$, $x'$, $y'$, $z'$, obtenues par la transformation de Lorentz. Les coordonnées dépendent du choix du système de coordonnées dans l'espace-temps, mais le quadrivecteur est ce qu'il est : un objet physique, objectif, de l'espace-temps.
+
+\video{01:09:14}Pour parler de vitesse ou de force, il faut de même fabriquer des objets quadridimensionnels, car un objet tridimensionnel n'est que la composante spatiale de quelque chose, et cette composante est arbitraire. Il faut donc une quadrivitesse. Mais qu'est-ce que la vitesse d'un corps dans l'espace-temps ? La vitesse ordinaire
+\[ \vec v=\frac{\dd\vec r}{\dd t} \]
+dit de combien on se déplace dans l'espace pendant un intervalle de temps. À quelle vitesse se déplace-t-on dans le temps ? Il faudrait écrire $\dd t/\dd t$, qui vaut toujours $1$ : ce n'est pas une bonne vitesse.
+
+\video{01:10:31}Même pour la partie spatiale, $\dd\vec r/\dd t$ est le taux de changement de position dans l'espace d'un certain référentiel, par rapport au temps d'un certain référentiel. Ce n'est pas un déplacement dans l'espace-temps. S'il existait une espèce de «~surtemps~», un temps extérieur $T$ dont les valeurs successives diraient où se trouve le corps (figure~\ref{fig:surtemps}), on pourrait définir la quadrivitesse comme $\dd\qv r/\dd T$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.1]
+  \draw[axe] (150,540)--(440,540);
+  \draw[axe] (250,575)--(250,300);
+  \draw[black!70,thick] plot[smooth] coordinates {(250,530) (262,490) (268,455) (282,418) (290,360) (315,320) (332,265)};
+  \foreach \p in {(250,530),(264,490),(268,455),(282,418)} \fill[bob] \p circle[radius=2pt];
+  \node[bob] at (90,420) {$T$}; \draw[bob] (65,395)--(118,445);
+  \node[bob] at (90,620) {$\qv v=\dfrac{\dd\qv r}{\dd T}$};
+  \draw[bob] (40,670)--(145,570);
+\end{tikzpicture}
+\caption{Le temps extérieur $T$ et la définition correspondante, tous deux barrés au tableau.}
+\label{fig:surtemps}
+\end{figure}
+
+\video{01:11:50}Mais ce temps-là n'existe pas. Rien n'évolue, en relativité : tout est là. Il n'y a pas de temps extérieur qui permette de regarder du changement au sein de l'espace-temps, puisque le changement se fait dans le temps et que le temps fait partie de l'espace-temps. En revanche, le long de chaque ligne d'univers, il y a un temps très particulier, le temps propre, universel en un sens un peu différent. On peut se demander à quel rythme, en temps propre, on passe d'un point à un autre de l'espace-temps.
+
+\subsubsection*{$\to$ quadrivitesse :}
+
+\video{01:13:03}De même que la vitesse dans l'espace est la dérivée de la position dans l'espace, la quadrivitesse est la dérivée de la position dans l'espace-temps, avec ses quatre coordonnées, prise par rapport au temps propre du corps :
+\[ \boxed{\qv v=\frac{\dd\qv r}{\dd\tau}} . \]
+
+\video{01:14:19}Chaque particule a son temps propre, mais, pour une ligne d'univers donnée, tout le monde est d'accord sur ce temps propre. Entre deux points de la trajectoire, l'intervalle de temps $\dd t$ dépend du référentiel, selon la dilatation du temps
+\[ \underline{\underline{\dd t=\gamma\,\dd\tau}}\ ; \]
+chacun en dira quelque chose de différent, mais tous s'accorderont sur $\dd\tau$. Ce n'est pas un temps universel au sens d'un temps extérieur qui ordonnerait tout ; c'est une propriété intrinsèque, objectivement la longueur, le temps écoulé, le long de la trajectoire.
+
+\video{01:15:48}La quadrivitesse est donc parfaitement bien définie et invariante par changement de référentiel, puisqu'elle n'est pas écrite en termes de coordonnées : $\dd\qv r$ est un vecteur de l'espace-temps, et $\dd\tau$ ne dépend pas du référentiel. La vitesse d'un corps dans l'espace-temps est son taux de changement de position par unité de son temps propre à lui. De quel autre temps pourrait-il s'agir ?
+
+\video{01:17:38}Dans un corps étendu, qui peut par exemple tourner sur lui-même, chaque constituant suit sa propre ligne d'univers et a son propre temps propre (figure~\ref{fig:etendu}). On ne peut pas alors définir une quadrivitesse pour le corps globalement, mais on peut en définir une pour chacun de ses constituants. Sur une ligne d'univers donnée, en un point donné, il n'y a pas de choix, et donc pas d'ambiguïté.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.1]
+  \draw[axe] (140,545)--(420,545);
+  \draw[axe] (243,565)--(243,295);
+  \filldraw[fill=alice!35,draw=alice,thick] (275,500) ellipse[x radius=.55cm,y radius=.32cm];
+  \draw[alice,thick] plot[smooth] coordinates {(290,480) (300,440) (283,390) (285,330) (320,290) (328,235)};
+  \draw[alice,thick] plot[smooth] coordinates {(286,475) (298,430) (284,395) (310,340) (325,300) (322,245)};
+  \draw[alice,thick] plot[smooth] coordinates {(308,480) (318,430) (340,395) (342,355)};
+  \draw[alice,thick] plot[smooth] coordinates {(345,480) (350,440) (378,370) (390,300)};
+  \draw[alice,thick] plot[smooth] coordinates {(248,480) (247,450) (249,420)};
+\end{tikzpicture}
+\caption{Corps étendu : chaque constituant suit sa propre ligne d'univers.}
+\label{fig:etendu}
+\end{figure}
+
+\video{01:19:42}Quelles sont les coordonnées de la quadrivitesse dans un référentiel donné ? Considérons un corps qui suit une certaine ligne d'univers, pas forcément droite ; en chaque point, il y a un référentiel galiléen coïncident (figure~\ref{fig:tangente}). À son temps propre $\tau$, le corps est en un point ; à son temps propre $\tau+\dd\tau$, il est en un autre. Il s'est déplacé de $\dd\qv r$ pendant $\dd\tau$, et sa vitesse dans l'espace-temps est $\dd\qv r/\dd\tau$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[tab,scale=1.25]
+  \draw[dashed,thick,black!70] (452,303)--(640,115);
+  \draw[axe] (400,303)--(590,303) node[right]{$x$};
+  \draw[axe] (452,380)--(452,20) node[left]{$ct$};
+  \draw[lum,very thick,->] (450,187)--(450,20);
+  \draw[lum,very thick,->] (452,303)--(580,303);
+  \draw[black!45,->] (452,303)--(613,28);
+  \draw[ligB] plot[smooth] coordinates {(436,285) (462,240) (508,200) (524,174) (533,158) (545,115) (551,70)};
+  \node[alice] at (522,178) {$\times$}; \node[alice,below right,inner sep=2pt] at (526,180) {$\tau$};
+  \node[alice] at (534,157) {$\times$}; \node[alice,right,fill=white,inner sep=1pt] at (545,152) {$\tau+\dd\tau$};
+  \node[alice,left] at (522,157) {$\dd\qv r$};
+\end{tikzpicture}
+\caption{Ligne d'univers d'un corps et sa tangente, dans le référentiel $\Rcal$.}
+\label{fig:tangente}
+\end{figure}
+
+\pagebreak
+\enlargethispage{2\baselineskip}
+\video{01:21:17}En explicitant les coordonnées dans $\Rcal$ :
+\[
+\qv v=\frac{\dd\qv r}{\dd\tau}=\frac{\dd}{\dd\tau}\begin{pmatrix}ct\\x\\y\\z\end{pmatrix}_{\!\Rcal}
+=\begin{pmatrix}c\,\dfrac{\dd t}{\dd\tau}\\[4mm] \dfrac{\dd x}{\dd\tau}\\[4mm] \dfrac{\dd y}{\dd\tau}\\[4mm] \dfrac{\dd z}{\dd\tau}\end{pmatrix}_{\!\Rcal}
+\qquad\text{avec}\qquad \frac{\dd x}{\dd\tau}=\frac{\dd x}{\dd t}\times\frac{\dd t}{\dd\tau}.
+\]
+Or $\dd t=\gamma\,\dd\tau$, où $\dd t$ est le temps écoulé dans $\Rcal$ pendant qu'il s'écoule $\dd\tau$ pour le corps, et $\dd x/\dd t=v_x$. Donc
+\[
+\Rightarrow\quad \qv v=\begin{pmatrix}\gamma c\\ \gamma v_x\\ \gamma v_y\\ \gamma v_z\end{pmatrix}
+=\begin{pmatrix}\gamma c\\ \gamma\vec v\end{pmatrix},
+\qquad \gamma=\frac{1}{\sqrt{1-\dfrac{v^2}{c^2}}},
+\]
+où $\vec v=\dd\vec r/\dd t$ est la vitesse au sens ordinaire, dans l'espace du référentiel et par rapport à son temps. En ligne :
+\[ \qv v=\frac{\dd\qv r}{\dd\tau}=(\gamma c,\gamma\vec v). \]
+
+\video{01:23:59}Le corps se déplace donc à une certaine vitesse dans la direction du temps, et à une certaine vitesse dans la direction de l'espace. Ces deux vitesses dépendent de ce qu'on a choisi d'appeler l'espace et le temps : ce sont les composantes du même quadrivecteur sur des axes différents, puisque changer de référentiel, c'est juste changer d'axes de coordonnées dans l'espace-temps.
+
+\video{01:25:59}Dans le référentiel propre, par définition, $\vec v=\vec 0$, donc $\gamma=1$ :
+\[ \text{dans le réf. propre :}\qquad \underline{\qv v=(c,\vec 0)} . \]
+Par rapport à lui-même, n'importe quel corps ne se déplace pas dans l'espace, et il se déplace dans son temps propre à la vitesse $c$.
+
+\video{01:27:41}La quadrivitesse est construite explicitement à partir de la position, en dérivant par rapport à un paramètre intrinsèque et non ambigu. L'espace vectoriel des quadrivitesses hérite ainsi de la structure de l'espace vectoriel des positions dans l'espace-temps, exactement comme l'espace des vitesses newtoniennes hérite de la structure de l'espace euclidien à trois dimensions. On peut donc y définir aussi un produit scalaire. De même qu'on a, pour les positions,%
+\footnote{NdR : le membre de droite écrit au tableau est inexact. Le produit scalaire de $\qv r_1=(ct_1,\vec r_1)$ et $\qv r_2=(ct_2,\vec r_2)$ est $\qv r_1\cdot\qv r_2=-c^2t_1t_2+\vec r_1\cdot\vec r_2$ ; les différences au carré interviennent dans l'intervalle $(\qv r_2-\qv r_1)^2=-c^2(t_2-t_1)^2+(\vec r_2-\vec r_1)^2$.}
+\[ \qv r_1\cdot\qv r_2=-c^2(t_2-t_1)^2+(\vec r_2\cdot\vec r_1)^2 , \]
+on a, pour $\qv v_1=(\gamma_1c,\gamma_1\vec v_1)$ et $\qv v_2=(\gamma_2c,\gamma_2\vec v_2)$,
+\[ \qv v_1\cdot\qv v_2=-\gamma_1\gamma_2c^2+\gamma_1\gamma_2\,\vec v_1\cdot\vec v_2 . \]
+
+\video{01:30:13}L'espace des vitesses est un autre espace vectoriel que celui des positions, et l'on ne peut pas faire de combinaison linéaire de l'un avec l'autre, puisque les unités physiques diffèrent. Mais ces espaces sont isomorphes de façon évidente, et leurs directions sont identifiées : on attribue à la vitesse la direction du déplacement auquel elle correspond. On peut donc aussi former, avec le même produit scalaire de Minkowski ou de Lorentz, le produit de $\qv v=(\gamma c,\gamma\vec v)$ et de $\qv r=(ct,\vec r)$ :
+\[ \qv v\cdot\qv r=-\gamma c^2t+\gamma\,\vec v\cdot\vec r . \]
+Une fois qu'on a les quadrivecteurs, on peut les projeter dans un système d'axes, faire des produits scalaires : on peut faire de la physique avec.
+
+\video{01:32:17}Quelle est la norme, ou plutôt la pseudo-norme, de la quadrivitesse ? Avec la métrique de Lorentz,
+\[ \begin{bmatrix}-1&&&\\&1&&0\\0&&1&\\&&&1\end{bmatrix} \]
+on obtient
+\begin{align*}
+\left\|\qv v\right\|^2=\qv v\cdot\qv v&=-\gamma^2c^2+\gamma^2v^2\\
+&=-\gamma^2c^2\left(1-\frac{v^2}{c^2}\right)=-c^2 .
+\end{align*}
+
+\video{01:33:55}On le savait déjà, puisque dans le référentiel propre il n'y a que la composante temporelle $c$. La pseudo-norme, qui est un produit scalaire, est la même dans tous les référentiels : le calcul est fait avec un certain $v$ et le $\gamma$ correspondant, mais le résultat n'en dépend pas. Au signe moins près, dû à la convention, tous les corps se déplacent dans l'espace-temps à la vitesse $c$ : $c$ est la vitesse de déplacement des corps dans l'espace-temps.
+
+\subsubsection*{Quadriaccélération}
+
+\video{01:35:14}La quadriaccélération est le taux de changement de la quadrivitesse, toujours par rapport au temps propre le long de la trajectoire, qui en est tout simplement la coordonnée curviligne :
+\[ \qv a=\frac{\dd\qv v}{\dd\tau}. \]
+
+\video{01:36:15}Peut-on alors faire de la physique newtonienne dans l'espace-temps, avec simplement une quatrième dimension ? On aimerait disposer d'un quadrivecteur force et écrire une loi de Newton. C'est bien ce que l'on va obtenir, et l'on ne peut guère faire plus simple :
+\[ \boxed{\frac{\dd\qv p}{\dd\tau}=\qv f}\ . \]
+La dérivée est prise par rapport à $\tau$, et non par rapport à $t$ qui dépend du référentiel : cette loi est explicitement invariante par changement de référentiel. Elle définira la force de la même façon que la loi de Newton la définit.
+
+\video{01:37:51}Pourquoi écrire cette loi avec la quantité de mouvement ? Chez Newton,
+\[ \frac{\dd\vec p}{\dd t}=\vec f,\qquad m\,\frac{\dd\vec v}{\dd t}=\vec f,\qquad \vec p=m\vec v . \]
+Quand il n'y a pas de force, $\vec v$ est constante : c'est le principe d'inertie. Si $\vec v$ n'est pas constante, on dit qu'il y a une force, et l'on définit la force par cette variation. On pourrait se contenter d'écrire $\vec f=\dd\vec v/\dd t$, mais une même force n'induit pas le même changement de vitesse suivant la masse : pour une grande masse, la vitesse change à un taux plus faible. La masse est un paramètre d'inertie. Ce que fait la force, ce n'est pas modifier la vitesse, c'est modifier la quantité de mouvement, qui est reliée à la vitesse à travers ce paramètre d'inertie.
+
+\video{01:40:24}Pour un corps de masse donnée, les deux écritures sont équivalentes. L'écriture avec $\vec p$ est plus pertinente lorsque la masse du système change. Dans l'exercice de la fusée, du gaz est éjecté par l'arrière et la quantité de mouvement se conserve ; pour la fusée qui reste, et qui a désormais moins de masse, cela se traduit par une force de poussée. La masse globale, elle, n'a pas changé : une partie du système s'est simplement retrouvée hors du système.
+
+\video{01:41:36}En relativité, et ce sera l'aboutissement de cette étude, la masse peut en outre disparaître en tant que masse et se convertir en autre chose. Masse et énergie ne sont pas exactement la même chose, mais il y a une équivalence, et une conversion possible de l'une à l'autre : il y a de l'énergie associée à la masse. Ce qui se conserve n'est pas la masse indépendamment, c'est l'énergie globale ; la masse peut ne pas être conservée, dès lors que l'énergie qui lui correspondait se retrouve sous une autre forme.
+
+\video{01:42:42}Tout ceci constituait une introduction générale à la notion de quadrivecteur. Il faut bien comprendre que tous ces quadrivecteurs sont des vecteurs à quatre dimensions, dans des espaces vectoriels qui héritent leurs propriétés géométriques et métriques de la structure de l'espace-temps.
+
+\subsection*{II Force et quantité de mouvement}
+
+\video{01:43:58}L'«~intuition newtonienne~» est que
+\[ \vec f\ \text{ fait varier }\ \vec p,\qquad\text{avec}\qquad \vec p=g(\vec v), \]
+où $g$ est une certaine fonction de la vitesse, dans laquelle intervient aussi la masse $m$ ; il faudra voir ce qu'est cette masse.
+
+\video{01:45:10}Le cœur de la question est la loi d'inertie, qui remonte à Galilée :
+\[ \text{loi d'inertie :}\qquad \vec f=\vec 0\ \Rightarrow\ \begin{aligned}\vec a&=\vec 0\\ \vec v&=\overrightarrow{\text{cte}}\end{aligned} \]
+Si l'on ne fait rien sur un corps, rien ne change ; c'est la force qui est responsable des changements de vitesse.
+
+\video{01:46:37}La différence introduite par la structure de l'espace-temps est que la loi de composition des vitesses n'est plus la même. Il en résulte ceci :
+\begin{center}\itshape Une même force ne peut pas induire le même changement de vitesse pour toute valeur de la vitesse actuelle.\end{center}
+
+\video{01:47:55}Pour le voir, plaçons-nous à une dimension, avec une force qui agit dans la direction de la vitesse. À l'instant $t$, le corps a une vitesse $v$, c'est-à-dire $v(t)$, dans un référentiel $\Rcal$. On applique une force $f_0$ pendant $\dd t$ ; il en résulte $\dd v$. Au sens newtonien, avec un temps universel,
+\[ m\,\frac{\dd v}{\dd t}=f_0,\qquad \boxed{\dd v=\frac{f_0}{m}\,\dd t}\ , \]
+où la masse joue le rôle de paramètre d'inertie.
+
+\video{01:50:52}La vitesse, la force, l'intervalle $\dd t$ et le changement $\dd v$ sont tous ceux du référentiel $\Rcal$. Vue d'un autre référentiel $\Rcal'$, la même situation donne un certain $\dd v'$. Considérons alors deux situations : le même corps, partant d'une vitesse $v_1$ ou d'une autre vitesse $v_2$, auquel on applique la même force pendant le même intervalle de temps. L'hypothèse newtonienne standard est que le changement de vitesse est le même dans les deux cas (figure~\ref{fig:compo}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+  \node (v1) at (0,0) {$v_1$};  \node (w1) at (3,0) {$v_1+\underline{\dd v}$};
+  \node (v2) at (0,-.8) {$v_2$}; \node (w2) at (3,-.8) {$v_2+\underline{\dd v}$};
+  \draw[->] (v1)--(w1); \draw[->] (v2)--(w2);
+  \node[anchor=west] at (5.2,-.4) {dans un réf. $\Rcal$};
+  \draw[black!50] (-5.5,-1.5)--(8,-1.5);
+  \node[anchor=east] at (-.95,-2.1) {Vu d'un autre réf. $\Rcal'$};
+  \node[draw,ellipse,inner sep=2pt] (dvp) at (3,-2.1) {$\dd v'$}; \draw[->] (.4,-2.1)--(dvp);
+  \node (p1) at (0,-3.5) {$v'_1$}; \node (q1) at (3,-3.5) {$v'_1+\dd v'$};
+  \node (p2) at (0,-5.3) {$v'_2$}; \node (q2) at (3,-5.3) {$v'_2+\dd v'$};
+  \draw[->] (p1)--(q1); \draw[->] (p2)--(q2);
+  \node[anchor=east] at (-.95,-3.5) {$\dfrac{\textcolor{bob}{v_{\Rcal'/\Rcal}+v_1}}{\textcolor{lum}{1+\dfrac{v_1v_{\Rcal'/\Rcal}}{c^2}}}\ =$};
+  \node[anchor=east] at (-.95,-5.3) {$\dfrac{\textcolor{bob}{v_{\Rcal'/\Rcal}+v_2}}{\textcolor{lum}{1+\dfrac{v_1v_{\Rcal'/\Rcal}}{c^2}}}\ =$};
+  \draw[->,lum,thick] (v1) to[out=215,in=135] (p1);
+  \draw[->,lum,thick] (v2) to[out=225,in=130] (p2);
+  \draw[->,bob!70,thick] (w1.east) to[out=-25,in=30] (q1.north east);
+  \draw[->,bob!70,thick] (w2.east) to[out=-25,in=25] (q2.north east);
+\end{tikzpicture}
+\caption{Effet d'une même force à partir de deux vitesses différentes, vu de $\Rcal$ et de $\Rcal'$. En bleu, la loi de composition additive ; en rouge, le dénominateur relativiste.}
+\label{fig:compo}
+\end{figure}
+
+\video{01:54:53}Montrons que c'est impossible : si cela est vrai dans $\Rcal$, cela ne peut pas l'être aussi dans $\Rcal'$. Dans $\Rcal$, on passe de $v_1$ à $v_1+\dd v$ et de $v_2$ à $v_2+\dd v$. Dans $\Rcal'$, les vitesses $v'_1$ et $v'_2$ correspondent à $v_1$ et $v_2$, et l'on devrait passer de $v'_1$ à $v'_1+\dd v'$ et de $v'_2$ à $v'_2+\dd v'$, avec le même $\dd v'$. Or la loi de composition des vitesses ne permet pas que ces correspondances aient lieu toutes à la fois.
+
+\video{01:55:51}Si la loi de composition était additive, avec%
+\footnote{NdR : $v_{\Rcal'/\Rcal}$ étant la vitesse de $\Rcal'$ par rapport à $\Rcal$, le signe est inversé : on a $v'=v-v_{\Rcal'/\Rcal}$ dans le cas additif et $v'=\bigl(v-v_{\Rcal'/\Rcal}\bigr)\big/\bigl(1-v\,v_{\Rcal'/\Rcal}/c^2\bigr)$ en relativité. Les formules du tableau sont correctes si l'on y lit $v_{\Rcal/\Rcal'}$. L'argument n'en est pas affecté.}
+\[ v'_1=v_1+v_{\Rcal'/\Rcal},\qquad v'_2=v_2+v_{\Rcal'/\Rcal}, \]
+on ajouterait la même quantité à toutes les vitesses ; il n'y aurait aucune contradiction, et l'on aurait même $\dd v'=\dd v$. Mais l'addition ne se fait pas ainsi : il faut diviser par un terme%
+\footnote{NdR : au tableau, le second dénominateur contient $v_1$ ; il s'agit de $v_2$ : $1+v_2v_{\Rcal'/\Rcal}/c^2$. L'erreur est conservée dans la formule et dans la figure~\ref{fig:compo}.}
+\[ v'_1=\frac{v_{\Rcal'/\Rcal}+v_1}{1+\dfrac{v_1v_{\Rcal'/\Rcal}}{c^2}},\qquad
+   v'_2=\frac{v_{\Rcal'/\Rcal}+v_2}{1+\dfrac{v_1v_{\Rcal'/\Rcal}}{c^2}} . \]
+Si le $\dd v$ est le même dans les deux situations, le $\dd v'$ ne peut donc pas l'être.
+
+\video{01:58:43}On peut le voir plus clairement en différenciant la loi de composition des vitesses colinéaires, où $v_0$ est la vitesse relative entre les deux référentiels :
+\[ v=\frac{v'+v_0}{1+\dfrac{v'v_0}{c^2}} . \]
+
+\video{01:59:14}À un petit changement de vitesse $\dd v'$ dans $\Rcal'$ correspond dans $\Rcal$, puisque $v$ est une fonction de $v'$,
+\[ \dd v=\frac{\dd v'}{1+\dfrac{v'v_0}{c^2}}-\frac{v'+v_0}{\left(1+\dfrac{v'v_0}{c^2}\right)^{2}}\;\frac{v_0}{c^2}\,\dd v' . \]
+
+\video{02:00:33}Pour un certain $\dd v'$, le $\dd v$ dépend donc de la vitesse $v'$ dont on est parti :
+\[ \dd v=f(\dd v',v'), \]
+alors que, chez Newton, on avait $\dd v=\dd v'$. Un même changement de vitesse dans $\Rcal'$ ne donne pas le même changement de vitesse dans $\Rcal$ si l'on ne part pas de la même vitesse. Relier directement la force à l'accélération, de façon newtonienne naïve, ne peut donc pas marcher : si cela marche dans un référentiel, cela ne marche pas dans l'autre.
+
+\video{02:01:56}C'est là qu'apparaît la puissance de l'intuition newtonienne, selon laquelle la grandeur pertinente est la quantité de mouvement. On conserve, au sein de chaque référentiel (il s'agit ici de vecteurs, et non de quadrivecteurs), la loi
+\[ \boxed{\frac{\dd\vec p}{\dd t}=\vec f}\qquad\text{avec}\qquad \vec p=g(\vec v), \]
+mais la fonction $g$ ne peut pas être $m\vec v$. On cherchera quelle fonction de la vitesse permet de garder cette loi. Pour des vitesses petites devant celle de la lumière, elle se réduit à la quantité de mouvement ordinaire $m\vec v$ ; pour des vitesses plus grandes, quand les termes en $v'v_0/c^2$ cessent d'être négligeables, elle s'en écarte.
+
+\video{02:03:14}Le calcul détaillé de la quantité de mouvement sera fait à la prochaine séance. Le vecteur impulsion ainsi obtenu est un vecteur de l'espace ; pour satisfaire au principe de relativité, il faudra le compléter en un quadrivecteur de l'espace-temps. Sa partie temporelle sera l'énergie, et c'est là qu'apparaîtra $E=mc^2$.
+
+\end{document}
